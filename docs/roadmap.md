@@ -422,6 +422,34 @@ Décisions du 2026-11-06 :
 - [ ] Build EAS iOS/Android
 - [ ] Bêta TestFlight + test interne Play Store
 
+## Mise en production Helsinki : état des lieux (2026-12-15, à valider)
+
+Vérifié le 2026-12-15 sur `main` : typecheck, lint et tests verts (app 152, serveur 73), 3 fichiers mal formatés. API Render en ligne (dernier déploiement le 2026-12-03), aucune erreur dans ses logs depuis le 2026-11-16.
+
+### Bloquants avant de publier
+- [ ] E-mail de connexion (7-0) : sans domaine et SMTP, seuls les membres de l'équipe Supabase reçoivent le code. Tout le Cercle (amis, posts, balades, sorties « j'y vais ») est inaccessible aux vrais utilisateurs. Il faut un domaine (toi).
+- [ ] Migrations `20261107010000` à `20261107080000` : à appliquer en ligne et tester à deux comptes (posts, carte d'un ami, spots, balades, lieu envoyé, sorties, commentaires).
+- [ ] Phase 2 : balade réelle app ouverte puis écran éteint, notification du service de premier plan, flèche de direction dehors.
+- [ ] Play Store : déclaration de la position en arrière-plan (vidéo), formulaire « Sécurité des données », politique de confidentialité en ligne, fiche du store.
+- [ ] Remontée des crashs sans position (outil à choisir).
+- [ ] Cartes et achats avec Helsinki seule : la carte d'Helsinki est offerte à qui l'ouvre là-bas ; « France entière » (`map_france`) débloquerait aussi Helsinki ; les textes parlent de départements. À trancher : cacher les achats tant qu'il n'y a qu'une ville, ou vendre Helsinki.
+
+### Qualité (corrigé ou à corriger)
+- [x] Photo : la lecture GPS n'avait pas de délai ; à l'intérieur l'écran restait bloqué sur « Vérification ». Abandon après 20 s (`lib/withTimeout.ts`, testé).
+- [x] Formatage Prettier de 3 fichiers.
+- [ ] API : aucune limite de débit sur les routes d'écriture (posts, signalements, balades). Ajouter une limite par utilisateur.
+- [ ] Achats : le serveur ne vérifie pas le jeton d'achat (inutile tant qu'on ne vend rien).
+- [ ] Lieux : un seul rafraîchissement par lancement, pour la zone de la première position.
+- [ ] `npm audit` : 1 critique et 7 hautes, toutes dans les outils de build (Expo CLI, Metro, expo-router via `query-string`), rien côté serveur. À traiter avec la prochaine mise à jour d'Expo, vérifiée sur le téléphone.
+
+### Features (specs de `docs/features/`, brouillons du 8 nov à relire)
+Ordre proposé, d'après le phasage de `docs/features/README.md` :
+1. [ ] Zone découverte plus large (le plus visible en balade, ne dépend de rien).
+2. [ ] Voyage : démarrer et arrêter, puis filtres de la carte, puis pins photo (phase 1 des carnets).
+3. [ ] Import depuis la galerie, voyage créé après coup, bilan (phase 2).
+4. [ ] Partager un voyage dans le Cercle (phase 3, après l'e-mail de connexion).
+5. [ ] Balades audio (à tester avec des personnes aveugles avant de figer).
+
 ## Décisions prises
 - Ville de développement : Biscarrosse
 - Tuiles de carte : OpenFreeMap (OpenStreetMap, sans clé API)

@@ -4,6 +4,7 @@ import * as Location from 'expo-location';
 
 import { listPlacesWithDiscovery } from '@/db/placesCache';
 import type { Db, GeoPoint } from '@/db/types';
+import { withTimeout } from '@/lib/withTimeout';
 
 import {
   personalPlaceRefusal,
@@ -54,14 +55,23 @@ export function discardShot(shot: Shot): void {
   new File(shot.cacheUri).delete();
 }
 
+// Indoors or under tall buildings a high-accuracy read can wait for ever, and the screen with it.
+const GPS_TIMEOUT_MS = 20_000;
+
 // The position is read at the moment of the photo, never taken from an earlier fix.
-// ponytail: no timeout on the GPS read; add one if a phone ever hangs here.
 export async function captureDiscovery(db: Db, camera: CameraView): Promise<Capture> {
   const takenAt = Date.now();
   const [picture, location] = await Promise.all([
     camera.takePictureAsync({ quality: 0.8 }),
-    Location.getCurrentPositionAsync({ accuracy: Location.Accuracy.Highest }),
+    withTimeout(
+      Location.getCurrentPositionAsync({ accuracy: Location.Accuracy.Highest }),
+      GPS_TIMEOUT_MS,
+    ),
   ]);
+  if (!location) {
+    new File(picture.uri).delete();
+    return { result: { ok: false, reason: 'stale' }, shot: null, photoUri: null };
+  }
   const { latitude, longitude, accuracy } = location.coords;
   const fix = {
     latitude,

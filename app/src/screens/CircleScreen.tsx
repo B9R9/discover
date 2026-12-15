@@ -74,7 +74,11 @@ export function CircleScreen() {
         </ScrollView>
       </KeyboardAvoidingView>
       <FriendMapModal pseudo={mapOf} onClose={() => setMapOf(null)} />
-      <CommentsModal key={commented?.id ?? 'closed'} post={commented} onClose={() => setCommented(null)} />
+      <CommentsModal
+        key={commented?.id ?? 'closed'}
+        post={commented}
+        onClose={() => setCommented(null)}
+      />
     </Screen>
   );
 }
