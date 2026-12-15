@@ -191,6 +191,16 @@ Vérifier la tâche de fond (permission « Toujours » + réglage actif) : la no
 adb shell dumpsys activity services com.b9r9.dtour | grep -i location
 ```
 
+Portée de la lanterne : Moi > Réglages > « Portée de la lanterne », choisir « Courte · 60 m » puis « Immense · 200 m » ; dans les 5 s, la bande autour du chemin rétrécit puis s'élargit. Un trajet en tram ne doit rien dévoiler, un trajet à vélo un peu moins qu'à pied.
+
+## Tester les voyages
+
+Moi > « Mes voyages » > « Commencer un voyage », donner un nom, « Commencer » : le bandeau « EN VOYAGE » apparaît en haut de la carte. Valider un lieu en photo, puis « Arrêter » : l'écran de fin compte 1 lieu. Vérifier dans la base (copiée comme dans « Inspecter la base locale », `user_version` 7) :
+
+```
+node -e "const {DatabaseSync}=require('node:sqlite');const d=new DatabaseSync('/tmp/discover.db');console.log(d.prepare('SELECT id,name,status,started_at,ended_at FROM trips').all(),d.prepare('SELECT place_id,trip_id FROM discovered_places').all())"
+```
+
 ## Tester le Cercle (amis)
 
 Il faut deux comptes qui reçoivent le code : tant qu'il n'y a pas de SMTP à nous (phase 7-0), seuls les e-mails des membres de l'équipe Supabase en reçoivent.

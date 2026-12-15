@@ -10,6 +10,8 @@ import { FogLayers } from '@/components/FogLayers';
 import { PlaceLayers } from '@/components/PlaceLayers';
 import { PlacesPanel } from '@/components/PlacesPanel';
 import { RecenterButton } from '@/components/RecenterButton';
+import { TripBanner } from '@/components/TripBanner';
+import { TripStopSheet } from '@/components/TripStopSheet';
 import { UserDot } from '@/components/UserDot';
 import { useFog } from '@/features/fog/useFog';
 import { useLocationTracking } from '@/features/location/useLocationTracking';
@@ -18,12 +20,16 @@ import { useMapStyle } from '@/features/map/useMapStyle';
 import { useHeading } from '@/features/places/useHeading';
 import { useNearbyPlaces } from '@/features/places/useNearbyPlaces';
 import { useWalkingRoute } from '@/features/places/useWalkingRoute';
+import { useTripStop } from '@/features/trips/useTripStop';
+import { useTrips } from '@/features/trips/useTrips';
 import { spacing } from '@/theme/tokens';
 
 export function MapScreen() {
   const db = useSQLiteContext();
   const [fog, refreshFog] = useFog(db);
   const [look, reloadMapStyle] = useMapStyle(db);
+  const [trips, reloadTrips] = useTrips(db);
+  const [stoppingTrip, openTripStop, closeTripStop] = useTripStop(db);
   const location = useLocationTracking(db);
   const position = location?.coords ?? null;
   const { places, lockedArea } = useNearbyPlaces(db, position);
@@ -82,6 +88,8 @@ export function MapScreen() {
         route={route}
         onHeightChange={setPanelHeight}
       />
+      {trips.active && <TripBanner trip={trips.active.trip} onStop={openTripStop} />}
+      <TripStopSheet summary={stoppingTrip} onClose={closeTripStop} onChanged={reloadTrips} />
       {position && (
         <RecenterButton
           bottom={panelHeight + spacing.lg}

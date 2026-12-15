@@ -11,10 +11,14 @@ export async function addPathPoint(db: Db, point: PathPoint): Promise<void> {
   );
 }
 
-export function listPathPoints(db: Db, since = 0): Promise<PathPoint[]> {
+export function listPathPoints(
+  db: Db,
+  since = 0,
+  until = Number.MAX_SAFE_INTEGER,
+): Promise<PathPoint[]> {
   return db.getAllAsync<PathPoint>(
-    'SELECT latitude, longitude, recorded_at AS recordedAt FROM walked_paths WHERE recorded_at >= ? ORDER BY recorded_at',
-    [since],
+    'SELECT latitude, longitude, recorded_at AS recordedAt FROM walked_paths WHERE recorded_at BETWEEN ? AND ? ORDER BY recorded_at',
+    [since, until],
   );
 }
 

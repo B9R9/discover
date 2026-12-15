@@ -1,6 +1,3 @@
-// Locked areas exist only while maps are for sale.
-jest.mock('@/features/purchases/salesOpen', () => ({ MAP_SALES_OPEN: true }));
-
 import type { Area, Place } from '@discover/shared';
 
 import { migrate } from '@/db/migrations';
@@ -9,6 +6,9 @@ import { listCachedPlaces } from '@/db/placesCache';
 import { openTestDb } from '@/db/testDb';
 
 import { syncPlaces } from './syncPlaces';
+
+// Locked areas exist only while maps are for sale.
+jest.mock('@/features/purchases/salesOpen', () => ({ MAP_SALES_OPEN: true }));
 
 const API = 'http://api.test';
 const INSIDE = { latitude: 44.39, longitude: -1.16 };

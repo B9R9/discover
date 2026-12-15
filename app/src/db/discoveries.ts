@@ -19,9 +19,11 @@ interface DiscoveryRow {
 const SELECT =
   'SELECT place_id AS placeId, discovered_at AS discoveredAt, path, photo_id AS photoId FROM discovered_places';
 
+// A discovery made during a trip is filed in it: the active trip at the time of the photo (spec voyage, R3).
 export async function addDiscovery(db: Db, discovery: Discovery): Promise<void> {
   await db.runAsync(
-    'INSERT INTO discovered_places (place_id, discovered_at, path, photo_id) VALUES (?, ?, ?, ?)',
+    `INSERT INTO discovered_places (place_id, discovered_at, path, photo_id, trip_id)
+     VALUES (?, ?, ?, ?, (SELECT id FROM trips WHERE status = 'active'))`,
     [discovery.placeId, discovery.discoveredAt, JSON.stringify(discovery.path), discovery.photoId],
   );
 }
