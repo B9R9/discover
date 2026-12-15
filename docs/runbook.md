@@ -201,6 +201,8 @@ Moi > « Mes voyages » > « Commencer un voyage », donner un nom, « Commencer
 node -e "const {DatabaseSync}=require('node:sqlite');const d=new DatabaseSync('/tmp/discover.db');console.log(d.prepare('SELECT id,name,status,started_at,ended_at FROM trips').all(),d.prepare('SELECT place_id,trip_id FROM discovered_places').all())"
 ```
 
+Filtres : avec deux voyages terminés, Carte > « Filtres », cocher l'un d'eux : seuls ses lieux gardent un repère et un trou dans le brouillard, le bandeau dit « Tu vois : <nom> ». Fermer puis relancer l'app : le filtre est toujours là. « Tout voir » remet tout.
+
 ## Tester le Cercle (amis)
 
 Il faut deux comptes qui reçoivent le code : tant qu'il n'y a pas de SMTP à nous (phase 7-0), seuls les e-mails des membres de l'équipe Supabase en reçoivent.

@@ -2,6 +2,8 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 
 import { countDiscoveries, listDiscoveredPositions } from '@/db/discoveries';
 import { getSetting } from '@/db/settings';
+import { listTrips } from '@/db/trips';
+import { filterTest, withExistingTrips } from '@/features/filters/mapFilter';
 import type { Db, GeoPoint } from '@/db/types';
 import { listPathPoints, type PathPoint } from '@/db/walkedPaths';
 
@@ -35,6 +37,7 @@ export function useFog(db: Db): [FogData, () => void] {
   useEffect(() => {
     let grid = new FogGrid();
     let range = 0;
+    let filterKey = '';
     let lines: Position[][] = [];
     let lastPoint: PathPoint | undefined;
     let nextDiscoveryAt = 0;
@@ -52,8 +55,16 @@ export function useFog(db: Db): [FogData, () => void] {
       // Fewer rows than drawn plus new: a discovery was deleted. The grid only grows, so start over.
       // Same when the lantern range changed in the settings: every walk is redrawn from its points.
       const currentRange = await getSetting(db, 'lanternRange');
-      const rebuild = total < drawnDiscoveries + places.length || currentRange !== range;
+      // Under a map filter, the fog opens only around what it keeps (spec filtres-carte, R10).
+      const trips = await listTrips(db);
+      const filter = withExistingTrips(await getSetting(db, 'mapFilter'), trips);
+      const keep = filterTest(filter, trips, Date.now());
+      const rebuild =
+        total < drawnDiscoveries + places.length ||
+        currentRange !== range ||
+        keep.key !== filterKey;
       range = currentRange;
+      filterKey = keep.key;
       if (rebuild) {
         grid = new FogGrid();
         lines = [];
@@ -65,8 +76,11 @@ export function useFog(db: Db): [FogData, () => void] {
       if (stopped || (!rebuild && places.length === 0 && points.length === 0)) return;
       drawnDiscoveries += places.length;
       // Starting from the last known point links the new rows to the walk already drawn.
-      const walk = lastPoint && points.length > 0 ? [lastPoint, ...points] : points;
-      grid.add([...placeShapes(places), ...walkShapes(walk, range)]);
+      const walk = (lastPoint && points.length > 0 ? [lastPoint, ...points] : points).filter(
+        (point) => keep.point(point.recordedAt),
+      );
+      const shown = places.filter(keep.discovery);
+      grid.add([...placeShapes(shown), ...walkShapes(walk, range)]);
       lines.push(...walkLines(walk));
       lastPoint = points.at(-1) ?? lastPoint;
       const lastPlace = places.at(-1);
@@ -75,7 +89,7 @@ export function useFog(db: Db): [FogData, () => void] {
         fog: grid.fog(),
         edges: grid.edges(),
         walked: { type: 'MultiLineString', coordinates: [...lines] },
-        fresh: rebuild ? [] : loaded && places.length > 0 ? places : previous.fresh,
+        fresh: rebuild ? [] : loaded && shown.length > 0 ? shown : previous.fresh,
       }));
     }
 

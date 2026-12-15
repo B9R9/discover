@@ -10,9 +10,11 @@ import { FogLayers } from '@/components/FogLayers';
 import { PlaceLayers } from '@/components/PlaceLayers';
 import { PlacesPanel } from '@/components/PlacesPanel';
 import { RecenterButton } from '@/components/RecenterButton';
-import { TripBanner } from '@/components/TripBanner';
+import { FiltersSheet } from '@/components/FiltersSheet';
+import { MapTopBar } from '@/components/MapTopBar';
 import { TripStopSheet } from '@/components/TripStopSheet';
 import { UserDot } from '@/components/UserDot';
+import { useMapFilter } from '@/features/filters/useMapFilter';
 import { useFog } from '@/features/fog/useFog';
 import { useLocationTracking } from '@/features/location/useLocationTracking';
 import { DEFAULT_CENTER, DEFAULT_ZOOM } from '@/features/map/mapStyle';
@@ -29,6 +31,8 @@ export function MapScreen() {
   const [fog, refreshFog] = useFog(db);
   const [look, reloadMapStyle] = useMapStyle(db);
   const [trips, reloadTrips] = useTrips(db);
+  const mapFilter = useMapFilter(db, refreshFog);
+  const [filtersOpen, setFiltersOpen] = useState(false);
   const [stoppingTrip, openTripStop, closeTripStop] = useTripStop(db);
   const location = useLocationTracking(db);
   const position = location?.coords ?? null;
@@ -37,6 +41,11 @@ export function MapScreen() {
   const [panelHeight, setPanelHeight] = useState(0);
   const [mapLoaded, setMapLoaded] = useState(false);
   const [mapFailed, setMapFailed] = useState(false);
+  const { visibleIds } = mapFilter;
+  // A filter hides discovered places outside it; undiscovered ones never had a marker.
+  const shownPlaces = visibleIds
+    ? places.filter((place) => !place.discovered || visibleIds.has(place.id))
+    : places;
   const selected = places.find((place) => place.id === selectedId) ?? null;
   const heading = useHeading(selected !== null && !selected.discovered);
   const route = useWalkingRoute(db, selected, position);
@@ -74,7 +83,12 @@ export function MapScreen() {
       >
         <Camera ref={camera} initialViewState={{ center: DEFAULT_CENTER, zoom: DEFAULT_ZOOM }} />
         <FogLayers {...fog} colors={look.colors} hatch={look.hatch} />
-        <PlaceLayers places={places} route={route} selectedId={selectedId} colors={look.colors} />
+        <PlaceLayers
+          places={shownPlaces}
+          route={route}
+          selectedId={selectedId}
+          colors={look.colors}
+        />
         {position && <UserDot {...position} colors={look.colors} />}
       </Map>
       {!mapLoaded && <MapLoading failed={mapFailed} />}
@@ -88,7 +102,24 @@ export function MapScreen() {
         route={route}
         onHeightChange={setPanelHeight}
       />
-      {trips.active && <TripBanner trip={trips.active.trip} onStop={openTripStop} />}
+      <MapTopBar
+        activeTrip={trips.active?.trip ?? null}
+        onStopTrip={openTripStop}
+        filter={mapFilter.filter}
+        trips={mapFilter.trips}
+        shown={visibleIds?.size ?? mapFilter.discoveries.length}
+        total={mapFilter.discoveries.length}
+        onOpenFilters={() => setFiltersOpen(true)}
+        onChangeFilter={mapFilter.change}
+      />
+      <FiltersSheet
+        visible={filtersOpen}
+        filter={mapFilter.filter}
+        trips={mapFilter.trips}
+        discoveries={mapFilter.discoveries}
+        onChange={mapFilter.change}
+        onClose={() => setFiltersOpen(false)}
+      />
       <TripStopSheet summary={stoppingTrip} onClose={closeTripStop} onChanged={reloadTrips} />
       {position && (
         <RecenterButton

@@ -1,6 +1,5 @@
 import { useMemo } from 'react';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
-import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import type { Trip } from '@/db/trips';
 import { t } from '@/lib/i18n/t';
@@ -14,18 +13,17 @@ interface TripBannerProps {
   onStop: (trip: Trip) => void;
 }
 
-// On top of the map while a trip runs. The stamp is decoration: the row label carries the information.
+// On top of the map while a trip runs (in MapTopBar). The stamp is decoration: the row label carries the information.
 export function TripBanner({ trip, onStop }: TripBannerProps) {
   const { colors } = useTheme();
   const styles = useMemo(() => createStyles(colors), [colors]);
-  const { top } = useSafeAreaInsets();
   const since = new Date(trip.startedAt).toLocaleDateString('fr-FR', {
     day: 'numeric',
     month: 'long',
     timeZone: trip.startedTz,
   });
   return (
-    <View style={[styles.banner, { top: top + spacing.sm }]}>
+    <View style={styles.banner}>
       <View
         style={styles.texts}
         accessible
@@ -53,9 +51,6 @@ export function TripBanner({ trip, onStop }: TripBannerProps) {
 const createStyles = (c: ThemeColors) =>
   StyleSheet.create({
     banner: {
-      position: 'absolute',
-      left: spacing.md,
-      right: spacing.md,
       flexDirection: 'row',
       alignItems: 'center',
       gap: spacing.md,
