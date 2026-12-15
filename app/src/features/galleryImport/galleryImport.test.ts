@@ -1,7 +1,10 @@
+import type { CachedPlace } from '@/db/placesCache';
+
 import type { GalleryPhoto } from './galleryPhoto';
 import { groupPhotos } from './photoGroups';
 import { classifyPositions } from './photoPosition';
 import { matchPlace } from './placeMatch';
+import { buildProposals } from './proposals';
 
 const KAUPPATORI = { latitude: 60.1675, longitude: 24.9525 };
 const MINUTE = 60_000;
@@ -11,6 +14,7 @@ const insideHelsinki = ({ latitude }: { latitude: number }) => latitude > 60 && 
 function photo(id: string, minutes: number, dLat = 0, accuracy: number | null = 10): GalleryPhoto {
   return {
     assetId: id,
+    uri: `content://media/${id}`,
     takenAt: minutes * MINUTE,
     position: { latitude: KAUPPATORI.latitude + dLat, longitude: KAUPPATORI.longitude },
     accuracyMeters: accuracy,
@@ -84,6 +88,42 @@ describe('matchPlace', () => {
     expect(matchPlace(KAUPPATORI, [at('alt', 0.001)])).toEqual({
       placeId: null,
       alternatives: ['alt'],
+    });
+  });
+});
+
+describe('buildProposals', () => {
+  const place = (id: string, dLat: number, discovered = false): CachedPlace => ({
+    id,
+    areaId: 'helsinki',
+    name: id,
+    latitude: KAUPPATORI.latitude + dLat,
+    longitude: KAUPPATORI.longitude,
+    category: null,
+    discovered,
+  });
+
+  it('proposes undiscovered places, merges visits, and counts the rest', () => {
+    const places = [place('tori', 0), place('known', 0.01, true)];
+    const photos = [
+      photo('morning', 0),
+      photo('evening', 600, 0.0001),
+      photo('known', 30, 0.01),
+      photo('nowhere', 60, 0.05),
+      { ...photo('none', 90), position: null },
+      photo('old', 120),
+    ];
+    const result = buildProposals(photos, places, insideHelsinki, new Set(['old']));
+    expect(result.proposals).toHaveLength(1);
+    expect(result.proposals[0]!.place.id).toBe('tori');
+    expect(result.proposals[0]!.cover.assetId).toBe('morning');
+    expect(result.proposals[0]!.photos.map((p) => p.assetId)).toEqual(['morning', 'evening']);
+    expect(result).toMatchObject({
+      read: 6,
+      alreadyImported: 1,
+      alreadyDiscovered: 1,
+      withoutPosition: 1,
+      unknownPlace: 1,
     });
   });
 });

@@ -31,6 +31,7 @@
     "expo-iap": "^6.0.0",
     "expo-linking": "~57.0.12",
     "expo-location": "~57.0.20",
+    "expo-media-library": "~57.0.6",
     "expo-router": "~57.0.25",
     "expo-splash-screen": "~57.0.9",
     "expo-sqlite": "~57.0.4",

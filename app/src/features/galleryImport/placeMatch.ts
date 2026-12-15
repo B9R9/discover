@@ -1,7 +1,7 @@
 import type { GeoPoint } from '@/db/types';
 import { distanceMeters } from '@/lib/geo';
 
-const MATCH_METERS = 75;
+export const MATCH_METERS = 75;
 const ALTERNATIVE_METERS = 150;
 const MAX_ALTERNATIVES = 2;
 

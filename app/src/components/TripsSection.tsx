@@ -3,6 +3,7 @@ import { useMemo, useState } from 'react';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 
 import type { Trip } from '@/db/trips';
+import { useGalleryImport } from '@/features/galleryImport/useGalleryImport';
 import { useTripStop } from '@/features/trips/useTripStop';
 import type { TripsState } from '@/features/trips/useTrips';
 import { t } from '@/lib/i18n/t';
@@ -10,6 +11,7 @@ import { fonts, spacing, type ThemeColors } from '@/theme/tokens';
 import { useTheme } from '@/theme/useTheme';
 
 import { Button } from './Button';
+import { GalleryImportSheet } from './GalleryImportSheet';
 import { TripEditSheet } from './TripEditSheet';
 import { TripStartSheet } from './TripStartSheet';
 import { TripStopSheet, tripFigures } from './TripStopSheet';
@@ -39,6 +41,7 @@ export function TripsSection({ trips, onChanged }: TripsSectionProps) {
   const [startingAt, setStartingAt] = useState<number | null>(null);
   const [stopping, openStop, closeStop] = useTripStop(db);
   const [editing, setEditing] = useState<Trip | null>(null);
+  const galleryImport = useGalleryImport(db, onChanged);
   const { active, ended } = trips;
 
   return (
@@ -60,6 +63,7 @@ export function TripsSection({ trips, onChanged }: TripsSectionProps) {
           variant="secondary"
         />
       )}
+      <Button label={t('galleryImport.open')} onPress={galleryImport.open} variant="secondary" />
       {ended.length === 0 && !active && <Text style={styles.hint}>{t('trips.empty')}</Text>}
       {ended.map((summary) => (
         <Pressable
@@ -84,6 +88,7 @@ export function TripsSection({ trips, onChanged }: TripsSectionProps) {
           onChanged();
         }}
       />
+      <GalleryImportSheet flow={galleryImport} />
       <TripStopSheet summary={stopping} onClose={closeStop} onChanged={onChanged} />
       {editing && (
         <TripEditSheet trip={editing} onClose={() => setEditing(null)} onChanged={onChanged} />
