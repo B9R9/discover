@@ -125,6 +125,20 @@ export const MIGRATIONS: readonly string[] = [
   ALTER TABLE photos ADD COLUMN asset_id TEXT;
   CREATE UNIQUE INDEX photos_asset_id ON photos(asset_id) WHERE asset_id IS NOT NULL;
   `,
+  // Private zones (spec partage-voyage-cercle): never leave the phone. The shifted center, drawn once at creation,
+  // is the one used to cut shared routes, so the hole in a route is not centered on the home.
+  `
+  CREATE TABLE privacy_zones (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    latitude REAL NOT NULL,
+    longitude REAL NOT NULL,
+    shifted_latitude REAL NOT NULL,
+    shifted_longitude REAL NOT NULL,
+    radius_m INTEGER NOT NULL CHECK (radius_m IN (400, 800, 1500)),
+    name TEXT,
+    created_at INTEGER NOT NULL
+  );
+  `,
 ];
 
 export async function migrate(db: Db, migrations: readonly string[] = MIGRATIONS): Promise<void> {
