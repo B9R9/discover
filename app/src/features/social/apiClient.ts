@@ -32,6 +32,7 @@ const ERRORS: Record<string, TranslationKey> = {
   unknown_event: 'outings.error.unknown',
   invalid_comment: 'comments.error.invalid',
   unknown_comment: 'comments.error.unknown',
+  rate_limited: 'circle.error.rateLimited',
 };
 
 const NETWORK: TranslationKey = 'account.error.network';

@@ -186,6 +186,7 @@ export const fr = {
   'sharedPlaces.direction': 'Voir la direction',
   'sharedPlaces.hide': 'Retirer de ma liste',
   'sharedPlaces.delete': 'Supprimer pour tous',
+  'circle.error.rateLimited': 'Doucement : trop d’envois d’un coup. Réessaie dans une minute.',
   'circle.error.notFriends': "Tu ne peux envoyer qu'à tes amis.",
   'circle.error.tooManyShares': 'Trop de lieux envoyés. Supprime-en pour en envoyer d’autres.',
   'circle.error.invalidShare': 'Ce lieu ne peut pas être envoyé : vérifie le commentaire.',

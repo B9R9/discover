@@ -437,7 +437,7 @@ Vérifié le 2026-12-15 sur `main` : typecheck, lint et tests verts (app 152, se
 ### Qualité (corrigé ou à corriger)
 - [x] Photo : la lecture GPS n'avait pas de délai ; à l'intérieur l'écran restait bloqué sur « Vérification ». Abandon après 20 s (`lib/withTimeout.ts`, testé).
 - [x] Formatage Prettier de 3 fichiers.
-- [ ] API : aucune limite de débit sur les routes d'écriture (posts, signalements, balades). Ajouter une limite par utilisateur.
+- [x] API : aucune limite de débit sur les routes d'écriture. Fait : 30 écritures par minute et par jeton (`api/rateLimit.ts`), réponse 429.
 - [ ] Achats : le serveur ne vérifie pas le jeton d'achat (inutile tant qu'on ne vend rien).
 - [ ] Lieux : un seul rafraîchissement par lancement, pour la zone de la première position.
 - [ ] `npm audit` : 1 critique et 7 hautes, toutes dans les outils de build (Expo CLI, Metro, expo-router via `query-string`), rien côté serveur. À traiter avec la prochaine mise à jour d'Expo, vérifiée sur le téléphone.
