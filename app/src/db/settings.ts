@@ -1,3 +1,4 @@
+import { DEFAULT_LANTERN_RANGE, type LanternRange } from '@/features/fog/lanternRange';
 import type { MapStyleKind } from '@/features/map/mapStyle';
 
 import type { Db } from './types';
@@ -6,6 +7,7 @@ export interface Settings {
   onboardingDone: boolean;
   backgroundTracking: boolean;
   mapStyle: MapStyleKind;
+  lanternRange: LanternRange;
 }
 
 type SettingKey = keyof Settings;
@@ -14,6 +16,7 @@ const DEFAULTS: Settings = {
   onboardingDone: false,
   backgroundTracking: true,
   mapStyle: 'carnet',
+  lanternRange: DEFAULT_LANTERN_RANGE,
 };
 
 export async function getSetting<K extends SettingKey>(db: Db, key: K): Promise<Settings[K]> {

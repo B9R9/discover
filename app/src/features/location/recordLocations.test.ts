@@ -29,7 +29,7 @@ test('keeps precise points at least 20 m apart, across batches', async () => {
   await recordLocations(db, [
     location(0, 10, 1),
     location(10, 10, 2), // too close to the previous point
-    location(30, 80, 3), // too imprecise
+    location(30, 40, 3), // too imprecise
     location(30, null, 4), // unknown precision
     location(30, 10, 5),
   ]);
@@ -46,4 +46,11 @@ test('concurrent deliveries do not keep two close points', async () => {
     recordLocations(db, [location(1, 10, 2)]),
   ]);
   expect(await listPathPoints(db)).toHaveLength(1);
+});
+
+test('ignores simulated positions', async () => {
+  const db = openTestDb();
+  await migrate(db);
+  await recordLocations(db, [{ ...location(0, 10, 1), mocked: true }, location(30, 10, 2)]);
+  expect((await listPathPoints(db)).map((point) => point.recordedAt)).toEqual([2]);
 });

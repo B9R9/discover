@@ -444,7 +444,7 @@ Vérifié le 2026-12-15 sur `main` : typecheck, lint et tests verts (app 152, se
 
 ### Features (specs de `docs/features/`, brouillons du 8 nov à relire)
 Ordre proposé, d'après le phasage de `docs/features/README.md` :
-1. [ ] Zone découverte plus large (le plus visible en balade, ne dépend de rien).
+1. [~] Zone découverte plus large (le plus visible en balade, ne dépend de rien). Fait (phase A simplifiée, 2026-12-15) : bande de 120 m par défaut et réglage « Portée de la lanterne » à 5 crans, allure par vitesse entre deux points (pied 1, vélo 0,75, transport 0), précision 35 m, positions simulées ignorées. Écarts à la spec : moteur de brouillard actuel gardé (polygones par tuile, pas de masque raster), pas de fenêtre de 30 s ni de reconnaissance d'activité, pas de confirmation quand on baisse la portée (rien n'est perdu, la carte est recalculée depuis les points). Reste : test terrain (Q1), esquisse et couleur (phase B), « Mes traces », zones privées, densité (phase C). Risque connu : un tram lent du centre (moins de 25 km/h) compte comme un vélo.
 2. [ ] Voyage : démarrer et arrêter, puis filtres de la carte, puis pins photo (phase 1 des carnets).
 3. [ ] Import depuis la galerie, voyage créé après coup, bilan (phase 2).
 4. [ ] Partager un voyage dans le Cercle (phase 3, après l'e-mail de connexion).

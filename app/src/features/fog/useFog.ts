@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 
 import { countDiscoveries, listDiscoveredPositions } from '@/db/discoveries';
+import { getSetting } from '@/db/settings';
 import type { Db, GeoPoint } from '@/db/types';
 import { listPathPoints, type PathPoint } from '@/db/walkedPaths';
 
@@ -33,6 +34,7 @@ export function useFog(db: Db): [FogData, () => void] {
 
   useEffect(() => {
     let grid = new FogGrid();
+    let range = 0;
     let lines: Position[][] = [];
     let lastPoint: PathPoint | undefined;
     let nextDiscoveryAt = 0;
@@ -48,7 +50,10 @@ export function useFog(db: Db): [FogData, () => void] {
       const total = await countDiscoveries(db);
       let places = await listDiscoveredPositions(db, nextDiscoveryAt);
       // Fewer rows than drawn plus new: a discovery was deleted. The grid only grows, so start over.
-      const rebuild = total < drawnDiscoveries + places.length;
+      // Same when the lantern range changed in the settings: every walk is redrawn from its points.
+      const currentRange = await getSetting(db, 'lanternRange');
+      const rebuild = total < drawnDiscoveries + places.length || currentRange !== range;
+      range = currentRange;
       if (rebuild) {
         grid = new FogGrid();
         lines = [];
@@ -61,7 +66,7 @@ export function useFog(db: Db): [FogData, () => void] {
       drawnDiscoveries += places.length;
       // Starting from the last known point links the new rows to the walk already drawn.
       const walk = lastPoint && points.length > 0 ? [lastPoint, ...points] : points;
-      grid.add([...placeShapes(places), ...walkShapes(walk)]);
+      grid.add([...placeShapes(places), ...walkShapes(walk, range)]);
       lines.push(...walkLines(walk));
       lastPoint = points.at(-1) ?? lastPoint;
       const lastPlace = places.at(-1);

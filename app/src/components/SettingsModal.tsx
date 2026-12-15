@@ -9,6 +9,7 @@ import { fonts, spacing, type ThemeColors } from '@/theme/tokens';
 import { useTheme } from '@/theme/useTheme';
 
 import { AccountSection } from './AccountSection';
+import { LanternRangeSection } from './LanternRangeSection';
 import { MapStyleSection } from './MapStyleSection';
 import { SectionLabel, SwitchRow, ValueRow } from './SettingsRows';
 import { SubpageModal } from './SubpageModal';
@@ -49,6 +50,7 @@ export function SettingsModal({ visible, onClose }: { visible: boolean; onClose:
       <ValueRow soon label={t('settings.distances')} value={t('settings.kilometers')} />
       <Text style={styles.subtitle}>{t('profile.mapStyle')}</Text>
       <MapStyleSection />
+      <LanternRangeSection />
       <SectionLabel>{t('settings.notifications')}</SectionLabel>
       <SwitchRow soon label={t('settings.notifyOutings')} />
       <SwitchRow soon label={t('settings.notifyNotes')} />
