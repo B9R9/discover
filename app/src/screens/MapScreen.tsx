@@ -88,6 +88,8 @@ export function MapScreen() {
           route={route}
           selectedId={selectedId}
           colors={look.colors}
+          onSelect={setSelectedId}
+          onOpenPile={(center, zoom) => camera.current?.easeTo({ center, zoom, duration: 400 })}
         />
         {position && <UserDot {...position} colors={look.colors} />}
       </Map>

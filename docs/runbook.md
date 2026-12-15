@@ -203,6 +203,8 @@ node -e "const {DatabaseSync}=require('node:sqlite');const d=new DatabaseSync('/
 
 Filtres : avec deux voyages terminés, Carte > « Filtres », cocher l'un d'eux : seuls ses lieux gardent un repère et un trou dans le brouillard, le bandeau dit « Tu vois : <nom> ». Fermer puis relancer l'app : le filtre est toujours là. « Tout voir » remet tout.
 
+Piles : avec plusieurs lieux découverts proches, dézoomer : ils se rangent en un disque rouge avec un chiffre. Toucher le disque zoome jusqu'à les séparer ; toucher un repère seul ouvre le lieu dans le panneau.
+
 ## Tester le Cercle (amis)
 
 Il faut deux comptes qui reçoivent le code : tant qu'il n'y a pas de SMTP à nous (phase 7-0), seuls les e-mails des membres de l'équipe Supabase en reçoivent.
