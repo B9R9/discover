@@ -148,7 +148,7 @@ Installation, téléphone Android, JDK et pannes connues : `docs/runbook.md`.
 
 ## État actuel
 
-- Pour le moment, une seule carte : Helsinki. La France est mise de côté (code gardé, collecte hebdomadaire arrêtée).
+- Pour le moment, une seule carte : Helsinki. La France est mise de côté (code gardé, collecte hebdomadaire arrêtée). Aucune carte vendue dans l'app (`MAP_SALES_OPEN`), l'API ne sert que les zones de `OPEN_DEPARTMENTS`.
 
 À mettre à jour au fil du projet : ce qui est fait, ce qui est en cours, ce qui est prévu.
 

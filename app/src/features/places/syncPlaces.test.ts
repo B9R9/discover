@@ -1,3 +1,6 @@
+// Locked areas exist only while maps are for sale.
+jest.mock('@/features/purchases/salesOpen', () => ({ MAP_SALES_OPEN: true }));
+
 import type { Area, Place } from '@discover/shared';
 
 import { migrate } from '@/db/migrations';

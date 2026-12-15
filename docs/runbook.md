@@ -212,6 +212,8 @@ Il faut deux comptes qui reçoivent le code : tant qu'il n'y a pas de SMTP à no
 
 L'app parle directement à Google Play Billing (`expo-iap`), sans clé ni service tiers. L'app est payante au téléchargement ; les cartes sont des produits intégrés, en achat unique.
 
+Ouvrir une nouvelle carte : ajouter son département à `OPEN_DEPARTMENTS` dans `server/src/api/openAreas.ts` (puis redéployer l'API), et pour la vendre passer `MAP_SALES_OPEN` à `true` dans `app/src/features/purchases/salesOpen.ts` (nouvelle version de l'app). Vérifier : `curl -s $EXPO_PUBLIC_API_URL/areas | grep -o '"id":"[a-z-]*"'` ne liste que les zones ouvertes.
+
 Créer une carte : Play Console > l'app > Monétiser > Produits > Produits intégrés > Créer. Id `map_<id de zone>` avec `_` à la place de `-` (`map_landes`, `map_gironde`, `map_gironde_bordeaux`, `map_france`), puis un prix et « Activer ». Prix : ville < département < France. Une zone sans produit actif s'affiche « À débloquer », sans bouton.
 
 Ajouter un département : le collecter (voir plus haut), puis créer `map_<id>` pour lui et pour chaque grande ville.

@@ -432,7 +432,7 @@ Vérifié le 2026-12-15 sur `main` : typecheck, lint et tests verts (app 152, se
 - [ ] Phase 2 : balade réelle app ouverte puis écran éteint, notification du service de premier plan, flèche de direction dehors.
 - [ ] Play Store : déclaration de la position en arrière-plan (vidéo), formulaire « Sécurité des données », politique de confidentialité en ligne, fiche du store.
 - [ ] Remontée des crashs sans position (outil à choisir).
-- [ ] Cartes et achats avec Helsinki seule : la carte d'Helsinki est offerte à qui l'ouvre là-bas ; « France entière » (`map_france`) débloquerait aussi Helsinki ; les textes parlent de départements. À trancher : cacher les achats tant qu'il n'y a qu'une ville, ou vendre Helsinki.
+- [x] Cartes et achats avec Helsinki seule (tranché le 2026-12-15 : achats cachés) : la carte d'Helsinki est offerte à qui l'ouvre là-bas ; « France entière » (`map_france`) débloquerait aussi Helsinki ; les textes parlent de départements. Fait : `MAP_SALES_OPEN = false` côté app (toute carte offerte, store jamais contacté), `OPEN_DEPARTMENTS = ['helsinki']` côté API.
 
 ### Qualité (corrigé ou à corriger)
 - [x] Photo : la lecture GPS n'avait pas de délai ; à l'intérieur l'écran restait bloqué sur « Vérification ». Abandon après 20 s (`lib/withTimeout.ts`, testé).

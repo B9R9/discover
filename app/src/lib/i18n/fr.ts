@@ -106,6 +106,7 @@ export const fr = {
   'maps.describe.departmentWithCities': 'Tout le département, {cities} compris',
   'maps.describe.freeWithoutCities': 'Sans {cities}. Achète le département pour l’avoir en entier.',
   'maps.describe.city': 'La ville seule, sans le reste du département',
+  'maps.describe.included': 'Comprise avec l’app',
   'maps.buy': 'Débloquer · {price}',
   'maps.buyLabel': 'Débloquer la carte {map} pour {price}',
   'maps.restore': 'Restaurer mes achats',

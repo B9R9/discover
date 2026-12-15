@@ -1,3 +1,6 @@
+// These rules are the ones of the paid maps: the sales switch is on here (closed sales: ownershipClosed.test.ts).
+jest.mock('@/features/purchases/salesOpen', () => ({ MAP_SALES_OPEN: true }));
+
 import type { Area } from '@discover/shared';
 
 import { listOwnedMaps } from '@/db/ownedMaps';
