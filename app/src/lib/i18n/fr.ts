@@ -1,6 +1,7 @@
 import { frGalleryImport } from './frGalleryImport';
 import { frOutings } from './frOutings';
 import { frTrips } from './frTrips';
+import { frTripShare } from './frTripShare';
 
 export const fr = {
   'tabs.map': 'Carte',
@@ -324,5 +325,6 @@ export const fr = {
   'category.culture': 'Culture',
   ...frOutings,
   ...frTrips,
+  ...frTripShare,
   ...frGalleryImport,
 } as const;

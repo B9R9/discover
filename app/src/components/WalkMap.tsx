@@ -11,9 +11,9 @@ import { MapLoading } from './MapLoading';
 import { UserDot } from './UserDot';
 
 interface WalkMapProps {
-  // The walk, drawn as a line.
-  path: readonly Stop[];
-  // The points the user put down, drawn as dots (drawing only).
+  // The walk, drawn as lines: one for a drawn walk, several pieces for a shared trip (never joined).
+  pieces: readonly (readonly Stop[])[];
+  // Dots: the points the user puts down while drawing, or the places of a shared trip.
   stops?: readonly Stop[];
   onPress?: (point: Stop) => void;
   // Where to look when there is no walk yet (drawing).
@@ -39,7 +39,7 @@ function bounds(points: readonly Stop[]): [number, number, number, number] | nul
 
 // A map with one walk on it. The camera first fits the walk, then the user moves it freely.
 export function WalkMap({
-  path,
+  pieces,
   stops = [],
   onPress,
   start = null,
@@ -51,7 +51,7 @@ export function WalkMap({
   const camera = useRef<CameraRef>(null);
   const [loaded, setLoaded] = useState(false);
   const [failed, setFailed] = useState(false);
-  const [initial] = useState(() => bounds(path));
+  const [initial] = useState(() => bounds([...pieces.flat(), ...stops]));
 
   useEffect(() => {
     if (follow && position) camera.current?.jumpTo({ center: position });
@@ -65,10 +65,12 @@ export function WalkMap({
     wasFollowing.current = follow;
   }, [follow, initial]);
 
-  const line = useMemo<GeoJSON.GeoJSON>(
-    () => (path.length > 1 ? { type: 'LineString', coordinates: path.map((p) => [...p]) } : EMPTY),
-    [path],
-  );
+  const line = useMemo<GeoJSON.GeoJSON>(() => {
+    const drawn = pieces.filter((piece) => piece.length > 1);
+    return drawn.length > 0
+      ? { type: 'MultiLineString', coordinates: drawn.map((piece) => piece.map((p) => [...p])) }
+      : EMPTY;
+  }, [pieces]);
   const dots = useMemo<GeoJSON.GeoJSON>(
     () =>
       stops.length > 0 ? { type: 'MultiPoint', coordinates: stops.map((p) => [...p]) } : EMPTY,

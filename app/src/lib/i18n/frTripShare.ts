@@ -1,0 +1,26 @@
+// Sharing a trip with friends (spec partage-voyage-cercle, as a walk for friends).
+export const frTripShare = {
+  'tripShare.open': 'Partager avec mes amis',
+  'tripShare.title': 'Partager « {name} »',
+  'tripShare.intro':
+    'Tes amis verront les lieux cochés et, si tu veux, le trajet. Jamais les heures. Le début et la fin du trajet sont raccourcis pour ne pas dire d’où tu pars.',
+  'tripShare.route': 'Le trajet',
+  'tripShare.routeHint': '{distance}, coupé autour de tes zones privées',
+  'tripShare.routeEmpty': 'Rien à montrer une fois coupé',
+  'tripShare.places': 'Les lieux',
+  'tripShare.private': 'Dans une de tes zones privées : jamais partagé.',
+  'tripShare.zonesTitle': 'Les endroits à cacher',
+  'tripShare.zonesHint': 'On coupe le trajet près de chez toi, ton travail, l’école des enfants.',
+  'tripShare.zone': 'Zone de {size} m',
+  'tripShare.zoneDelete': 'Retirer',
+  'tripShare.hideHere': 'Cacher l’endroit où je suis',
+  'tripShare.noZone': 'Je n’ai pas d’endroit à cacher sur ce voyage',
+  'tripShare.summary': 'Tes amis verront {places} lieux · {route}',
+  'tripShare.summaryNoRoute': 'pas de trajet',
+  'tripShare.publish': 'Partager',
+  'tripShare.needPlace': 'Coche au moins un lieu.',
+  'tripShare.needZone': 'Cache un endroit, ou coche la case au-dessus.',
+  'tripShare.signIn': 'Connecte-toi dans Moi pour partager.',
+  'tripShare.done': 'C’est partagé : tes amis le trouvent dans Sorties, Balades.',
+  'tripShare.close': 'Fermer',
+} as const;

@@ -10,6 +10,7 @@ import { useTheme } from '@/theme/useTheme';
 
 import { Button } from './Button';
 import { Sheet } from './Sheet';
+import { TripShareSheet } from './TripShareSheet';
 
 interface TripEditSheetProps {
   trip: Trip;
@@ -25,6 +26,7 @@ export function TripEditSheet({ trip, onClose, onChanged }: TripEditSheetProps) 
   const [name, setName] = useState(trip.name);
   const [deleting, setDeleting] = useState(false);
   const [erasePath, setErasePath] = useState(false);
+  const [sharing, setSharing] = useState(false);
 
   async function run(task: () => Promise<void>) {
     try {
@@ -35,6 +37,8 @@ export function TripEditSheet({ trip, onClose, onChanged }: TripEditSheetProps) 
       console.warn('Trip not changed', error);
     }
   }
+
+  if (sharing) return <TripShareSheet trip={trip} onClose={onClose} />;
 
   if (deleting) {
     return (
@@ -78,6 +82,7 @@ export function TripEditSheet({ trip, onClose, onChanged }: TripEditSheetProps) 
           if (clean) run(() => renameTrip(db, trip.id, clean));
         }}
       />
+      <Button label={t('tripShare.open')} onPress={() => setSharing(true)} variant="secondary" />
       <Button label={t('trips.delete')} onPress={() => setDeleting(true)} variant="danger" />
     </Sheet>
   );

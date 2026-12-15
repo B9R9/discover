@@ -1,9 +1,12 @@
 import { fireEvent, render, screen, waitFor } from '@testing-library/react-native';
 
+import { recordImportedDiscoveries } from '@/db/galleryImport';
 import { migrate } from '@/db/migrations';
+import { replaceCachedPlaces } from '@/db/placesCache';
 import { openTestDb } from '@/db/testDb';
 import { getActiveTrip } from '@/db/trips';
 import type { Db } from '@/db/types';
+import { startTrip, stopTrip, summarizeTrip } from '@/features/trips/trips';
 
 import { TripsSection } from './TripsSection';
 
@@ -12,6 +15,8 @@ jest.mock('expo-sqlite', () => ({ useSQLiteContext: () => mockDb }));
 jest.mock('expo-media-library', () => ({
   getPermissionsAsync: () => Promise.resolve({ granted: false, canAskAgain: true }),
 }));
+jest.mock('@/features/account/useSession', () => ({ useSession: () => null }));
+jest.mock('@/features/social/walksApi', () => ({ publishTripWalk: jest.fn() }));
 jest.mock('react-native-safe-area-context', () => ({
   useSafeAreaInsets: () => ({ top: 0, bottom: 0, left: 0, right: 0 }),
 }));
@@ -36,4 +41,44 @@ test('explains what is read before asking for the gallery', async () => {
   await fireEvent.press(screen.getByText('IMPORTER DEPUIS LA GALERIE'));
   expect(await screen.findByText('Tes photos, ta carte')).toBeTruthy();
   expect(screen.getByText("AUTORISER L'ACCÈS AUX PHOTOS")).toBeTruthy();
+});
+
+test('sharing an ended trip ticks its places and asks about private zones first', async () => {
+  mockDb = openTestDb();
+  const db = mockDb;
+  await migrate(db);
+  await replaceCachedPlaces(
+    db,
+    'helsinki',
+    [
+      {
+        id: 'osm:1',
+        areaId: 'helsinki',
+        name: 'Kauppatori',
+        latitude: 60.1675,
+        longitude: 24.9525,
+        category: null,
+      },
+    ],
+    1,
+  );
+  await startTrip(db, 'Été', 1000);
+  await recordImportedDiscoveries(db, [
+    {
+      placeId: 'osm:1',
+      assetId: 'a',
+      uri: 'content://a',
+      position: { latitude: 60.1675, longitude: 24.9525 },
+      accuracy: null,
+      takenAt: 2000,
+    },
+  ]);
+  const ended = await stopTrip(db, 'now', 3000);
+  const summary = await summarizeTrip(db, ended!, 3000);
+  await render(<TripsSection trips={{ active: null, ended: [summary] }} onChanged={jest.fn()} />);
+  await fireEvent.press(screen.getByText('Été'));
+  await fireEvent.press(screen.getByText('PARTAGER AVEC MES AMIS'));
+  expect(await screen.findByText('Kauppatori')).toBeTruthy();
+  expect(screen.getByText('Tes amis verront 1 lieux · pas de trajet')).toBeTruthy();
+  expect(screen.getByText('Connecte-toi dans Moi pour partager.')).toBeTruthy();
 });
