@@ -1,6 +1,6 @@
 import type { Db } from './types';
 
-export type EndReason = 'manual' | 'manual_last_place';
+export type EndReason = 'manual' | 'manual_last_place' | 'auto';
 
 export interface Trip {
   id: string;
@@ -44,18 +44,60 @@ export async function endTrip(
 ): Promise<void> {
   await db.execAsync('BEGIN');
   try {
+    const auto = reason === 'auto' ? 1 : 0;
     await db.runAsync(
-      `UPDATE trips SET status = 'ended', ended_at = MAX(?, started_at), end_reason = ?
+      `UPDATE trips SET status = 'ended', ended_at = MAX(?, started_at), end_reason = ?,
+         auto_ended = ?, notice_pending = ?
        WHERE id = ? AND status = 'active'`,
-      [endedAt, reason, id],
+      [endedAt, auto ? null : reason, auto, auto, id],
     );
-    await db.runAsync(
-      `UPDATE discovered_places SET trip_id = ?
-       WHERE trip_id IS NULL AND discovered_at BETWEEN
-         (SELECT started_at FROM trips WHERE id = ?) AND (SELECT ended_at FROM trips WHERE id = ?)`,
-      [id, id, id],
-    );
+    await fileLooseDiscoveries(db, id);
     await db.execAsync('COMMIT');
+  } catch (error) {
+    await db.execAsync('ROLLBACK');
+    throw error;
+  }
+}
+
+// Discoveries made outside any trip during its period are filed in it (spec R7, R9).
+async function fileLooseDiscoveries(db: Db, id: string): Promise<void> {
+  await db.runAsync(
+    `UPDATE discovered_places SET trip_id = ?
+     WHERE trip_id IS NULL AND discovered_at BETWEEN
+       (SELECT started_at FROM trips WHERE id = ?)
+       AND (SELECT COALESCE(ended_at, ?) FROM trips WHERE id = ?)`,
+    [id, id, Number.MAX_SAFE_INTEGER, id],
+  );
+}
+
+// The trip that stopped on its own and whose sheet has not been shown yet.
+export function getAutoStopNotice(db: Db): Promise<Trip | null> {
+  return db.getFirstAsync<Trip>(
+    `${SELECT} WHERE notice_pending = 1 AND status = 'ended' ORDER BY started_at DESC`,
+    [],
+  );
+}
+
+export async function clearAutoStopNotice(db: Db, id: string): Promise<void> {
+  await db.runAsync('UPDATE trips SET notice_pending = 0 WHERE id = ?', [id]);
+}
+
+// Only the last trip can start again, and only if no trip began after it (spec R9). Places found meanwhile
+// outside any trip are filed back in it.
+export async function resumeTrip(db: Db, id: string): Promise<boolean> {
+  await db.execAsync('BEGIN');
+  try {
+    const result = await db.runAsync(
+      `UPDATE trips SET status = 'active', ended_at = NULL, end_reason = NULL, auto_ended = 0,
+         notice_pending = 0
+       WHERE id = ? AND status = 'ended'
+         AND started_at = (SELECT MAX(started_at) FROM trips)
+         AND NOT EXISTS (SELECT 1 FROM trips WHERE status = 'active')`,
+      [id],
+    );
+    if (result.changes > 0) await fileLooseDiscoveries(db, id);
+    await db.execAsync('COMMIT');
+    return result.changes > 0;
   } catch (error) {
     await db.execAsync('ROLLBACK');
     throw error;
