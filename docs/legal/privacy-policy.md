@@ -46,7 +46,7 @@ The legal basis is the contract (the service you ask for by creating an account 
 ## The services we use
 
 - **Supabase** (database, accounts and storage of shared files), hosted in [region].
-- **Render** (our API), hosted in [region]. Like any server, it sees the IP address of requests.
+- **Render** (our API), hosted in Frankfurt (Germany). Like any server, it sees the IP address of requests.
 - **Resend** (sending sign-in emails) receives your email address.
 - **openrouteservice** (HeiGIT, Germany) works out walking routes. Your phone calls it directly, not through our servers, with the start and end points, when you ask for the route to a discovered place or draw a walk.
 - **OpenFreeMap** provides the base map. Your phone downloads the map tiles, which gives it your IP address and the area shown.
