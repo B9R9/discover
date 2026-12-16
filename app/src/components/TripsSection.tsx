@@ -6,6 +6,7 @@ import type { Trip } from '@/db/trips';
 import { useGalleryImport } from '@/features/galleryImport/useGalleryImport';
 import { useTripStop } from '@/features/trips/useTripStop';
 import type { TripsState } from '@/features/trips/useTrips';
+import { dateLocale } from '@/lib/i18n/language';
 import { t } from '@/lib/i18n/t';
 import { fonts, spacing, type ThemeColors } from '@/theme/tokens';
 import { useTheme } from '@/theme/useTheme';
@@ -15,7 +16,6 @@ import { GalleryImportSheet } from './GalleryImportSheet';
 import { TripEditSheet } from './TripEditSheet';
 import { TripStartSheet } from './TripStartSheet';
 import { TripStopSheet, tripFigures } from './TripStopSheet';
-import { dateLocale } from '../lib/i18n/language';
 
 interface TripsSectionProps {
   trips: TripsState;

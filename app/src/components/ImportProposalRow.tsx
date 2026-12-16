@@ -2,10 +2,10 @@ import { useMemo } from 'react';
 import { Image, Pressable, StyleSheet, Text, View } from 'react-native';
 
 import type { ImportProposal } from '@/features/galleryImport/proposals';
+import { dateLocale } from '@/lib/i18n/language';
 import { t } from '@/lib/i18n/t';
 import { fonts, radius, spacing, type ThemeColors } from '@/theme/tokens';
 import { useTheme } from '@/theme/useTheme';
-import { dateLocale } from '../lib/i18n/language';
 
 function when(at: number): string {
   return new Date(at).toLocaleString(dateLocale(), {

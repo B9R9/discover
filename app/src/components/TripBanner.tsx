@@ -2,12 +2,12 @@ import { useMemo } from 'react';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 
 import type { Trip } from '@/db/trips';
+import { dateLocale } from '@/lib/i18n/language';
 import { t } from '@/lib/i18n/t';
 import { fonts, radius, spacing, type ThemeColors } from '@/theme/tokens';
 import { useTheme } from '@/theme/useTheme';
 
 import { Stamp } from './Stamp';
-import { dateLocale } from '../lib/i18n/language';
 
 interface TripBannerProps {
   trip: Trip;

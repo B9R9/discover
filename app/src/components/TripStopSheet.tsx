@@ -5,13 +5,13 @@ import { StyleSheet, Text } from 'react-native';
 import { deleteTrip } from '@/db/trips';
 import { formatTripDistance, formatTripDuration } from '@/features/trips/tripStats';
 import { stopChoice, stopTrip, summarizeTrip, type TripSummary } from '@/features/trips/trips';
+import { dateLocale } from '@/lib/i18n/language';
 import { t } from '@/lib/i18n/t';
 import { fonts, type ThemeColors } from '@/theme/tokens';
 import { useTheme } from '@/theme/useTheme';
 
 import { Button } from './Button';
 import { Sheet } from './Sheet';
-import { dateLocale } from '../lib/i18n/language';
 
 interface TripStopSheetProps {
   summary: TripSummary | null;

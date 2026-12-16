@@ -4,13 +4,13 @@ import { AccessibilityInfo, StyleSheet, Text, TextInput } from 'react-native';
 
 import { defaultTripName, MAX_TRIP_NAME } from '@/features/trips/tripName';
 import { startTrip } from '@/features/trips/trips';
+import { dateLocale } from '@/lib/i18n/language';
 import { t } from '@/lib/i18n/t';
 import { fonts, radius, spacing, type ThemeColors } from '@/theme/tokens';
 import { useTheme } from '@/theme/useTheme';
 
 import { Button } from './Button';
 import { Sheet } from './Sheet';
-import { dateLocale } from '../lib/i18n/language';
 
 interface TripStartSheetProps {
   // When the sheet was opened (its date is shown as the start); null when closed.

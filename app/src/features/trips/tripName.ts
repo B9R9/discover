@@ -1,5 +1,5 @@
+import { dateLocale } from '@/lib/i18n/language';
 import { t } from '@/lib/i18n/t';
-import { dateLocale } from '../../lib/i18n/language';
 
 export const MAX_TRIP_NAME = 40;
 
