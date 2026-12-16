@@ -15,6 +15,7 @@ import { GalleryImportSheet } from './GalleryImportSheet';
 import { TripEditSheet } from './TripEditSheet';
 import { TripStartSheet } from './TripStartSheet';
 import { TripStopSheet, tripFigures } from './TripStopSheet';
+import { dateLocale } from '../lib/i18n/language';
 
 interface TripsSectionProps {
   trips: TripsState;
@@ -23,7 +24,7 @@ interface TripsSectionProps {
 
 function period(trip: Trip): string {
   const day = (at: number) =>
-    new Date(at).toLocaleDateString('fr-FR', {
+    new Date(at).toLocaleDateString(dateLocale(), {
       day: 'numeric',
       month: 'short',
       year: 'numeric',

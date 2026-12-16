@@ -11,6 +11,7 @@ import { useTheme } from '@/theme/useTheme';
 
 import { Button } from './Button';
 import { Sheet } from './Sheet';
+import { dateLocale } from '../lib/i18n/language';
 
 interface TripStopSheetProps {
   summary: TripSummary | null;
@@ -99,7 +100,7 @@ export function TripStopSheet({ summary, onClose, onChanged }: TripStopSheetProp
           <Button label={t('trips.endsNow')} onPress={() => stop('now')} />
           <Button
             label={t('trips.endedAtLastPlace', {
-              when: new Date(choice.lastPlaceAt).toLocaleString('fr-FR', {
+              when: new Date(choice.lastPlaceAt).toLocaleString(dateLocale(), {
                 weekday: 'short',
                 day: 'numeric',
                 month: 'short',

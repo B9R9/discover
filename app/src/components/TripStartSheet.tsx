@@ -10,6 +10,7 @@ import { useTheme } from '@/theme/useTheme';
 
 import { Button } from './Button';
 import { Sheet } from './Sheet';
+import { dateLocale } from '../lib/i18n/language';
 
 interface TripStartSheetProps {
   // When the sheet was opened (its date is shown as the start); null when closed.
@@ -27,7 +28,7 @@ export function TripStartSheet({ openedAt, onClose, onStarted }: TripStartSheetP
   const [busy, setBusy] = useState(false);
   const [failed, setFailed] = useState(false);
   const now = openedAt ?? 0;
-  const startsAt = new Date(now).toLocaleString('fr-FR', {
+  const startsAt = new Date(now).toLocaleString(dateLocale(), {
     day: 'numeric',
     month: 'short',
     hour: '2-digit',

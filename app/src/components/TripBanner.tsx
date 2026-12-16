@@ -7,6 +7,7 @@ import { fonts, radius, spacing, type ThemeColors } from '@/theme/tokens';
 import { useTheme } from '@/theme/useTheme';
 
 import { Stamp } from './Stamp';
+import { dateLocale } from '../lib/i18n/language';
 
 interface TripBannerProps {
   trip: Trip;
@@ -17,7 +18,7 @@ interface TripBannerProps {
 export function TripBanner({ trip, onStop }: TripBannerProps) {
   const { colors } = useTheme();
   const styles = useMemo(() => createStyles(colors), [colors]);
-  const since = new Date(trip.startedAt).toLocaleDateString('fr-FR', {
+  const since = new Date(trip.startedAt).toLocaleDateString(dateLocale(), {
     day: 'numeric',
     month: 'long',
     timeZone: trip.startedTz,

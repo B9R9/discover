@@ -5,9 +5,10 @@ import type { ImportProposal } from '@/features/galleryImport/proposals';
 import { t } from '@/lib/i18n/t';
 import { fonts, radius, spacing, type ThemeColors } from '@/theme/tokens';
 import { useTheme } from '@/theme/useTheme';
+import { dateLocale } from '../lib/i18n/language';
 
 function when(at: number): string {
-  return new Date(at).toLocaleString('fr-FR', {
+  return new Date(at).toLocaleString(dateLocale(), {
     day: 'numeric',
     month: 'long',
     hour: '2-digit',
