@@ -430,7 +430,7 @@ Vérifié le 2026-12-15 sur `main` : typecheck, lint et tests verts (app 152, se
 - [ ] E-mail de connexion (7-0) : sans domaine et SMTP, seuls les membres de l'équipe Supabase reçoivent le code. Tout le Cercle (amis, posts, balades, sorties « j'y vais ») est inaccessible aux vrais utilisateurs. Il faut un domaine (toi).
 - [ ] Migrations `20261107010000` à `20261107080000` : à appliquer en ligne et tester à deux comptes (posts, carte d'un ami, spots, balades, lieu envoyé, sorties, commentaires).
 - [ ] Phase 2 : balade réelle app ouverte puis écran éteint, notification du service de premier plan, flèche de direction dehors.
-- [ ] Play Store : déclaration de la position en arrière-plan (vidéo), formulaire « Sécurité des données », politique de confidentialité en ligne, fiche du store.
+- [ ] Play Store : déclaration de la position en arrière-plan (vidéo), formulaire « Sécurité des données », politique de confidentialité en ligne, fiche du store. Brouillons faits (2026-12-16), tirés du code : `docs/legal/politique-de-confidentialite.md`, `docs/legal/privacy-policy.md`, `docs/legal/play-securite-des-donnees.md`. Reste à compléter (responsable, contact, régions d'hébergement, durée des journaux, âge minimum), à publier sur une URL, et une page web de suppression de compte.
 - [ ] Remontée des crashs sans position (outil à choisir).
 - [x] Cartes et achats avec Helsinki seule (tranché le 2026-12-15 : achats cachés) : la carte d'Helsinki est offerte à qui l'ouvre là-bas ; « France entière » (`map_france`) débloquerait aussi Helsinki ; les textes parlent de départements. Fait : `MAP_SALES_OPEN = false` côté app (toute carte offerte, store jamais contacté), `OPEN_DEPARTMENTS = ['helsinki']` côté API.
 
