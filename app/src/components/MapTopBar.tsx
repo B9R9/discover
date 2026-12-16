@@ -20,12 +20,15 @@ interface MapTopBarProps {
   total: number;
   onOpenFilters: () => void;
   onChangeFilter: (next: MapFilter) => void;
+  // Lowest point of the bar on screen: the places panel must stop above it.
+  onBottomChange: (bottom: number) => void;
 }
 
 // Top of the map: the running trip, the filter pill, and while filtering, what is shown (spec filtres-carte 3.1, 3.2).
 export function MapTopBar(props: MapTopBarProps) {
   const { activeTrip, onStopTrip, filter, trips, shown, total, onOpenFilters, onChangeFilter } =
     props;
+  const { onBottomChange } = props;
   const { colors } = useTheme();
   const styles = useMemo(() => createStyles(colors), [colors]);
   const { top } = useSafeAreaInsets();
@@ -34,7 +37,11 @@ export function MapTopBar(props: MapTopBarProps) {
   const figures = t('filters.figures', { shown: String(shown), total: String(total) });
 
   return (
-    <View style={[styles.bar, { top: top + spacing.sm }]} pointerEvents="box-none">
+    <View
+      style={[styles.bar, { top: top + spacing.sm }]}
+      pointerEvents="box-none"
+      onLayout={({ nativeEvent: { layout } }) => onBottomChange(layout.y + layout.height)}
+    >
       {activeTrip && <TripBanner trip={activeTrip} onStop={onStopTrip} />}
       <Pressable
         accessibilityRole="button"

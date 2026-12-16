@@ -72,7 +72,12 @@ export function FriendMapModal({ pseudo, onClose }: FriendMapModalProps) {
             </View>
           </>
         )}
-        {friend.status === 'loading' && <MapLoading />}
+        {/* The scene fills its parent: inside the map area, it leaves the close button visible. */}
+        {friend.status === 'loading' && (
+          <View style={styles.map}>
+            <MapLoading />
+          </View>
+        )}
       </SafeAreaView>
     </Modal>
   );
@@ -85,6 +90,7 @@ const createStyles = (c: ThemeColors) =>
       flexDirection: 'row',
       alignItems: 'center',
       justifyContent: 'space-between',
+      gap: spacing.md,
       padding: spacing.lg,
     },
     title: { fontFamily: fonts.title, fontSize: 22, lineHeight: 28, color: c.ink, flexShrink: 1 },

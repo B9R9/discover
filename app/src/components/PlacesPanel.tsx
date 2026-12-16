@@ -25,6 +25,8 @@ interface PlacesPanelProps {
   heading: number | null;
   route: RouteState;
   onHeightChange: (height: number) => void;
+  // Space left under the top bar; the list shrinks to fit it.
+  maxHeight?: number;
 }
 
 function routeText(route: RouteState): string | null {
@@ -52,6 +54,7 @@ export function PlacesPanel({
   heading,
   route,
   onHeightChange,
+  maxHeight,
 }: PlacesPanelProps) {
   const { colors } = useTheme();
   const hint = [styles.hint, { color: colors.muted }];
@@ -59,6 +62,7 @@ export function PlacesPanel({
     <View
       style={[
         styles.panel,
+        { maxHeight },
         { backgroundColor: colors.paperLight, borderColor: colors.ink, shadowColor: colors.ink },
       ]}
       onLayout={(event) => onHeightChange(event.nativeEvent.layout.height)}
@@ -122,5 +126,5 @@ const styles = StyleSheet.create({
   // Handwritten remark: charter minimum is 20 px.
   note: { fontFamily: fonts.hand, fontSize: 22, lineHeight: 26 },
   hint: { fontFamily: fonts.body, fontSize: 14, lineHeight: 20, marginTop: spacing.sm },
-  list: { maxHeight: 220, marginTop: spacing.sm },
+  list: { maxHeight: 220, flexShrink: 1, marginTop: spacing.sm },
 });
