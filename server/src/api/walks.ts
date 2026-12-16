@@ -11,7 +11,7 @@ const NO_CONTENT: Reply = { status: 204, body: null };
 // Answers the walk routes; null when the path is not one of them.
 export async function walksRoute(
   { method, pathname, authorization, body }: Request,
-  { auth, walks }: Services,
+  { auth, walks, clips, audioStorage }: Services,
 ): Promise<Reply | null> {
   const walk = WALK.exec(pathname);
   if (pathname !== '/walks' && !walk) return null;
@@ -44,5 +44,9 @@ export async function walksRoute(
         : error(404, 'unknown_walk');
   }
   if (method !== 'DELETE') return error(405, 'method_not_allowed');
-  return (await walks.remove(user, id)) ? NO_CONTENT : error(404, 'unknown_walk');
+  // Read before the rows go with the walk: the audio files would be left behind otherwise.
+  const audio = (await clips?.pathsOfWalk(id)) ?? [];
+  if (!(await walks.remove(user, id))) return error(404, 'unknown_walk');
+  await audioStorage?.remove(audio);
+  return NO_CONTENT;
 }

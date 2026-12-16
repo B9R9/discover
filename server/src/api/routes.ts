@@ -13,6 +13,8 @@ import type { PostsStore } from './postsStore.ts';
 import { authenticate } from './session.ts';
 import { spotsRoute } from './spots.ts';
 import type { SpotsStore } from './spotsStore.ts';
+import { walkClipsRoute } from './walkClips.ts';
+import type { WalkClipsStore } from './walkClipsStore.ts';
 import { walksRoute } from './walks.ts';
 import type { WalksStore } from './walksStore.ts';
 import { socialRoute } from './social.ts';
@@ -46,6 +48,9 @@ export interface Services {
   events: EventsStore;
   // null when the server runs without Supabase settings: sharing is then unavailable.
   storage: StorageAdmin | null;
+  // The walk-audio bucket; absent or null, audio clips are unavailable.
+  audioStorage?: StorageAdmin | null;
+  clips?: WalkClipsStore;
   // null when the server runs without Supabase Auth settings (local places-only setup).
   auth: AuthAdmin | null;
 }
@@ -55,11 +60,12 @@ const AREA_PLACES = /^\/areas\/([a-z0-9-]+)\/places$/;
 // The photos go first: deleting the user removes the post rows, and with them the way to find the files.
 async function deleteMe(
   authorization: string | undefined,
-  { auth, posts, storage }: Services,
+  { auth, posts, storage, clips, audioStorage }: Services,
 ): Promise<Reply> {
   const user = await authenticate(authorization, auth);
   if (typeof user !== 'string') return user;
   await storage?.remove(await posts.listPaths(user));
+  await audioStorage?.remove((await clips?.pathsOfUser(user)) ?? []);
   await auth?.deleteUser(user);
   return { status: 204, body: null };
 }
@@ -85,6 +91,7 @@ export async function route(request: Request, services: Services): Promise<Reply
     (await socialRoute(request, services)) ??
     (await mapsRoute(request, services)) ??
     (await spotsRoute(request, services)) ??
+    (await walkClipsRoute(request, services)) ??
     (await walksRoute(request, services)) ??
     (await placeSharesRoute(request, services)) ??
     (await postCommentsRoute(request, services)) ??

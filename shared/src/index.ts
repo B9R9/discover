@@ -174,3 +174,35 @@ export interface SharedWalk {
   durationSeconds: number;
   createdAt: string;
 }
+
+// Audio walks (spec balades-audio, first version: the author writes the text, no automatic transcription).
+export const MAX_CLIPS_PER_WALK = 40;
+export const MIN_CLIP_MS = 3_000;
+export const MAX_CLIP_MS = 30_000;
+export const MAX_CLIP_TEXT = 1_000;
+export const CLIP_KINDS = ['description', 'safety'] as const;
+export type ClipKind = (typeof CLIP_KINDS)[number];
+export const SAFETY_TAGS = [
+  'crossing',
+  'works',
+  'narrow_sidewalk',
+  'stairs',
+  'slope',
+  'obstacle',
+  'other',
+] as const;
+export type SafetyTag = (typeof SAFETY_TAGS)[number];
+
+export interface WalkClip {
+  id: string;
+  kind: ClipKind;
+  safetyTags: SafetyTag[];
+  // [longitude, latitude].
+  position: [number, number];
+  accuracyMeters: number;
+  durationMs: number;
+  transcript: string;
+  // Signed, short-lived.
+  audioUrl: string;
+  mine: boolean;
+}

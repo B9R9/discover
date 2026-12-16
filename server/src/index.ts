@@ -12,7 +12,8 @@ import { postgresPostsStore } from './api/postsStore.ts';
 import { createRateLimiter } from './api/rateLimit.ts';
 import { route, type Reply, type Services } from './api/routes.ts';
 import { postgresSocialStore } from './api/socialStore.ts';
-import { supabaseStorageAdmin } from './api/storageAdmin.ts';
+import { AUDIO_BUCKET, supabaseStorageAdmin } from './api/storageAdmin.ts';
+import { postgresWalkClipsStore } from './api/walkClipsStore.ts';
 import { readPort } from './config.ts';
 import { connect } from './db.ts';
 
@@ -33,6 +34,11 @@ const services: Services = {
     SUPABASE_URL && SUPABASE_SECRET_KEY
       ? supabaseStorageAdmin(SUPABASE_URL, SUPABASE_SECRET_KEY)
       : null,
+  audioStorage:
+    SUPABASE_URL && SUPABASE_SECRET_KEY
+      ? supabaseStorageAdmin(SUPABASE_URL, SUPABASE_SECRET_KEY, AUDIO_BUCKET)
+      : null,
+  clips: postgresWalkClipsStore(sql),
   auth:
     SUPABASE_URL && SUPABASE_SECRET_KEY
       ? supabaseAuthAdmin(SUPABASE_URL, SUPABASE_SECRET_KEY)
