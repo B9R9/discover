@@ -101,7 +101,13 @@ const createStyles = (c: ThemeColors) =>
       marginTop: spacing.sm,
     },
     list: { gap: spacing.md, marginTop: spacing.lg },
-    card: { flexDirection: 'row', alignItems: 'center', gap: spacing.md, minHeight: 72, padding: spacing.md },
+    card: {
+      flexDirection: 'row',
+      alignItems: 'center',
+      gap: spacing.md,
+      minHeight: 72,
+      padding: spacing.md,
+    },
     cardPicked: {
       backgroundColor: c.paperWhite,
       borderWidth: 3,

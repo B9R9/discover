@@ -7,6 +7,9 @@ import { openTestDb } from '@/db/testDb';
 
 import { syncPlaces } from './syncPlaces';
 
+// Locked areas exist only while maps are for sale.
+jest.mock('@/features/purchases/salesOpen', () => ({ MAP_SALES_OPEN: true }));
+
 const API = 'http://api.test';
 const INSIDE = { latitude: 44.39, longitude: -1.16 };
 

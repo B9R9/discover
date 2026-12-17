@@ -6,6 +6,9 @@ import { openTestDb } from '@/db/testDb';
 
 import { claimFreeMap, isForSale, isUnlocked, listMaps, mapStatus } from './ownership';
 
+// These rules are the ones of the paid maps: the sales switch is on here (closed sales: ownershipClosed.test.ts).
+jest.mock('@/features/purchases/salesOpen', () => ({ MAP_SALES_OPEN: true }));
+
 const square = { type: 'MultiPolygon' as const, coordinates: [] };
 const gironde: Area = { id: 'gironde', name: 'Gironde', departmentId: null, boundary: square };
 const bordeaux: Area = {

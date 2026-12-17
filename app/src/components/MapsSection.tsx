@@ -6,6 +6,7 @@ import { describeMap } from '@/features/maps/mapDescription';
 import type { MapStatus } from '@/features/maps/ownership';
 import { useMaps } from '@/features/maps/useMaps';
 import { COUNTRY_MAP, mapProductId } from '@/features/purchases/mapProducts';
+import { MAP_SALES_OPEN } from '@/features/purchases/salesOpen';
 import { useStore } from '@/features/purchases/StoreProvider';
 import { t, type TranslationKey } from '@/lib/i18n/t';
 import { fonts, radius, spacing, type ThemeColors } from '@/theme/tokens';
@@ -88,6 +89,23 @@ export function MapsSection() {
   ];
 
   if (maps.length === 0) return <Text style={styles.hint}>{t('maps.empty')}</Text>;
+  if (!MAP_SALES_OPEN) {
+    return (
+      <View>
+        {maps.map(({ area, status }) => (
+          <MapRow
+            key={area.id}
+            name={area.name}
+            description={t('maps.describe.included')}
+            status={status}
+            indented={area.departmentId !== null}
+            price={undefined}
+            onBuy={() => {}}
+          />
+        ))}
+      </View>
+    );
+  }
   return (
     <View>
       <MapRow

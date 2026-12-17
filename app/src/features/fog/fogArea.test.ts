@@ -1,4 +1,5 @@
 import type { GeoPoint } from '@/db/types';
+import type { PathPoint } from '@/db/walkedPaths';
 
 import { buildFog, walkShapes } from './fogArea';
 import type { FogGrid } from './fogGrid';
@@ -14,6 +15,11 @@ function north(point: GeoPoint, meters: number): GeoPoint {
 function east(point: GeoPoint, meters: number): GeoPoint {
   const cos = Math.cos((point.latitude * Math.PI) / 180);
   return { ...point, longitude: point.longitude + meters / (METERS_PER_DEGREE * cos) };
+}
+
+// One point every `seconds`: 20 m in 15 s is a walk (4.8 km/h).
+function timed(points: readonly GeoPoint[], seconds = 15): PathPoint[] {
+  return points.map((point, i) => ({ ...point, recordedAt: i * seconds * 1000 }));
 }
 
 function insideRing(ring: GeoJSON.Position[], { longitude: x, latitude: y }: GeoPoint): boolean {
@@ -65,24 +71,39 @@ test('soft edges follow only the outline of overlapping zones, across tiles', ()
   }
 });
 
-test('a walk reveals a 30 m band on each side', () => {
-  const walk = [0, 20, 40, 60, 80, 100].map((meters) => east(BISCARROSSE, meters));
-  const fog = buildFog([], walk);
+test('a walk reveals a band as wide as the lantern range on each side', () => {
+  const walk = timed([0, 20, 40, 60, 80, 100].map((meters) => east(BISCARROSSE, meters)));
   const middle = east(BISCARROSSE, 50);
-  expect(isFogged(fog, middle)).toBe(false);
-  expect(isFogged(fog, north(middle, 25))).toBe(false);
-  expect(isFogged(fog, north(middle, 35))).toBe(true);
+  const narrow = buildFog([], walk, 60);
+  expect(isFogged(narrow, middle)).toBe(false);
+  expect(isFogged(narrow, north(middle, 55))).toBe(false);
+  expect(isFogged(narrow, north(middle, 65))).toBe(true);
+  const wide = buildFog([], walk);
+  expect(isFogged(wide, north(middle, 115))).toBe(false);
+  expect(isFogged(wide, north(middle, 125))).toBe(true);
+});
+
+test('a ride lights less than a walk, a tram nothing', () => {
+  const line = [0, 20, 40, 60, 80, 100].map((meters) => east(BISCARROSSE, meters));
+  const middle = east(BISCARROSSE, 50);
+  // 20 m in 5 s: 14 km/h, a bike.
+  const ride = buildFog([], timed(line, 5), 120);
+  expect(isFogged(ride, north(middle, 85))).toBe(false);
+  expect(isFogged(ride, north(middle, 95))).toBe(true);
+  // 20 m in 2 s: 36 km/h, a tram or a car.
+  const tram = buildFog([], timed(line, 2), 120);
+  expect(isFogged(tram, middle)).toBe(true);
 });
 
 test('a gap in the walk is not revealed', () => {
-  const fog = buildFog([], [BISCARROSSE, east(BISCARROSSE, 500)]);
+  const fog = buildFog([], timed([BISCARROSSE, east(BISCARROSSE, 500)]), 30);
   expect(isFogged(fog, BISCARROSSE)).toBe(false);
   expect(isFogged(fog, east(BISCARROSSE, 250))).toBe(true);
   expect(isFogged(fog, east(BISCARROSSE, 500))).toBe(false);
 });
 
 // Deterministic wandering walk inside a 10 km square, one point every 20 m.
-function wanderingWalk(count: number): GeoPoint[] {
+function wanderingWalk(count: number): PathPoint[] {
   let seed = 1;
   const random = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
   let x = 0;
@@ -94,7 +115,7 @@ function wanderingWalk(count: number): GeoPoint[] {
     y += 20 * Math.sin(heading);
     if (Math.abs(x) > 5000 || Math.abs(y) > 5000) heading += Math.PI;
     return east(north(BISCARROSSE, y), x);
-  });
+  }).map((point, i) => ({ ...point, recordedAt: i * 15_000 }));
 }
 
 test('stays fast with 500 places and 20 000 walked points', () => {
@@ -108,7 +129,7 @@ test('stays fast with 500 places and 20 000 walked points', () => {
   const build = performance.now() - start;
 
   start = performance.now();
-  fog.add(walkShapes(walked.slice(-2)));
+  fog.add(walkShapes(walked.slice(-2), 120));
   fog.fog();
   fog.edges();
   const step = performance.now() - start;

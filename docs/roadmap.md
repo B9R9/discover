@@ -422,6 +422,34 @@ Décisions du 2026-11-06 :
 - [ ] Build EAS iOS/Android
 - [ ] Bêta TestFlight + test interne Play Store
 
+## Mise en production Helsinki : état des lieux (2026-12-15, à valider)
+
+Vérifié le 2026-12-15 sur `main` : typecheck, lint et tests verts (app 152, serveur 73), 3 fichiers mal formatés. API Render en ligne (dernier déploiement le 2026-12-03), aucune erreur dans ses logs depuis le 2026-11-16.
+
+### Bloquants avant de publier
+- [ ] E-mail de connexion (7-0) : sans domaine et SMTP, seuls les membres de l'équipe Supabase reçoivent le code. Tout le Cercle (amis, posts, balades, sorties « j'y vais ») est inaccessible aux vrais utilisateurs. Il faut un domaine (toi).
+- [ ] Migrations `20261107010000` à `20261107080000` : à appliquer en ligne et tester à deux comptes (posts, carte d'un ami, spots, balades, lieu envoyé, sorties, commentaires).
+- [ ] Phase 2 : balade réelle app ouverte puis écran éteint, notification du service de premier plan, flèche de direction dehors.
+- [ ] Play Store : déclaration de la position en arrière-plan (vidéo), formulaire « Sécurité des données », politique de confidentialité en ligne, fiche du store.
+- [ ] Remontée des crashs sans position (outil à choisir).
+- [x] Cartes et achats avec Helsinki seule (tranché le 2026-12-15 : achats cachés) : la carte d'Helsinki est offerte à qui l'ouvre là-bas ; « France entière » (`map_france`) débloquerait aussi Helsinki ; les textes parlent de départements. Fait : `MAP_SALES_OPEN = false` côté app (toute carte offerte, store jamais contacté), `OPEN_DEPARTMENTS = ['helsinki']` côté API.
+
+### Qualité (corrigé ou à corriger)
+- [x] Photo : la lecture GPS n'avait pas de délai ; à l'intérieur l'écran restait bloqué sur « Vérification ». Abandon après 20 s (`lib/withTimeout.ts`, testé).
+- [x] Formatage Prettier de 3 fichiers.
+- [x] API : aucune limite de débit sur les routes d'écriture. Fait : 30 écritures par minute et par jeton (`api/rateLimit.ts`), réponse 429.
+- [ ] Achats : le serveur ne vérifie pas le jeton d'achat (inutile tant qu'on ne vend rien).
+- [ ] Lieux : un seul rafraîchissement par lancement, pour la zone de la première position.
+- [ ] `npm audit` : 1 critique et 7 hautes, toutes dans les outils de build (Expo CLI, Metro, expo-router via `query-string`), rien côté serveur. À traiter avec la prochaine mise à jour d'Expo, vérifiée sur le téléphone.
+
+### Features (specs de `docs/features/`, brouillons du 8 nov à relire)
+Ordre proposé, d'après le phasage de `docs/features/README.md` :
+1. [~] Zone découverte plus large (le plus visible en balade, ne dépend de rien). Fait (phase A simplifiée, 2026-12-15) : bande de 120 m par défaut et réglage « Portée de la lanterne » à 5 crans, allure par vitesse entre deux points (pied 1, vélo 0,75, transport 0), précision 35 m, positions simulées ignorées. Écarts à la spec : moteur de brouillard actuel gardé (polygones par tuile, pas de masque raster), pas de fenêtre de 30 s ni de reconnaissance d'activité, pas de confirmation quand on baisse la portée (rien n'est perdu, la carte est recalculée depuis les points). Reste : test terrain (Q1), esquisse et couleur (phase B), « Mes traces », zones privées, densité (phase C). Risque connu : un tram lent du centre (moins de 25 km/h) compte comme un vélo.
+2. [~] Voyage : démarrer et arrêter, puis filtres de la carte, puis pins photo (phase 1 des carnets). Fait (2026-12-15) : table `trips` (migration 7), commencer, bandeau, arrêter (effacer si erreur, fin au dernier lieu), rattachement et rattrapage, écran de fin, renommer, supprimer. Filtres, première partie faite (2026-12-15) : voyages et période, bandeau « Tu vois », brouillard et trajet filtrés, filtre gardé. Pins, première partie faite (2026-12-15) : les repères proches se rangent en pile avec un chiffre, toucher une pile zoome dessus, toucher un repère choisit le lieu. Reste : vignettes photo dans les pins (nouvelle dépendance `expo-image-manipulator` à valider), fiche du voyage en cours, rappels et arrêt automatique (notifications locales), reprendre, jours et couleur par jour.
+3. [ ] Import depuis la galerie, voyage créé après coup, bilan (phase 2).
+4. [ ] Partager un voyage dans le Cercle (phase 3, après l'e-mail de connexion).
+5. [ ] Balades audio (à tester avec des personnes aveugles avant de figer).
+
 ## Décisions prises
 - Ville de développement : Biscarrosse
 - Tuiles de carte : OpenFreeMap (OpenStreetMap, sans clé API)

@@ -22,6 +22,7 @@ test('migrates an empty database to the latest version', async () => {
     'photos',
     'places_cache',
     'settings',
+    'trips',
     'walked_paths',
   ]);
 });

@@ -40,7 +40,9 @@ test('a personal place is listed as discovered, reveals the fog and shows in the
       discovered: true,
     },
   ]);
-  expect(await listDiscoveredPositions(db)).toEqual([{ ...position, discoveredAt: NOW }]);
+  expect(await listDiscoveredPositions(db)).toEqual([
+    { ...position, discoveredAt: NOW, tripId: null },
+  ]);
   expect((await listDiscoveriesWithPhotos(db))[0]?.name).toBe('Chez Paul');
 });
 

@@ -9,6 +9,7 @@ import { postgresPostCommentsStore } from './api/postCommentsStore.ts';
 import { postgresPlaceSharesStore } from './api/placeSharesStore.ts';
 import { postgresWalksStore } from './api/walksStore.ts';
 import { postgresPostsStore } from './api/postsStore.ts';
+import { createRateLimiter } from './api/rateLimit.ts';
 import { route, type Reply, type Services } from './api/routes.ts';
 import { postgresSocialStore } from './api/socialStore.ts';
 import { supabaseStorageAdmin } from './api/storageAdmin.ts';
@@ -38,6 +39,10 @@ const services: Services = {
       : null,
 };
 
+// Writes (posts, reports, walks, friend requests…) per session token: a person never needs more,
+// a script that floods the moderation or the storage is stopped. Reads stay free, they are cached.
+const writes = createRateLimiter(30, 60_000);
+
 // The biggest body is a shared map: 5000 place ids of at most 120 characters stay below this.
 const MAX_BODY_BYTES = 262_144;
 
@@ -63,7 +68,10 @@ createServer(async (req, res) => {
   let reply: Reply;
   try {
     const { authorization } = req.headers;
-    reply = await route({ method, pathname, authorization, body: await readJson(req) }, services);
+    reply =
+      method !== 'GET' && authorization && !writes.allow(authorization)
+        ? { status: 429, body: { error: 'rate_limited' } }
+        : await route({ method, pathname, authorization, body: await readJson(req) }, services);
   } catch (error) {
     console.error(error);
     reply = { status: 500, body: { error: 'internal' } };

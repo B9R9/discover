@@ -19,9 +19,11 @@ interface DiscoveryRow {
 const SELECT =
   'SELECT place_id AS placeId, discovered_at AS discoveredAt, path, photo_id AS photoId FROM discovered_places';
 
+// A discovery made during a trip is filed in it: the active trip at the time of the photo (spec voyage, R3).
 export async function addDiscovery(db: Db, discovery: Discovery): Promise<void> {
   await db.runAsync(
-    'INSERT INTO discovered_places (place_id, discovered_at, path, photo_id) VALUES (?, ?, ?, ?)',
+    `INSERT INTO discovered_places (place_id, discovered_at, path, photo_id, trip_id)
+     VALUES (?, ?, ?, ?, (SELECT id FROM trips WHERE status = 'active'))`,
     [discovery.placeId, discovery.discoveredAt, JSON.stringify(discovery.path), discovery.photoId],
   );
 }
@@ -43,19 +45,33 @@ function fromRow(row: DiscoveryRow): Discovery {
 
 export interface DiscoveredPosition extends GeoPoint {
   discoveredAt: number;
+  tripId: string | null;
 }
 
 // The place's own position when cached, else where its photo was taken (always within 50 m).
 export function listDiscoveredPositions(db: Db, since = 0): Promise<DiscoveredPosition[]> {
   return db.getAllAsync<DiscoveredPosition>(
     `SELECT COALESCE(c.latitude, p.latitude) AS latitude, COALESCE(c.longitude, p.longitude) AS longitude,
-       d.discovered_at AS discoveredAt
+       d.discovered_at AS discoveredAt, d.trip_id AS tripId
      FROM discovered_places d
      JOIN photos p ON p.id = d.photo_id
      LEFT JOIN all_places c ON c.id = d.place_id
      WHERE d.discovered_at >= ?
      ORDER BY d.discovered_at`,
     [since],
+  );
+}
+
+export interface DiscoveryKey {
+  placeId: PlaceId;
+  discoveredAt: number;
+  tripId: string | null;
+}
+
+export function listDiscoveryKeys(db: Db): Promise<DiscoveryKey[]> {
+  return db.getAllAsync<DiscoveryKey>(
+    'SELECT place_id AS placeId, discovered_at AS discoveredAt, trip_id AS tripId FROM discovered_places',
+    [],
   );
 }
 

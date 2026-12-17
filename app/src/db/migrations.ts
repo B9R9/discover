@@ -102,6 +102,22 @@ export const MIGRATIONS: readonly string[] = [
   CREATE INDEX places_cache_area_id ON places_cache(area_id);
   ALTER TABLE owned_maps RENAME COLUMN city_id TO area_id;
   `,
+  // Trips (spec voyage-demarrer-arreter): a label on a period, never a new map or fog. The walked path of a trip is
+  // read by period, so walked_paths does not change; discoveries keep the trip they were made in.
+  `
+  CREATE TABLE trips (
+    id TEXT PRIMARY KEY,
+    name TEXT NOT NULL,
+    status TEXT NOT NULL CHECK (status IN ('active', 'ended')),
+    started_at INTEGER NOT NULL,
+    started_tz TEXT NOT NULL,
+    ended_at INTEGER,
+    end_reason TEXT CHECK (end_reason IN ('manual', 'manual_last_place')),
+    created_at INTEGER NOT NULL
+  );
+  CREATE UNIQUE INDEX trips_one_active ON trips(status) WHERE status = 'active';
+  ALTER TABLE discovered_places ADD COLUMN trip_id TEXT REFERENCES trips(id) ON DELETE SET NULL;
+  `,
 ];
 
 export async function migrate(db: Db, migrations: readonly string[] = MIGRATIONS): Promise<void> {

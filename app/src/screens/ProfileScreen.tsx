@@ -11,8 +11,10 @@ import { PlaceDetailModal } from '@/components/PlaceDetailModal';
 import { Screen } from '@/components/Screen';
 import { LinkRow } from '@/components/SettingsRows';
 import { SettingsModal } from '@/components/SettingsModal';
+import { TripsSection } from '@/components/TripsSection';
 import { useMaps } from '@/features/maps/useMaps';
 import { useDiscoveryGallery } from '@/features/photo/useDiscoveryGallery';
+import { useTrips } from '@/features/trips/useTrips';
 import { t } from '@/lib/i18n/t';
 import { fonts, radius, spacing, type ThemeColors } from '@/theme/tokens';
 import { useTheme } from '@/theme/useTheme';
@@ -25,6 +27,7 @@ export function ProfileScreen() {
   const [discoveries, reloadDiscoveries] = useDiscoveryGallery(db);
   const [openId, setOpenId] = useState<PlaceId | null>(null);
   const { maps } = useMaps(db);
+  const [trips, reloadTrips] = useTrips(db);
   const ownedMaps = maps.filter((entry) => entry.status !== 'locked').length;
   const opened = discoveries.find((discovery) => discovery.placeId === openId) ?? null;
 
@@ -56,6 +59,10 @@ export function ProfileScreen() {
           {t('profile.discoveries')}
         </Text>
         <DiscoveryGallery discoveries={discoveries} onOpen={setOpenId} />
+        <Text style={styles.section} accessibilityRole="header">
+          {t('trips.title')}
+        </Text>
+        <TripsSection trips={trips} onChanged={reloadTrips} />
         <Text style={styles.section} accessibilityRole="header">
           {t('maps.title')}
         </Text>

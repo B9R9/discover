@@ -191,6 +191,20 @@ Vérifier la tâche de fond (permission « Toujours » + réglage actif) : la no
 adb shell dumpsys activity services com.b9r9.dtour | grep -i location
 ```
 
+Portée de la lanterne : Moi > Réglages > « Portée de la lanterne », choisir « Courte · 60 m » puis « Immense · 200 m » ; dans les 5 s, la bande autour du chemin rétrécit puis s'élargit. Un trajet en tram ne doit rien dévoiler, un trajet à vélo un peu moins qu'à pied.
+
+## Tester les voyages
+
+Moi > « Mes voyages » > « Commencer un voyage », donner un nom, « Commencer » : le bandeau « EN VOYAGE » apparaît en haut de la carte. Valider un lieu en photo, puis « Arrêter » : l'écran de fin compte 1 lieu. Vérifier dans la base (copiée comme dans « Inspecter la base locale », `user_version` 7) :
+
+```
+node -e "const {DatabaseSync}=require('node:sqlite');const d=new DatabaseSync('/tmp/discover.db');console.log(d.prepare('SELECT id,name,status,started_at,ended_at FROM trips').all(),d.prepare('SELECT place_id,trip_id FROM discovered_places').all())"
+```
+
+Filtres : avec deux voyages terminés, Carte > « Filtres », cocher l'un d'eux : seuls ses lieux gardent un repère et un trou dans le brouillard, le bandeau dit « Tu vois : <nom> ». Fermer puis relancer l'app : le filtre est toujours là. « Tout voir » remet tout.
+
+Piles : avec plusieurs lieux découverts proches, dézoomer : ils se rangent en un disque rouge avec un chiffre. Toucher le disque zoome jusqu'à les séparer ; toucher un repère seul ouvre le lieu dans le panneau.
+
 ## Tester le Cercle (amis)
 
 Il faut deux comptes qui reçoivent le code : tant qu'il n'y a pas de SMTP à nous (phase 7-0), seuls les e-mails des membres de l'équipe Supabase en reçoivent.
@@ -211,6 +225,8 @@ Il faut deux comptes qui reçoivent le code : tant qu'il n'y a pas de SMTP à no
 ## Achats de cartes (Play Console)
 
 L'app parle directement à Google Play Billing (`expo-iap`), sans clé ni service tiers. L'app est payante au téléchargement ; les cartes sont des produits intégrés, en achat unique.
+
+Ouvrir une nouvelle carte : ajouter son département à `OPEN_DEPARTMENTS` dans `server/src/api/openAreas.ts` (puis redéployer l'API), et pour la vendre passer `MAP_SALES_OPEN` à `true` dans `app/src/features/purchases/salesOpen.ts` (nouvelle version de l'app). Vérifier : `curl -s $EXPO_PUBLIC_API_URL/areas | grep -o '"id":"[a-z-]*"'` ne liste que les zones ouvertes.
 
 Créer une carte : Play Console > l'app > Monétiser > Produits > Produits intégrés > Créer. Id `map_<id de zone>` avec `_` à la place de `-` (`map_landes`, `map_gironde`, `map_gironde_bordeaux`, `map_france`), puis un prix et « Activer ». Prix : ville < département < France. Une zone sans produit actif s'affiche « À débloquer », sans bouton.
 

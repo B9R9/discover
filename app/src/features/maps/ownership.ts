@@ -3,15 +3,18 @@ import type { Area } from '@discover/shared';
 import { addOwnedMap, listOwnedMaps, type MapSource, type OwnedMap } from '@/db/ownedMaps';
 import type { Db } from '@/db/types';
 import { COUNTRY_MAP } from '@/features/purchases/mapProducts';
+import { MAP_SALES_OPEN } from '@/features/purchases/salesOpen';
 
 export type MapStatus = MapSource | 'locked';
 
 // A bought department unlocks its big cities too, the country map unlocks everything; the free department
 // unlocks only itself. Bought wins over free: the free department may be bought later for its big cities.
+// While no map is for sale, every map comes with the app, wherever the phone was first seen.
 export function mapStatus(area: Area, owned: readonly OwnedMap[]): MapStatus {
   const covers = (map: OwnedMap) =>
     map.areaId === area.id || map.areaId === area.departmentId || map.areaId === COUNTRY_MAP;
   if (owned.some((map) => map.source === 'purchased' && covers(map))) return 'purchased';
+  if (!MAP_SALES_OPEN) return 'free';
   return owned.some((map) => map.areaId === area.id) ? 'free' : 'locked';
 }
 
