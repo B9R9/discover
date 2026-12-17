@@ -27,14 +27,14 @@ Ce qu'on sait d'elle, d'après son site et la presse (vérifié le 2026-12-17) :
 
 - Elle vend Helsinki dans plusieurs voyages : « Trio finlandais » (train Helsinki, Turku, Tampere, 7 jours), « Sous le soleil de minuit » (famille, Helsinki puis Laponie, 7 jours), « Le grand tour de la Baltique » (ferry, 11 jours), « Des saunas aux banyas ».
 - Elle a **déjà une application, Luciole**, gratuite pour ses clients depuis 2016 : formalités, vols, bons d'hôtel, itinéraire personnalisé, GPS hors ligne, « autour de moi » en douze catégories, carnet après le voyage, album souvenirs à imprimer.
-- Elle a un **Welcome Host à Helsinki** (un habitant qui accueille ses voyageurs et donne ses adresses) et une sélection « Secrets de Comptoir ».
+- Elle a des **Welcome Hosts à Helsinki** (des habitants qui accueillent ses voyageurs et donnent leurs adresses) et une sélection « Secrets de Comptoir ». **Baptiste est lui-même Welcome Host pour Comptoir à Helsinki** : il a le contact, il connaît les voyageurs et leurs questions, et le contenu du prototype vient de lui.
 
 Conséquence pour le pitch : on ne remplace pas Luciole, qui fait déjà la logistique, le GPS et les adresses. Détour apporte ce que Luciole n'a pas : **le jeu** (la ville qui se dévoile, la photo qui valide un lieu), **des balades à pied racontées**, et un carnet qui se remplit tout seul en marchant. Deux façons de le vendre, à tester avec eux :
 
 1. **Une expérience Helsinki en plus de Luciole**, offerte sur certains voyages (par exemple la famille de « Sous le soleil de minuit », où le jeu plaît aux enfants), avec un lien depuis Luciole.
-2. **Les balades de leur Welcome Host** mises en jeu : ses adresses deviennent des lieux à découvrir, ses conseils des extraits audio. C'est leur contenu, Détour le rend vivant.
+2. **Les balades du Welcome Host mises en jeu** (angle proposé, puisque Baptiste l'est) : ses adresses deviennent des lieux à découvrir, ses conseils des extraits audio. Le voyageur garde « son » Welcome Host dans la poche, même quand Baptiste n'est pas là. Comptoir n'a aucun contenu à produire.
 
-La question à leur poser en premier : qui chez eux décide des outils numériques, et Luciole peut-elle ouvrir un lien ou un code vers une autre app ?
+Baptiste pitche de l'intérieur, en partenaire local : il ne vend pas un logiciel de plus, il propose de prolonger ce qu'il fait déjà pour leurs voyageurs. La question à poser à son contact en premier : qui chez eux décide des outils numériques, et Luciole peut-elle ouvrir un lien ou un code vers une autre app ?
 
 ## 2. La v1 minimale
 
@@ -80,9 +80,9 @@ La question à leur poser en premier : qui chez eux décide des outils numériqu
 
 ## 3. Pitch d'une page pour Comptoir des Voyages (plan)
 
-1. **Le constat** : Luciole emmène vos voyageurs partout. Mais une fois à Helsinki, à pied, sans programme, ils font ce que tout le monde fait.
+1. **Le constat** (vu par votre Welcome Host) : Luciole emmène vos voyageurs partout. Mais une fois à Helsinki, à pied, sans programme, ils font ce que tout le monde fait, et me posent les mêmes questions.
 2. **La réponse** : Détour, la ville à découvrir comme un jeu. Helsinki est cachée, elle se dévoile au fil de leurs pas, et chaque lieu se gagne d'une photo.
-3. **Ce que ça ajoute à Luciole** : des balades à pied racontées (par votre Welcome Host si vous le souhaitez), les sorties du moment, un carnet illustré qui se fait tout seul. Pas de doublon avec la logistique.
+3. **Ce que ça ajoute à Luciole** : les balades et les adresses de votre Welcome Host à Helsinki, racontées par lui et à découvrir en jeu, les sorties du moment, un carnet illustré qui se fait tout seul. Pas de doublon avec la logistique.
 4. **Pour vos voyageurs** : un code dans leur carnet de voyage ou dans Luciole, pas de compte. Les familles et les curieux y passent des heures.
 5. **Pour vous** : vous envoyez le programme, nous mettons le voyage en ligne. Vous voyez combien de clients l'utilisent, jamais où ils vont : les déplacements restent sur leur téléphone.
 6. **Captures du prototype** : code, carte avec brouillard, balade, photo qui dévoile, carnet final.
@@ -95,7 +95,7 @@ Ce qui bloque le code :
 
 1. **Le modèle de prix change-t-il ?** Aujourd'hui : app payante au téléchargement et achats de cartes (`CLAUDE.md`, `product-concept.md`). Pour une agence : app gratuite, contenu débloqué par le code, l'agence paie. Proposé : app gratuite sur le store, achats retirés du parcours. Il faudra mettre à jour `CLAUDE.md` et le concept.
 2. **Itinéraire vers les activités de l'agence ?** La règle « lieu non découvert = direction seulement » gêne un voyageur pressé. Proposé : itinéraire pour les activités choisies par l'agence, direction seulement pour le reste.
-3. ~~Quelle agence vises-tu en premier ?~~ Réglé : Comptoir des Voyages (section 1 bis). Reste à savoir si tu as un contact chez eux, et lequel des deux angles (expérience en plus de Luciole, ou balades du Welcome Host) tu préfères.
+3. ~~Quelle agence vises-tu en premier ?~~ Réglé : Comptoir des Voyages (section 1 bis). Baptiste est leur Welcome Host à Helsinki, donc le contact existe ; angle proposé : les balades du Welcome Host.
 
 Ce qui peut attendre :
 
