@@ -205,6 +205,16 @@ Filtres : avec deux voyages terminés, Carte > « Filtres », cocher l'un d'eux 
 
 Piles : avec plusieurs lieux découverts proches, dézoomer : ils se rangent en un disque rouge avec un chiffre. Toucher le disque zoome jusqu'à les séparer ; toucher un repère seul ouvre le lieu dans le panneau.
 
+## Tester l'import depuis la galerie
+
+Demande un nouveau development build (`cd app && npm run android`) : `expo-media-library` est du code natif. Prendre quelques photos avec l'appareil photo du téléphone près d'un lieu de Helsinki pas encore découvert (position activée dans l'appareil photo). Moi > « Mes voyages » > « Importer depuis la galerie » > « Autoriser l'accès aux photos » > « 7 derniers jours » : le lieu apparaît, décoché. Le cocher, « Valider 1 lieu » : sur la carte, le trou s'ouvre autour du lieu. Relancer l'import : la photo compte dans « déjà importées ». Vérifier dans la base (`user_version` 8) :
+
+```
+node -e "const {DatabaseSync}=require('node:sqlite');const d=new DatabaseSync('/tmp/discover.db');console.log(d.prepare(\"SELECT p.source,p.asset_id,d.place_id,d.trip_id FROM photos p JOIN discovered_places d ON d.photo_id=p.id WHERE p.source='gallery'\").all())"
+```
+
+Si aucune position n'est lue : vérifier que l'appareil photo enregistre la position, et que Détour a l'autorisation « Photos et vidéos » (Android 13+) ; `ACCESS_MEDIA_LOCATION` vient du plugin dans `app.json`.
+
 ## Tester le Cercle (amis)
 
 Il faut deux comptes qui reçoivent le code : tant qu'il n'y a pas de SMTP à nous (phase 7-0), seuls les e-mails des membres de l'équipe Supabase en reçoivent.

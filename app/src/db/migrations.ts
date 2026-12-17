@@ -118,6 +118,13 @@ export const MIGRATIONS: readonly string[] = [
   CREATE UNIQUE INDEX trips_one_active ON trips(status) WHERE status = 'active';
   ALTER TABLE discovered_places ADD COLUMN trip_id TEXT REFERENCES trips(id) ON DELETE SET NULL;
   `,
+  // Gallery import (spec import-galerie): a photo can be a reference to a gallery picture instead of a file
+  // the app took. asset_id keeps one gallery picture from being imported twice.
+  `
+  ALTER TABLE photos ADD COLUMN source TEXT NOT NULL DEFAULT 'camera' CHECK (source IN ('camera', 'gallery'));
+  ALTER TABLE photos ADD COLUMN asset_id TEXT;
+  CREATE UNIQUE INDEX photos_asset_id ON photos(asset_id) WHERE asset_id IS NOT NULL;
+  `,
 ];
 
 export async function migrate(db: Db, migrations: readonly string[] = MIGRATIONS): Promise<void> {
