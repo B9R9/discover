@@ -12,7 +12,13 @@ const CAMERA_SIZE = 56;
 const CAMERA_RISE = 26;
 const CAMERA_ROUTE = 'photo';
 
-export function TabBar({ state, descriptors, navigation }: BottomTabBarProps) {
+// hidden: routes of a feature turned off (features/flags). The route stays, only its tab goes.
+export function TabBar({
+  state,
+  descriptors,
+  navigation,
+  hidden = [],
+}: BottomTabBarProps & { hidden?: readonly string[] }) {
   const { colors } = useTheme();
   const insets = useSafeAreaInsets();
 
@@ -29,6 +35,7 @@ export function TabBar({ state, descriptors, navigation }: BottomTabBarProps) {
         ]}
       >
         {state.routes.map((route, index) => {
+          if (hidden.includes(route.name)) return null;
           const focused = state.index === index;
           const title = descriptors[route.key]?.options.title ?? route.name;
 

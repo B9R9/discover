@@ -10,6 +10,7 @@ import { dateLocale } from '@/lib/i18n/language';
 import { t } from '@/lib/i18n/t';
 import { fonts, spacing, type ThemeColors } from '@/theme/tokens';
 import { useTheme } from '@/theme/useTheme';
+import { FEATURES } from '@/features/flags/features';
 
 import { Button } from './Button';
 import { GalleryImportSheet } from './GalleryImportSheet';
@@ -64,7 +65,9 @@ export function TripsSection({ trips, onChanged }: TripsSectionProps) {
           variant="secondary"
         />
       )}
-      <Button label={t('galleryImport.open')} onPress={galleryImport.open} variant="secondary" />
+      {FEATURES.galleryImport && (
+        <Button label={t('galleryImport.open')} onPress={galleryImport.open} variant="secondary" />
+      )}
       {ended.length === 0 && !active && <Text style={styles.hint}>{t('trips.empty')}</Text>}
       {ended.map((summary) => (
         <Pressable

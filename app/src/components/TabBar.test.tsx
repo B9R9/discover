@@ -17,7 +17,7 @@ const titles: Record<string, string> = {
   'profile-1': 'Profil',
 };
 
-async function setup(focusedIndex = 0, defaultPrevented = false) {
+async function setup(focusedIndex = 0, defaultPrevented = false, hidden: string[] = []) {
   const navigation = {
     emit: jest.fn(() => ({ defaultPrevented })),
     navigate: jest.fn(),
@@ -37,7 +37,7 @@ async function setup(focusedIndex = 0, defaultPrevented = false) {
         insets: { top: 0, bottom: 0, left: 0, right: 0 },
       }}
     >
-      <TabBar {...props} />
+      <TabBar {...props} hidden={hidden} />
     </SafeAreaProvider>,
   );
   return navigation;
@@ -76,5 +76,11 @@ describe('TabBar', () => {
     const navigation = await setup(0, true);
     await fireEvent.press(screen.getByRole('button', { name: 'Profil' }));
     expect(navigation.navigate).not.toHaveBeenCalled();
+  });
+
+  it('leaves out the tab of a hidden feature', async () => {
+    await setup(0, false, ['profile']);
+    expect(screen.queryByRole('button', { name: 'Profil' })).toBeNull();
+    expect(screen.getByRole('button', { name: 'Carte' })).toBeTruthy();
   });
 });

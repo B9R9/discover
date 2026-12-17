@@ -3,6 +3,7 @@ import { useCallback, useState } from 'react';
 
 import { getAutoStopNotice, listTrips } from '@/db/trips';
 import type { Db } from '@/db/types';
+import { FEATURES } from '@/features/flags/features';
 
 import { applyAutoStop } from './autoStop';
 import { syncTripReminders } from './tripReminders';
@@ -20,8 +21,12 @@ export interface TripsState {
 
 const EMPTY: TripsState = { active: null, ended: [], reminderDays: null, autoStopped: null };
 
-export async function loadTrips(db: Db, now: number): Promise<TripsState> {
-  await applyAutoStop(db, now);
+export async function loadTrips(
+  db: Db,
+  now: number,
+  reminders: boolean = FEATURES.tripReminders,
+): Promise<TripsState> {
+  if (reminders) await applyAutoStop(db, now);
   const summaries = await Promise.all(
     (await listTrips(db)).map((trip) => summarizeTrip(db, trip, now)),
   );
@@ -31,7 +36,7 @@ export async function loadTrips(db: Db, now: number): Promise<TripsState> {
   return {
     active,
     ended: summaries.filter((s) => s.trip.status === 'ended'),
-    reminderDays: check?.kind === 'remind' ? check.days : null,
+    reminderDays: reminders && check?.kind === 'remind' ? check.days : null,
     autoStopped: summaries.find((s) => s.trip.id === notice?.id) ?? null,
   };
 }
@@ -44,7 +49,7 @@ export function useTrips(db: Db): [TripsState, () => void] {
     loadTrips(db, now)
       .then((next) => {
         setState(next);
-        return syncTripReminders(next.active, now);
+        return FEATURES.tripReminders ? syncTripReminders(next.active, now) : undefined;
       })
       .catch(console.warn);
   }, [db]);

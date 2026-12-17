@@ -8,6 +8,7 @@ import { useEffect, useState } from 'react';
 import { DATABASE_NAME } from '@/db/database';
 import { migrate } from '@/db/migrations';
 import { getSetting } from '@/db/settings';
+import { FEATURES, hiddenTabs } from '@/features/flags/features';
 import { StoreProvider } from '@/features/purchases/StoreProvider';
 import { t } from '@/lib/i18n/t';
 import { TabBar } from '@/components/TabBar';
@@ -50,9 +51,15 @@ function App() {
   if (onboardingDone === null) return null;
   if (!onboardingDone) return <OnboardingScreen onDone={() => setOnboardingDone(true)} />;
   return (
-    <Tabs tabBar={(props) => <TabBar {...props} />} screenOptions={{ headerShown: false }}>
+    <Tabs
+      tabBar={(props) => <TabBar {...props} hidden={hiddenTabs()} />}
+      screenOptions={{ headerShown: false }}
+    >
       <Tabs.Screen name="index" options={{ title: t('tabs.map') }} />
-      <Tabs.Screen name="outings" options={{ title: t('tabs.outings') }} />
+      <Tabs.Screen
+        name="outings"
+        options={{ title: t(FEATURES.outings ? 'tabs.outings' : 'tabs.walks') }}
+      />
       <Tabs.Screen name="photo" options={{ title: t('tabs.photo') }} />
       <Tabs.Screen name="circle" options={{ title: t('tabs.circle') }} />
       <Tabs.Screen name="profile" options={{ title: t('tabs.profile') }} />

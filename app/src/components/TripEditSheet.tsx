@@ -7,6 +7,7 @@ import { cleanTripName, MAX_TRIP_NAME } from '@/features/trips/tripName';
 import { t } from '@/lib/i18n/t';
 import { fonts, radius, spacing, type ThemeColors } from '@/theme/tokens';
 import { useTheme } from '@/theme/useTheme';
+import { FEATURES } from '@/features/flags/features';
 
 import { Button } from './Button';
 import { Sheet } from './Sheet';
@@ -82,7 +83,9 @@ export function TripEditSheet({ trip, onClose, onChanged }: TripEditSheetProps) 
           if (clean) run(() => renameTrip(db, trip.id, clean));
         }}
       />
-      <Button label={t('tripShare.open')} onPress={() => setSharing(true)} variant="secondary" />
+      {FEATURES.tripShare && (
+        <Button label={t('tripShare.open')} onPress={() => setSharing(true)} variant="secondary" />
+      )}
       <Button label={t('trips.delete')} onPress={() => setDeleting(true)} variant="danger" />
     </Sheet>
   );

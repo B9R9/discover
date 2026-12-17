@@ -6,6 +6,7 @@ import { useAudioGuide, type GuideStatus } from '@/features/audioWalk/useAudioGu
 import { t } from '@/lib/i18n/t';
 import { fonts, spacing, type ThemeColors } from '@/theme/tokens';
 import { useTheme } from '@/theme/useTheme';
+import { FEATURES } from '@/features/flags/features';
 
 import { Button } from './Button';
 import { RecordClipSheet } from './RecordClipSheet';
@@ -33,7 +34,8 @@ export function AudioGuidePanel({ walk }: { walk: SharedWalk }) {
   const guide = useAudioGuide(walk, listening);
   const count = guide.clips.length;
   const current = guide.status.kind === 'playing' ? guide.status.clip : null;
-  const canDescribe = walk.mine && walk.pieces.some((piece) => piece.length > 1);
+  const canDescribe =
+    FEATURES.audioRecording && walk.mine && walk.pieces.some((piece) => piece.length > 1);
   if (count === 0 && !canDescribe) return null;
 
   return (
