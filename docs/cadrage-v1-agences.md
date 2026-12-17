@@ -4,13 +4,17 @@ Note du 2026-12-17. Point de départ : l'app actuelle est trop riche pour une pr
 
 Rien n'est codé ici. Les choix marqués « proposé » attendent l'accord de Baptiste (section 4).
 
-## 1. Qui utilise l'app, et ce que l'agence y gagne
+**Deux publics, une seule app** (précision de Baptiste, 2026-12-17) : l'app est aussi proposée au grand public, pas seulement par l'agence. Le même Détour sert les deux : sans code, on a Helsinki et les balades Détour ; avec un code d'agence, on a en plus le voyage et les balades du Welcome Host. **Aucun contact avec Comptoir tant que le produit n'est pas prêt.**
+
+## 1. Qui utilise l'app, et ce que chacun y gagne
 
 | | Agence (le client qui paie) | Voyageur (l'utilisateur) |
 |---|---|---|
 | Qui | Agence ou réceptif qui envoie des voyageurs à Helsinki | Client de l'agence, sur place quelques jours, sans connaître la ville |
 | Ce qu'il fait | Choisit pour chaque voyage des activités, des balades et des sorties ; donne un code à ses clients | Entre le code, voit sa carte du voyage, suit les balades, découvre les lieux en photo |
 | Ce qu'il attend | Des clients contents sans plus de travail pour l'équipe, une image moderne, un service en plus à vendre | Savoir quoi faire maintenant, à côté, sans chercher ; un souvenir du voyage |
+
+Le **grand public** (touriste en individuel, habitant curieux) télécharge l'app sur le store, sans code. Il a Helsinki, le brouillard, les lieux à découvrir, les balades Détour et les sorties. C'est aussi la vitrine que l'agence peut essayer seule avant de signer, et ce qui fait vivre l'app hors des voyages vendus.
 
 Ce que l'agence y gagne :
 
@@ -93,7 +97,7 @@ Baptiste pitche de l'intérieur, en partenaire local : il ne vend pas un logicie
 
 Ce qui bloque le code :
 
-1. **Le modèle de prix change-t-il ?** Aujourd'hui : app payante au téléchargement et achats de cartes (`CLAUDE.md`, `product-concept.md`). Pour une agence : app gratuite, contenu débloqué par le code, l'agence paie. Proposé : app gratuite sur le store, achats retirés du parcours. Il faudra mettre à jour `CLAUDE.md` et le concept.
+1. **Le modèle de prix pour les deux publics ?** Aujourd'hui : app payante au téléchargement et achats de cartes (`CLAUDE.md`, `product-concept.md`). Un voyageur d'agence ne doit rien payer. Proposé : app gratuite sur le store ; le grand public a Helsinki et les balades Détour, et paie plus tard des balades ou des villes en plus ; l'agence paie pour ses voyageurs. Il faudra mettre à jour `CLAUDE.md` et le concept.
 2. **Itinéraire vers les activités de l'agence ?** La règle « lieu non découvert = direction seulement » gêne un voyageur pressé. Proposé : itinéraire pour les activités choisies par l'agence, direction seulement pour le reste.
 3. ~~Quelle agence vises-tu en premier ?~~ Réglé : Comptoir des Voyages (section 1 bis). Baptiste est leur Welcome Host à Helsinki, donc le contact existe ; angle proposé : les balades du Welcome Host.
 
@@ -119,11 +123,13 @@ Avant de toucher à l'app, on montre l'idée à une agence avec un prototype cli
 7. Photo qui valide un lieu, la carte qui se dévoile.
 8. Le carnet à la fin du voyage.
 
+Le même prototype montre le parcours grand public : on passe l'écran du code (« Je n'ai pas de code ») et on arrive sur Helsinki avec les balades Détour.
+
 Côté agence, une seule page : le programme du voyage tel qu'elle l'enverrait, et ce qu'elle reçoit (code, QR, chiffres d'usage).
 
 Contenu : l'étape Helsinki d'un de leurs voyages (proposé : « Sous le soleil de minuit », en famille), avec de vrais lieux, 2 balades et des sorties. Les visuels suivent la charte de `docs/design.md`, à la marque Détour, avec un emplacement « logo de l'agence » plutôt que leur logo : on ne leur montre pas une fausse app Comptoir.
 
-Ce qu'on demande à l'agence après la démo : utiliserait-elle ça, pour quels voyages, à quel prix, et qui saisirait le programme.
+Le prototype et le pitch restent chez Baptiste : rien n'est envoyé à Comptoir avant que le produit soit prêt. Ce qu'on demandera à l'agence le moment venu : utiliserait-elle ça, pour quels voyages, à quel prix, et qui saisirait le programme.
 
 ## 6. Les PR ouvertes
 
