@@ -102,6 +102,7 @@ describe('buildProposals', () => {
     category: null,
     recommended: false,
     discovered,
+    recommended: false,
   });
 
   it('proposes undiscovered places, merges visits, and counts the rest', () => {

@@ -475,7 +475,7 @@ Demande de Baptiste : coller à la v1 de `docs/cadrage-v1-agences.md` (brouillar
 - [x] Achats : déjà cachés (`MAP_SALES_OPEN = false`)
 - [ ] Vérifier sur le téléphone : barre à 4 onglets, Balades, fiche d'un lieu, réglages
 
-Bilan : rien n'est supprimé, ni code, ni table, ni route. Pour remettre une fonctionnalité, passer son interrupteur à `true`. Les tests des fonctions cachées tournent toujours (les interrupteurs sont forcés à `true` dans `TripsSection.test.tsx`, `loadTrips` prend les rappels en paramètre). Base : la pile des PR 5 à 12, avec la PR 14 fusionnée par-dessus.
+Bilan : rien n'est supprimé, ni code, ni table, ni route. Pour remettre une fonctionnalité, passer son interrupteur à `true`. Les tests des fonctions cachées tournent toujours (les interrupteurs sont forcés à `true` dans `TripsSection.test.tsx`, `loadTrips` prend les rappels en paramètre). Base : `main` après la fusion des PR 5 à 14.
 
 ## Décisions prises
 - Ville de développement : Biscarrosse
