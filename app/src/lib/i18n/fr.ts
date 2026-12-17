@@ -1,3 +1,4 @@
+import { frAudioWalk } from './frAudioWalk';
 import { frGalleryImport } from './frGalleryImport';
 import { frOutings } from './frOutings';
 import { frTrips } from './frTrips';
@@ -327,4 +328,5 @@ export const fr = {
   ...frTrips,
   ...frTripShare,
   ...frGalleryImport,
+  ...frAudioWalk,
 } as const;
