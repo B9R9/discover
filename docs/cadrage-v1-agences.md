@@ -50,7 +50,7 @@ Ce que l'agence y gagne :
 | Achats de cartes (déjà cachés) | Retirer du parcours | L'agence paie, pas le voyageur |
 | Compte par code e-mail | Cacher | Remplacé par le code de voyage |
 
-« Cacher » veut dire : le code reste, un seul interrupteur par fonction (`features.ts`), rien n'est supprimé.
+« Cacher » veut dire : absent du prototype et de la v1, mais le code existant est gardé.
 
 ### Ce qui manque
 
