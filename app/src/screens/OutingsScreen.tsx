@@ -6,6 +6,7 @@ import { OutingsPanel } from '@/components/OutingsPanel';
 import { Screen } from '@/components/Screen';
 import { ScreenTitle } from '@/components/ScreenTitle';
 import { WalksPanel } from '@/components/WalksPanel';
+import { FEATURES } from '@/features/flags/features';
 import { t } from '@/lib/i18n/t';
 import { fonts, spacing, type ThemeColors } from '@/theme/tokens';
 import { useTheme } from '@/theme/useTheme';
@@ -16,7 +17,9 @@ type Segment = 'outings' | 'walks';
 export function OutingsScreen() {
   const { colors } = useTheme();
   const styles = useMemo(() => createStyles(colors), [colors]);
-  const [segment, setSegment] = useState<Segment>('outings');
+  const [chosen, setSegment] = useState<Segment>('outings');
+  // Without outings (after the v1), the tab is the walks alone, with no segments.
+  const segment: Segment = FEATURES.outings ? chosen : 'walks';
   const [count, setCount] = useState(0);
 
   return (
@@ -28,18 +31,22 @@ export function OutingsScreen() {
         <ScreenTitle>{t(segment === 'outings' ? 'tabs.outings' : 'tabs.walks')}</ScreenTitle>
         {segment === 'outings' && <Text style={styles.count}>{t('outings.count', { count })}</Text>}
       </View>
-      <View style={styles.segments} accessibilityRole="tablist">
-        <FilterChip
-          label={t('outings.segment.outings')}
-          selected={segment === 'outings'}
-          onPress={() => setSegment('outings')}
-        />
-        <FilterChip
-          label={t('outings.segment.walks')}
-          selected={segment === 'walks'}
-          onPress={() => setSegment('walks')}
-        />
-      </View>
+      {FEATURES.outings ? (
+        <View style={styles.segments} accessibilityRole="tablist">
+          <FilterChip
+            label={t('outings.segment.outings')}
+            selected={segment === 'outings'}
+            onPress={() => setSegment('outings')}
+          />
+          <FilterChip
+            label={t('outings.segment.walks')}
+            selected={segment === 'walks'}
+            onPress={() => setSegment('walks')}
+          />
+        </View>
+      ) : (
+        <View style={styles.gap} />
+      )}
       {segment === 'outings' ? <OutingsPanel onCount={setCount} /> : <WalksPanel />}
     </Screen>
   );
@@ -57,4 +64,5 @@ const createStyles = (c: ThemeColors) =>
       transform: [{ rotate: '-3deg' }],
     },
     segments: { flexDirection: 'row', gap: spacing.sm, marginVertical: spacing.md },
+    gap: { height: spacing.md },
   });

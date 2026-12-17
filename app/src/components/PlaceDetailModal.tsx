@@ -11,6 +11,7 @@ import { categoryLabel, formatDay } from '@/lib/format';
 import { t, type TranslationKey } from '@/lib/i18n/t';
 import { fonts, spacing, type ThemeColors } from '@/theme/tokens';
 import { useTheme } from '@/theme/useTheme';
+import { FEATURES } from '@/features/flags/features';
 
 import { Button } from './Button';
 import { Polaroid } from './Polaroid';
@@ -165,11 +166,14 @@ export function PlaceDetailModal({ discovery, onClose, onChanged }: PlaceDetailM
                       />
                     </>
                   )}
-                  {personal && mode === 'view' && <SharePlace place={personal} />}
-                  {personal?.visibility === 'public' && personal.genre && mode === 'view' && (
-                    <ProposeSpot place={personal} />
+                  {FEATURES.circle && personal && mode === 'view' && (
+                    <SharePlace place={personal} />
                   )}
-                  {mode === 'view' && (
+                  {FEATURES.circle &&
+                    personal?.visibility === 'public' &&
+                    personal.genre &&
+                    mode === 'view' && <ProposeSpot place={personal} />}
+                  {FEATURES.circle && mode === 'view' && (
                     <Button
                       label={t('share.button')}
                       onPress={() => {

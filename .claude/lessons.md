@@ -85,3 +85,7 @@ Format :
 
 - **Erreur** : ajouter un service (`placeShares`, `events`) à `Services` casse tous les tests qui construisent l'objet à la main.
 - **Règle** : après avoir ajouté un champ à `Services`, chercher `walks: fakeWalks(` dans `server/src/api/*.test.ts` et ajouter le fake partout dans la même passe ; le fake qui dépend du cercle prend la même instance `fakeSocial()` que le test.
+
+- **Erreur** : la PR 14 partait de `main` (sans l'anglais de la PR 10) ; fusionnée sur la pile, ses clés n'avaient pas de texte anglais et un test construisait `CachedPlace` sans `recommended`.
+- **Règle** : une branche qui ne part pas de la pile se fusionne dessus avant d'ajouter quoi que ce soit, puis typecheck tout de suite ; chaque nouvelle clé de `fr*.ts` a son texte dans `en*.ts`.
+- Cacher une fonctionnalité, c'est passer son interrupteur à `false` dans `app/src/features/flags/features.ts`, pas supprimer son code ; ses tests forcent l'interrupteur à `true`.

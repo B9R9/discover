@@ -463,6 +463,20 @@ Demande de Baptiste : une dizaine de balades dans la ville, des adresses choisie
 
 Bilan : tout est codé et testé (typecheck, lint, tests). Les positions sont placées à la main d'après les adresses (le géocodage n'était pas joignable) : à relire au semis, le script affiche ses correspondances.
 
+## App simplifiée pour la v1 (2026-12-17)
+
+Demande de Baptiste : coller à la v1 de `docs/cadrage-v1-agences.md` (brouillard, balades thématiques, lieux touristiques, cafés et restaurants, filtre « Recommandés »). On cache sans supprimer : un interrupteur par fonctionnalité dans `app/src/features/flags/features.ts`.
+
+- [x] Interrupteurs `FEATURES` (tous à `false` pour la v1) et `hiddenTabs()`
+- [x] Cercle (`circle`) : onglet Cercle retiré de la barre, compte caché dans les réglages, partage de photo, envoi d'un lieu et spot public cachés dans la fiche d'un lieu, balades en lecture seule (ni dessin, ni suppression, ni signalement)
+- [x] Partage d'un voyage (`tripShare`), import depuis la galerie (`galleryImport`), enregistrement audio (`audioRecording`) : boutons cachés
+- [x] Rappels de voyage (`tripReminders`) : ni notification, ni permission demandée, ni rappel dans le bandeau, ni arrêt automatique à 14 jours
+- [x] Sorties (`outings`) : l'onglet devient « Balades », sans les puces Sorties/Balades
+- [x] Achats : déjà cachés (`MAP_SALES_OPEN = false`)
+- [ ] Vérifier sur le téléphone : barre à 4 onglets, Balades, fiche d'un lieu, réglages
+
+Bilan : rien n'est supprimé, ni code, ni table, ni route. Pour remettre une fonctionnalité, passer son interrupteur à `true`. Les tests des fonctions cachées tournent toujours (les interrupteurs sont forcés à `true` dans `TripsSection.test.tsx`, `loadTrips` prend les rappels en paramètre). Base : la pile des PR 5 à 12, avec la PR 14 fusionnée par-dessus.
+
 ## Décisions prises
 - Ville de développement : Biscarrosse
 - Tuiles de carte : OpenFreeMap (OpenStreetMap, sans clé API)

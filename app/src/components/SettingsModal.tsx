@@ -7,6 +7,7 @@ import { setBackgroundTracking } from '@/features/location/backgroundSetting';
 import { t } from '@/lib/i18n/t';
 import { fonts, spacing, type ThemeColors } from '@/theme/tokens';
 import { useTheme } from '@/theme/useTheme';
+import { FEATURES } from '@/features/flags/features';
 
 import { AccountSection } from './AccountSection';
 import { LanternRangeSection } from './LanternRangeSection';
@@ -37,8 +38,12 @@ export function SettingsModal({ visible, onClose }: { visible: boolean; onClose:
       title={t('settings.title')}
       onClose={onClose}
     >
-      <SectionLabel>{t('settings.account')}</SectionLabel>
-      <AccountSection />
+      {FEATURES.circle && (
+        <>
+          <SectionLabel>{t('settings.account')}</SectionLabel>
+          <AccountSection />
+        </>
+      )}
       <SectionLabel>{t('settings.app')}</SectionLabel>
       <SwitchRow
         label={t('profile.backgroundTracking')}

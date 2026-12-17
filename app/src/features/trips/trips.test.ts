@@ -110,13 +110,13 @@ test('a trip forgotten for 14 days stops at its last place, shows its notice onc
   const db = await freshDb();
   const trip = await startTrip(db, 'Laponie', 0);
   await discover(db, 'osm:1', HOUR);
-  const state = await loadTrips(db, HOUR + 14 * DAY);
+  const state = await loadTrips(db, HOUR + 14 * DAY, true);
   expect(state.active).toBeNull();
   expect(state.autoStopped?.trip).toMatchObject({ id: trip.id, endedAt: HOUR });
 
   await discover(db, 'osm:2', 15 * DAY);
   expect(await resumeTrip(db, trip.id)).toBe(true);
-  const resumed = await loadTrips(db, 15 * DAY);
+  const resumed = await loadTrips(db, 15 * DAY, true);
   expect(resumed.active?.places).toBe(2);
   expect(resumed.autoStopped).toBeNull();
 });
@@ -126,7 +126,16 @@ test('the banner asks after 3 quiet days, and an older trip cannot resume', asyn
   const old = await startTrip(db, 'A', 0);
   await stopTrip(db, 'now', HOUR);
   await startTrip(db, 'B', 2 * HOUR);
-  expect((await loadTrips(db, 2 * HOUR + 3 * DAY)).reminderDays).toBe(3);
+  expect((await loadTrips(db, 2 * HOUR + 3 * DAY, true)).reminderDays).toBe(3);
   expect(await resumeTrip(db, old.id)).toBe(false);
   await clearAutoStopNotice(db, old.id);
+});
+
+test('without reminders, a quiet trip neither asks nor stops on its own', async () => {
+  const db = await freshDb();
+  await startTrip(db, 'Helsinki', 0);
+  const state = await loadTrips(db, 20 * DAY, false);
+  expect(state.active?.trip.name).toBe('Helsinki');
+  expect(state.reminderDays).toBeNull();
+  expect(state.autoStopped).toBeNull();
 });

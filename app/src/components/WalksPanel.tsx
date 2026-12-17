@@ -10,6 +10,7 @@ import { useWalks } from '@/features/walks/useWalks';
 import { t, type TranslationKey } from '@/lib/i18n/t';
 import { fonts, radius, spacing, type ThemeColors } from '@/theme/tokens';
 import { useTheme } from '@/theme/useTheme';
+import { FEATURES } from '@/features/flags/features';
 
 import { DrawWalkModal } from './DrawWalkModal';
 import { FilterChip } from './FilterChip';
@@ -26,7 +27,9 @@ const FILTERS: { key: WalkFilter; label: TranslationKey }[] = [
 export function WalksPanel() {
   const { colors } = useTheme();
   const styles = useMemo(() => createStyles(colors), [colors]);
-  const signedIn = Boolean(useSession());
+  const session = useSession();
+  // Without the Cercle there is no account: the walks are read only.
+  const signedIn = FEATURES.circle && Boolean(session);
   const [walks, reload] = useWalks();
   const [filter, setFilter] = useState<WalkFilter>('all');
   const [here, setHere] = useState<[number, number] | null>(null);
@@ -93,7 +96,7 @@ export function WalksPanel() {
             {t(message)}
           </Text>
         )}
-        {!signedIn && <Text style={styles.hint}>{t('walks.signIn')}</Text>}
+        {FEATURES.circle && !signedIn && <Text style={styles.hint}>{t('walks.signIn')}</Text>}
       </ScrollView>
       {signedIn && (
         <Pressable accessibilityRole="button" onPress={() => setDrawing(true)} style={styles.fab}>

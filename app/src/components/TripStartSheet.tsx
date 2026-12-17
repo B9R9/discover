@@ -9,6 +9,7 @@ import { dateLocale } from '@/lib/i18n/language';
 import { t } from '@/lib/i18n/t';
 import { fonts, radius, spacing, type ThemeColors } from '@/theme/tokens';
 import { useTheme } from '@/theme/useTheme';
+import { FEATURES } from '@/features/flags/features';
 
 import { Button } from './Button';
 import { Sheet } from './Sheet';
@@ -42,7 +43,7 @@ export function TripStartSheet({ openedAt, onClose, onStarted }: TripStartSheetP
     setFailed(false);
     try {
       const trip = await startTrip(db, name, Date.now());
-      await askReminderPermission().catch(console.warn);
+      if (FEATURES.tripReminders) await askReminderPermission().catch(console.warn);
       AccessibilityInfo.announceForAccessibility(t('trips.started', { name: trip.name }));
       setName('');
       onStarted();

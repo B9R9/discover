@@ -11,6 +11,17 @@ import { startTrip, stopTrip, summarizeTrip } from '@/features/trips/trips';
 import { TripsSection } from './TripsSection';
 
 let mockDb: Db;
+// These tests cover the hidden features too: their code stays, behind the flags.
+jest.mock('@/features/flags/features', () => ({
+  FEATURES: {
+    circle: true,
+    tripShare: true,
+    galleryImport: true,
+    tripReminders: true,
+    audioRecording: true,
+    outings: true,
+  },
+}));
 jest.mock('expo-sqlite', () => ({ useSQLiteContext: () => mockDb }));
 jest.mock('expo-media-library', () => ({
   getPermissionsAsync: () => Promise.resolve({ granted: false, canAskAgain: true }),
