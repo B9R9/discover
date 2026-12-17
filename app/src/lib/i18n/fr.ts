@@ -113,7 +113,8 @@ export const fr = {
   'unlock.kicker': 'Nouveau chapitre',
   'unlock.title': 'Une autre ville',
   'unlock.tagline': 'ta ville de départ reste offerte.',
-  'unlock.chapter': 'elle s’ouvre comme un nouveau chapitre du carnet, avec ses lieux et ses sorties.',
+  'unlock.chapter':
+    'elle s’ouvre comme un nouveau chapitre du carnet, avec ses lieux et ses sorties.',
   'unlock.none': 'Rien à débloquer pour l’instant.',
   'unlock.cta': 'Débloquer {map} · {price}',
   'purchases.restored': 'Achats restaurés.',
