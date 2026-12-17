@@ -87,30 +87,27 @@ Ce qui peut attendre :
 6. Le code expire-t-il à la fin du voyage, et le carnet reste-t-il lisible après ? Proposé : le contenu de l'agence reste, plus de nouvelles sorties.
 7. L'agence veut-elle voir les photos de ses clients (avec leur accord) pour sa communication ? Proposé : pas en v1.
 
-## 5. Les PR ouvertes
+## 5. Le prototype (prochaine étape, sans code)
 
-Les PR 5 à 12 sont empilées (chacune part de la précédente) et rien n'a été testé sur le téléphone.
+Avant de toucher à l'app, on montre l'idée à une agence avec un prototype cliquable : des écrans enchaînés, sans serveur ni vraie carte. Il sert à savoir si l'agence achète, et ce qu'elle veut voir.
 
-| PR | Contenu | Proposé |
-|---|---|---|
-| 5 | Correctifs, cartes sans achat, lanterne, voyages, filtres | Fusionner : socle de la v1 |
-| 6 | Import depuis la galerie | Fusionner, caché |
-| 7 | Partage d'un voyage aux amis | Fusionner, caché |
-| 8 | Balades audio | Fusionner, enregistrement caché |
-| 9 | Rien ne se chevauche | Fusionner |
-| 10 | Anglais | Fusionner : indispensable |
-| 11 | Rappels de voyage | Fusionner, caché |
-| 12 | Brouillons de confidentialité | Fusionner, à revoir pour le cas agence (qui est responsable des données) |
+Écrans du voyageur (le parcours de la section 2) :
 
-Pourquoi tout fusionner plutôt que fermer : les PR 9, 10 et 12, utiles à la v1, partent des PR 6 à 8. Les détacher demanderait de les refaire sur la PR 5, avec des conflits. Fusionner dans l'ordre puis cacher par interrupteur coûte moins, et rien n'est perdu si une agence demande le partage ou le Cercle plus tard. L'autre voie, si tu préfères une base plus petite : fusionner 5, 9 et 10 seulement (refaites sur 5), et laisser 6, 7, 8 et 11 ouvertes en attente.
+1. Accueil : « Tu as un code de voyage ? » et le champ du code.
+2. Le voyage : nom, dates, logo de l'agence, programme jour par jour.
+3. La carte d'Helsinki avec le brouillard, les activités de l'agence et la position.
+4. Fiche d'une activité : mot de l'agence, horaires, itinéraire.
+5. Une balade : tracé, étapes, extrait audio.
+6. Sorties du soir pendant le séjour.
+7. Photo qui valide un lieu, la carte qui se dévoile.
+8. Le carnet à la fin du voyage.
 
-## 6. Étapes proposées après accord
+Côté agence, une seule page : le programme du voyage tel qu'elle l'enverrait, et ce qu'elle reçoit (code, QR, chiffres d'usage).
 
-1. Fusionner la pile, tester sur le téléphone (jamais fait).
-2. Interrupteurs `features.ts` et parcours sans compte ni achat.
-3. Voyage côté serveur, code et lien, écran d'entrée du code.
-4. Itinéraire pour les activités de l'agence (si question 2 = oui).
-5. Logo de l'agence, compteurs anonymes.
-6. Un voyage pilote avec une agence, en vrai à Helsinki.
+Contenu : un vrai voyage inventé mais crédible, par exemple « Helsinki en 4 jours, décembre », avec de vrais lieux et 2 balades. Les visuels suivent la charte de `docs/design.md`.
 
-Chaque étape aura sa phase dans `docs/roadmap.md`, validée avant de coder.
+Ce qu'on demande à l'agence après la démo : utiliserait-elle ça, pour quels voyages, à quel prix, et qui saisirait le programme.
+
+## 6. Les PR ouvertes
+
+Les PR 5 à 12 (pile de fonctions, jamais testée sur le téléphone) restent ouvertes et en attente tant que le prototype n'a pas été montré. Ce que l'agence dira décidera de ce qui entre dans la v1 (tableau de la section 2). Rien n'est perdu à attendre.
