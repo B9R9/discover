@@ -100,7 +100,6 @@ describe('buildProposals', () => {
     latitude: KAUPPATORI.latitude + dLat,
     longitude: KAUPPATORI.longitude,
     category: null,
-    recommended: false,
     discovered,
     recommended: false,
   });
