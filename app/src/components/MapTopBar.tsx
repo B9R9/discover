@@ -13,6 +13,7 @@ import { TripBanner } from './TripBanner';
 
 interface MapTopBarProps {
   activeTrip: Trip | null;
+  reminderDays: number | null;
   onStopTrip: (trip: Trip) => void;
   filter: MapFilter;
   trips: Trip[];
@@ -28,7 +29,7 @@ interface MapTopBarProps {
 export function MapTopBar(props: MapTopBarProps) {
   const { activeTrip, onStopTrip, filter, trips, shown, total, onOpenFilters, onChangeFilter } =
     props;
-  const { onBottomChange } = props;
+  const { onBottomChange, reminderDays } = props;
   const { colors } = useTheme();
   const styles = useMemo(() => createStyles(colors), [colors]);
   const { top } = useSafeAreaInsets();
@@ -42,7 +43,9 @@ export function MapTopBar(props: MapTopBarProps) {
       pointerEvents="box-none"
       onLayout={({ nativeEvent: { layout } }) => onBottomChange(layout.y + layout.height)}
     >
-      {activeTrip && <TripBanner trip={activeTrip} onStop={onStopTrip} />}
+      {activeTrip && (
+        <TripBanner trip={activeTrip} reminderDays={reminderDays} onStop={onStopTrip} />
+      )}
       <Pressable
         accessibilityRole="button"
         accessibilityLabel={

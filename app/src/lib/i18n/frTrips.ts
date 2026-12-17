@@ -62,5 +62,14 @@ export const frTrips = {
   'filters.period.month': 'Ce mois-ci',
   'filters.showMap': 'Voir la carte',
   'filters.reset': 'Tout réinitialiser',
+  'trips.reminderChannel': 'Voyages',
+  'trips.reminderTitle': 'Détour',
+  'trips.reminderBody': 'Ton voyage est toujours en cours. Tu le termines ?',
+  'trips.stillOn': 'En cours depuis {days} jours. C’est toujours d’actualité ?',
+  'trips.autoStopTitle': '« {name} » s’est arrêté tout seul',
+  'trips.autoStopBody':
+    'Ton voyage tournait depuis longtemps sans nouveau lieu. Il se termine à ton dernier lieu.',
+  'trips.stillTravelling': 'Je suis encore en voyage',
+  'trips.notifyWhy': 'On peut te prévenir si ton voyage tourne depuis longtemps sans nouveau lieu.',
   'trips.distanceUnder': 'moins de 100 m',
 } as const;

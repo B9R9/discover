@@ -63,5 +63,14 @@ export const enTrips: Record<keyof typeof frTrips, string> = {
   'filters.period.month': 'This month',
   'filters.showMap': 'See the map',
   'filters.reset': 'Reset all',
+  'trips.reminderChannel': 'Trips',
+  'trips.reminderTitle': 'Détour',
+  'trips.reminderBody': 'Your trip is still going. Do you want to end it?',
+  'trips.stillOn': 'Going for {days} days. Still on?',
+  'trips.autoStopTitle': '“{name}” stopped on its own',
+  'trips.autoStopBody':
+    'Your trip had been running a long time without a new place. It ends at your last place.',
+  'trips.stillTravelling': 'I am still travelling',
+  'trips.notifyWhy': 'We can let you know if your trip runs for a long time without a new place.',
   'trips.distanceUnder': 'under 100 m',
 };

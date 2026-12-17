@@ -26,7 +26,12 @@ test('starts a trip from Moi, with the typed name', async () => {
   const db = mockDb;
   await migrate(db);
   const onChanged = jest.fn();
-  await render(<TripsSection trips={{ active: null, ended: [] }} onChanged={onChanged} />);
+  await render(
+    <TripsSection
+      trips={{ active: null, ended: [], reminderDays: null, autoStopped: null }}
+      onChanged={onChanged}
+    />,
+  );
   await fireEvent.press(screen.getByText('COMMENCER UN VOYAGE'));
   await fireEvent.changeText(screen.getByLabelText('Nom du voyage'), 'Suomenlinna');
   await fireEvent.press(screen.getByText('COMMENCER'));
@@ -37,7 +42,12 @@ test('starts a trip from Moi, with the typed name', async () => {
 test('explains what is read before asking for the gallery', async () => {
   mockDb = openTestDb();
   await migrate(mockDb);
-  await render(<TripsSection trips={{ active: null, ended: [] }} onChanged={jest.fn()} />);
+  await render(
+    <TripsSection
+      trips={{ active: null, ended: [], reminderDays: null, autoStopped: null }}
+      onChanged={jest.fn()}
+    />,
+  );
   await fireEvent.press(screen.getByText('IMPORTER DEPUIS LA GALERIE'));
   expect(await screen.findByText('Tes photos, ta carte')).toBeTruthy();
   expect(screen.getByText("AUTORISER L'ACCÈS AUX PHOTOS")).toBeTruthy();
@@ -75,7 +85,12 @@ test('sharing an ended trip ticks its places and asks about private zones first'
   ]);
   const ended = await stopTrip(db, 'now', 3000);
   const summary = await summarizeTrip(db, ended!, 3000);
-  await render(<TripsSection trips={{ active: null, ended: [summary] }} onChanged={jest.fn()} />);
+  await render(
+    <TripsSection
+      trips={{ active: null, ended: [summary], reminderDays: null, autoStopped: null }}
+      onChanged={jest.fn()}
+    />,
+  );
   await fireEvent.press(screen.getByText('Été'));
   await fireEvent.press(screen.getByText('PARTAGER AVEC MES AMIS'));
   expect(await screen.findByText('Kauppatori')).toBeTruthy();

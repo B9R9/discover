@@ -3,6 +3,7 @@ import { useMemo, useState } from 'react';
 import { AccessibilityInfo, StyleSheet, Text, TextInput } from 'react-native';
 
 import { defaultTripName, MAX_TRIP_NAME } from '@/features/trips/tripName';
+import { askReminderPermission } from '@/features/trips/tripReminders';
 import { startTrip } from '@/features/trips/trips';
 import { dateLocale } from '@/lib/i18n/language';
 import { t } from '@/lib/i18n/t';
@@ -41,6 +42,7 @@ export function TripStartSheet({ openedAt, onClose, onStarted }: TripStartSheetP
     setFailed(false);
     try {
       const trip = await startTrip(db, name, Date.now());
+      await askReminderPermission().catch(console.warn);
       AccessibilityInfo.announceForAccessibility(t('trips.started', { name: trip.name }));
       setName('');
       onStarted();
@@ -68,6 +70,7 @@ export function TripStartSheet({ openedAt, onClose, onStarted }: TripStartSheetP
       />
       <Text style={styles.hint}>{t('trips.nameHint')}</Text>
       <Text style={styles.body}>{t('trips.startsNow', { when: startsAt })}</Text>
+      <Text style={styles.hint}>{t('trips.notifyWhy')}</Text>
       {failed && (
         <Text style={styles.error} accessibilityLiveRegion="polite">
           {t('trips.startFailed')}
