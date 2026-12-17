@@ -238,11 +238,11 @@ otp_expiry = 600
 # Détour signs in with a 6-digit code typed in the app, never a link: both templates show {{ .Token }}.
 # A new user gets the confirmation template, a returning one the magic link template.
 [auth.email.template.confirmation]
-subject = "Ton code Détour"
+subject = "Ton code Détour · Your Détour code"
 content_path = "./supabase/templates/code.html"
 
 [auth.email.template.magic_link]
-subject = "Ton code Détour"
+subject = "Ton code Détour · Your Détour code"
 content_path = "./supabase/templates/code.html"
 
 # [auth.email.template.invite]

@@ -46,7 +46,7 @@ export function SettingsModal({ visible, onClose }: { visible: boolean; onClose:
         value={background}
         onChange={toggle}
       />
-      <ValueRow soon label={t('settings.language')} value="Français" />
+      <ValueRow soon label={t('settings.language')} value={t('settings.languageName')} />
       <ValueRow soon label={t('settings.distances')} value={t('settings.kilometers')} />
       <Text style={styles.subtitle}>{t('profile.mapStyle')}</Text>
       <MapStyleSection />

@@ -440,6 +440,7 @@ Vérifié le 2026-12-15 sur `main` : typecheck, lint et tests verts (app 152, se
 - [x] API : aucune limite de débit sur les routes d'écriture. Fait : 30 écritures par minute et par jeton (`api/rateLimit.ts`), réponse 429.
 - [ ] Achats : le serveur ne vérifie pas le jeton d'achat (inutile tant qu'on ne vend rien).
 - [ ] Lieux : un seul rafraîchissement par lancement, pour la zone de la première position.
+- [x] Langue : l'app n'était qu'en français alors qu'elle sort à Helsinki. Fait (2026-12-16) : anglais complet, choisi quand le téléphone n'est pas en français ; dates selon la langue ; e-mail du code en deux langues. Reste : choix de la langue dans les réglages, finnois si besoin, textes des permissions iOS (Android seulement pour l'instant), contenus du serveur (sorties, balade Détour) en français.
 - [ ] `npm audit` : 1 critique et 7 hautes, toutes dans les outils de build (Expo CLI, Metro, expo-router via `query-string`), rien côté serveur. À traiter avec la prochaine mise à jour d'Expo, vérifiée sur le téléphone.
 
 ### Features (specs de `docs/features/`, brouillons du 8 nov à relire)

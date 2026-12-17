@@ -92,6 +92,7 @@ export const fr = {
   'lantern.notch.150': 'Très large',
   'lantern.notch.200': 'Immense',
   'settings.language': 'Langue',
+  'settings.languageName': 'Français',
   'settings.distances': 'Distances',
   'settings.kilometers': 'Kilomètres',
   'settings.notifications': 'Notifications',

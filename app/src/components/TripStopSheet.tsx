@@ -5,6 +5,7 @@ import { StyleSheet, Text } from 'react-native';
 import { deleteTrip } from '@/db/trips';
 import { formatTripDistance, formatTripDuration } from '@/features/trips/tripStats';
 import { stopChoice, stopTrip, summarizeTrip, type TripSummary } from '@/features/trips/trips';
+import { dateLocale } from '@/lib/i18n/language';
 import { t } from '@/lib/i18n/t';
 import { fonts, type ThemeColors } from '@/theme/tokens';
 import { useTheme } from '@/theme/useTheme';
@@ -99,7 +100,7 @@ export function TripStopSheet({ summary, onClose, onChanged }: TripStopSheetProp
           <Button label={t('trips.endsNow')} onPress={() => stop('now')} />
           <Button
             label={t('trips.endedAtLastPlace', {
-              when: new Date(choice.lastPlaceAt).toLocaleString('fr-FR', {
+              when: new Date(choice.lastPlaceAt).toLocaleString(dateLocale(), {
                 weekday: 'short',
                 day: 'numeric',
                 month: 'short',

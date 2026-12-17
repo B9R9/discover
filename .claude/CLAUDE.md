@@ -40,7 +40,7 @@ screens/     un fichier par écran
 components/  composants réutilisables
 features/    logique par fonctionnalité (discovery, map, photo, social)
 db/          schéma SQLite et requêtes
-lib/         petits utilitaires (dont i18n/ : textes français et t())
+lib/         petits utilitaires (dont i18n/ : textes français et anglais, et t())
 ```
 
 ## Règles de code
@@ -49,7 +49,7 @@ lib/         petits utilitaires (dont i18n/ : textes français et t())
 2. **Une responsabilité par fichier.** Un écran n'embarque pas la logique métier, il appelle une fonction de `features/`.
 3. TypeScript strict. Pas de `any`. Si un type est inconnu, utilise `unknown` et valide.
 4. Les types partagés vivent dans `/shared`. Ne les duplique pas.
-5. Fonctions courtes, noms explicites, en anglais pour le code. Les textes affichés à l'utilisateur sont en français, rangés dans un fichier de traduction, jamais écrits en dur.
+5. Fonctions courtes, noms explicites, en anglais pour le code. Les textes affichés à l'utilisateur sont rangés dans les fichiers de traduction, jamais écrits en dur : chaque clé a son texte français (`fr*.ts`) et anglais (`en*.ts`).
 6. Pas de nouvelle dépendance sans raison claire. Dis laquelle et pourquoi dans ta réponse.
 7. Pas de commentaire qui répète le code. Commente seulement le pourquoi.
 

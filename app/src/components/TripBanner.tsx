@@ -2,6 +2,7 @@ import { useMemo } from 'react';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 
 import type { Trip } from '@/db/trips';
+import { dateLocale } from '@/lib/i18n/language';
 import { t } from '@/lib/i18n/t';
 import { fonts, radius, spacing, type ThemeColors } from '@/theme/tokens';
 import { useTheme } from '@/theme/useTheme';
@@ -17,7 +18,7 @@ interface TripBannerProps {
 export function TripBanner({ trip, onStop }: TripBannerProps) {
   const { colors } = useTheme();
   const styles = useMemo(() => createStyles(colors), [colors]);
-  const since = new Date(trip.startedAt).toLocaleDateString('fr-FR', {
+  const since = new Date(trip.startedAt).toLocaleDateString(dateLocale(), {
     day: 'numeric',
     month: 'long',
     timeZone: trip.startedTz,

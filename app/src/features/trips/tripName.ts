@@ -1,3 +1,4 @@
+import { dateLocale } from '@/lib/i18n/language';
 import { t } from '@/lib/i18n/t';
 
 export const MAX_TRIP_NAME = 40;
@@ -11,7 +12,7 @@ export function cleanTripName(raw: string): string {
 }
 
 export function defaultTripName(startedAt: number, timeZone: string): string {
-  const day = new Date(startedAt).toLocaleDateString('fr-FR', {
+  const day = new Date(startedAt).toLocaleDateString(dateLocale(), {
     day: 'numeric',
     month: 'long',
     timeZone,
