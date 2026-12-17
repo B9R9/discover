@@ -12,6 +12,7 @@ import { PlacesPanel } from '@/components/PlacesPanel';
 import { RECENTER_SIZE, RecenterButton } from '@/components/RecenterButton';
 import { FiltersSheet } from '@/components/FiltersSheet';
 import { MapTopBar } from '@/components/MapTopBar';
+import { TripAutoStopSheet } from '@/components/TripAutoStopSheet';
 import { TripStopSheet } from '@/components/TripStopSheet';
 import { UserDot } from '@/components/UserDot';
 import { useMapFilter } from '@/features/filters/useMapFilter';
@@ -121,6 +122,7 @@ export function MapScreen() {
       />
       <MapTopBar
         activeTrip={trips.active?.trip ?? null}
+        reminderDays={trips.reminderDays}
         onStopTrip={openTripStop}
         filter={mapFilter.filter}
         trips={mapFilter.trips}
@@ -139,6 +141,7 @@ export function MapScreen() {
         onClose={() => setFiltersOpen(false)}
       />
       <TripStopSheet summary={stoppingTrip} onClose={closeTripStop} onChanged={reloadTrips} />
+      <TripAutoStopSheet summary={trips.autoStopped} onChanged={reloadTrips} />
       {position && (
         <RecenterButton
           bottom={panelHeight + spacing.lg}

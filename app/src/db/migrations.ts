@@ -139,6 +139,13 @@ export const MIGRATIONS: readonly string[] = [
     created_at INTEGER NOT NULL
   );
   `,
+  // A trip forgotten for 14 days stops on its own (spec voyage 3.6). The check on end_reason cannot change in
+  // SQLite without rebuilding the table, so the automatic stop is its own flag; notice_pending says the
+  // "stopped on its own" sheet has not been shown yet.
+  `
+  ALTER TABLE trips ADD COLUMN auto_ended INTEGER NOT NULL DEFAULT 0;
+  ALTER TABLE trips ADD COLUMN notice_pending INTEGER NOT NULL DEFAULT 0;
+  `,
   // Places picked by Détour, for the "recommended only" filter. Personal places are never recommended.
   `
   ALTER TABLE places_cache ADD COLUMN recommended INTEGER NOT NULL DEFAULT 0;

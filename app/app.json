@@ -69,6 +69,12 @@
           "microphonePermission": "Détour utilise le micro seulement quand tu décris un endroit d'une de tes balades. Ta voix ne sert qu'à cet extrait.",
           "enableBackgroundPlayback": false
         }
+      ],
+      [
+        "expo-notifications",
+        {
+          "color": "#2A2630"
+        }
       ]
     ],
     "experiments": {

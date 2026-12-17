@@ -2,11 +2,19 @@ import { addDiscovery } from '@/db/discoveries';
 import { migrate } from '@/db/migrations';
 import { addPhoto } from '@/db/photos';
 import { openTestDb } from '@/db/testDb';
-import { deleteTrip, getActiveTrip, listTripDiscoveries, listTrips } from '@/db/trips';
+import {
+  clearAutoStopNotice,
+  deleteTrip,
+  getActiveTrip,
+  listTripDiscoveries,
+  listTrips,
+  resumeTrip,
+} from '@/db/trips';
 import type { Db } from '@/db/types';
 import { addPathPoint, listPathPoints } from '@/db/walkedPaths';
 
 import { startTrip, stopChoice, stopTrip, summarizeTrip } from './trips';
+import { loadTrips } from './useTrips';
 
 const HOUR = 3_600_000;
 const DAY = 24 * HOUR;
@@ -96,4 +104,29 @@ test('deleting a trip keeps its places, and its path unless asked', async () => 
   await deleteTrip(db2, trip2, true, 100);
   expect(await listPathPoints(db2)).toHaveLength(0);
   expect(await listTrips(db2)).toHaveLength(0);
+});
+
+test('a trip forgotten for 14 days stops at its last place, shows its notice once, and can resume', async () => {
+  const db = await freshDb();
+  const trip = await startTrip(db, 'Laponie', 0);
+  await discover(db, 'osm:1', HOUR);
+  const state = await loadTrips(db, HOUR + 14 * DAY);
+  expect(state.active).toBeNull();
+  expect(state.autoStopped?.trip).toMatchObject({ id: trip.id, endedAt: HOUR });
+
+  await discover(db, 'osm:2', 15 * DAY);
+  expect(await resumeTrip(db, trip.id)).toBe(true);
+  const resumed = await loadTrips(db, 15 * DAY);
+  expect(resumed.active?.places).toBe(2);
+  expect(resumed.autoStopped).toBeNull();
+});
+
+test('the banner asks after 3 quiet days, and an older trip cannot resume', async () => {
+  const db = await freshDb();
+  const old = await startTrip(db, 'A', 0);
+  await stopTrip(db, 'now', HOUR);
+  await startTrip(db, 'B', 2 * HOUR);
+  expect((await loadTrips(db, 2 * HOUR + 3 * DAY)).reminderDays).toBe(3);
+  expect(await resumeTrip(db, old.id)).toBe(false);
+  await clearAutoStopNotice(db, old.id);
 });
