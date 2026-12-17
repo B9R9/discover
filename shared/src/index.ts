@@ -23,6 +23,8 @@ export interface Place {
   latitude: number;
   longitude: number;
   category: string | null;
+  // Picked by Détour (a good café, restaurant, bar or sight). Absent means false.
+  recommended?: boolean;
 }
 
 // A map sold as one unit: a department, or a city of more than 100,000 people cut out of it.

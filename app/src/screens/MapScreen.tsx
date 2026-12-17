@@ -2,7 +2,7 @@ import { Camera, Map, type CameraRef } from '@maplibre/maplibre-react-native';
 import type { PlaceId } from '@discover/shared';
 import { useFocusEffect } from 'expo-router';
 import { useSQLiteContext } from 'expo-sqlite';
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { StyleSheet, View } from 'react-native';
 
 import { MapLoading } from '@/components/MapLoading';
@@ -16,6 +16,7 @@ import { useLocationTracking } from '@/features/location/useLocationTracking';
 import { DEFAULT_CENTER, DEFAULT_ZOOM } from '@/features/map/mapStyle';
 import { useMapStyle } from '@/features/map/useMapStyle';
 import { useHeading } from '@/features/places/useHeading';
+import { onlyRecommended } from '@/features/places/nearbyPlaces';
 import { useNearbyPlaces } from '@/features/places/useNearbyPlaces';
 import { useWalkingRoute } from '@/features/places/useWalkingRoute';
 import { spacing } from '@/theme/tokens';
@@ -26,7 +27,12 @@ export function MapScreen() {
   const [look, reloadMapStyle] = useMapStyle(db);
   const location = useLocationTracking(db);
   const position = location?.coords ?? null;
-  const { places, lockedArea } = useNearbyPlaces(db, position);
+  const { places: allPlaces, lockedArea } = useNearbyPlaces(db, position);
+  const [recommendedOnly, setRecommendedOnly] = useState(false);
+  const places = useMemo(
+    () => (recommendedOnly ? onlyRecommended(allPlaces) : allPlaces),
+    [allPlaces, recommendedOnly],
+  );
   const [selectedId, setSelectedId] = useState<PlaceId | null>(null);
   const [panelHeight, setPanelHeight] = useState(0);
   const [mapLoaded, setMapLoaded] = useState(false);
@@ -75,6 +81,8 @@ export function MapScreen() {
       <PlacesPanel
         places={places}
         hasPosition={hasFix}
+        recommendedOnly={recommendedOnly}
+        onToggleRecommended={() => setRecommendedOnly((on) => !on)}
         lockedAreaName={lockedArea?.name ?? null}
         selected={selected}
         onSelect={(id) => setSelectedId((current) => (current === id ? null : id))}

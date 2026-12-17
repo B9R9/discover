@@ -7,6 +7,7 @@ import { bearingDegrees, distanceMeters } from '@/lib/geo';
 interface Bearing {
   id: PlaceId;
   category: string | null;
+  recommended: boolean;
   distance: number;
   bearing: number;
 }
@@ -22,6 +23,7 @@ export function nearbyPlaces(places: readonly CachedPlace[], from: GeoPoint): Ne
       const base = {
         id: place.id,
         category: place.category,
+        recommended: place.recommended,
         distance: distanceMeters(from, place),
         bearing: bearingDegrees(from, place),
       };
@@ -35,4 +37,8 @@ export function nearbyPlaces(places: readonly CachedPlace[], from: GeoPoint): Ne
         : { ...base, discovered: false };
     })
     .sort((a, b) => a.distance - b.distance);
+}
+
+export function onlyRecommended(places: readonly NearbyPlace[]): NearbyPlace[] {
+  return places.filter((place) => place.recommended);
 }

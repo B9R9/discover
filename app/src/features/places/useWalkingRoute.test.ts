@@ -11,7 +11,7 @@ jest.mock('./walkingRoute', () => ({ fetchWalkingRoute: jest.fn() }));
 const fetchMock = jest.mocked(fetchWalkingRoute);
 
 const HOME = { latitude: 44.39, longitude: -1.15 };
-const base = { id: 'p', category: null, distance: 100, bearing: 0 };
+const base = { id: 'p', category: null, recommended: false, distance: 100, bearing: 0 };
 const hidden: NearbyPlace = { ...base, discovered: false };
 const found: NearbyPlace = { ...base, discovered: true, name: 'P', position: HOME };
 const ROUTE = {

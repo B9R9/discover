@@ -42,7 +42,8 @@ export function postgresPlacesStore(sql: Sql): PlacesStore {
       if (!area) return null;
       return sql<Place[]>`
         select id, area_id as "areaId", name,
-          ST_Y(location::geometry) as latitude, ST_X(location::geometry) as longitude, category
+          ST_Y(location::geometry) as latitude, ST_X(location::geometry) as longitude, category,
+          recommended
         from places where area_id = ${areaId} order by name`;
     },
   };

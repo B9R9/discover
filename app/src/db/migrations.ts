@@ -102,6 +102,17 @@ export const MIGRATIONS: readonly string[] = [
   CREATE INDEX places_cache_area_id ON places_cache(area_id);
   ALTER TABLE owned_maps RENAME COLUMN city_id TO area_id;
   `,
+  // Places picked by Détour, for the "recommended only" filter. Personal places are never recommended.
+  `
+  ALTER TABLE places_cache ADD COLUMN recommended INTEGER NOT NULL DEFAULT 0;
+  DROP VIEW all_places;
+  CREATE VIEW all_places AS
+    SELECT id, area_id, name, latitude, longitude, category, recommended FROM places_cache
+    UNION ALL
+    SELECT id, 'personal', name, latitude, longitude,
+      CASE visibility WHEN 'public' THEN COALESCE(genre, 'spot') ELSE 'personal' END, 0
+    FROM personal_places;
+  `,
 ];
 
 export async function migrate(db: Db, migrations: readonly string[] = MIGRATIONS): Promise<void> {

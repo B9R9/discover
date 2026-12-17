@@ -9,6 +9,7 @@ import { fonts, radius, spacing } from '@/theme/tokens';
 import { useTheme } from '@/theme/useTheme';
 
 import { DirectionArrow } from './DirectionArrow';
+import { FilterChip } from './FilterChip';
 import { PlaceRow } from './PlaceRow';
 
 // A department holds thousands of places: rendering them all mounted ~17,000 native views and froze the app
@@ -18,6 +19,8 @@ const LISTED_PLACES = 30;
 interface PlacesPanelProps {
   places: NearbyPlace[];
   hasPosition: boolean;
+  recommendedOnly: boolean;
+  onToggleRecommended: () => void;
   // Set when the phone is in an area whose map is not unlocked.
   lockedAreaName: string | null;
   selected: NearbyPlace | null;
@@ -46,6 +49,8 @@ function routeText(route: RouteState): string | null {
 export function PlacesPanel({
   places,
   hasPosition,
+  recommendedOnly,
+  onToggleRecommended,
   lockedAreaName,
   selected,
   onSelect,
@@ -64,9 +69,16 @@ export function PlacesPanel({
       onLayout={(event) => onHeightChange(event.nativeEvent.layout.height)}
     >
       <View style={[styles.handle, { backgroundColor: colors.kraft }]} />
-      <Text accessibilityRole="header" style={[styles.title, { color: colors.ink }]}>
-        {t('places.title')}
-      </Text>
+      <View style={styles.header}>
+        <Text accessibilityRole="header" style={[styles.title, { color: colors.ink }]}>
+          {t('places.title')}
+        </Text>
+        <FilterChip
+          label={t('places.recommendedFilter')}
+          selected={recommendedOnly}
+          onPress={onToggleRecommended}
+        />
+      </View>
       {selected && !selected.discovered && (
         <View style={styles.detail}>
           {/* Without a compass, the arrow points as on a north-up map. */}
@@ -83,7 +95,7 @@ export function PlacesPanel({
       {!hasPosition && <Text style={hint}>{t('places.waitingPosition')}</Text>}
       {lockedAreaName && <Text style={hint}>{t('places.locked', { area: lockedAreaName })}</Text>}
       {hasPosition && !lockedAreaName && places.length === 0 && (
-        <Text style={hint}>{t('places.empty')}</Text>
+        <Text style={hint}>{t(recommendedOnly ? 'places.emptyRecommended' : 'places.empty')}</Text>
       )}
       <ScrollView style={styles.list}>
         {places.slice(0, LISTED_PLACES).map((place) => (
@@ -116,6 +128,12 @@ const styles = StyleSheet.create({
     elevation: 6,
   },
   handle: { alignSelf: 'center', width: 40, height: 3, marginVertical: spacing.sm },
+  header: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    gap: spacing.sm,
+  },
   title: { fontFamily: fonts.title, fontSize: 24, lineHeight: 28 },
   detail: { marginTop: spacing.md, gap: spacing.sm },
   route: { fontFamily: fonts.stamp, fontSize: 16, lineHeight: 24 },

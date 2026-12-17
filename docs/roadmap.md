@@ -422,6 +422,18 @@ Décisions du 2026-11-06 :
 - [ ] Build EAS iOS/Android
 - [ ] Bêta TestFlight + test interne Play Store
 
+## Prototype Helsinki : balades et lieux recommandés (2026-12-17)
+
+Demande de Baptiste : une dizaine de balades dans la ville, des adresses choisies (restaurants, cafés, bars…), et un filtre qui n'affiche que les lieux recommandés.
+
+- [x] Colonne `recommended` sur `places`, script `npm run recommended -- seed` (marque le lieu OSM correspondant ou ajoute le lieu)
+- [x] 50 lieux recommandés à Helsinki, choisis dans des guides de 2026 (`server/recommended/`)
+- [x] 10 balades thématiques (`server/walks/helsinki-*.json`)
+- [x] Puce « Recommandés » sur la carte, mention « Recommandé » dans la liste
+- [ ] Appliquer la migration, semer les lieux et les balades, vérifier les positions sur la carte et sur le téléphone
+
+Bilan : tout est codé et testé (typecheck, lint, tests). Les positions sont placées à la main d'après les adresses (le géocodage n'était pas joignable) : à relire au semis, le script affiche ses correspondances.
+
 ## Décisions prises
 - Ville de développement : Biscarrosse
 - Tuiles de carte : OpenFreeMap (OpenStreetMap, sans clé API)
