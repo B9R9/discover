@@ -13,6 +13,7 @@
     "collect": "node --env-file-if-exists=.env src/collect/index.ts",
     "spots": "node --env-file-if-exists=.env src/spots/index.ts",
     "walks": "node --env-file-if-exists=.env src/walks/index.ts",
+    "recommended": "node --env-file-if-exists=.env src/recommended/index.ts",
     "events": "node --env-file-if-exists=.env src/events/index.ts"
   },
   "dependencies": {

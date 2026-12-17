@@ -2,7 +2,7 @@ import type { AreaId, Place } from '@discover/shared';
 
 import type { Db } from './types';
 
-// 7 values per row stays far under SQLite's 32,766 parameters per statement.
+// 8 values per row stays far under SQLite's 32,766 parameters per statement.
 const ROWS_PER_INSERT = 500;
 
 // Replaces the whole area so places removed on the server disappear from the cache too.
@@ -19,7 +19,7 @@ export async function replaceCachedPlaces(
     for (let start = 0; start < places.length; start += ROWS_PER_INSERT) {
       const chunk = places.slice(start, start + ROWS_PER_INSERT);
       await db.runAsync(
-        `INSERT OR REPLACE INTO places_cache (id, area_id, name, latitude, longitude, category, updated_at) VALUES ${chunk.map(() => '(?, ?, ?, ?, ?, ?, ?)').join(', ')}`,
+        `INSERT OR REPLACE INTO places_cache (id, area_id, name, latitude, longitude, category, recommended, updated_at) VALUES ${chunk.map(() => '(?, ?, ?, ?, ?, ?, ?, ?)').join(', ')}`,
         chunk.flatMap((place) => [
           place.id,
           areaId,
@@ -27,6 +27,7 @@ export async function replaceCachedPlaces(
           place.latitude,
           place.longitude,
           place.category,
+          place.recommended ? 1 : 0,
           updatedAt,
         ]),
       );
@@ -47,17 +48,24 @@ export function listCachedPlaces(db: Db, areaId: AreaId): Promise<Place[]> {
 
 export interface CachedPlace extends Place {
   discovered: boolean;
+  recommended: boolean;
 }
 
 // Server places and the user's personal places.
 export async function listPlacesWithDiscovery(db: Db): Promise<CachedPlace[]> {
-  const rows = await db.getAllAsync<Place & { discovered: number }>(
-    `SELECT c.id, c.area_id AS areaId, c.name, c.latitude, c.longitude, c.category,
+  const rows = await db.getAllAsync<
+    Omit<Place, 'recommended'> & { discovered: number; recommended: number }
+  >(
+    `SELECT c.id, c.area_id AS areaId, c.name, c.latitude, c.longitude, c.category, c.recommended,
        d.place_id IS NOT NULL AS discovered
      FROM all_places c LEFT JOIN discovered_places d ON d.place_id = c.id`,
     [],
   );
-  return rows.map((row) => ({ ...row, discovered: row.discovered === 1 }));
+  return rows.map((row) => ({
+    ...row,
+    discovered: row.discovered === 1,
+    recommended: row.recommended === 1,
+  }));
 }
 
 const IDS_PER_QUERY = 500;

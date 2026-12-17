@@ -38,6 +38,7 @@ export function PlaceRow({ place, selected, onPress }: PlaceRowProps) {
           {place.discovered ? place.name : t('places.unknown')}
         </Text>
         <Text style={[styles.subtitle, { color: colors.muted }]}>
+          {place.recommended && `${t('places.recommended')} · `}
           {categoryLabel(place.category)} · {formatDistance(place.distance)}
         </Text>
       </View>

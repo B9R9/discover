@@ -38,6 +38,7 @@ test('a personal place is listed as discovered, reveals the fog and shows in the
       ...position,
       category: 'personal',
       discovered: true,
+      recommended: false,
     },
   ]);
   expect(await listDiscoveredPositions(db)).toEqual([
