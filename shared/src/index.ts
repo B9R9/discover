@@ -151,6 +151,16 @@ export type SpotStatus = 'pending' | 'approved' | 'rejected';
 // A walk drawn on the map and snapped to footpaths (phase 7d-2). `pseudo` is null for walks made by Détour.
 export const MAX_WALK_POINTS = 2000;
 export const MAX_WALK_METERS = 25_000;
+// A shared trip can last days: longer, cut in pieces around private zones, with the places it went through.
+export const MAX_TRIP_WALK_METERS = 200_000;
+export const MAX_WALK_PIECES = 50;
+export const MAX_WALK_STOPS = 50;
+
+export interface WalkStop {
+  name: string;
+  // [longitude, latitude], rounded to 4 decimals (about 10 m).
+  position: [number, number];
+}
 
 export interface SharedWalk {
   id: string;
@@ -159,7 +169,42 @@ export interface SharedWalk {
   mine: boolean;
   // [longitude, latitude] pairs.
   path: [number, number][];
+  // The lines to draw: [path] for a drawn walk, several pieces for a shared trip. Never join two pieces.
+  pieces: [number, number][][];
+  stops: WalkStop[];
   distanceMeters: number;
   durationSeconds: number;
   createdAt: string;
+}
+
+// Audio walks (spec balades-audio, first version: the author writes the text, no automatic transcription).
+export const MAX_CLIPS_PER_WALK = 40;
+export const MIN_CLIP_MS = 3_000;
+export const MAX_CLIP_MS = 30_000;
+export const MAX_CLIP_TEXT = 1_000;
+export const CLIP_KINDS = ['description', 'safety'] as const;
+export type ClipKind = (typeof CLIP_KINDS)[number];
+export const SAFETY_TAGS = [
+  'crossing',
+  'works',
+  'narrow_sidewalk',
+  'stairs',
+  'slope',
+  'obstacle',
+  'other',
+] as const;
+export type SafetyTag = (typeof SAFETY_TAGS)[number];
+
+export interface WalkClip {
+  id: string;
+  kind: ClipKind;
+  safetyTags: SafetyTag[];
+  // [longitude, latitude].
+  position: [number, number];
+  accuracyMeters: number;
+  durationMs: number;
+  transcript: string;
+  // Signed, short-lived.
+  audioUrl: string;
+  mine: boolean;
 }

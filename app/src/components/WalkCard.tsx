@@ -7,6 +7,8 @@ import { t } from '@/lib/i18n/t';
 import { fonts, radius, spacing, type ThemeColors } from '@/theme/tokens';
 import { useTheme } from '@/theme/useTheme';
 
+import { walkDots } from '@/features/walks/thumbnail';
+
 import { Stamp } from './Stamp';
 import { WalkThumb } from './WalkThumb';
 
@@ -51,7 +53,7 @@ export function WalkCard({
         onPress={onChoose}
         style={styles.row}
       >
-        <WalkThumb path={walk.path} size={chosen ? 96 : 72} />
+        <WalkThumb path={walkDots(walk)} size={chosen ? 96 : 72} />
         <View style={styles.texts}>
           <Text style={styles.kicker}>{author.toUpperCase()}</Text>
           <Text style={styles.name}>{walk.name}</Text>

@@ -25,6 +25,9 @@ const ERRORS: Record<string, TranslationKey> = {
   invalid_walk: 'walk.error.invalid',
   unknown_walk: 'walk.error.unknown',
   own_walk: 'walk.error.own',
+  invalid_clip: 'audioWalk.error.invalid',
+  too_many_clips: 'audioWalk.error.full',
+  unknown_clip: 'audioWalk.error.unknown',
   not_friends: 'circle.error.notFriends',
   too_many_shares: 'circle.error.tooManyShares',
   invalid_share: 'circle.error.invalidShare',
@@ -32,6 +35,7 @@ const ERRORS: Record<string, TranslationKey> = {
   unknown_event: 'outings.error.unknown',
   invalid_comment: 'comments.error.invalid',
   unknown_comment: 'comments.error.unknown',
+  rate_limited: 'circle.error.rateLimited',
 };
 
 const NETWORK: TranslationKey = 'account.error.network';

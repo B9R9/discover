@@ -102,6 +102,43 @@ export const MIGRATIONS: readonly string[] = [
   CREATE INDEX places_cache_area_id ON places_cache(area_id);
   ALTER TABLE owned_maps RENAME COLUMN city_id TO area_id;
   `,
+  // Trips (spec voyage-demarrer-arreter): a label on a period, never a new map or fog. The walked path of a trip is
+  // read by period, so walked_paths does not change; discoveries keep the trip they were made in.
+  `
+  CREATE TABLE trips (
+    id TEXT PRIMARY KEY,
+    name TEXT NOT NULL,
+    status TEXT NOT NULL CHECK (status IN ('active', 'ended')),
+    started_at INTEGER NOT NULL,
+    started_tz TEXT NOT NULL,
+    ended_at INTEGER,
+    end_reason TEXT CHECK (end_reason IN ('manual', 'manual_last_place')),
+    created_at INTEGER NOT NULL
+  );
+  CREATE UNIQUE INDEX trips_one_active ON trips(status) WHERE status = 'active';
+  ALTER TABLE discovered_places ADD COLUMN trip_id TEXT REFERENCES trips(id) ON DELETE SET NULL;
+  `,
+  // Gallery import (spec import-galerie): a photo can be a reference to a gallery picture instead of a file
+  // the app took. asset_id keeps one gallery picture from being imported twice.
+  `
+  ALTER TABLE photos ADD COLUMN source TEXT NOT NULL DEFAULT 'camera' CHECK (source IN ('camera', 'gallery'));
+  ALTER TABLE photos ADD COLUMN asset_id TEXT;
+  CREATE UNIQUE INDEX photos_asset_id ON photos(asset_id) WHERE asset_id IS NOT NULL;
+  `,
+  // Private zones (spec partage-voyage-cercle): never leave the phone. The shifted center, drawn once at creation,
+  // is the one used to cut shared routes, so the hole in a route is not centered on the home.
+  `
+  CREATE TABLE privacy_zones (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    latitude REAL NOT NULL,
+    longitude REAL NOT NULL,
+    shifted_latitude REAL NOT NULL,
+    shifted_longitude REAL NOT NULL,
+    radius_m INTEGER NOT NULL CHECK (radius_m IN (400, 800, 1500)),
+    name TEXT,
+    created_at INTEGER NOT NULL
+  );
+  `,
   // Places picked by Détour, for the "recommended only" filter. Personal places are never recommended.
   `
   ALTER TABLE places_cache ADD COLUMN recommended INTEGER NOT NULL DEFAULT 0;

@@ -24,6 +24,7 @@ import type { OwnedMap } from '@/db/ownedMaps';
 import type { TranslationKey } from '@/lib/i18n/t';
 
 import { purchasedMaps } from './mapProducts';
+import { MAP_SALES_OPEN } from './salesOpen';
 
 interface Store {
   // False until the store connection is up: no product nor purchase can be read before.
@@ -81,6 +82,7 @@ export function StoreProvider({ children }: { children: ReactNode }) {
   }, []);
 
   useEffect(() => {
+    if (!MAP_SALES_OPEN) return;
     let stopped = false;
     const updated = purchaseUpdatedListener((purchase) => {
       if (purchase.purchaseState === 'pending') setMessage('purchases.error.pending');

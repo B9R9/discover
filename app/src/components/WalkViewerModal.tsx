@@ -9,6 +9,7 @@ import { t } from '@/lib/i18n/t';
 import { fonts, spacing, type ThemeColors } from '@/theme/tokens';
 import { useTheme } from '@/theme/useTheme';
 
+import { AudioGuidePanel } from './AudioGuidePanel';
 import { Button } from './Button';
 import { FilterChip } from './FilterChip';
 import { WalkMap } from './WalkMap';
@@ -51,7 +52,13 @@ export function WalkViewerModal({
               </View>
               <Button label={t('walks.close')} variant="secondary" onPress={close} />
             </View>
-            <WalkMap path={walk.path} position={position} follow={follow} />
+            <WalkMap
+              pieces={walk.pieces}
+              stops={walk.stops.map((stop) => stop.position)}
+              position={position}
+              follow={follow}
+            />
+            <AudioGuidePanel walk={walk} />
             {position && (
               <View style={styles.footer}>
                 <FilterChip

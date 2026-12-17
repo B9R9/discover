@@ -100,7 +100,8 @@ const createStyles = (c: ThemeColors) =>
       color: c.muted,
       marginTop: spacing.sm,
     },
-    list: { gap: spacing.md, marginTop: spacing.lg },
+    // The check mark sticks out 8 px right of a card: a ScrollView would cut it.
+    list: { gap: spacing.md, marginTop: spacing.lg, paddingRight: spacing.sm },
     card: {
       flexDirection: 'row',
       alignItems: 'center',

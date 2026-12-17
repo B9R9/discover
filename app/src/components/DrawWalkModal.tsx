@@ -82,7 +82,7 @@ export function DrawWalkModal({ visible, onClose, onPublished }: DrawWalkModalPr
         <SafeAreaView style={styles.screen}>
           {visible && (
             <WalkMap
-              path={snapped?.path ?? []}
+              pieces={snapped ? [snapped.path] : []}
               stops={stops}
               start={start}
               onPress={(point) => changeStops([...stops, point])}

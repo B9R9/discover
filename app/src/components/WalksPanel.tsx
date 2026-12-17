@@ -119,7 +119,8 @@ const createStyles = (c: ThemeColors) =>
     panel: { flex: 1 },
     content: { paddingBottom: 120, gap: spacing.md },
     chips: { gap: spacing.sm },
-    list: { gap: spacing.lg, paddingTop: spacing.sm },
+    // The stamp sticks out 14 px above and 8 px right of a card: a ScrollView would cut it.
+    list: { gap: spacing.lg, paddingTop: spacing.lg, paddingRight: spacing.sm },
     hint: { fontFamily: fonts.body, fontSize: 14, lineHeight: 20, color: c.muted },
     fab: {
       position: 'absolute',

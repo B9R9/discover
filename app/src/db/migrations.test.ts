@@ -21,7 +21,9 @@ test('migrates an empty database to the latest version', async () => {
     'personal_places',
     'photos',
     'places_cache',
+    'privacy_zones',
     'settings',
+    'trips',
     'walked_paths',
   ]);
 });
@@ -55,7 +57,10 @@ test('rolls back a failing migration', async () => {
 test('migration 4 keeps the spots created before genres existed', async () => {
   const db = openTestDb();
   await migrate(db, MIGRATIONS.slice(0, 3));
-  await db.runAsync("INSERT INTO photos VALUES (1, 'file:///p.jpg', 44.39, -1.16, 5, 1)", []);
+  await db.runAsync(
+    "INSERT INTO photos (id, uri, latitude, longitude, accuracy, taken_at) VALUES (1, 'file:///p.jpg', 44.39, -1.16, 5, 1)",
+    [],
+  );
   await db.runAsync(
     "INSERT INTO personal_places VALUES ('personal:1', 'Banc', 44.39, -1.16, 'public', 1, 1)",
     [],

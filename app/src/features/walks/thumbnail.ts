@@ -1,3 +1,5 @@
+import type { SharedWalk } from '@discover/shared';
+
 import type { Stop } from './snapWalk';
 
 export interface Dot {
@@ -33,4 +35,11 @@ export function thumbnailDots(
     x: offsetX + (lon - west) * stretch * scale,
     y: offsetY + (north - lat) * scale,
   }));
+}
+
+// The points a thumbnail samples: every piece of the route, or the places of a trip shared without it. Dots only,
+// so a gap between two pieces is never drawn as a line.
+export function walkDots(walk: Pick<SharedWalk, 'pieces' | 'stops'>): Stop[] {
+  const route = walk.pieces.flat();
+  return route.length > 0 ? route : walk.stops.map((stop) => stop.position);
 }

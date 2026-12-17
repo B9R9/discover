@@ -12,7 +12,10 @@
     "test": "jest"
   },
   "jest": {
-    "preset": "jest-expo"
+    "preset": "jest-expo",
+    "setupFiles": [
+      "<rootDir>/jest.setup.ts"
+    ]
   },
   "dependencies": {
     "@discover/shared": "*",
@@ -23,6 +26,7 @@
     "@maplibre/maplibre-react-native": "^11.5.0",
     "@supabase/supabase-js": "^2.117.3",
     "expo": "~57.0.27",
+    "expo-audio": "~57.0.5",
     "expo-camera": "~57.0.6",
     "expo-constants": "~57.0.21",
     "expo-dev-client": "~57.0.19",
@@ -31,6 +35,7 @@
     "expo-iap": "^6.0.0",
     "expo-linking": "~57.0.12",
     "expo-location": "~57.0.20",
+    "expo-media-library": "~57.0.6",
     "expo-router": "~57.0.25",
     "expo-splash-screen": "~57.0.9",
     "expo-sqlite": "~57.0.4",

@@ -191,6 +191,30 @@ Vérifier la tâche de fond (permission « Toujours » + réglage actif) : la no
 adb shell dumpsys activity services com.b9r9.dtour | grep -i location
 ```
 
+Portée de la lanterne : Moi > Réglages > « Portée de la lanterne », choisir « Courte · 60 m » puis « Immense · 200 m » ; dans les 5 s, la bande autour du chemin rétrécit puis s'élargit. Un trajet en tram ne doit rien dévoiler, un trajet à vélo un peu moins qu'à pied.
+
+## Tester les voyages
+
+Moi > « Mes voyages » > « Commencer un voyage », donner un nom, « Commencer » : le bandeau « EN VOYAGE » apparaît en haut de la carte. Valider un lieu en photo, puis « Arrêter » : l'écran de fin compte 1 lieu. Vérifier dans la base (copiée comme dans « Inspecter la base locale », `user_version` 7) :
+
+```
+node -e "const {DatabaseSync}=require('node:sqlite');const d=new DatabaseSync('/tmp/discover.db');console.log(d.prepare('SELECT id,name,status,started_at,ended_at FROM trips').all(),d.prepare('SELECT place_id,trip_id FROM discovered_places').all())"
+```
+
+Filtres : avec deux voyages terminés, Carte > « Filtres », cocher l'un d'eux : seuls ses lieux gardent un repère et un trou dans le brouillard, le bandeau dit « Tu vois : <nom> ». Fermer puis relancer l'app : le filtre est toujours là. « Tout voir » remet tout.
+
+Piles : avec plusieurs lieux découverts proches, dézoomer : ils se rangent en un disque rouge avec un chiffre. Toucher le disque zoome jusqu'à les séparer ; toucher un repère seul ouvre le lieu dans le panneau.
+
+## Tester l'import depuis la galerie
+
+Demande un nouveau development build (`cd app && npm run android`) : `expo-media-library` est du code natif. Prendre quelques photos avec l'appareil photo du téléphone près d'un lieu de Helsinki pas encore découvert (position activée dans l'appareil photo). Moi > « Mes voyages » > « Importer depuis la galerie » > « Autoriser l'accès aux photos » > « 7 derniers jours » : le lieu apparaît, décoché. Le cocher, « Valider 1 lieu » : sur la carte, le trou s'ouvre autour du lieu. Relancer l'import : la photo compte dans « déjà importées ». Vérifier dans la base (`user_version` 8) :
+
+```
+node -e "const {DatabaseSync}=require('node:sqlite');const d=new DatabaseSync('/tmp/discover.db');console.log(d.prepare(\"SELECT p.source,p.asset_id,d.place_id,d.trip_id FROM photos p JOIN discovered_places d ON d.photo_id=p.id WHERE p.source='gallery'\").all())"
+```
+
+Si aucune position n'est lue : vérifier que l'appareil photo enregistre la position, et que Détour a l'autorisation « Photos et vidéos » (Android 13+) ; `ACCESS_MEDIA_LOCATION` vient du plugin dans `app.json`.
+
 ## Tester le Cercle (amis)
 
 Il faut deux comptes qui reçoivent le code : tant qu'il n'y a pas de SMTP à nous (phase 7-0), seuls les e-mails des membres de l'équipe Supabase en reçoivent.
@@ -207,11 +231,16 @@ Il faut deux comptes qui reçoivent le code : tant qu'il n'y a pas de SMTP à no
 10. Sorties (8a) : `cd server && source .env.production && npm run events -- seed events/<fichier>.json` (voir `server/events/README.md` ; `exemple-helsinki.json` est inventé, ne pas le semer en production tel quel). Onglet Sorties : les billets apparaissent, les filtres Ce soir / Week-end / Gratuit les trient ; toucher un billet ouvre la fiche avec distance et direction. Segment Balades : les balades Détour (étape 8). Migrations `20261107060000_events.sql` et `20261107070000_event_attendees.sql`. Avec deux comptes amis : A ouvre la fiche, « J'y vais » ; B voit « a y va » sur la même fiche.
 10 bis. Lieux recommandés et balades thématiques (prototype Helsinki) : `cd server && source .env.production && supabase db push -p "$SUPABASE_DB_PASSWORD"` (migration `20261217000000_recommended_places.sql`), puis `npm run recommended -- seed recommended/helsinki.json` (une ligne par lieu : « -> <nom OSM> » si un lieu OSM a été marqué, « -> added as detour/... » sinon ; relire les correspondances), puis `ORS_KEY=<clé> npm run walks -- seed walks/helsinki-design.json walks/helsinki-katajanokka-jugend.json walks/helsinki-street-art.json walks/helsinki-saunas-mer.json walks/helsinki-suomenlinna.json walks/helsinki-kallio-bars.json walks/helsinki-architecture.json walks/helsinki-halles.json walks/helsinki-seurasaari.json walks/helsinki-jardins.json` (une seule fois : relancer crée des doublons). Redéployer l'API sur Render. Dans l'app, carte, panneau « Autour de toi » : la puce « Recommandés » ne laisse que les lieux marqués « Recommandé ».
 11. Mots doux (7f) : migration `20261107080000_post_comments.sql`. Avec deux comptes amis : A partage une photo ; B, dans le Cercle, touche « Mots doux » sous le post, écrit un mot (140 caractères au plus) ; A le voit avec le nom de B, et peut le retirer (le sien comme ceux des autres sous son post). Si A bloque B, les mots de B disparaissent chez A.
-12. Sans l'app, avec un jeton de session : `curl -H "Authorization: Bearer <jeton>" $EXPO_PUBLIC_API_URL/friends`. Sans jeton, la réponse est `401`.
+12. Voyage partagé : migration `20261215000000_trip_walks.sql` (colonnes `pieces` et `stops` de `walks`, distance 0 permise). Avec deux comptes amis : A termine un voyage avec au moins un lieu, Moi > « Mes voyages » > le voyage > « Partager avec mes amis ». Sans zone, « Partager » n'apparaît qu'après « Cacher l'endroit où je suis » ou la case « Je n'ai pas d'endroit à cacher ». B, dans Sorties > Balades, voit le voyage : le trajet en morceaux, jamais tiré à travers une zone, et les lieux en ronds. Décocher « Le trajet » : seuls les lieux partent.
+13. Balades audio : migration `20261216000000_walk_audio.sql` (table `walk_audio_clips` et bucket privé `walk-audio`). Nouveau development build (`expo-audio`). Sur une balade à soi : « Décrire cet endroit », autoriser le micro, enregistrer 5 s, écrire le texte, « Garder ». Un ami ouvre la balade : « Balade audio · 1 extraits », « Écouter la balade », marcher jusqu'à l'endroit : l'extrait se lance à 20 m. Vérifier qu'un extrait Attention vibre avant d'y arriver. Supprimer la balade : le fichier disparaît du bucket (Supabase > Storage > walk-audio).
+14. Anglais : téléphone en anglais ou en finnois (Réglages Android > Langue), relancer l'app : tout est en anglais, dates comprises (« Sat », « 1.7 km »). Téléphone en français : tout revient en français. E-mail du code en deux langues après `supabase config push` (voir Déployer le serveur).
+15. Sans l'app, avec un jeton de session : `curl -H "Authorization: Bearer <jeton>" $EXPO_PUBLIC_API_URL/friends`. Sans jeton, la réponse est `401`.
 
 ## Achats de cartes (Play Console)
 
 L'app parle directement à Google Play Billing (`expo-iap`), sans clé ni service tiers. L'app est payante au téléchargement ; les cartes sont des produits intégrés, en achat unique.
+
+Ouvrir une nouvelle carte : ajouter son département à `OPEN_DEPARTMENTS` dans `server/src/api/openAreas.ts` (puis redéployer l'API), et pour la vendre passer `MAP_SALES_OPEN` à `true` dans `app/src/features/purchases/salesOpen.ts` (nouvelle version de l'app). Vérifier : `curl -s $EXPO_PUBLIC_API_URL/areas | grep -o '"id":"[a-z-]*"'` ne liste que les zones ouvertes.
 
 Créer une carte : Play Console > l'app > Monétiser > Produits > Produits intégrés > Créer. Id `map_<id de zone>` avec `_` à la place de `-` (`map_landes`, `map_gironde`, `map_gironde_bordeaux`, `map_france`), puis un prix et « Activer ». Prix : ville < département < France. Une zone sans produit actif s'affiche « À débloquer », sans bouton.
 

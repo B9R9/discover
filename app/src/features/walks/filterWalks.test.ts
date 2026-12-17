@@ -11,6 +11,8 @@ const walk = (id: string, lon: number, durationSeconds: number): SharedWalk => (
     [lon, 60],
     [lon, 60.01],
   ],
+  pieces: [],
+  stops: [],
   distanceMeters: 1000,
   durationSeconds,
   createdAt: '2026-11-07T10:00:00Z',

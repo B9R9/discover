@@ -2,10 +2,12 @@ import type { Area, AreaId, Place } from '@discover/shared';
 import type { MultiPolygon } from 'geojson';
 
 import type { Sql } from '../db.ts';
+import { isOpenArea } from './openAreas.ts';
 
 export interface PlacesStore {
+  // Open areas only (openAreas.ts).
   listAreas(): Promise<Area[]>;
-  // null when the area is unknown.
+  // null when the area is unknown or not open.
   listPlaces(areaId: AreaId): Promise<Place[] | null>;
 }
 
@@ -34,12 +36,15 @@ export function postgresPlacesStore(sql: Sql): PlacesStore {
         select id, name, department_id as "departmentId",
           ST_AsGeoJSON(ST_Multi(ST_Simplify(boundary::geometry, ${BOUNDARY_TOLERANCE_DEGREES})), 6) as boundary
         from areas order by name`;
-      return rows.map((row) => ({ ...row, boundary: parseBoundary(row.boundary) }));
+      return rows
+        .filter((row) => isOpenArea(row))
+        .map((row) => ({ ...row, boundary: parseBoundary(row.boundary) }));
     },
 
     async listPlaces(areaId) {
-      const [area] = await sql`select 1 from areas where id = ${areaId}`;
-      if (!area) return null;
+      const [area] = await sql<{ id: string; departmentId: string | null }[]>`
+        select id, department_id as "departmentId" from areas where id = ${areaId}`;
+      if (!area || !isOpenArea(area)) return null;
       return sql<Place[]>`
         select id, area_id as "areaId", name,
           ST_Y(location::geometry) as latitude, ST_X(location::geometry) as longitude, category,

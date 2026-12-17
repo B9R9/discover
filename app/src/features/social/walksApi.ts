@@ -1,10 +1,22 @@
-import type { SharedWalk } from '@discover/shared';
+import type { SharedWalk, WalkStop } from '@discover/shared';
 
 import { call, toResult, type SocialResult } from './apiClient';
 
 export type { SocialResult };
 
 const done = (): true => true;
+
+function isPoint(p: unknown): p is [number, number] {
+  return Array.isArray(p) && p.length === 2 && p.every((n) => typeof n === 'number');
+}
+
+const isLine = (line: unknown) => Array.isArray(line) && line.every(isPoint);
+
+function isStop(value: unknown): value is WalkStop {
+  if (typeof value !== 'object' || value === null) return false;
+  const stop = value as Record<string, unknown>;
+  return typeof stop.name === 'string' && isPoint(stop.position);
+}
 
 function isWalk(value: unknown): value is SharedWalk {
   if (typeof value !== 'object' || value === null) return false;
@@ -14,10 +26,11 @@ function isWalk(value: unknown): value is SharedWalk {
     typeof w.name === 'string' &&
     (typeof w.pseudo === 'string' || w.pseudo === null) &&
     typeof w.mine === 'boolean' &&
-    Array.isArray(w.path) &&
-    w.path.every(
-      (p) => Array.isArray(p) && p.length === 2 && p.every((n) => typeof n === 'number'),
-    ) &&
+    isLine(w.path) &&
+    Array.isArray(w.pieces) &&
+    w.pieces.every(isLine) &&
+    Array.isArray(w.stops) &&
+    w.stops.every(isStop) &&
     typeof w.distanceMeters === 'number' &&
     typeof w.durationSeconds === 'number' &&
     typeof w.createdAt === 'string'
@@ -40,6 +53,15 @@ export async function publishWalk(
   path: readonly [number, number][],
 ): Promise<SocialResult<true>> {
   return toResult(await call('/walks', 'POST', { name, path }), done);
+}
+
+// A trip shared with friends: its route already cut and trimmed on the phone, and the places it went through.
+export async function publishTripWalk(
+  name: string,
+  pieces: readonly (readonly [number, number][])[],
+  stops: readonly WalkStop[],
+): Promise<SocialResult<true>> {
+  return toResult(await call('/walks', 'POST', { name, pieces, stops }), done);
 }
 
 export async function deleteWalk(id: string): Promise<SocialResult<true>> {

@@ -114,3 +114,44 @@ test('you cannot report your own walk', async () => {
     404,
   );
 });
+
+const trip = {
+  name: 'Été à Helsinki',
+  pieces: [
+    [
+      [24.94, 60.16],
+      [24.94, 60.17],
+    ],
+    [
+      [24.95, 60.18],
+      [24.95, 60.19],
+    ],
+  ],
+  stops: [{ name: ' Kauppatori ', position: [24.952345, 60.167512] }],
+};
+
+test('a shared trip keeps its pieces apart and rounds its places', async () => {
+  const { as } = setup();
+  const created = await as('a', 'POST', '/walks', trip);
+  assert.equal(created.status, 201);
+  const list = (await as('a', 'GET', '/walks')).body as {
+    walks: { id: string; pieces: unknown[]; stops: unknown; distanceMeters: number }[];
+  };
+  const shared = list.walks.find((item) => item.id === (created.body as { id: string }).id);
+  assert.equal(shared?.pieces.length, 2);
+  assert.deepEqual(shared?.stops, [{ name: 'Kauppatori', position: [24.9523, 60.1675] }]);
+  // Two pieces of about 1.1 km each; the gap between them is not counted.
+  assert.ok(shared && shared.distanceMeters > 2000 && shared.distanceMeters < 2400);
+});
+
+test('a trip can be shared without its route, never without a place', async () => {
+  const { as } = setup();
+  assert.equal((await as('a', 'POST', '/walks', { ...trip, pieces: [] })).status, 201);
+  for (const body of [
+    { ...trip, stops: [] },
+    { ...trip, stops: [{ name: '', position: [24.9, 60.1] }] },
+    { ...trip, pieces: [[[24.9, 60.1]]] },
+  ]) {
+    assert.equal((await as('a', 'POST', '/walks', body)).status, 422);
+  }
+});

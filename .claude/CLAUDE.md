@@ -40,7 +40,7 @@ screens/     un fichier par écran
 components/  composants réutilisables
 features/    logique par fonctionnalité (discovery, map, photo, social)
 db/          schéma SQLite et requêtes
-lib/         petits utilitaires (dont i18n/ : textes français et t())
+lib/         petits utilitaires (dont i18n/ : textes français et anglais, et t())
 ```
 
 ## Règles de code
@@ -49,7 +49,7 @@ lib/         petits utilitaires (dont i18n/ : textes français et t())
 2. **Une responsabilité par fichier.** Un écran n'embarque pas la logique métier, il appelle une fonction de `features/`.
 3. TypeScript strict. Pas de `any`. Si un type est inconnu, utilise `unknown` et valide.
 4. Les types partagés vivent dans `/shared`. Ne les duplique pas.
-5. Fonctions courtes, noms explicites, en anglais pour le code. Les textes affichés à l'utilisateur sont en français, rangés dans un fichier de traduction, jamais écrits en dur.
+5. Fonctions courtes, noms explicites, en anglais pour le code. Les textes affichés à l'utilisateur sont rangés dans les fichiers de traduction, jamais écrits en dur : chaque clé a son texte français (`fr*.ts`) et anglais (`en*.ts`).
 6. Pas de nouvelle dépendance sans raison claire. Dis laquelle et pourquoi dans ta réponse.
 7. Pas de commentaire qui répète le code. Commente seulement le pourquoi.
 
@@ -57,7 +57,7 @@ lib/         petits utilitaires (dont i18n/ : textes français et t())
 
 - **La position et la carte découverte restent sur l'appareil** (SQLite). Le serveur ne reçoit jamais l'historique des déplacements.
 - Seul ce que l'utilisateur partage volontairement (photo, commentaire, carte) part vers le serveur.
-- **Un lieu est validé par une photo**, prise à proximité du lieu (vérification par GPS au moment de la photo). Passer devant ne suffit pas.
+- **Un lieu est validé par une photo**, prise à proximité du lieu (vérification par GPS au moment de la photo). Passer devant ne suffit pas. Deux façons : l'appareil photo de l'app (position GPS en direct, 50 m), ou l'import depuis la galerie (position EXIF de la photo à 75 m au plus du lieu, et seulement après que l'utilisateur a coché le lieu ; décidé par Baptiste le 15 déc. 2026).
 - La carte est cachée par défaut. Les zones visibles sont celles autour des lieux découverts et des chemins parcourus.
 - Un lieu non découvert n'a jamais d'itinéraire, seulement une direction.
 
@@ -148,7 +148,7 @@ Installation, téléphone Android, JDK et pannes connues : `docs/runbook.md`.
 
 ## État actuel
 
-- Pour le moment, une seule carte : Helsinki. La France est mise de côté (code gardé, collecte hebdomadaire arrêtée).
+- Pour le moment, une seule carte : Helsinki. La France est mise de côté (code gardé, collecte hebdomadaire arrêtée). Aucune carte vendue dans l'app (`MAP_SALES_OPEN`), l'API ne sert que les zones de `OPEN_DEPARTMENTS`.
 - Prototype Helsinki : 50 lieux recommandés (`server/recommended/helsinki.json`), filtre « Recommandés » sur la carte et 10 balades thématiques (`server/walks/`) codés ; migration `20261217000000` et semis à faire.
 
 À mettre à jour au fil du projet : ce qui est fait, ce qui est en cours, ce qui est prévu.
@@ -161,4 +161,8 @@ Installation, téléphone Android, JDK et pannes connues : `docs/runbook.md`.
 - [x] Stockage local des découvertes (SQLite, migrations, requêtes)
 - [x] Backend et collecte des lieux (phase 5 : Supabase en ligne, collecte OSM chaque semaine, API sur Render, comptes par code e-mail et suppression de compte ; reste un domaine pour les e-mails avant la bêta)
 - [ ] Partage et commentaires (phase 7 : 7a profil et amis en ligne et testé ; 7b photos partagées codé, migration et test à deux comptes à faire ; 7c carte d'un ami codée, migration `20261107020000` et test à faire ; 7d-1 spots publics codé, migration `20261107030000` et test à faire ; balades 7d-2 codées, migration `20261107040000`, balade Détour à créer (`npm run walks -- seed`) et test à faire ; 7e lieu envoyé à des amis codé, migration `20261107050000` à appliquer ; 8a Sorties (onglet qui regroupe aussi les balades) codées, migration `20261107060000` et seed `npm run events` à faire)
+- [ ] Voyages (spec `docs/features/voyage-demarrer-arreter.md` : commencer, bandeau, arrêter, renommer, supprimer, filtres de la carte et piles de repères faits ; rappels et vignettes photo à faire)
+- [ ] Balades audio (enregistrer un extrait sur sa balade avec un texte écrit, écoute à l'approche ; migration `20261216000000_walk_audio.sql` à appliquer ; à tester avec des personnes aveugles)
+- [ ] Partager un voyage avec ses amis (balade en morceaux et ses lieux, zones privées locales ; migration `20261215000000_trip_walks.sql` à appliquer ; photos et Cercle public non faits)
+- [ ] Import depuis la galerie (spec `docs/features/import-galerie.md` : 7, 30 jours ou 12 mois, lieux proposés, validation par lot faits ; zones privées, photos sans lieu, ajout de photos à un lieu déjà découvert à faire)
 - [ ] Achat de cartes (phase 6 : zones départements et grandes villes, carte offerte et zone bloquée faites en local ; écran des cartes fait ; achats de cartes par `expo-iap` codés ; reste produits et test d'achat dans la Play Console)

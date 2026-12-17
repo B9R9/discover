@@ -1,28 +1,65 @@
 import type { GeoPoint } from '@/db/types';
+import type { PathPoint } from '@/db/walkedPaths';
 
 import { distanceMeters, toMeters } from '@/lib/geo';
 
 // Above this gap, two points are not one walk (tracking paused, GPS lost): never reveal the straight line between them.
 export const MAX_GAP_METERS = 200;
-const SIMPLIFY_TOLERANCE_METERS = 5;
+// Speeds between two recorded points, in km/h. Up to a fast walk the lantern shines in full; up to a bike it
+// shines less (a ride must not light up the whole city); above, it is a tram, a bus or a car: nothing is revealed.
+const WALK_MAX_KMH = 7;
+const RIDE_MAX_KMH = 25;
+export const SIMPLIFY_TOLERANCE_METERS = 5;
 
-export function splitWalks(points: readonly GeoPoint[]): GeoPoint[][] {
-  const walks: GeoPoint[][] = [];
-  let current: GeoPoint[] = [];
-  for (const point of points) {
-    const previous = current[current.length - 1];
-    if (previous && distanceMeters(previous, point) > MAX_GAP_METERS) {
-      walks.push(current);
-      current = [];
+export type Pace = 'walk' | 'ride';
+
+export interface WalkRun {
+  pace: Pace;
+  points: PathPoint[];
+}
+
+type Link = Pace | 'transport' | 'gap';
+
+function linkBetween(a: PathPoint, b: PathPoint): Link {
+  const meters = distanceMeters(a, b);
+  if (meters > MAX_GAP_METERS) return 'gap';
+  const seconds = (b.recordedAt - a.recordedAt) / 1000;
+  // Same instant (both trackers at once) or clock going back: no speed to read, count it as walking.
+  const kmh = seconds > 0 ? (meters / seconds) * 3.6 : 0;
+  if (kmh <= WALK_MAX_KMH) return 'walk';
+  return kmh <= RIDE_MAX_KMH ? 'ride' : 'transport';
+}
+
+// Cuts the recorded points into runs of one pace. A point reached only by transport links is dropped, so a tram
+// line never shows up as a string of lit dots; a point alone between two gaps stays, as a run of one.
+export function walkRuns(points: readonly PathPoint[]): WalkRun[] {
+  const runs: WalkRun[] = [];
+  let current: WalkRun | null = null;
+  let before: Link = 'gap';
+  points.forEach((point, i) => {
+    const next = points[i + 1];
+    const after: Link = next ? linkBetween(point, next) : 'gap';
+    // The run that reached this point ends here, or goes on if the pace does not change.
+    current?.points.push(point);
+    if (after === 'walk' || after === 'ride') {
+      if (current?.pace !== after) {
+        current = { pace: after, points: [point] };
+        runs.push(current);
+      }
+    } else {
+      if (before === 'gap' && after === 'gap') runs.push({ pace: 'walk', points: [point] });
+      current = null;
     }
-    current.push(point);
-  }
-  if (current.length > 0) walks.push(current);
-  return walks;
+    before = after;
+  });
+  return runs;
 }
 
 // Douglas-Peucker: drops points that deviate less than the tolerance, so long walks stay cheap to draw.
-export function simplify(points: readonly GeoPoint[]): GeoPoint[] {
+export function simplify<T extends GeoPoint>(
+  points: readonly T[],
+  tolerance = SIMPLIFY_TOLERANCE_METERS,
+): T[] {
   if (points.length < 3) return [...points];
   const keep = new Uint8Array(points.length);
   keep[0] = 1;
@@ -43,7 +80,7 @@ export function simplify(points: readonly GeoPoint[]): GeoPoint[] {
         farthestIndex = i;
       }
     }
-    if (farthest > SIMPLIFY_TOLERANCE_METERS) {
+    if (farthest > tolerance) {
       keep[farthestIndex] = 1;
       ranges.push([first, farthestIndex], [farthestIndex, last]);
     }

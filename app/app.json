@@ -53,7 +53,23 @@
           "isAndroidForegroundServiceEnabled": true
         }
       ],
-      "expo-iap"
+      "expo-iap",
+      [
+        "expo-media-library",
+        {
+          "photosPermission": "Détour lit la date et le lieu de tes photos pour te proposer les lieux où tu es passé. Tes photos restent dans ta galerie.",
+          "savePhotosPermission": false,
+          "isAccessMediaLocationEnabled": true,
+          "granularPermissions": ["photo"]
+        }
+      ],
+      [
+        "expo-audio",
+        {
+          "microphonePermission": "Détour utilise le micro seulement quand tu décris un endroit d'une de tes balades. Ta voix ne sert qu'à cet extrait.",
+          "enableBackgroundPlayback": false
+        }
+      ]
     ],
     "experiments": {
       "typedRoutes": true,

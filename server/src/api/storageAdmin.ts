@@ -1,5 +1,5 @@
 export interface StorageAdmin {
-  // A one-time URL the app sends the photo to; no other file can be written with it.
+  // A one-time URL the app sends the file to; no other file can be written with it.
   createUploadUrl(path: string): Promise<string>;
   // Same order as `paths`; null for a file that does not exist.
   createReadUrls(paths: string[], seconds: number): Promise<(string | null)[]>;
@@ -7,6 +7,7 @@ export interface StorageAdmin {
 }
 
 export const POST_BUCKET = 'post-photos';
+export const AUDIO_BUCKET = 'walk-audio';
 
 function field(value: unknown, name: string): unknown {
   return typeof value === 'object' && value !== null && name in value
@@ -15,7 +16,11 @@ function field(value: unknown, name: string): unknown {
 }
 
 // Supabase Storage over plain fetch, like Auth: three calls do not justify a dependency.
-export function supabaseStorageAdmin(url: string, secretKey: string): StorageAdmin {
+export function supabaseStorageAdmin(
+  url: string,
+  secretKey: string,
+  bucket: string = POST_BUCKET,
+): StorageAdmin {
   const base = `${url}/storage/v1`;
   const headers = { apikey: secretKey, 'content-type': 'application/json' };
 
@@ -28,7 +33,7 @@ export function supabaseStorageAdmin(url: string, secretKey: string): StorageAdm
 
   return {
     async createUploadUrl(path) {
-      const answer = await call(`/object/upload/sign/${POST_BUCKET}/${path}`, 'POST', {});
+      const answer = await call(`/object/upload/sign/${bucket}/${path}`, 'POST', {});
       const signed = field(answer, 'url');
       if (typeof signed !== 'string') throw new Error('Storage upload URL missing');
       return `${base}${signed}`;
@@ -36,7 +41,7 @@ export function supabaseStorageAdmin(url: string, secretKey: string): StorageAdm
 
     async createReadUrls(paths, seconds) {
       if (paths.length === 0) return [];
-      const answer = await call(`/object/sign/${POST_BUCKET}`, 'POST', {
+      const answer = await call(`/object/sign/${bucket}`, 'POST', {
         expiresIn: seconds,
         paths,
       });
@@ -50,7 +55,7 @@ export function supabaseStorageAdmin(url: string, secretKey: string): StorageAdm
 
     async remove(paths) {
       if (paths.length === 0) return;
-      await call(`/object/${POST_BUCKET}`, 'DELETE', { prefixes: paths });
+      await call(`/object/${bucket}`, 'DELETE', { prefixes: paths });
     },
   };
 }
