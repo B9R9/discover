@@ -19,6 +19,23 @@ Ce que l'agence y gagne :
 - **Un produit qui se distingue** : la carte qui se dévoile et les photos font un carnet de voyage que le client garde et montre. C'est ce que les concurrents (PDF, liste de liens, appli générique) n'ont pas.
 - **Plus tard, un levier de vente** : activités payantes proposées dans l'app, partenariats avec des lieux.
 
+## 1 bis. Cible : Comptoir des Voyages
+
+Première agence visée (choix de Baptiste du 2026-12-17) : Comptoir des Voyages, agence française de voyages sur mesure.
+
+Ce qu'on sait d'elle, d'après son site et la presse (vérifié le 2026-12-17) :
+
+- Elle vend Helsinki dans plusieurs voyages : « Trio finlandais » (train Helsinki, Turku, Tampere, 7 jours), « Sous le soleil de minuit » (famille, Helsinki puis Laponie, 7 jours), « Le grand tour de la Baltique » (ferry, 11 jours), « Des saunas aux banyas ».
+- Elle a **déjà une application, Luciole**, gratuite pour ses clients depuis 2016 : formalités, vols, bons d'hôtel, itinéraire personnalisé, GPS hors ligne, « autour de moi » en douze catégories, carnet après le voyage, album souvenirs à imprimer.
+- Elle a un **Welcome Host à Helsinki** (un habitant qui accueille ses voyageurs et donne ses adresses) et une sélection « Secrets de Comptoir ».
+
+Conséquence pour le pitch : on ne remplace pas Luciole, qui fait déjà la logistique, le GPS et les adresses. Détour apporte ce que Luciole n'a pas : **le jeu** (la ville qui se dévoile, la photo qui valide un lieu), **des balades à pied racontées**, et un carnet qui se remplit tout seul en marchant. Deux façons de le vendre, à tester avec eux :
+
+1. **Une expérience Helsinki en plus de Luciole**, offerte sur certains voyages (par exemple la famille de « Sous le soleil de minuit », où le jeu plaît aux enfants), avec un lien depuis Luciole.
+2. **Les balades de leur Welcome Host** mises en jeu : ses adresses deviennent des lieux à découvrir, ses conseils des extraits audio. C'est leur contenu, Détour le rend vivant.
+
+La question à leur poser en premier : qui chez eux décide des outils numériques, et Luciole peut-elle ouvrir un lien ou un code vers une autre app ?
+
 ## 2. La v1 minimale
 
 ### Le parcours, de bout en bout
@@ -61,15 +78,15 @@ Ce que l'agence y gagne :
 5. **Des chiffres pour l'agence** : combien de codes activés, combien de balades suivies, sans rien sur les déplacements (compteurs anonymes côté serveur). Sans ça, difficile de renouveler le contrat.
 6. **Une première agence et un vrai voyage** : 5 à 10 activités, 2 ou 3 balades, écrits avec elle. C'est le test.
 
-## 3. Pitch d'une page pour une agence (plan)
+## 3. Pitch d'une page pour Comptoir des Voyages (plan)
 
-1. **Le problème** : une fois sur place, vos clients sont seuls. Ils vous appellent, ou cherchent sur Google et ratent ce que vous aviez prévu pour eux.
-2. **La réponse** : Détour, votre guide dans leur poche. Vos activités, vos balades et les sorties du moment, sur une carte d'Helsinki qui se dévoile au fil de leurs pas.
-3. **Comment ça marche pour vous** : vous nous envoyez le programme, vous recevez un code et un QR code à glisser dans le carnet de voyage. C'est tout.
-4. **Comment ça marche pour eux** : un code, pas de compte. Ils suivent les balades, prennent les lieux en photo, et repartent avec un carnet de voyage illustré.
-5. **Respect de la vie privée** : leurs déplacements restent sur leur téléphone. Vous voyez combien de clients l'utilisent, jamais où ils vont.
-6. **Captures d'écran** : carte avec brouillard, balade, fiche d'activité, carnet final.
-7. **Offre de lancement** : pilote gratuit sur un voyage, puis prix par voyageur ou forfait annuel (à décider).
+1. **Le constat** : Luciole emmène vos voyageurs partout. Mais une fois à Helsinki, à pied, sans programme, ils font ce que tout le monde fait.
+2. **La réponse** : Détour, la ville à découvrir comme un jeu. Helsinki est cachée, elle se dévoile au fil de leurs pas, et chaque lieu se gagne d'une photo.
+3. **Ce que ça ajoute à Luciole** : des balades à pied racontées (par votre Welcome Host si vous le souhaitez), les sorties du moment, un carnet illustré qui se fait tout seul. Pas de doublon avec la logistique.
+4. **Pour vos voyageurs** : un code dans leur carnet de voyage ou dans Luciole, pas de compte. Les familles et les curieux y passent des heures.
+5. **Pour vous** : vous envoyez le programme, nous mettons le voyage en ligne. Vous voyez combien de clients l'utilisent, jamais où ils vont : les déplacements restent sur leur téléphone.
+6. **Captures du prototype** : code, carte avec brouillard, balade, photo qui dévoile, carnet final.
+7. **Proposition** : un pilote gratuit sur un voyage Helsinki la saison prochaine, puis un prix par voyageur ou par an.
 8. **Contact**.
 
 ## 4. Questions pour Baptiste
@@ -78,7 +95,7 @@ Ce qui bloque le code :
 
 1. **Le modèle de prix change-t-il ?** Aujourd'hui : app payante au téléchargement et achats de cartes (`CLAUDE.md`, `product-concept.md`). Pour une agence : app gratuite, contenu débloqué par le code, l'agence paie. Proposé : app gratuite sur le store, achats retirés du parcours. Il faudra mettre à jour `CLAUDE.md` et le concept.
 2. **Itinéraire vers les activités de l'agence ?** La règle « lieu non découvert = direction seulement » gêne un voyageur pressé. Proposé : itinéraire pour les activités choisies par l'agence, direction seulement pour le reste.
-3. **Quelle agence vises-tu en premier ?** Une agence française qui vend Helsinki, un réceptif finlandais, un hôtel ? Cela fixe la langue du contenu et le pitch.
+3. ~~Quelle agence vises-tu en premier ?~~ Réglé : Comptoir des Voyages (section 1 bis). Reste à savoir si tu as un contact chez eux, et lequel des deux angles (expérience en plus de Luciole, ou balades du Welcome Host) tu préfères.
 
 Ce qui peut attendre :
 
@@ -104,7 +121,7 @@ Avant de toucher à l'app, on montre l'idée à une agence avec un prototype cli
 
 Côté agence, une seule page : le programme du voyage tel qu'elle l'enverrait, et ce qu'elle reçoit (code, QR, chiffres d'usage).
 
-Contenu : un vrai voyage inventé mais crédible, par exemple « Helsinki en 4 jours, décembre », avec de vrais lieux et 2 balades. Les visuels suivent la charte de `docs/design.md`.
+Contenu : l'étape Helsinki d'un de leurs voyages (proposé : « Sous le soleil de minuit », en famille), avec de vrais lieux, 2 balades et des sorties. Les visuels suivent la charte de `docs/design.md`, à la marque Détour, avec un emplacement « logo de l'agence » plutôt que leur logo : on ne leur montre pas une fausse app Comptoir.
 
 Ce qu'on demande à l'agence après la démo : utiliserait-elle ça, pour quels voyages, à quel prix, et qui saisirait le programme.
 
