@@ -9,7 +9,7 @@ import { MapLoading } from '@/components/MapLoading';
 import { FogLayers } from '@/components/FogLayers';
 import { PlaceLayers } from '@/components/PlaceLayers';
 import { PlacesPanel } from '@/components/PlacesPanel';
-import { RecenterButton } from '@/components/RecenterButton';
+import { RECENTER_SIZE, RecenterButton } from '@/components/RecenterButton';
 import { FiltersSheet } from '@/components/FiltersSheet';
 import { MapTopBar } from '@/components/MapTopBar';
 import { TripStopSheet } from '@/components/TripStopSheet';
@@ -39,6 +39,8 @@ export function MapScreen() {
   const { places, lockedArea } = useNearbyPlaces(db, position);
   const [selectedId, setSelectedId] = useState<PlaceId | null>(null);
   const [panelHeight, setPanelHeight] = useState(0);
+  const [screenHeight, setScreenHeight] = useState(0);
+  const [topBarBottom, setTopBarBottom] = useState(0);
   const [mapLoaded, setMapLoaded] = useState(false);
   const [mapFailed, setMapFailed] = useState(false);
   const { visibleIds } = mapFilter;
@@ -70,12 +72,17 @@ export function MapScreen() {
   }, [hasFix]);
 
   return (
-    <View style={styles.screen}>
+    <View
+      style={styles.screen}
+      onLayout={(event) => setScreenHeight(event.nativeEvent.layout.height)}
+    >
       <Map
         style={styles.screen}
         mapStyle={look.mapStyle}
         logo={false}
         compass={false}
+        // Android puts the attribution bottom left, where the panel would hide it.
+        attributionPosition={{ bottom: panelHeight + spacing.sm, left: spacing.sm }}
         onDidFinishLoadingMap={() => setMapLoaded(true)}
         onDidFailLoadingMap={() => setMapFailed(true)}
         // The panel covers the bottom of the map: center the camera on the visible part.
@@ -93,7 +100,6 @@ export function MapScreen() {
         />
         {position && <UserDot {...position} colors={look.colors} />}
       </Map>
-      {!mapLoaded && <MapLoading failed={mapFailed} />}
       <PlacesPanel
         places={places}
         hasPosition={hasFix}
@@ -103,6 +109,7 @@ export function MapScreen() {
         heading={heading}
         route={route}
         onHeightChange={setPanelHeight}
+        maxHeight={panelMaxHeight(screenHeight, topBarBottom)}
       />
       <MapTopBar
         activeTrip={trips.active?.trip ?? null}
@@ -113,6 +120,7 @@ export function MapScreen() {
         total={mapFilter.discoveries.length}
         onOpenFilters={() => setFiltersOpen(true)}
         onChangeFilter={mapFilter.change}
+        onBottomChange={setTopBarBottom}
       />
       <FiltersSheet
         visible={filtersOpen}
@@ -129,8 +137,18 @@ export function MapScreen() {
           onPress={() => camera.current?.flyTo({ center: [position.longitude, position.latitude] })}
         />
       )}
+      {/* The launch scene covers the whole screen (charter), top bar and panel included. */}
+      {!mapLoaded && <MapLoading failed={mapFailed} />}
     </View>
   );
+}
+
+// Room kept between the top bar and the panel for the recenter button, so nothing overlaps on small screens.
+const RECENTER_ROOM = RECENTER_SIZE + spacing.lg * 2;
+
+function panelMaxHeight(screenHeight: number, topBarBottom: number): number | undefined {
+  if (screenHeight === 0) return undefined;
+  return Math.max(screenHeight - topBarBottom - RECENTER_ROOM, 0);
 }
 
 const styles = StyleSheet.create({

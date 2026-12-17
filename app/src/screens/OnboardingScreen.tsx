@@ -1,6 +1,6 @@
 import { useSQLiteContext } from 'expo-sqlite';
 import { useMemo, useState } from 'react';
-import { StyleSheet, Text, View } from 'react-native';
+import { ScrollView, StyleSheet, Text, View } from 'react-native';
 
 import { Button } from '@/components/Button';
 import { Screen } from '@/components/Screen';
@@ -39,41 +39,45 @@ export function OnboardingScreen({ onDone }: { onDone: () => void }) {
 
   return (
     <Screen>
-      {step === 'intro' && (
-        <>
-          <ScreenTitle>{t('onboarding.title')}</ScreenTitle>
-          <Text style={styles.body}>{t('onboarding.concept')}</Text>
-          <Text style={styles.body}>{t('onboarding.locationWhy')}</Text>
-          <View style={styles.actions}>
-            <Button label={t('onboarding.start')} onPress={askForeground} />
-          </View>
-        </>
-      )}
-      {step === 'background' && (
-        <>
-          <ScreenTitle>{t('onboarding.backgroundTitle')}</ScreenTitle>
-          <Text style={styles.body}>{t('onboarding.backgroundWhy')}</Text>
-          <View style={styles.actions}>
-            <Button label={t('onboarding.backgroundAllow')} onPress={askBackground} />
-            <Button label={t('onboarding.later')} onPress={finish} variant="secondary" />
-          </View>
-        </>
-      )}
-      {step === 'denied' && (
-        <>
-          <ScreenTitle>{t('onboarding.deniedTitle')}</ScreenTitle>
-          <Text style={styles.body}>{t('onboarding.deniedWhy')}</Text>
-          <View style={styles.actions}>
-            <Button label={t('onboarding.continue')} onPress={finish} />
-          </View>
-        </>
-      )}
+      {/* Small screen or large text: the explanation scrolls, the buttons stay below it. */}
+      <ScrollView contentContainerStyle={styles.content}>
+        {step === 'intro' && (
+          <>
+            <ScreenTitle>{t('onboarding.title')}</ScreenTitle>
+            <Text style={styles.body}>{t('onboarding.concept')}</Text>
+            <Text style={styles.body}>{t('onboarding.locationWhy')}</Text>
+            <View style={styles.actions}>
+              <Button label={t('onboarding.start')} onPress={askForeground} />
+            </View>
+          </>
+        )}
+        {step === 'background' && (
+          <>
+            <ScreenTitle>{t('onboarding.backgroundTitle')}</ScreenTitle>
+            <Text style={styles.body}>{t('onboarding.backgroundWhy')}</Text>
+            <View style={styles.actions}>
+              <Button label={t('onboarding.backgroundAllow')} onPress={askBackground} />
+              <Button label={t('onboarding.later')} onPress={finish} variant="secondary" />
+            </View>
+          </>
+        )}
+        {step === 'denied' && (
+          <>
+            <ScreenTitle>{t('onboarding.deniedTitle')}</ScreenTitle>
+            <Text style={styles.body}>{t('onboarding.deniedWhy')}</Text>
+            <View style={styles.actions}>
+              <Button label={t('onboarding.continue')} onPress={finish} />
+            </View>
+          </>
+        )}
+      </ScrollView>
     </Screen>
   );
 }
 
 const createStyles = (c: ThemeColors) =>
   StyleSheet.create({
+    content: { flexGrow: 1 },
     body: {
       fontFamily: fonts.body,
       fontSize: 16,

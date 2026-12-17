@@ -4,6 +4,8 @@ import { t } from '@/lib/i18n/t';
 import { radius, spacing } from '@/theme/tokens';
 import { useTheme } from '@/theme/useTheme';
 
+export const RECENTER_SIZE = 48;
+
 interface RecenterButtonProps {
   onPress: () => void;
   bottom: number;
@@ -39,8 +41,8 @@ const styles = StyleSheet.create({
   button: {
     position: 'absolute',
     right: spacing.lg,
-    width: 48,
-    height: 48,
+    width: RECENTER_SIZE,
+    height: RECENTER_SIZE,
     borderRadius: radius.round,
     borderWidth: 2,
     alignItems: 'center',

@@ -17,13 +17,14 @@ interface SheetProps {
 export function Sheet({ visible, title, onClose, children }: SheetProps) {
   const { colors } = useTheme();
   const styles = useMemo(() => createStyles(colors), [colors]);
-  const { bottom } = useSafeAreaInsets();
+  const { top, bottom } = useSafeAreaInsets();
   return (
     <Modal visible={visible} transparent animationType="slide" onRequestClose={onClose}>
       {/* Android edge-to-edge does not shrink the screen for the keyboard. */}
       <KeyboardAvoidingView behavior="padding" style={styles.fill}>
         <Pressable
-          style={[styles.fill, styles.dim]}
+          // Kept at least this tall so a long sheet, or one pushed up by the keyboard, stays off the status bar.
+          style={[styles.fill, styles.dim, { minHeight: top + spacing.xl }]}
           onPress={onClose}
           accessibilityRole="button"
           accessibilityLabel={t('sheet.close')}
@@ -49,6 +50,8 @@ const createStyles = (c: ThemeColors) =>
     dim: { backgroundColor: c.ink, opacity: 0.35 },
     card: {
       flexGrow: 0,
+      // Shrinks and scrolls rather than run off the bottom of the screen.
+      flexShrink: 1,
       backgroundColor: c.paper,
       borderTopLeftRadius: radius.card,
       borderTopRightRadius: radius.card,

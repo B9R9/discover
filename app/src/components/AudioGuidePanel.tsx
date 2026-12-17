@@ -1,6 +1,6 @@
 import type { SharedWalk } from '@discover/shared';
 import { useMemo, useState } from 'react';
-import { StyleSheet, Text, View } from 'react-native';
+import { ScrollView, StyleSheet, Text } from 'react-native';
 
 import { useAudioGuide, type GuideStatus } from '@/features/audioWalk/useAudioGuide';
 import { t } from '@/lib/i18n/t';
@@ -37,7 +37,8 @@ export function AudioGuidePanel({ walk }: { walk: SharedWalk }) {
   if (count === 0 && !canDescribe) return null;
 
   return (
-    <View style={styles.panel}>
+    // A transcript is up to 1,000 characters: it scrolls here instead of pushing the buttons off screen.
+    <ScrollView style={styles.scroll} contentContainerStyle={styles.panel}>
       {count > 0 && <Text style={styles.title}>{t('audioWalk.count', { count })}</Text>}
       {count > 0 && !listening && (
         <>
@@ -81,12 +82,13 @@ export function AudioGuidePanel({ walk }: { walk: SharedWalk }) {
         />
       )}
       {recording && <RecordClipSheet walkId={walk.id} onClose={() => setRecording(false)} />}
-    </View>
+    </ScrollView>
   );
 }
 
 const createStyles = (c: ThemeColors) =>
   StyleSheet.create({
+    scroll: { flexGrow: 0, flexShrink: 1, maxHeight: '50%' },
     panel: { gap: spacing.sm, padding: spacing.lg },
     title: { fontFamily: fonts.stamp, fontSize: 14, lineHeight: 20, color: c.ink },
     status: { fontFamily: fonts.bodyBold, fontSize: 18, lineHeight: 26, color: c.ink },
