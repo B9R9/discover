@@ -101,6 +101,7 @@ describe('buildProposals', () => {
     longitude: KAUPPATORI.longitude,
     category: null,
     discovered,
+    recommended: false,
   });
 
   it('proposes undiscovered places, merges visits, and counts the rest', () => {

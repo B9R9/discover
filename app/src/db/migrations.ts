@@ -146,6 +146,17 @@ export const MIGRATIONS: readonly string[] = [
   ALTER TABLE trips ADD COLUMN auto_ended INTEGER NOT NULL DEFAULT 0;
   ALTER TABLE trips ADD COLUMN notice_pending INTEGER NOT NULL DEFAULT 0;
   `,
+  // Places picked by Détour, for the "recommended only" filter. Personal places are never recommended.
+  `
+  ALTER TABLE places_cache ADD COLUMN recommended INTEGER NOT NULL DEFAULT 0;
+  DROP VIEW all_places;
+  CREATE VIEW all_places AS
+    SELECT id, area_id, name, latitude, longitude, category, recommended FROM places_cache
+    UNION ALL
+    SELECT id, 'personal', name, latitude, longitude,
+      CASE visibility WHEN 'public' THEN COALESCE(genre, 'spot') ELSE 'personal' END, 0
+    FROM personal_places;
+  `,
 ];
 
 export async function migrate(db: Db, migrations: readonly string[] = MIGRATIONS): Promise<void> {

@@ -451,6 +451,18 @@ Ordre proposé, d'après le phasage de `docs/features/README.md` :
 4. [~] Partager un voyage (2026-12-15, choix de Baptiste : une balade pour les amis, pas de Cercle public). Fait : lieux cochés, trajet nettoyé (zones privées, 200 m autour d'un lieu décoché, début et fin raccourcis, sans heures), zones privées locales, balade en morceaux côté serveur (migration `20261215000000_trip_walks.sql`). Reste : photos des pages, mise à jour et retrait depuis le voyage, taille des zones, Cercle public si un jour voulu.
 5. [~] Balades audio (2026-12-16, choix de Baptiste : sans transcription automatique). Fait : enregistrer 3 à 30 s sur sa balade avec type, sous-types de sécurité et texte écrit, envoi dans un bucket privé, écoute à l'approche rangée le long du trajet, sécurité annoncée avant et en priorité, mode manuel si le GPS est imprécis. Reste : test avec des personnes aveugles, écran verrouillé et casque, directions parlées, obstacles signalés, tags, hors ligne, transcription automatique.
 
+## Prototype Helsinki : balades et lieux recommandés (2026-12-17)
+
+Demande de Baptiste : une dizaine de balades dans la ville, des adresses choisies (restaurants, cafés, bars…), et un filtre qui n'affiche que les lieux recommandés.
+
+- [x] Colonne `recommended` sur `places`, script `npm run recommended -- seed` (marque le lieu OSM correspondant ou ajoute le lieu)
+- [x] 50 lieux recommandés à Helsinki, choisis dans des guides de 2026 (`server/recommended/`)
+- [x] 10 balades thématiques (`server/walks/helsinki-*.json`)
+- [x] Puce « Recommandés » sur la carte, mention « Recommandé » dans la liste
+- [ ] Appliquer la migration, semer les lieux et les balades, vérifier les positions sur la carte et sur le téléphone
+
+Bilan : tout est codé et testé (typecheck, lint, tests). Les positions sont placées à la main d'après les adresses (le géocodage n'était pas joignable) : à relire au semis, le script affiche ses correspondances.
+
 ## Décisions prises
 - Ville de développement : Biscarrosse
 - Tuiles de carte : OpenFreeMap (OpenStreetMap, sans clé API)

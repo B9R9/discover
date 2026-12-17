@@ -28,7 +28,8 @@ function isPlace(value: unknown): value is Place {
     typeof value.name === 'string' &&
     typeof value.latitude === 'number' &&
     typeof value.longitude === 'number' &&
-    (typeof value.category === 'string' || value.category === null)
+    (typeof value.category === 'string' || value.category === null) &&
+    (value.recommended === undefined || typeof value.recommended === 'boolean')
   );
 }
 

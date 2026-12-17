@@ -2,7 +2,7 @@ import { addDiscovery, getDiscovery, listDiscoveries } from './discoveries';
 import { migrate } from './migrations';
 import { addOwnedMap, listOwnedMaps } from './ownedMaps';
 import { addPhoto, getPhoto } from './photos';
-import { listCachedPlaces, replaceCachedPlaces } from './placesCache';
+import { listCachedPlaces, listPlacesWithDiscovery, replaceCachedPlaces } from './placesCache';
 import { getSetting, setSetting } from './settings';
 import { openTestDb } from './testDb';
 import { addPathPoint, listPathPoints } from './walkedPaths';
@@ -114,4 +114,23 @@ test('replaces the cached places of one area only', async () => {
   await replaceCachedPlaces(db, 'a', [place('a3', 'a')], 2);
   expect(await listCachedPlaces(db, 'a')).toEqual([place('a3', 'a')]);
   expect(await listCachedPlaces(db, 'b')).toEqual([place('b1', 'b')]);
+});
+
+test('keeps the recommended mark of a cached place', async () => {
+  const db = await freshDb();
+  const place = { areaId: 'helsinki', latitude: 60, longitude: 25, category: 'food' };
+  await replaceCachedPlaces(
+    db,
+    'helsinki',
+    [
+      { ...place, id: 'detour/ekberg', name: 'Ekberg', recommended: true },
+      { ...place, id: 'osm:1', name: 'Kiosque' },
+    ],
+    1,
+  );
+  const listed = await listPlacesWithDiscovery(db);
+  expect(listed.map(({ id, recommended }) => [id, recommended])).toEqual([
+    ['detour/ekberg', true],
+    ['osm:1', false],
+  ]);
 });
