@@ -11,15 +11,15 @@ Rien n'est codé ici. Les choix marqués « proposé » attendent l'accord de Ba
 | | Agence (le client qui paie) | Voyageur (l'utilisateur) |
 |---|---|---|
 | Qui | Agence ou réceptif qui envoie des voyageurs à Helsinki | Client de l'agence, sur place quelques jours, sans connaître la ville |
-| Ce qu'il fait | Choisit pour chaque voyage des activités, des balades et des sorties ; donne un code à ses clients | Entre le code, voit sa carte du voyage, suit les balades, découvre les lieux en photo |
+| Ce qu'il fait | Choisit pour chaque voyage des activités et des balades ; donne un code à ses clients | Entre le code, voit sa carte du voyage, suit les balades, découvre les lieux en photo |
 | Ce qu'il attend | Des clients contents sans plus de travail pour l'équipe, une image moderne, un service en plus à vendre | Savoir quoi faire maintenant, à côté, sans chercher ; un souvenir du voyage |
 
-Le **grand public** (touriste en individuel, habitant curieux) télécharge l'app sur le store, sans code. Il a Helsinki, le brouillard, les lieux à découvrir, les balades Détour et les sorties. C'est aussi la vitrine que l'agence peut essayer seule avant de signer, et ce qui fait vivre l'app hors des voyages vendus.
+Le **grand public** (touriste en individuel, habitant curieux) télécharge l'app sur le store, sans code. Il a Helsinki, le brouillard, les lieux à découvrir, les balades Détour, les lieux touristiques, cafés et restaurants. C'est aussi la vitrine que l'agence peut essayer seule avant de signer, et ce qui fait vivre l'app hors des voyages vendus.
 
 Ce que l'agence y gagne :
 
 - **Un guide sur place à sa marque**, sans guide humain : ses balades et ses bons plans dans la poche du client, pendant tout le séjour.
-- **Moins de questions au téléphone** (« on fait quoi ce soir ? ») : les sorties du jour sont dans l'app.
+- **Moins de questions au téléphone** (« on fait quoi ce soir ? ») : les bonnes adresses et les balades sont dans l'app.
 - **Un produit qui se distingue** : la carte qui se dévoile et les photos font un carnet de voyage que le client garde et montre. C'est ce que les concurrents (PDF, liste de liens, appli générique) n'ont pas.
 - **Plus tard, un levier de vente** : activités payantes proposées dans l'app, partenariats avec des lieux.
 
@@ -42,12 +42,35 @@ Baptiste pitche de l'intérieur, en partenaire local : il ne vend pas un logicie
 
 ## 2. La v1 minimale
 
+### Le contenu (choix de Baptiste, 2026-12-17)
+
+La v1 propose quatre choses, pour les deux publics :
+
+1. **Le brouillard de la ville** : Helsinki cachée, dévoilée en marchant et en prenant les lieux en photo.
+2. **Des balades thématiques** : street art, design, bord de mer, sauna, histoire, cafés… Chacune avec son tracé, ses étapes et un texte (ou un audio) par étape.
+3. **Des lieux touristiques à visiter** : musées, monuments, points de vue, îles.
+4. **Des cafés et des restaurants**.
+
+Les sorties (événements datés) passent après la v1.
+
+D'où viennent les lieux :
+
+| Source | Ce qu'elle donne | Limites |
+|---|---|---|
+| **Adresses de Baptiste (Welcome Host)** | Une sélection courte (une trentaine de lieux), avec un mot de conseil par lieu, marqués « coup de cœur » | Saisie à la main, c'est la partie qui a le plus de valeur |
+| **OpenStreetMap** (collecte déjà en place) | Tous les lieux nommés d'Helsinki, environ 4 800 aujourd'hui, avec leur catégorie (culture, patrimoine, restauration…) | Pas d'horaires fiables, pas de photo, pas de note : bon pour le brouillard et « quelque chose par là », pas pour recommander |
+| **Linked Events** (API ouverte de la ville d'Helsinki) | Les événements, pour les sorties après la v1 | L'API MyHelsinki (lieux et activités) a été fermée en 2023 |
+
+Proposé : OpenStreetMap remplit la carte, et les adresses de Baptiste sont la couche « recommandée », mise en avant et reprise dans les balades. Un lieu OSM sans recommandation reste un lieu à découvrir (direction seulement) ; un coup de cœur a son mot et, si on le décide, l'itinéraire (question 2).
+
+Ce que ça change pour le prototype : il suffit de 2 balades thématiques complètes et d'une vingtaine de coups de cœur (lieux touristiques, cafés, restaurants) le long de ces balades. Les lieux OSM autour servent de décor.
+
 ### Le parcours, de bout en bout
 
 1. L'agence envoie à Baptiste le contenu d'un voyage (fichier ou tableau) ; Baptiste le met en ligne.
 2. L'agence reçoit un **code de voyage** (ex. `HEL-NOEL-4K7P`), avec un lien et un QR code à mettre dans le carnet de voyage ou l'e-mail de confirmation.
 3. Le voyageur installe l'app, entre le code (ou ouvre le lien). Pas de compte, pas d'e-mail.
-4. L'app ouvre son voyage : la carte d'Helsinki, les activités et balades de l'agence, les sorties des dates du séjour.
+4. L'app ouvre son voyage : la carte d'Helsinki, les activités et balades de l'agence.
 5. À la fin, le voyageur garde son carnet (photos, carte dévoilée) sur son téléphone.
 
 ### Garder, cacher, retirer
@@ -60,7 +83,7 @@ Baptiste pitche de l'intérieur, en partenaire local : il ne vend pas un logicie
 | Voyages (démarrer, arrêter, filtre carte), PR 5 | Garder, **créé tout seul par le code de voyage** | Un voyage de l'agence = un voyage dans l'app |
 | Balades « Détour » (curées, lisibles sans compte) | Garder, devenues **balades de l'agence** | Déjà le bon modèle : contenu semé par script, lu sans compte |
 | Balades audio (écoute), PR 8 | Garder l'écoute, **cacher l'enregistrement** | Un audio guide écrit par l'agence a de la valeur ; enregistrer demande un compte |
-| Sorties (événements datés) | Garder, filtrées sur les dates du voyage | « Quoi faire ce soir » |
+| Sorties (événements datés) | Après la v1 | Hors des quatre contenus choisis ; Linked Events plus tard |
 | Anglais, PR 10 | Garder | La plupart des voyageurs ne lisent pas le français |
 | Lieux à toi (spots, chez quelqu'un) | Garder, discret | Local, sans serveur, ne coûte rien |
 | Import depuis la galerie, PR 6 | Cacher | Utile, pas essentiel ; une permission de plus à expliquer |
@@ -75,7 +98,7 @@ Baptiste pitche de l'intérieur, en partenaire local : il ne vend pas un logicie
 
 ### Ce qui manque
 
-1. **Le voyage côté serveur** : une table `trips` (code, agence, nom, dates, langue) et ses contenus (`trip_items` : activité, balade ou sortie, avec ordre, jour conseillé, mot de l'agence). Une route `GET /trips/:code`, ouverte sans compte, qui ne reçoit aucune position. La règle « la position reste sur l'appareil » ne change pas.
+1. **Le voyage côté serveur** : une table `trips` (code, agence, nom, dates, langue) et ses contenus (`trip_items` : activité ou balade, avec ordre, jour conseillé, mot de l'agence). Une route `GET /trips/:code`, ouverte sans compte, qui ne reçoit aucune position. La règle « la position reste sur l'appareil » ne change pas.
 2. **L'entrée par code** : un écran au premier lancement (« Tu as un code de voyage ? »), le lien `discover://trip/<code>` et son QR. Sans code, l'app montre Helsinki avec les balades Détour (pour la démo et le store).
 3. **La saisie du voyage pour l'agence** : en v1, **pas de back-office**. Un fichier JSON par voyage, semé par un script comme `npm run events` et `npm run walks -- seed` le font déjà. Baptiste fait la saisie pour les premières agences. Un formulaire web viendra quand il y aura plusieurs agences.
 4. **La marque de l'agence** : son nom et son logo sur l'écran du voyage. Simple, et c'est ce qui fait qu'elle se sent chez elle.
@@ -86,7 +109,7 @@ Baptiste pitche de l'intérieur, en partenaire local : il ne vend pas un logicie
 
 1. **Le constat** (vu par votre Welcome Host) : Luciole emmène vos voyageurs partout. Mais une fois à Helsinki, à pied, sans programme, ils font ce que tout le monde fait, et me posent les mêmes questions.
 2. **La réponse** : Détour, la ville à découvrir comme un jeu. Helsinki est cachée, elle se dévoile au fil de leurs pas, et chaque lieu se gagne d'une photo.
-3. **Ce que ça ajoute à Luciole** : les balades et les adresses de votre Welcome Host à Helsinki, racontées par lui et à découvrir en jeu, les sorties du moment, un carnet illustré qui se fait tout seul. Pas de doublon avec la logistique.
+3. **Ce que ça ajoute à Luciole** : les balades et les adresses de votre Welcome Host à Helsinki, racontées par lui et à découvrir en jeu, un carnet illustré qui se fait tout seul. Pas de doublon avec la logistique.
 4. **Pour vos voyageurs** : un code dans leur carnet de voyage ou dans Luciole, pas de compte. Les familles et les curieux y passent des heures.
 5. **Pour vous** : vous envoyez le programme, nous mettons le voyage en ligne. Vous voyez combien de clients l'utilisent, jamais où ils vont : les déplacements restent sur leur téléphone.
 6. **Captures du prototype** : code, carte avec brouillard, balade, photo qui dévoile, carnet final.
@@ -105,7 +128,7 @@ Ce qui peut attendre :
 
 4. Prix pour l'agence : par voyageur, par voyage, ou forfait annuel ?
 5. Marque blanche complète (app au nom de l'agence) ou Détour avec le logo de l'agence ? Proposé : logo seulement en v1.
-6. Le code expire-t-il à la fin du voyage, et le carnet reste-t-il lisible après ? Proposé : le contenu de l'agence reste, plus de nouvelles sorties.
+6. Le code expire-t-il à la fin du voyage, et le carnet reste-t-il lisible après ? Proposé : le contenu de l'agence reste.
 7. L'agence veut-elle voir les photos de ses clients (avec leur accord) pour sa communication ? Proposé : pas en v1.
 
 ## 5. Le prototype (prochaine étape, sans code)
@@ -119,7 +142,7 @@ Avant de toucher à l'app, on montre l'idée à une agence avec un prototype cli
 3. La carte d'Helsinki avec le brouillard, les activités de l'agence et la position.
 4. Fiche d'une activité : mot de l'agence, horaires, itinéraire.
 5. Une balade : tracé, étapes, extrait audio.
-6. Sorties du soir pendant le séjour.
+6. Un café ou un restaurant coup de cœur, avec le mot du Welcome Host.
 7. Photo qui valide un lieu, la carte qui se dévoile.
 8. Le carnet à la fin du voyage.
 
@@ -127,7 +150,7 @@ Le même prototype montre le parcours grand public : on passe l'écran du code (
 
 Côté agence, une seule page : le programme du voyage tel qu'elle l'enverrait, et ce qu'elle reçoit (code, QR, chiffres d'usage).
 
-Contenu : l'étape Helsinki d'un de leurs voyages (proposé : « Sous le soleil de minuit », en famille), avec de vrais lieux, 2 balades et des sorties. Les visuels suivent la charte de `docs/design.md`, à la marque Détour, avec un emplacement « logo de l'agence » plutôt que leur logo : on ne leur montre pas une fausse app Comptoir.
+Contenu : l'étape Helsinki d'un de leurs voyages (proposé : « Sous le soleil de minuit », en famille), avec 2 balades thématiques et une vingtaine de coups de cœur de Baptiste (lieux touristiques, cafés, restaurants). Les visuels suivent la charte de `docs/design.md`, à la marque Détour, avec un emplacement « logo de l'agence » plutôt que leur logo : on ne leur montre pas une fausse app Comptoir.
 
 Le prototype et le pitch restent chez Baptiste : rien n'est envoyé à Comptoir avant que le produit soit prêt. Ce qu'on demandera à l'agence le moment venu : utiliserait-elle ça, pour quels voyages, à quel prix, et qui saisirait le programme.
 
