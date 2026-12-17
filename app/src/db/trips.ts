@@ -101,3 +101,20 @@ export function listTripDiscoveries(db: Db, id: string): Promise<TripPlace[]> {
     [id],
   );
 }
+
+export interface TripPlaceDetail {
+  id: string;
+  name: string;
+  latitude: number;
+  longitude: number;
+}
+
+// The places of a trip with their name and position, in the order they were found.
+export function listTripPlaces(db: Db, id: string): Promise<TripPlaceDetail[]> {
+  return db.getAllAsync<TripPlaceDetail>(
+    `SELECT p.id, p.name, p.latitude, p.longitude
+     FROM discovered_places d JOIN all_places p ON p.id = d.place_id
+     WHERE d.trip_id = ? ORDER BY d.discovered_at`,
+    [id],
+  );
+}

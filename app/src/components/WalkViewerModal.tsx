@@ -51,7 +51,12 @@ export function WalkViewerModal({
               </View>
               <Button label={t('walks.close')} variant="secondary" onPress={close} />
             </View>
-            <WalkMap path={walk.path} position={position} follow={follow} />
+            <WalkMap
+              pieces={walk.pieces}
+              stops={walk.stops.map((stop) => stop.position)}
+              position={position}
+              follow={follow}
+            />
             {position && (
               <View style={styles.footer}>
                 <FilterChip

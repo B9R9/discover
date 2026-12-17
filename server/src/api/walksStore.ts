@@ -1,16 +1,12 @@
 import { HIDE_AFTER_REPORTS, type SharedWalk } from '@discover/shared';
 
 import type { Sql } from '../db.ts';
-import type { WalkMetrics, WalkPath } from './walkMetrics.ts';
+import type { WalkPath } from './walkMetrics.ts';
+import type { NewWalk } from './walkInput.ts';
 
 export interface WalksStore {
   // null when the user has no pseudo yet.
-  create(
-    userId: string,
-    name: string,
-    path: WalkPath,
-    metrics: WalkMetrics,
-  ): Promise<string | null>;
+  create(userId: string, walk: NewWalk): Promise<string | null>;
   // Walks made by Détour, then the user's and their friends', without hidden walks or blocked users.
   // `null` for a visitor without a session: only the walks made by Détour.
   list(userId: string | null): Promise<SharedWalk[]>;
@@ -27,6 +23,8 @@ interface WalkRow {
   pseudo: string | null;
   mine: boolean;
   path: WalkPath;
+  pieces: WalkPath[];
+  stops: SharedWalk['stops'];
   distanceMeters: number;
   durationSeconds: number;
   createdAt: string;
@@ -34,12 +32,13 @@ interface WalkRow {
 
 export function postgresWalksStore(sql: Sql): WalksStore {
   return {
-    async create(userId, name, path, metrics) {
+    async create(userId, { name, path, pieces, stops, metrics }) {
       const [profile] = await sql`select 1 from profiles where user_id = ${userId}`;
       if (!profile) return null;
       const [row] = await sql<{ id: string }[]>`
-        insert into walks (author, name, path, distance_m, duration_s)
-        values (${userId}, ${name}, ${sql.json(path)}, ${metrics.distanceMeters}, ${metrics.durationSeconds})
+        insert into walks (author, name, path, pieces, stops, distance_m, duration_s)
+        values (${userId}, ${name}, ${sql.json(path)}, ${pieces && sql.json(pieces)}, ${sql.json(stops.map(({ name, position }) => ({ name, position })))},
+          ${metrics.distanceMeters}, ${metrics.durationSeconds})
         returning id`;
       return row?.id ?? null;
     },
@@ -47,6 +46,7 @@ export function postgresWalksStore(sql: Sql): WalksStore {
     list(userId) {
       return sql<WalkRow[]>`
         select w.id, w.name, pr.pseudo, coalesce(w.author = ${userId}, false) as mine, w.path,
+          coalesce(w.pieces, jsonb_build_array(w.path)) as pieces, w.stops,
           w.distance_m as "distanceMeters", w.duration_s as "durationSeconds", w.created_at as "createdAt"
         from walks w
         left join profiles pr on pr.user_id = w.author

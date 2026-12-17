@@ -1,18 +1,12 @@
 import type { Reply, Request, Services } from './routes.ts';
 import { authenticate } from './session.ts';
-import { measure, parsePath } from './walkMetrics.ts';
+import { parseNewWalk } from './walkInput.ts';
 
 const UUID = '[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}';
 const WALK = new RegExp(`^/walks/(${UUID})(/report)?$`);
-const MIN_NAME_LENGTH = 3;
-const MAX_NAME_LENGTH = 80;
 
 const error = (status: number, code: string): Reply => ({ status, body: { error: code } });
 const NO_CONTENT: Reply = { status: 204, body: null };
-
-function field(body: unknown, name: string): unknown {
-  return typeof body === 'object' && body !== null ? (body as Record<string, unknown>)[name] : null;
-}
 
 // Answers the walk routes; null when the path is not one of them.
 export async function walksRoute(
@@ -33,15 +27,9 @@ export async function walksRoute(
   if (pathname === '/walks') {
     if (method === 'GET') return { status: 200, body: { walks: await walks.list(user) } };
     if (method !== 'POST') return error(405, 'method_not_allowed');
-    const name = field(body, 'name');
-    const path = parsePath(field(body, 'path'));
-    const metrics = path && measure(path);
-    if (typeof name !== 'string' || !path || !metrics) return error(422, 'invalid_walk');
-    const trimmed = name.trim();
-    if (trimmed.length < MIN_NAME_LENGTH || trimmed.length > MAX_NAME_LENGTH) {
-      return error(422, 'invalid_walk');
-    }
-    const id = await walks.create(user, trimmed, path, metrics);
+    const input = parseNewWalk(body);
+    if (!input) return error(422, 'invalid_walk');
+    const id = await walks.create(user, input);
     return id ? { status: 201, body: { id } } : error(409, 'profile_required');
   }
 
