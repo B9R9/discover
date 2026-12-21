@@ -4,7 +4,6 @@ import {
   GeoJSONSource,
   Layer,
   Images,
-  Marker,
   type CameraRef,
 } from '@maplibre/maplibre-react-native';
 import { useEffect, useMemo, useRef, useState } from 'react';
@@ -50,7 +49,7 @@ const POI_IMAGES = {
   'poi-default': require('@/assets/poi-markers/poi-default.png'),
 };
 
-// Mode démo : carte OSM avec POIs, balades avec routes OSRM, points départ/arrivée.
+// Mode démo : carte OSM avec POIs, balades avec routes OSRM, points D/A en GeoJSON.
 export function MapScreen() {
   const { colors } = useTheme();
   const guidePlaces = useGuidePlaces();
@@ -127,41 +126,47 @@ export function MapScreen() {
     };
   }, [guidePlaces, activeCategories, selectedId]);
 
-  // GeoJSON des tracés de balades avec routes OSRM
+  // GeoJSON des tracés de balades avec routes OSRM + points D/A
   const walksGeoJSON = useMemo(() => {
     if (!showWalks || walksRoutes.length === 0) {
       return { type: 'FeatureCollection' as const, features: [] };
     }
-    return {
-      type: 'FeatureCollection' as const,
-      features: walksRoutes.map((route) => ({
-        type: 'Feature' as const,
-        properties: {
-          id: route.id,
-          name: route.name,
-          selected: route.id === selectedWalkId,
-        },
-        geometry: {
-          type: 'LineString' as const,
-          coordinates: route.coordinates,
-        },
-      })),
-    };
-  }, [showWalks, walksRoutes, selectedWalkId]);
-
-  // Points de départ/arrivée des balades
-  const walkEndpoints = useMemo(() => {
-    if (!showWalks) return [];
-    return walksRoutes.flatMap((route) => {
+    const lineFeatures = walksRoutes.map((route) => ({
+      type: 'Feature' as const,
+      properties: {
+        id: route.id,
+        name: route.name,
+        selected: route.id === selectedWalkId,
+        kind: 'line',
+      },
+      geometry: {
+        type: 'LineString' as const,
+        coordinates: route.coordinates,
+      },
+    }));
+    // Points de départ (vert) et d'arrivée (rouge)
+    const endpointFeatures = walksRoutes.flatMap((route) => {
       if (route.coordinates.length < 2) return [];
       const start = route.coordinates[0];
       const end = route.coordinates[route.coordinates.length - 1];
       return [
-        { id: `${route.id}-start`, type: 'start' as const, coordinate: start },
-        { id: `${route.id}-end`, type: 'end' as const, coordinate: end },
+        {
+          type: 'Feature' as const,
+          properties: { id: `${route.id}-start`, kind: 'start', walkId: route.id },
+          geometry: { type: 'Point' as const, coordinates: start },
+        },
+        {
+          type: 'Feature' as const,
+          properties: { id: `${route.id}-end`, kind: 'end', walkId: route.id },
+          geometry: { type: 'Point' as const, coordinates: end },
+        },
       ];
     });
-  }, [showWalks, walksRoutes]);
+    return {
+      type: 'FeatureCollection' as const,
+      features: [...lineFeatures, ...endpointFeatures],
+    };
+  }, [showWalks, walksRoutes, selectedWalkId]);
 
   return (
     <View style={styles.screen}>
@@ -192,16 +197,19 @@ export function MapScreen() {
             }
           }
 
-          // Puis les balades
+          // Puis les balades (lignes et points D/A)
           if (showWalks) {
             const walkFeatures = await camera.current?.queryRenderedFeaturesAtPoint(
               [x, y],
-              ['walks-line', 'walks-outline'],
+              ['walks-line', 'walks-outline', 'walk-start', 'walk-end'],
             );
             if (walkFeatures && walkFeatures.length > 0) {
-              const props = walkFeatures[0].properties as { id?: string } | undefined;
-              if (props?.id) {
-                setSelectedWalkId(props.id);
+              const props = walkFeatures[0].properties as
+                | { id?: string; walkId?: string; kind?: string }
+                | undefined;
+              const walkId = props?.walkId || (props?.kind === 'line' ? props?.id : undefined);
+              if (walkId) {
+                setSelectedWalkId(walkId);
                 setSelectedId(null);
                 return;
               }
@@ -218,12 +226,13 @@ export function MapScreen() {
         {/* Enregistre les images PNG pour les SymbolLayer */}
         <Images images={POI_IMAGES} />
 
-        {/* Tracés des balades — contour blanc puis ligne orange pour contraste */}
+        {/* Tracés des balades — contour blanc puis ligne orange */}
         <GeoJSONSource id="walks" data={walksGeoJSON} />
         <Layer
           id="walks-outline"
           type="line"
           source="walks"
+          filter={['==', ['get', 'kind'], 'line']}
           layout={{ 'line-cap': 'round', 'line-join': 'round' }}
           paint={{
             'line-color': '#FFFFFF',
@@ -240,6 +249,7 @@ export function MapScreen() {
           id="walks-line"
           type="line"
           source="walks"
+          filter={['==', ['get', 'kind'], 'line']}
           layout={{ 'line-cap': 'round', 'line-join': 'round' }}
           paint={{
             'line-color': [
@@ -257,27 +267,32 @@ export function MapScreen() {
             'line-opacity': 1,
           }}
         />
-
-        {/* Points de départ (vert) et d'arrivée (rouge) des balades */}
-        {walkEndpoints.map((ep) => (
-          <Marker
-            key={ep.id}
-            id={ep.id}
-            lngLat={ep.coordinate}
-          >
-            <View
-              style={[
-                styles.endpointDot,
-                {
-                  backgroundColor: ep.type === 'start' ? '#2E9E4F' : '#D63031',
-                  borderColor: '#FFFFFF',
-                },
-              ]}
-            >
-              <Text style={styles.endpointText}>{ep.type === 'start' ? 'D' : 'A'}</Text>
-            </View>
-          </Marker>
-        ))}
+        {/* Points de départ (vert) */}
+        <Layer
+          id="walk-start"
+          type="circle"
+          source="walks"
+          filter={['==', ['get', 'kind'], 'start']}
+          paint={{
+            'circle-radius': 10,
+            'circle-color': '#2E9E4F',
+            'circle-stroke-width': 2,
+            'circle-stroke-color': '#FFFFFF',
+          }}
+        />
+        {/* Points d'arrivée (rouge) */}
+        <Layer
+          id="walk-end"
+          type="circle"
+          source="walks"
+          filter={['==', ['get', 'kind'], 'end']}
+          paint={{
+            'circle-radius': 10,
+            'circle-color': '#D63031',
+            'circle-stroke-width': 2,
+            'circle-stroke-color': '#FFFFFF',
+          }}
+        />
 
         {/* POIs avec images PNG via SymbolLayer */}
         <GeoJSONSource id="pois" data={placesGeoJSON} />
@@ -473,24 +488,6 @@ const styles = StyleSheet.create({
     shadowOpacity: 0.15,
     shadowRadius: 3,
     elevation: 3,
-  },
-  endpointDot: {
-    width: 24,
-    height: 24,
-    borderRadius: 12,
-    borderWidth: 2,
-    alignItems: 'center',
-    justifyContent: 'center',
-    shadowColor: '#000',
-    shadowOffset: { width: 0, height: 1 },
-    shadowOpacity: 0.3,
-    shadowRadius: 2,
-    elevation: 3,
-  },
-  endpointText: {
-    color: '#FFFFFF',
-    fontSize: 11,
-    fontFamily: fonts.bodyBold,
   },
   fabColumn: {
     position: 'absolute',
