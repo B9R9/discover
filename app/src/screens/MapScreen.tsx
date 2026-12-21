@@ -4,6 +4,7 @@ import {
   GeoJSONSource,
   Layer,
   Images,
+  Marker,
   type CameraRef,
 } from '@maplibre/maplibre-react-native';
 import { useEffect, useMemo, useRef, useState } from 'react';
@@ -49,7 +50,7 @@ const POI_IMAGES = {
   'poi-default': require('@/assets/poi-markers/poi-default.png'),
 };
 
-// Mode démo : carte OSM avec POIs, balades avec routes OSRM, toggles ronds.
+// Mode démo : carte OSM avec POIs, balades avec routes OSRM, points départ/arrivée.
 export function MapScreen() {
   const { colors } = useTheme();
   const guidePlaces = useGuidePlaces();
@@ -148,6 +149,20 @@ export function MapScreen() {
     };
   }, [showWalks, walksRoutes, selectedWalkId]);
 
+  // Points de départ/arrivée des balades
+  const walkEndpoints = useMemo(() => {
+    if (!showWalks) return [];
+    return walksRoutes.flatMap((route) => {
+      if (route.coordinates.length < 2) return [];
+      const start = route.coordinates[0];
+      const end = route.coordinates[route.coordinates.length - 1];
+      return [
+        { id: `${route.id}-start`, type: 'start' as const, coordinate: start },
+        { id: `${route.id}-end`, type: 'end' as const, coordinate: end },
+      ];
+    });
+  }, [showWalks, walksRoutes]);
+
   return (
     <View style={styles.screen}>
       <Map
@@ -181,7 +196,7 @@ export function MapScreen() {
           if (showWalks) {
             const walkFeatures = await camera.current?.queryRenderedFeaturesAtPoint(
               [x, y],
-              ['walks-line'],
+              ['walks-line', 'walks-outline'],
             );
             if (walkFeatures && walkFeatures.length > 0) {
               const props = walkFeatures[0].properties as { id?: string } | undefined;
@@ -203,8 +218,24 @@ export function MapScreen() {
         {/* Enregistre les images PNG pour les SymbolLayer */}
         <Images images={POI_IMAGES} />
 
-        {/* Tracés des balades — lignes solides suivant les routes piétonnes */}
+        {/* Tracés des balades — contour blanc puis ligne orange pour contraste */}
         <GeoJSONSource id="walks" data={walksGeoJSON} />
+        <Layer
+          id="walks-outline"
+          type="line"
+          source="walks"
+          layout={{ 'line-cap': 'round', 'line-join': 'round' }}
+          paint={{
+            'line-color': '#FFFFFF',
+            'line-width': [
+              'case',
+              ['==', ['get', 'selected'], true],
+              10,
+              8,
+            ],
+            'line-opacity': 0.9,
+          }}
+        />
         <Layer
           id="walks-line"
           type="line"
@@ -215,7 +246,7 @@ export function MapScreen() {
               'case',
               ['==', ['get', 'selected'], true],
               colors.stamp,
-              '#E08E45',
+              '#E8590C',
             ],
             'line-width': [
               'case',
@@ -223,9 +254,30 @@ export function MapScreen() {
               6,
               4,
             ],
-            'line-opacity': 0.85,
+            'line-opacity': 1,
           }}
         />
+
+        {/* Points de départ (vert) et d'arrivée (rouge) des balades */}
+        {walkEndpoints.map((ep) => (
+          <Marker
+            key={ep.id}
+            id={ep.id}
+            lngLat={ep.coordinate}
+          >
+            <View
+              style={[
+                styles.endpointDot,
+                {
+                  backgroundColor: ep.type === 'start' ? '#2E9E4F' : '#D63031',
+                  borderColor: '#FFFFFF',
+                },
+              ]}
+            >
+              <Text style={styles.endpointText}>{ep.type === 'start' ? 'D' : 'A'}</Text>
+            </View>
+          </Marker>
+        ))}
 
         {/* POIs avec images PNG via SymbolLayer */}
         <GeoJSONSource id="pois" data={placesGeoJSON} />
@@ -421,6 +473,24 @@ const styles = StyleSheet.create({
     shadowOpacity: 0.15,
     shadowRadius: 3,
     elevation: 3,
+  },
+  endpointDot: {
+    width: 24,
+    height: 24,
+    borderRadius: 12,
+    borderWidth: 2,
+    alignItems: 'center',
+    justifyContent: 'center',
+    shadowColor: '#000',
+    shadowOffset: { width: 0, height: 1 },
+    shadowOpacity: 0.3,
+    shadowRadius: 2,
+    elevation: 3,
+  },
+  endpointText: {
+    color: '#FFFFFF',
+    fontSize: 11,
+    fontFamily: fonts.bodyBold,
   },
   fabColumn: {
     position: 'absolute',
