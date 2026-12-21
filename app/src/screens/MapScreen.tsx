@@ -13,6 +13,7 @@ import { MapLoading } from '@/components/MapLoading';
 import { DEFAULT_CENTER, DEFAULT_ZOOM } from '@/features/map/mapStyle';
 import { loadWalksWithRoutes, getSharedWalks } from '@/features/demo/demoWalks';
 import { GUIDE_CATEGORIES, useGuidePlaces } from '@/features/places/useGuidePlaces';
+import guide from '@/features/places/guide.json';
 import { spacing, radius, fonts } from '@/theme/tokens';
 import { useTheme } from '@/theme/useTheme';
 
@@ -101,6 +102,16 @@ export function MapScreen() {
     const found = GUIDE_CATEGORIES.find((c) => c.key === cat);
     return found?.icon || '📍';
   };
+
+  // Description courte du POI depuis guide.json (fr/en)
+  const selectedDescription = useMemo(() => {
+    if (!selected) return null;
+    const raw = guide as unknown as Array<{ id: string; fr: string; en: string }>;
+    const found = raw.find((g) => g.id === selected.id);
+    if (!found) return null;
+    // Langue française par défaut en mode démo
+    return found.fr || found.en;
+  }, [selected]);
 
   // GeoJSON des POIs filtrés par catégorie active
   const placesGeoJSON = useMemo(() => {
@@ -406,6 +417,9 @@ export function MapScreen() {
               <Text style={[styles.placeCategory, { color: colors.muted }]}>{selected.category}</Text>
             </View>
           </View>
+          {selectedDescription && (
+            <Text style={[styles.description, { color: colors.ink }]}>{selectedDescription}</Text>
+          )}
           <View style={styles.actionRow}>
             <Pressable
               onPress={() => {
@@ -415,6 +429,19 @@ export function MapScreen() {
               style={[styles.actionButton, { backgroundColor: colors.stamp }]}
             >
               <Text style={[styles.actionText, { color: colors.paperLight }]}>🚶 Y aller</Text>
+            </Pressable>
+            <Pressable
+              onPress={() => {
+                setShowWalks(true);
+                camera.current?.flyTo({
+                  center: [selected.longitude, selected.latitude],
+                  zoom: 14,
+                  duration: 500,
+                });
+              }}
+              style={[styles.actionButton, { backgroundColor: colors.paperLight, borderColor: colors.ink, borderWidth: 1.5 }]}
+            >
+              <Text style={[styles.actionText, { color: colors.ink }]}>🛤️ Balades</Text>
             </Pressable>
             <Pressable
               onPress={() => {
@@ -535,6 +562,12 @@ const styles = StyleSheet.create({
   placeCategory: {
     fontFamily: fonts.body,
     fontSize: 14,
+  },
+  description: {
+    fontFamily: fonts.body,
+    fontSize: 14,
+    lineHeight: 20,
+    marginBottom: spacing.md,
   },
   closeButton: {
     position: 'absolute',
