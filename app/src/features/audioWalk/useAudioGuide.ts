@@ -72,7 +72,13 @@ export function useAudioGuide(
       speaking.current = false;
       silence.current = Speech.stop().catch(() => {});
     }
-    previous?.remove();
+    // Arrête la lecture avant de supprimer le player, sinon le fond sonore continue.
+    try {
+      previous?.pause();
+      previous?.remove();
+    } catch {
+      // Le player est peut-être déjà libéré.
+    }
   }, []);
 
   const play = useCallback(
