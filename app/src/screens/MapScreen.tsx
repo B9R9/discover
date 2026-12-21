@@ -4,6 +4,7 @@ import {
   GeoJSONSource,
   Layer,
   type CameraRef,
+  type MapRef,
 } from '@maplibre/maplibre-react-native';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { Linking, Pressable, StyleSheet, Text, View } from 'react-native';
@@ -37,10 +38,23 @@ const OSM_STYLE = {
   ],
 };
 
-// Mode démo : carte OSM avec POIs (CircleLayer colorés), tracés de balades, toggles ronds.
+// Images PNG des marqueurs POI (générées avec emoji)
+const POI_IMAGES = {
+  'café': require('@/assets/poi-markers/poi-café.png'),
+  'restaurant': require('@/assets/poi-markers/poi-restaurant.png'),
+  'musée': require('@/assets/poi-markers/poi-musée.png'),
+  'sauna': require('@/assets/poi-markers/poi-sauna.png'),
+  'marché': require('@/assets/poi-markers/poi-marché.png'),
+  'parc': require('@/assets/poi-markers/poi-parc.png'),
+  'default': require('@/assets/poi-markers/poi-default.png'),
+  'walks': require('@/assets/poi-markers/poi-walks.png'),
+};
+
+// Mode démo : carte OSM avec POIs (SymbolLayer + images PNG), tracés de balades, toggles ronds.
 export function MapScreen() {
   const { colors } = useTheme();
   const guidePlaces = useGuidePlaces();
+  const mapRef = useRef<MapRef>(null);
 
   // Toggles par catégorie
   const [activeCategories, setActiveCategories] = useState<string[]>(
@@ -77,6 +91,16 @@ export function MapScreen() {
     return found?.icon || '📍';
   };
 
+  // Enregistre les images PNG dans MapLibre au chargement de la carte
+  useEffect(() => {
+    if (!mapLoaded || !mapRef.current) return;
+    const images: Record<string, any> = {};
+    for (const [key, img] of Object.entries(POI_IMAGES)) {
+      images[`poi-${key}`] = img;
+    }
+    mapRef.current.setImages(images);
+  }, [mapLoaded]);
+
   // GeoJSON des POIs filtrés par catégorie active
   const placesGeoJSON = useMemo(() => {
     const filtered = guidePlaces.filter((p) =>
@@ -90,6 +114,7 @@ export function MapScreen() {
           id: p.id,
           name: p.name,
           category: p.category,
+          icon: `poi-${p.category || 'default'}`,
           selected: p.id === selectedId,
         },
         geometry: {
@@ -120,6 +145,7 @@ export function MapScreen() {
   return (
     <View style={styles.screen}>
       <Map
+        ref={mapRef}
         style={styles.screen}
         mapStyle={OSM_STYLE}
         logo={false}
@@ -132,7 +158,7 @@ export function MapScreen() {
           if (!point) return;
           const features = await camera.current?.queryRenderedFeaturesAtPoint(
             [point.x, point.y],
-            ['poi-points', 'poi-selected'],
+            ['poi-icons', 'poi-selected'],
           );
           if (features && features.length > 0) {
             const props = features[0].properties as { id?: string } | undefined;
@@ -159,48 +185,30 @@ export function MapScreen() {
           }}
         />
 
-        {/* POIs en points GeoJSON — intégrés dans la carte */}
+        {/* POIs avec images PNG via SymbolLayer */}
         <GeoJSONSource id="pois" data={placesGeoJSON} />
         <Layer
-          id="poi-halo"
-          type="circle"
+          id="poi-icons"
+          type="symbol"
           source="pois"
-          paint={{
-            'circle-radius': 16,
-            'circle-color': colors.paperLight,
-            'circle-stroke-width': 2,
-            'circle-stroke-color': colors.ink,
+          layout={{
+            'icon-image': ['get', 'icon'],
+            'icon-size': 0.5,
+            'icon-allow-overlap': true,
+            'icon-ignore-placement': true,
           }}
         />
-        <Layer
-          id="poi-points"
-          type="circle"
-          source="pois"
-          paint={{
-            'circle-radius': 10,
-            'circle-color': [
-              'match',
-              ['get', 'category'],
-              'café', '#8B4513',
-              'restaurant', '#CC5500',
-              'musée', '#4169E1',
-              'sauna', '#FF6347',
-              'marché', '#32CD32',
-              'parc', '#228B22',
-              '#666666',
-            ],
-          }}
-        />
+        {/* Halo pour le POI sélectionné */}
         <Layer
           id="poi-selected"
           type="circle"
           source="pois"
           filter={['==', ['get', 'selected'], true]}
           paint={{
-            'circle-radius': 16,
-            'circle-color': colors.stamp,
+            'circle-radius': 24,
+            'circle-color': 'rgba(0,0,0,0)',
             'circle-stroke-width': 3,
-            'circle-stroke-color': colors.ink,
+            'circle-stroke-color': colors.stamp,
           }}
         />
       </Map>
