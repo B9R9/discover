@@ -9,11 +9,14 @@ import {
 } from '@maplibre/maplibre-react-native';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { Linking, Pressable, StyleSheet, Text, View } from 'react-native';
+import * as Location from 'expo-location';
 
 import { MapLoading } from '@/components/MapLoading';
 import { DEFAULT_CENTER, DEFAULT_ZOOM } from '@/features/map/mapStyle';
 import { loadWalksWithRoutes, getSharedWalks } from '@/features/demo/demoWalks';
 import { GUIDE_CATEGORIES, useGuidePlaces } from '@/features/places/useGuidePlaces';
+import { useGPSTracking } from '@/features/location/useGPSTracking';
+import { useHeading } from '@/features/places/useHeading';
 import guide from '@/features/places/guide.json';
 import { spacing, radius, fonts } from '@/theme/tokens';
 import { useTheme } from '@/theme/useTheme';
@@ -53,7 +56,7 @@ const POI_IMAGES = {
 
 // Calcule un itinéraire piéton via OSRM entre deux points.
 async function fetchRoute(start: [number, number], end: [number, number]): Promise<[number, number][] | null> {
-  const url = `https://router.project-osrm.org/route/v1/foot/${start[0]},${start[1]};${end[0]},${end[1]}?geometries=geojson&overview=full`;
+  const url = `https://router.project-osrm.org/route/v1/foot/${start[0]},${start[1]};${end[0]},${end[1]}?geometries=geojson&overview=full&steps=true`;
   try {
     const res = await fetch(url);
     const data = await res.json();
@@ -66,7 +69,7 @@ async function fetchRoute(start: [number, number], end: [number, number]): Promi
   return null;
 }
 
-// Mode démo : carte OSM avec POIs cliquables, balades, itinéraires OSRM.
+// Mode démo : carte OSM avec POIs, balades, mode navigation GPS.
 export function MapScreen() {
   const { colors } = useTheme();
   const guidePlaces = useGuidePlaces();
@@ -90,12 +93,17 @@ export function MapScreen() {
   const [mapFailed, setMapFailed] = useState(false);
   const camera = useRef<CameraRef>(null);
 
+  // Mode navigation GPS
+  const [navigationMode, setNavigationMode] = useState(false);
+  const { position: gpsPosition, permissionGranted, requestPermission } = useGPSTracking(navigationMode);
+  const heading = useHeading(navigationMode);
+
   // Routes OSRM chargées (géométries suivant les rues piétonnes)
   const [walksRoutes, setWalksRoutes] = useState<
     { id: string; name: string; coordinates: [number, number][] }[]
   >([]);
 
-  // Itinéraire calculé à la demande (pour "Itinéraire")
+  // Itinéraire calculé à la demande
   const [userRoute, setUserRoute] = useState<[number, number][] | null>(null);
   const [routeLoading, setRouteLoading] = useState(false);
 
@@ -104,28 +112,42 @@ export function MapScreen() {
     loadWalksWithRoutes().then(setWalksRoutes).catch(console.warn);
   }, []);
 
-  // Position simulée au centre d'Helsinki pour le mode démo
-  const position = { latitude: 60.1699, longitude: 24.9384 };
+  // Position : GPS réel en mode navigation, simulée sinon
+  const position = navigationMode && gpsPosition
+    ? { latitude: gpsPosition.latitude, longitude: gpsPosition.longitude }
+    : { latitude: 60.1699, longitude: 24.9384 };
   const userPos: [number, number] = [position.longitude, position.latitude];
 
   const selected = guidePlaces.find((p) => p.id === selectedId) ?? null;
   const sharedWalks = useMemo(() => getSharedWalks(), []);
   const selectedWalk = sharedWalks.find((w) => w.id === selectedWalkId) ?? null;
 
-  const centerHelsinki = () => {
-    camera.current?.flyTo({ center: [24.9384, 60.1699], zoom: 13, duration: 500 });
+  // Active le mode navigation GPS (demande la permission)
+  const toggleNavigation = async () => {
+    if (!navigationMode) {
+      const granted = await Location.requestForegroundPermissionsAsync();
+      if (!granted.granted) return;
+      setNavigationMode(true);
+    } else {
+      setNavigationMode(false);
+    }
   };
 
-  const zoomIn = () => camera.current?.zoomTo(15, 300);
+  // Centre la carte sur la position actuelle
+  const centerOnUser = () => {
+    camera.current?.flyTo({ center: [position.longitude, position.latitude], zoom: 16, duration: 500 });
+  };
+
+  const zoomIn = () => camera.current?.zoomTo(17, 300);
   const zoomOut = () => camera.current?.zoomTo(11, 300);
 
-  // Icône emoji par catégorie (pour la fenêtre d'info)
+  // Icône emoji par catégorie
   const categoryIcon = (cat: string | null): string => {
     const found = GUIDE_CATEGORIES.find((c) => c.key === cat);
     return found?.icon || '📍';
   };
 
-  // Description courte du POI depuis guide.json (fr/en)
+  // Description courte du POI
   const selectedDescription = useMemo(() => {
     if (!selected) return null;
     const raw = guide as unknown as Array<{ id: string; fr: string; en: string }>;
@@ -134,7 +156,7 @@ export function MapScreen() {
     return found.fr || found.en;
   }, [selected]);
 
-  // Calcule l'itinéraire vers le POI sélectionné et l'affiche sur la carte
+  // Calcule l'itinéraire vers le POI
   const showRouteToPoi = async () => {
     if (!selected) return;
     setRouteLoading(true);
@@ -150,7 +172,7 @@ export function MapScreen() {
     }
   };
 
-  // Calcule l'itinéraire vers la balade sélectionnée
+  // Calcule l'itinéraire vers la balade
   const showRouteToWalk = async () => {
     if (!selectedWalk || selectedWalk.path.length < 2) return;
     setRouteLoading(true);
@@ -163,7 +185,7 @@ export function MapScreen() {
     }
   };
 
-  // GeoJSON des POIs filtrés par catégorie active
+  // GeoJSON des POIs
   const placesGeoJSON = useMemo(() => {
     const filtered = guidePlaces.filter((p) =>
       activeCategories.includes(p.category || 'autre'),
@@ -187,7 +209,7 @@ export function MapScreen() {
     };
   }, [guidePlaces, activeCategories, selectedId]);
 
-  // GeoJSON des tracés de balades avec routes OSRM + points D/A
+  // GeoJSON des balades
   const walksGeoJSON = useMemo(() => {
     if (!showWalks || walksRoutes.length === 0) {
       return { type: 'FeatureCollection' as const, features: [] };
@@ -200,10 +222,7 @@ export function MapScreen() {
         selected: route.id === selectedWalkId,
         kind: 'line',
       },
-      geometry: {
-        type: 'LineString' as const,
-        coordinates: route.coordinates,
-      },
+      geometry: { type: 'LineString' as const, coordinates: route.coordinates },
     }));
     const endpointFeatures = walksRoutes.flatMap((route) => {
       if (route.coordinates.length < 2) return [];
@@ -228,7 +247,7 @@ export function MapScreen() {
     };
   }, [showWalks, walksRoutes, selectedWalkId]);
 
-  // GeoJSON de l'itinéraire utilisateur calculé
+  // GeoJSON de l'itinéraire utilisateur
   const userRouteGeoJSON = useMemo(() => {
     if (!userRoute) return null;
     return {
@@ -256,12 +275,25 @@ export function MapScreen() {
     };
   }, [userRoute]);
 
-  // Gère le clic sur la carte : interroge les features aux layers POI et balades
+  // GeoJSON de la position utilisateur (point bleu)
+  const userPositionGeoJSON = useMemo(() => {
+    return {
+      type: 'FeatureCollection' as const,
+      features: [
+        {
+          type: 'Feature' as const,
+          properties: { kind: 'user-position' },
+          geometry: { type: 'Point' as const, coordinates: [position.longitude, position.latitude] },
+        },
+      ],
+    };
+  }, [position]);
+
+  // Gère le clic sur la carte
   const handleMapPress = async (e: any) => {
     const point = e.nativeEvent.point as [number, number];
     if (!point || !mapRef.current) return;
 
-    // Priorité aux POIs
     const poiFeatures = await mapRef.current.queryRenderedFeatures(point, {
       layerIds: ['poi-icons', 'poi-selected', 'poi-halo'],
     });
@@ -274,7 +306,6 @@ export function MapScreen() {
       }
     }
 
-    // Puis les balades
     if (showWalks) {
       const walkFeatures = await mapRef.current.queryRenderedFeatures(point, {
         layerIds: ['walks-line', 'walks-outline', 'walk-start', 'walk-end'],
@@ -292,7 +323,6 @@ export function MapScreen() {
       }
     }
 
-    // Clic sur vide : désélectionne tout
     setSelectedId(null);
     setSelectedWalkId(null);
     setUserRoute(null);
@@ -313,8 +343,30 @@ export function MapScreen() {
       >
         <Camera ref={camera} initialViewState={{ center: DEFAULT_CENTER, zoom: DEFAULT_ZOOM }} />
 
-        {/* Enregistre les images PNG pour les SymbolLayer */}
         <Images images={POI_IMAGES} />
+
+        {/* Position utilisateur (point bleu avec halo) */}
+        <GeoJSONSource id="user-position" data={userPositionGeoJSON} />
+        <Layer
+          id="user-position-halo"
+          type="circle"
+          source="user-position"
+          paint={{
+            'circle-radius': 20,
+            'circle-color': 'rgba(30,136,229,0.2)',
+          }}
+        />
+        <Layer
+          id="user-position-dot"
+          type="circle"
+          source="user-position"
+          paint={{
+            'circle-radius': 8,
+            'circle-color': '#1E88E5',
+            'circle-stroke-width': 3,
+            'circle-stroke-color': '#FFFFFF',
+          }}
+        />
 
         {/* Itinéraire utilisateur calculé (bleu) */}
         {userRouteGeoJSON && (
@@ -363,7 +415,7 @@ export function MapScreen() {
           </>
         )}
 
-        {/* Tracés des balades — contour blanc puis ligne orange */}
+        {/* Tracés des balades */}
         <GeoJSONSource id="walks" data={walksGeoJSON} />
         <Layer
           id="walks-outline"
@@ -373,12 +425,7 @@ export function MapScreen() {
           layout={{ 'line-cap': 'round', 'line-join': 'round' }}
           paint={{
             'line-color': '#FFFFFF',
-            'line-width': [
-              'case',
-              ['==', ['get', 'selected'], true],
-              10,
-              8,
-            ],
+            'line-width': ['case', ['==', ['get', 'selected'], true], 10, 8],
             'line-opacity': 0.9,
           }}
         />
@@ -395,16 +442,10 @@ export function MapScreen() {
               colors.stamp,
               '#E8590C',
             ],
-            'line-width': [
-              'case',
-              ['==', ['get', 'selected'], true],
-              6,
-              4,
-            ],
+            'line-width': ['case', ['==', ['get', 'selected'], true], 6, 4],
             'line-opacity': 1,
           }}
         />
-        {/* Points de départ (vert) */}
         <Layer
           id="walk-start"
           type="circle"
@@ -417,7 +458,6 @@ export function MapScreen() {
             'circle-stroke-color': '#FFFFFF',
           }}
         />
-        {/* Points d'arrivée (rouge) */}
         <Layer
           id="walk-end"
           type="circle"
@@ -431,9 +471,8 @@ export function MapScreen() {
           }}
         />
 
-        {/* POIs avec images PNG via SymbolLayer */}
+        {/* POIs */}
         <GeoJSONSource id="pois" data={placesGeoJSON} />
-        {/* Halo autour de chaque POI */}
         <Layer
           id="poi-halo"
           type="circle"
@@ -457,7 +496,6 @@ export function MapScreen() {
             'icon-ignore-placement': true,
           }}
         />
-        {/* Halo pour le POI sélectionné */}
         <Layer
           id="poi-selected"
           type="circle"
@@ -471,6 +509,16 @@ export function MapScreen() {
           }}
         />
       </Map>
+
+      {/* Boussole / indication nord en mode navigation */}
+      {navigationMode && heading !== null && (
+        <View style={[styles.compass, { backgroundColor: colors.paperLight, borderColor: colors.ink }]}>
+          <Text style={{ fontSize: 20 }}>🧭</Text>
+          <Text style={[styles.compassText, { color: colors.ink }]}>
+            {Math.round(heading)}°
+          </Text>
+        </View>
+      )}
 
       {/* Toggles ronds de catégories sur le côté gauche */}
       <View style={styles.categoryColumn}>
@@ -508,8 +556,27 @@ export function MapScreen() {
         </Pressable>
       </View>
 
-      {/* Boutons ronds flottants à droite (zoom/centre) */}
+      {/* Boutons ronds flottants à droite */}
       <View style={styles.fabColumn}>
+        {/* Bouton mode navigation GPS */}
+        <Pressable
+          onPress={toggleNavigation}
+          style={[
+            styles.fab,
+            {
+              backgroundColor: navigationMode ? '#1E88E5' : colors.paperLight,
+              borderColor: colors.ink,
+            },
+          ]}
+        >
+          <Text style={{ fontSize: 20 }}>{navigationMode ? '📡' : '📍'}</Text>
+        </Pressable>
+        <Pressable
+          onPress={centerOnUser}
+          style={[styles.fab, { backgroundColor: colors.paperLight, borderColor: colors.ink }]}
+        >
+          <Text style={{ fontSize: 20 }}>🎯</Text>
+        </Pressable>
         <Pressable
           onPress={zoomIn}
           style={[styles.fab, { backgroundColor: colors.paperLight, borderColor: colors.ink }]}
@@ -521,12 +588,6 @@ export function MapScreen() {
           style={[styles.fab, { backgroundColor: colors.paperLight, borderColor: colors.ink }]}
         >
           <Text style={[styles.fabText, { color: colors.ink }]}>−</Text>
-        </Pressable>
-        <Pressable
-          onPress={centerHelsinki}
-          style={[styles.fab, { backgroundColor: colors.paperLight, borderColor: colors.ink }]}
-        >
-          <Text style={{ fontSize: 20 }}>🎯</Text>
         </Pressable>
       </View>
 
@@ -638,10 +699,26 @@ const styles = StyleSheet.create({
     shadowRadius: 3,
     elevation: 3,
   },
+  compass: {
+    position: 'absolute',
+    top: spacing.lg,
+    alignSelf: 'center',
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: spacing.xs,
+    paddingHorizontal: spacing.md,
+    paddingVertical: spacing.xs,
+    borderRadius: radius.md,
+    borderWidth: 1.5,
+  },
+  compassText: {
+    fontFamily: fonts.bodyBold,
+    fontSize: 14,
+  },
   fabColumn: {
     position: 'absolute',
     right: spacing.md,
-    top: '40%',
+    top: '30%',
     gap: spacing.md,
   },
   fab: {
