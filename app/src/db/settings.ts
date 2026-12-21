@@ -5,6 +5,9 @@ import type { MapStyleKind } from '@/features/map/mapStyle';
 import type { Db } from './types';
 
 export interface Settings {
+  nordic: boolean;
+  savedPlaces: string[];
+  hostDemo: string[] | null;
   onboardingDone: boolean;
   backgroundTracking: boolean;
   mapStyle: MapStyleKind;
@@ -16,6 +19,9 @@ export interface Settings {
 type SettingKey = keyof Settings;
 
 const DEFAULTS: Settings = {
+  nordic: true,
+  savedPlaces: [],
+  hostDemo: null,
   onboardingDone: false,
   backgroundTracking: true,
   mapStyle: 'carnet',

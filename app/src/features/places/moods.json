@@ -1,0 +1,120 @@
+[
+  {
+    "key": "rain",
+    "fr": "Il pleut",
+    "en": "Rainy day",
+    "tip": "À l’abri sous les verrières ou dans les galeries. Pense à vérifier les horaires.",
+    "hint": "Shelter in galleries or glasshouses. Check opening hours first.",
+    "ids": [
+      "hel-46",
+      "hel-39",
+      "hel-40",
+      "hel-41",
+      "hel-50",
+      "hel-47",
+      "hel-32",
+      "hel-33",
+      "hel-2"
+    ]
+  },
+  {
+    "key": "date",
+    "fr": "Soirée à deux",
+    "en": "Date night",
+    "tip": "Choisissez une table près du canal ou un dîner à Töölö. Vérifiez les services du soir et réservez.",
+    "hint": "Pick a canalside table or dinner in Töölö. Check dinner service and reserve.",
+    "ids": [
+      "hel-14",
+      "hel-11",
+      "hel-12",
+      "hel-28"
+    ]
+  },
+  {
+    "key": "family",
+    "fr": "En famille",
+    "en": "Family time",
+    "tip": "Essayez le musée de la ville, puis une pause avec les enfants sur la place du Sénat.",
+    "hint": "Try the City Museum, then take a break by Senate Square.",
+    "ids": [
+      "hel-50",
+      "hel-0",
+      "hel-47",
+      "hel-51",
+      "hel-46",
+      "hel-8"
+    ]
+  },
+  {
+    "key": "green",
+    "fr": "Besoin de nature",
+    "en": "Outdoors",
+    "tip": "Grand air à Kaivopuisto ou pause au chaud dans les serres.",
+    "hint": "Sea air at Kaivopuisto or warmth in the glasshouses.",
+    "ids": [
+      "hel-51",
+      "hel-47",
+      "hel-46",
+      "hel-8"
+    ]
+  },
+  {
+    "key": "sweet",
+    "fr": "Pause gourmande",
+    "en": "Sweet break",
+    "tip": "Brioche au bord de l’eau ou pâtisserie au centre ?",
+    "hint": "A waterfront cinnamon bun or a pastry downtown?",
+    "ids": [
+      "hel-8",
+      "hel-2",
+      "hel-0",
+      "hel-32",
+      "hel-33"
+    ]
+  },
+  {
+    "key": "local",
+    "fr": "Pépites locales",
+    "en": "Local gems",
+    "tip": "Pour découvrir Helsinki au rythme des quartiers, entre marché, sauna et cuisine finlandaise.",
+    "hint": "Explore neighbourhood life through markets, saunas and Finnish cooking.",
+    "ids": [
+      "hel-33",
+      "hel-30",
+      "hel-12",
+      "hel-11",
+      "hel-46"
+    ]
+  },
+  {
+    "key": "hour",
+    "fr": "J’ai une heure",
+    "en": "One hour",
+    "tip": "Choisissez une seule halte. Durées suggérées sur place, hors trajet et attente.",
+    "hint": "Pick one stop. Suggested time on site excludes travel and queues.",
+    "ids": [
+      "hel-0",
+      "hel-2",
+      "hel-8",
+      "hel-32",
+      "hel-33",
+      "hel-34",
+      "hel-46",
+      "hel-51"
+    ]
+  },
+  {
+    "key": "host",
+    "fr": "Les coups de cœur de votre Welcome Host",
+    "en": "Your Welcome Host’s picks",
+    "tip": "Sélection de démonstration modifiable sur cet appareil.",
+    "hint": "Sample selection editable on this device.",
+    "ids": [
+      "hel-0",
+      "hel-39",
+      "hel-14",
+      "hel-30",
+      "hel-51"
+    ]
+  }
+]

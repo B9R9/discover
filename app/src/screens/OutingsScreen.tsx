@@ -15,7 +15,7 @@ type Segment = 'outings' | 'walks';
 
 // One tab for what to do around: dated outings, and walks to take whenever.
 export function OutingsScreen() {
-  const { colors } = useTheme();
+  const { colors, nordic } = useTheme();
   const styles = useMemo(() => createStyles(colors), [colors]);
   const [chosen, setSegment] = useState<Segment>('outings');
   // Without outings (after the v1), the tab is the walks alone, with no segments.
@@ -25,10 +25,14 @@ export function OutingsScreen() {
   return (
     <Screen edges={['top', 'right', 'left']}>
       <Text style={styles.kicker}>
-        {t(segment === 'outings' ? 'outings.kicker' : 'walks.kicker').toUpperCase()}
+        {t(segment === 'outings' ? 'outings.kicker' : nordic ? 'walks.countryLine' : 'walks.kicker').toUpperCase()}
       </Text>
       <View style={styles.titleRow}>
-        <ScreenTitle>{t(segment === 'outings' ? 'tabs.outings' : 'tabs.walks')}</ScreenTitle>
+        {nordic && segment === 'walks' ? (
+          <Text accessibilityRole="header" style={styles.city}>Helsinki</Text>
+        ) : (
+          <ScreenTitle>{t(segment === 'outings' ? 'tabs.outings' : 'tabs.walks')}</ScreenTitle>
+        )}
         {segment === 'outings' && <Text style={styles.count}>{t('outings.count', { count })}</Text>}
       </View>
       {FEATURES.outings ? (
@@ -54,6 +58,7 @@ export function OutingsScreen() {
 
 const createStyles = (c: ThemeColors) =>
   StyleSheet.create({
+    city: { color: c.ink, fontFamily: fonts.title, fontSize: 40 },
     kicker: { fontFamily: fonts.stamp, fontSize: 12, letterSpacing: 1.9, color: c.stamp },
     titleRow: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'flex-end' },
     count: {

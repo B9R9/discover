@@ -6,6 +6,7 @@ import { frTripShare } from './frTripShare';
 
 export const fr = {
   'tabs.map': 'Carte',
+  'tabs.explore': 'Explorer',
   'tabs.walks': 'Balades',
   'tabs.outings': 'Sorties',
   'tabs.photo': 'Photo',
@@ -79,6 +80,14 @@ export const fr = {
   'settings.title': 'Réglages',
   'settings.soon': 'bientôt',
   'settings.account': 'Compte',
+  'settings.appearance': 'Apparence',
+  'settings.nordic': 'Style nordique',
+  'settings.nordicOn': 'Vert profond, ivoire et illustrations. Désactive pour revenir au style Carnet.',
+  'settings.nordicOff': 'Style Carnet actif. Active pour essayer le style nordique.',
+  'settings.appearanceError': 'Choix appliqué mais non enregistré. Réessaie.',
+  'walks.countryLine': 'Finlande  /  Balades',
+  'walks.listenCity': 'Helsinki à l’oreille',
+  'walks.audioOnly': 'Audio',
   'settings.app': "L'app",
   'sheet.close': 'Fermer',
   'lantern.title': 'Portée de la lanterne',

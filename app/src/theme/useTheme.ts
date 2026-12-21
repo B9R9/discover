@@ -1,10 +1,26 @@
+import { createContext, useContext } from 'react';
 import { useColorScheme } from 'react-native';
 
-import { colors, colorsDark, type ThemeColors } from './tokens';
+import { colors, colorsDark, nordicDark, nordicLight, type ThemeColors } from './tokens';
 
-export type Theme = { scheme: 'light' | 'dark'; colors: ThemeColors };
+type Appearance = {
+  nordic: boolean;
+  changeAppearance: (value: boolean) => void;
+  saveError: boolean;
+};
+
+export const AppearanceContext = createContext<Appearance>({
+  nordic: false,
+  changeAppearance: () => undefined,
+  saveError: false,
+});
+
+export type Theme = Appearance & { scheme: 'light' | 'dark'; colors: ThemeColors };
 
 export function useTheme(): Theme {
+  const appearance = useContext(AppearanceContext);
   const scheme = useColorScheme() === 'dark' ? 'dark' : 'light';
-  return { scheme, colors: scheme === 'dark' ? colorsDark : colors };
+  const light = appearance.nordic ? nordicLight : colors;
+  const dark = appearance.nordic ? nordicDark : colorsDark;
+  return { ...appearance, scheme, colors: scheme === 'dark' ? dark : light };
 }

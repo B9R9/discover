@@ -106,3 +106,38 @@ export const font = {
   bodyMedium: fonts.bodyMedium,
   bodyBold: fonts.bodyBold,
 } as const;
+
+export const nordicLight: ThemeColors = {
+  ...colors,
+  paper: '#F6F1E7',
+  paperLight: '#FFFAF1',
+  paperWhite: '#FFFDF8',
+  kraft: '#B7CBBE',
+  fog: '#D9E5D9',
+  ink: '#103D3B',
+  stamp: '#17615B',
+  lantern: '#FFD090',
+  sage: '#61938B',
+  postal: '#347874',
+  muted: '#425B56',
+  tabBar: '#103D3B',
+  onTabBar: '#FFF7E6',
+  postalText: '#245F59',
+  brownStamp: '#973C21',
+  onStamp: '#FFF7E6',
+};
+
+export const nordicDark: ThemeColors = {
+  ...nordicLight,
+  paper: '#092B2B',
+  paperLight: '#103D3B',
+  paperWhite: '#184B48',
+  kraft: '#416A63',
+  fog: '#17433F',
+  ink: '#FFF7E6',
+  stamp: '#FFD090',
+  muted: '#C4D9D2',
+  postalText: '#AFDAD1',
+  brownStamp: '#FFD090',
+  onStamp: '#103D3B',
+};

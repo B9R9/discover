@@ -1,0 +1,128 @@
+[
+  {
+    "slug": "architecture",
+    "name": "Helsinki : architecture moderne, de la chapelle de Kamppi à Finlandia",
+    "scenes": [
+      {
+        "position": [
+          24.93615,
+          60.16936
+        ],
+        "fr": "Chapelle de Kamppi · Avant de regarder la chapelle, écoutez la place. Les semelles sur le sol, une voix qui s’approche, puis s’efface… Au milieu de tout ça, quelqu’un a eu une idée un peu folle. Construire un refuge pour le silence. Faites courir votre regard le long de la façade en bois. Essayez de trouver un angle droit. La courbe vous ramène doucement vers la place. On peut rester dehors et tenter une petite expérience. Pendant quelques secondes, choisissez un seul son. Suivez-le jusqu’à ce qu’il disparaisse.",
+        "en": "Chapelle de Kamppi · Footsteps fade near the curved wooden chapel. Listen for a pause in the city.",
+        "story": "Avant de regarder la chapelle, écoutez la place. Les semelles sur le sol, une voix qui s’approche, puis s’efface… Au milieu de tout ça, quelqu’un a eu une idée un peu folle. Construire un refuge pour le silence. Faites courir votre regard le long de la façade en bois. Essayez de trouver un angle droit. La courbe vous ramène doucement vers la place. On peut rester dehors et tenter une petite expérience. Pendant quelques secondes, choisissez un seul son. Suivez-le jusqu’à ce qu’il disparaisse."
+      },
+      {
+        "position": [
+          24.9367,
+          60.17045
+        ],
+        "fr": "Amos Rex · Est-ce que vous avez déjà marché sur le toit d’un musée sans vous en rendre compte ? Ici, sur la place, les petites collines qui semblent avoir poussé entre les bâtiments sont les volumes des salles d’exposition d’Amos Rex. Regardez les ouvertures rondes à leur sommet. Imaginez maintenant la scène depuis le dessous. Vous êtes dans une galerie souterraine, une œuvre devant vous… et un morceau du ciel d’Helsinki au-dessus de la tête. J’aime bien ce renversement. Pour les uns, c’est un plafond. Pour les autres, un terrain de jeu.",
+        "en": "Amos Rex · A sequence of rising notes evokes the domes above the underground galleries.",
+        "story": "Est-ce que vous avez déjà marché sur le toit d’un musée sans vous en rendre compte ? Ici, sur la place, les petites collines qui semblent avoir poussé entre les bâtiments sont les volumes des salles d’exposition d’Amos Rex. Regardez les ouvertures rondes à leur sommet. Imaginez maintenant la scène depuis le dessous. Vous êtes dans une galerie souterraine, une œuvre devant vous… et un morceau du ciel d’Helsinki au-dessus de la tête. J’aime bien ce renversement. Pour les uns, c’est un plafond. Pour les autres, un terrain de jeu."
+      },
+      {
+        "position": [
+          24.93795,
+          60.17378
+        ],
+        "fr": "Bibliothèque Oodi · Une bibliothèque, ça fait quel bruit, pour vous ? Des pages qu’on tourne ? Une chaise qu’on tire avec précaution ? À Oodi, on peut aussi entendre le mécanisme d’une imprimante en trois dimensions. Et derrière une porte, quelqu’un est peut-être en train d’enregistrer sa toute première chanson. Le deuxième niveau abrite des ateliers et des studios. Les livres, eux, vous attendent tout en haut. Si vous entrez, faites le trajet d’un étage à l’autre à l’oreille. À quel moment avez-vous l’impression d’être enfin dans une bibliothèque ?",
+        "en": "Bibliothèque Oodi · A mechanical rhythm and soft footsteps evoke the library workshops.",
+        "story": "Une bibliothèque, ça fait quel bruit, pour vous ? Des pages qu’on tourne ? Une chaise qu’on tire avec précaution ? À Oodi, on peut aussi entendre le mécanisme d’une imprimante en trois dimensions. Et derrière une porte, quelqu’un est peut-être en train d’enregistrer sa toute première chanson. Le deuxième niveau abrite des ateliers et des studios. Les livres, eux, vous attendent tout en haut. Si vous entrez, faites le trajet d’un étage à l’autre à l’oreille. À quel moment avez-vous l’impression d’être enfin dans une bibliothèque ?"
+      },
+      {
+        "position": [
+          24.93345,
+          60.17589
+        ],
+        "fr": "Palais Finlandia · Après le silence de Kamppi et les machines de la bibliothèque, voici quelques notes de musique. Ce grand bâtiment blanc au bord de la baie, c’est le palais Finlandia. Alvar Aalto l’a dessiné. Il a été achevé en mille neuf cent soixante et onze. Essayez de lire sa silhouette de gauche à droite, comme une partition. Il y a les longues lignes qui tiennent la note… puis soudain cette partie haute, qui se détache du reste. Et si vous deviez donner un son à cette forme, ce serait lequel ?",
+        "en": "Palais Finlandia · A short melody rises and falls beside Finlandia Hall.",
+        "story": "Après le silence de Kamppi et les machines de la bibliothèque, voici quelques notes de musique. Ce grand bâtiment blanc au bord de la baie, c’est le palais Finlandia. Alvar Aalto l’a dessiné. Il a été achevé en mille neuf cent soixante et onze. Essayez de lire sa silhouette de gauche à droite, comme une partition. Il y a les longues lignes qui tiennent la note… puis soudain cette partie haute, qui se détache du reste. Et si vous deviez donner un son à cette forme, ce serait lequel ?"
+      }
+    ]
+  },
+  {
+    "slug": "suomenlinna",
+    "name": "Helsinki : Suomenlinna, la forteresse sur la mer",
+    "scenes": [
+      {
+        "position": [
+          24.98424,
+          60.14908
+        ],
+        "fr": "Quai principal · Le ferry vient à peine de repartir qu’on se demande déjà à quoi ressemblait cette traversée autrefois. Cherchez le long bâtiment rose près du débarcadère. Aujourd’hui, on peut y demander un plan de l’île. C’était une caserne. C’est un bon endroit pour commencer à lire la forteresse. Ici, les bâtiments ont souvent eu plusieurs vies. Retournez-vous un instant vers Helsinki. Gardez cette distance en mémoire. Pour celles et ceux qui habitent ici, ce petit bout de mer fait partie du chemin de la maison.",
+        "en": "Quai principal · A ferry horn fades into footsteps beside the pink barracks.",
+        "story": "Le ferry vient à peine de repartir qu’on se demande déjà à quoi ressemblait cette traversée autrefois. Cherchez le long bâtiment rose près du débarcadère. Aujourd’hui, on peut y demander un plan de l’île. C’était une caserne. C’est un bon endroit pour commencer à lire la forteresse. Ici, les bâtiments ont souvent eu plusieurs vies. Retournez-vous un instant vers Helsinki. Gardez cette distance en mémoire. Pour celles et ceux qui habitent ici, ce petit bout de mer fait partie du chemin de la maison."
+      },
+      {
+        "position": [
+          24.98625,
+          60.14786
+        ],
+        "fr": "Église et phare · Vous avez entendu ces quatre petits sons ? C’est une lumière que je viens de vous faire écouter. Le clocher de cette église sert aussi de phare. Son signal, ce sont quatre éclats brefs. En morse, quatre points, c’est la lettre H. Comme Helsinki. On va les compter ensemble. Un, deux, trois, quatre. Imaginez que vous rentrez par la mer, de nuit. Les façades ont disparu, on distingue à peine le rivage. Et là, tout en haut de cette église, la ville vous adresse son initiale.",
+        "en": "Église et phare · Four short tones translate the lighthouse flashes into Morse code for H.",
+        "story": "Vous avez entendu ces quatre petits sons ? C’est une lumière que je viens de vous faire écouter. Le clocher de cette église sert aussi de phare. Son signal, ce sont quatre éclats brefs. En morse, quatre points, c’est la lettre H. Comme Helsinki. On va les compter ensemble. Un, deux, trois, quatre. Imaginez que vous rentrez par la mer, de nuit. Les façades ont disparu, on distingue à peine le rivage. Et là, tout en haut de cette église, la ville vous adresse son initiale."
+      },
+      {
+        "position": [
+          24.98807,
+          60.1449
+        ],
+        "fr": "Musée de Suomenlinna · À côté du musée, essayez d’imaginer l’île comme un immense chantier. Pour construire une forteresse en mer, il faut d’abord transporter de quoi la bâtir. Puis trouver comment entretenir les bateaux eux-mêmes. Le musée raconte notamment l’histoire de la cale sèche. Le principe est assez beau. On fait entrer un bateau avec l’eau, on ferme le bassin, puis on retire l’eau. La coque apparaît, jusque dans ses parties habituellement invisibles. Derrière les remparts, il y avait aussi tout ce savoir-faire.",
+        "en": "Musée de Suomenlinna · Metallic echoes suggest the rhythm of the old shipyard.",
+        "story": "À côté du musée, essayez d’imaginer l’île comme un immense chantier. Pour construire une forteresse en mer, il faut d’abord transporter de quoi la bâtir. Puis trouver comment entretenir les bateaux eux-mêmes. Le musée raconte notamment l’histoire de la cale sèche. Le principe est assez beau. On fait entrer un bateau avec l’eau, on ferme le bassin, puis on retire l’eau. La coque apparaît, jusque dans ses parties habituellement invisibles. Derrière les remparts, il y avait aussi tout ce savoir-faire."
+      },
+      {
+        "position": [
+          24.98995,
+          60.1396
+        ],
+        "fr": "Porte du Roi · Cette porte, on l’a rejointe à pied. Mais pour comprendre son allure, imaginez que vous arrivez en bateau. Selon la légende, c’est ici que le roi de Suède Adolphe Frédéric aurait fait amarrer son navire lors d’une visite de la forteresse. Depuis la mer, cette ouverture dans la pierre devait faire l’effet d’une entrée en scène. On a commencé la promenade au débarcadère des voyageurs d’aujourd’hui. On la termine à la porte d’un voyageur royal. Entre les deux, le vent a eu tout le temps de changer de direction.",
+        "en": "Porte du Roi · Wind and waves surround the ceremonial gateway.",
+        "story": "Cette porte, on l’a rejointe à pied. Mais pour comprendre son allure, imaginez que vous arrivez en bateau. Selon la légende, c’est ici que le roi de Suède Adolphe Frédéric aurait fait amarrer son navire lors d’une visite de la forteresse. Depuis la mer, cette ouverture dans la pierre devait faire l’effet d’une entrée en scène. On a commencé la promenade au débarcadère des voyageurs d’aujourd’hui. On la termine à la porte d’un voyageur royal. Entre les deux, le vent a eu tout le temps de changer de direction."
+      }
+    ]
+  },
+  {
+    "slug": "katajanokka-jugend",
+    "name": "Helsinki : l'art nouveau de Katajanokka",
+    "scenes": [
+      {
+        "position": [
+          24.96003,
+          60.16839
+        ],
+        "fr": "Cathédrale Ouspenski · Commençons par une couleur. Ce rouge profond, presque brun quand le ciel se couvre, puis franchement orangé quand la lumière revient. La cathédrale orthodoxe Ouspenski a été achevée en mille huit cent soixante-huit. De loin, ce sont ses coupoles qu’on reconnaît. D’ici, ce sont les briques qui attirent le regard. Repérez une seule rangée. Suivez-la jusqu’à l’endroit où elle change de direction. On va garder ce goût du détail pour le reste de la promenade.",
+        "en": "Cathédrale Ouspenski · Low bells resonate beside the red brick cathedral.",
+        "story": "Commençons par une couleur. Ce rouge profond, presque brun quand le ciel se couvre, puis franchement orangé quand la lumière revient. La cathédrale orthodoxe Ouspenski a été achevée en mille huit cent soixante-huit. De loin, ce sont ses coupoles qu’on reconnaît. D’ici, ce sont les briques qui attirent le regard. Repérez une seule rangée. Suivez-la jusqu’à l’endroit où elle change de direction. On va garder ce goût du détail pour le reste de la promenade."
+      },
+      {
+        "position": [
+          24.96361,
+          60.16806
+        ],
+        "fr": "Rue Luotsikatu · Vous êtes à l’angle de la rue des pilotes. C’est le sens du nom finlandais, Luotsikatu. Au numéro un, l’immeuble Tallberg nous donne une bonne raison de ralentir. Dans ce quartier Art nouveau, on peut passer dix fois devant une maison et découvrir la onzième fois un détail qu’on n’avait jamais remarqué. Choisissez une fenêtre. Comparez-la à celle du dessus, puis à sa voisine. Qu’est-ce qui change ? Si vous marchez à deux, choisissez chacun un détail en secret. À l’autre de le retrouver.",
+        "en": "Rue Luotsikatu · Footsteps and a bird call accompany a search for Art Nouveau details.",
+        "story": "Vous êtes à l’angle de la rue des pilotes. C’est le sens du nom finlandais, Luotsikatu. Au numéro un, l’immeuble Tallberg nous donne une bonne raison de ralentir. Dans ce quartier Art nouveau, on peut passer dix fois devant une maison et découvrir la onzième fois un détail qu’on n’avait jamais remarqué. Choisissez une fenêtre. Comparez-la à celle du dessus, puis à sa voisine. Qu’est-ce qui change ? Si vous marchez à deux, choisissez chacun un détail en secret. À l’autre de le retrouver."
+      },
+      {
+        "position": [
+          24.96938,
+          60.16694
+        ],
+        "fr": "Ancienne prison · Écoutez ce petit bruit de clés. Selon le côté de la porte où l’on se trouve, il peut raconter deux histoires très différentes. À Katajanokka, une prison a été construite en mille huit cent trente-sept. Bien plus tard, après le départ des détenus, les bâtiments ont été transformés. En deux mille sept, un hôtel a ouvert ici. On peut aujourd’hui réserver une nuit dans un lieu dont on rêvait autrefois de sortir. Prenez un instant devant les murs. Qu’est-ce qui, de l’extérieur, laisse deviner la première vie du bâtiment ?",
+        "en": "Ancienne prison · Footsteps and the jingle of a key evoke the former prison.",
+        "story": "Écoutez ce petit bruit de clés. Selon le côté de la porte où l’on se trouve, il peut raconter deux histoires très différentes. À Katajanokka, une prison a été construite en mille huit cent trente-sept. Bien plus tard, après le départ des détenus, les bâtiments ont été transformés. En deux mille sept, un hôtel a ouvert ici. On peut aujourd’hui réserver une nuit dans un lieu dont on rêvait autrefois de sortir. Prenez un instant devant les murs. Qu’est-ce qui, de l’extérieur, laisse deviner la première vie du bâtiment ?"
+      },
+      {
+        "position": [
+          24.9579,
+          60.16703
+        ],
+        "fr": "Bassins Allas · On arrive au bord du port. D’un côté, les bateaux. De l’autre, des gens qui font des longueurs. Chez Allas, on peut choisir entre un bassin chauffé et un bassin d’eau de mer. Deux façons assez différentes de faire connaissance avec Helsinki, surtout en hiver. Écoutez le rythme des nageurs. Un bras, puis l’autre. Derrière eux, le mouvement de l’eau contre les quais ne suit aucune cadence. C’est sur ces deux rythmes que je vous laisse. Merci d’avoir pris le temps de regarder la ville de près.",
+        "en": "Bassins Allas · Small splashes meet the swell of the harbour at the floating pools.",
+        "story": "On arrive au bord du port. D’un côté, les bateaux. De l’autre, des gens qui font des longueurs. Chez Allas, on peut choisir entre un bassin chauffé et un bassin d’eau de mer. Deux façons assez différentes de faire connaissance avec Helsinki, surtout en hiver. Écoutez le rythme des nageurs. Un bras, puis l’autre. Derrière eux, le mouvement de l’eau contre les quais ne suit aucune cadence. C’est sur ces deux rythmes que je vous laisse. Merci d’avoir pris le temps de regarder la ville de près."
+      }
+    ]
+  }
+]

@@ -58,7 +58,7 @@ export function WalkViewerModal({
               position={position}
               follow={follow}
             />
-            <AudioGuidePanel walk={walk} />
+            <AudioGuidePanel key={walk.id} walk={walk} fix={live} />
             {position && (
               <View style={styles.footer}>
                 <FilterChip

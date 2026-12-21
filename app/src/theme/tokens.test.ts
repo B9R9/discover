@@ -1,4 +1,4 @@
-import { colors, colorsDark, type ThemeColors } from './tokens';
+import { colors, colorsDark, nordicLight, nordicDark, type ThemeColors } from './tokens';
 
 function luminance(hex: string): number {
   const [r, g, b] = [1, 3, 5].map((i) => {
@@ -16,6 +16,8 @@ function contrast(a: string, b: string): number {
 const themes: [string, ThemeColors][] = [
   ['light', colors],
   ['dark', colorsDark],
+  ['nordic', nordicLight],
+  ['nordic dark', nordicDark],
 ];
 
 describe.each(themes)('%s theme', (_name, c) => {

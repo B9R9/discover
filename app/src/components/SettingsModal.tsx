@@ -17,7 +17,7 @@ import { SubpageModal } from './SubpageModal';
 
 // Settings page of the profile. Rows without a feature behind them are greyed out ("bientôt").
 export function SettingsModal({ visible, onClose }: { visible: boolean; onClose: () => void }) {
-  const { colors } = useTheme();
+  const { colors, nordic, changeAppearance, saveError } = useTheme();
   const styles = useMemo(() => createStyles(colors), [colors]);
   const db = useSQLiteContext();
   const [background, setBackground] = useState(false);
@@ -44,6 +44,14 @@ export function SettingsModal({ visible, onClose }: { visible: boolean; onClose:
           <AccountSection />
         </>
       )}
+      <SectionLabel>{t('settings.appearance')}</SectionLabel>
+      <SwitchRow
+        label={t('settings.nordic')}
+        hint={t(nordic ? 'settings.nordicOn' : 'settings.nordicOff')}
+        value={nordic}
+        onChange={changeAppearance}
+      />
+      {saveError && <Text style={styles.subtitle}>{t('settings.appearanceError')}</Text>}
       <SectionLabel>{t('settings.app')}</SectionLabel>
       <SwitchRow
         label={t('profile.backgroundTracking')}
