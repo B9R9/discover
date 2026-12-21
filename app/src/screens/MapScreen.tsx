@@ -11,7 +11,7 @@ import { Linking, Pressable, StyleSheet, Text, View } from 'react-native';
 
 import { MapLoading } from '@/components/MapLoading';
 import { DEFAULT_CENTER, DEFAULT_ZOOM } from '@/features/map/mapStyle';
-import { getWalksGeoJSON, getSharedWalks } from '@/features/demo/demoWalks';
+import { loadWalksWithRoutes, getSharedWalks } from '@/features/demo/demoWalks';
 import { GUIDE_CATEGORIES, useGuidePlaces } from '@/features/places/useGuidePlaces';
 import { spacing, radius, fonts } from '@/theme/tokens';
 import { useTheme } from '@/theme/useTheme';
@@ -49,7 +49,7 @@ const POI_IMAGES = {
   'poi-default': require('@/assets/poi-markers/poi-default.png'),
 };
 
-// Mode démo : carte OSM avec POIs, balades sélectionnables, toggles ronds.
+// Mode démo : carte OSM avec POIs, balades avec routes OSRM, toggles ronds.
 export function MapScreen() {
   const { colors } = useTheme();
   const guidePlaces = useGuidePlaces();
@@ -71,6 +71,16 @@ export function MapScreen() {
   const [mapLoaded, setMapLoaded] = useState(false);
   const [mapFailed, setMapFailed] = useState(false);
   const camera = useRef<CameraRef>(null);
+
+  // Routes OSRM chargées (géométries suivant les rues piétonnes)
+  const [walksRoutes, setWalksRoutes] = useState<
+    { id: string; name: string; coordinates: [number, number][] }[]
+  >([]);
+
+  // Charge les routes OSRM au montage
+  useEffect(() => {
+    loadWalksWithRoutes().then(setWalksRoutes).catch(console.warn);
+  }, []);
 
   // Position simulée au centre d'Helsinki pour le mode démo
   const position = { latitude: 60.1699, longitude: 24.9384 };
@@ -116,21 +126,27 @@ export function MapScreen() {
     };
   }, [guidePlaces, activeCategories, selectedId]);
 
-  // GeoJSON des tracés de balades (16 balades Helsinki)
+  // GeoJSON des tracés de balades avec routes OSRM
   const walksGeoJSON = useMemo(() => {
-    if (!showWalks) return { type: 'FeatureCollection' as const, features: [] };
-    const base = getWalksGeoJSON();
+    if (!showWalks || walksRoutes.length === 0) {
+      return { type: 'FeatureCollection' as const, features: [] };
+    }
     return {
-      ...base,
-      features: base.features.map((f) => ({
-        ...f,
+      type: 'FeatureCollection' as const,
+      features: walksRoutes.map((route) => ({
+        type: 'Feature' as const,
         properties: {
-          ...f.properties,
-          selected: f.properties.id === selectedWalkId,
+          id: route.id,
+          name: route.name,
+          selected: route.id === selectedWalkId,
+        },
+        geometry: {
+          type: 'LineString' as const,
+          coordinates: route.coordinates,
         },
       })),
     };
-  }, [showWalks, selectedWalkId]);
+  }, [showWalks, walksRoutes, selectedWalkId]);
 
   return (
     <View style={styles.screen}>
@@ -187,7 +203,7 @@ export function MapScreen() {
         {/* Enregistre les images PNG pour les SymbolLayer */}
         <Images images={POI_IMAGES} />
 
-        {/* Tracés des balades */}
+        {/* Tracés des balades — lignes solides suivant les routes piétonnes */}
         <GeoJSONSource id="walks" data={walksGeoJSON} />
         <Layer
           id="walks-line"
@@ -205,10 +221,9 @@ export function MapScreen() {
               'case',
               ['==', ['get', 'selected'], true],
               6,
-              3,
+              4,
             ],
-            'line-opacity': 0.8,
-            'line-dasharray': [2, 2],
+            'line-opacity': 0.85,
           }}
         />
 
@@ -368,7 +383,8 @@ export function MapScreen() {
               onPress={() => {
                 if (selectedWalk.path.length > 0) {
                   const [lon, lat] = selectedWalk.path[0];
-                  const url = `https://www.google.com/maps/dir/?api=1&origin=${lat},${lon}&destination=${selectedWalk.path[selectedWalk.path.length - 1][1]},${selectedWalk.path[selectedWalk.path.length - 1][0]}`;
+                  const last = selectedWalk.path[selectedWalk.path.length - 1];
+                  const url = `https://www.google.com/maps/dir/?api=1&origin=${lat},${lon}&destination=${last[1]},${last[0]}`;
                   Linking.openURL(url);
                 }
               }}

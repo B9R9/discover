@@ -1,5 +1,6 @@
 // Balades Helsinki depuis discover-main/server/walks/
 // Format : { name: string, waypoints: [longitude, latitude][] }
+// Les tracés sont calculés via OSRM (API gratuite, suit les routes piétonnes).
 
 import helsinkiArchitecture from '../../../assets/walks/helsinki-architecture.json';
 import helsinkiCentre from '../../../assets/walks/helsinki-centre.json';
@@ -40,20 +41,45 @@ const walksData: WalkData[] = [
   helsinkiToolonlahti,
 ];
 
-// Convertit en GeoJSON FeatureCollection pour la carte
+// Appelle OSRM pour obtenir la géométrie piétonne entre les waypoints.
+// OSRM public : https://router.project-osrm.org (gratuit, pas de clé)
+async function fetchRouteGeometry(waypoints: [number, number][]): Promise<[number, number][]> {
+  if (waypoints.length < 2) return waypoints;
+  const coords = waypoints.map(([lon, lat]) => `${lon},${lat}`).join(';');
+  const url = `https://router.project-osrm.org/route/v1/foot/${coords}?geometries=geojson&overview=full`;
+  try {
+    const res = await fetch(url);
+    const data = await res.json();
+    if (data.code === 'Ok' && data.routes?.[0]?.geometry?.coordinates) {
+      return data.routes[0].geometry.coordinates as [number, number][];
+    }
+  } catch (e) {
+    console.warn('OSRM route failed, fallback to waypoints', e);
+  }
+  // Fallback : retourne les waypoints directs
+  return waypoints;
+}
+
+// Charge les géométries OSRM pour toutes les balades.
+export async function loadWalksWithRoutes(): Promise<
+  { id: string; name: string; coordinates: [number, number][] }[]
+> {
+  return Promise.all(
+    walksData.map(async (walk, i) => {
+      const coordinates = await fetchRouteGeometry(walk.waypoints);
+      return { id: `walk-${i}`, name: walk.name, coordinates };
+    }),
+  );
+}
+
+// GeoJSON synchrone avec waypoints directs (fallback avant chargement OSRM)
 export function getWalksGeoJSON(): GeoJSON.FeatureCollection {
   return {
     type: 'FeatureCollection',
     features: walksData.map((walk, i) => ({
       type: 'Feature',
-      properties: {
-        id: `walk-${i}`,
-        name: walk.name,
-      },
-      geometry: {
-        type: 'LineString',
-        coordinates: walk.waypoints,
-      },
+      properties: { id: `walk-${i}`, name: walk.name },
+      geometry: { type: 'LineString', coordinates: walk.waypoints },
     })),
   };
 }
@@ -67,7 +93,6 @@ export function getSharedWalks(): SharedWalk[] {
       name: `Étape ${j + 1}`,
       position: wp,
     }));
-    // Estime distance et durée (approx 80m/min à pied)
     let distanceMeters = 0;
     for (let k = 1; k < walk.waypoints.length; k++) {
       const [lon1, lat1] = walk.waypoints[k - 1];
