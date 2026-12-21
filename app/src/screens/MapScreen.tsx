@@ -1,7 +1,6 @@
 import {
   Camera,
   Map,
-  Marker,
   GeoJSONSource,
   Layer,
   type CameraRef,
@@ -38,7 +37,17 @@ const OSM_STYLE = {
   ],
 };
 
-// Mode démo : carte OSM avec POIs, tracés de balades, toggles et boutons flottants.
+// Couleurs par catégorie pour les points POI
+const CATEGORY_COLORS: Record<string, string> = {
+  'café': '#8B4513',
+  'restaurant': '#CC5500',
+  'musée': '#4169E1',
+  'sauna': '#FF6347',
+  'marché': '#32CD32',
+  'parc': '#228B22',
+};
+
+// Mode démo : carte OSM avec POIs (CircleLayer), tracés de balades, toggles et FABs.
 export function MapScreen() {
   const { colors } = useTheme();
   const guidePlaces = useGuidePlaces();
@@ -55,11 +64,6 @@ export function MapScreen() {
     );
   };
 
-  // Filtre les places par catégorie active
-  const shownPlaces = useMemo(() => {
-    return guidePlaces.filter((p) => activeCategories.includes(p.category || 'autre'));
-  }, [guidePlaces, activeCategories]);
-
   const [selectedId, setSelectedId] = useState<string | null>(null);
   const [mapLoaded, setMapLoaded] = useState(false);
   const [mapFailed, setMapFailed] = useState(false);
@@ -70,20 +74,36 @@ export function MapScreen() {
 
   const selected = guidePlaces.find((p) => p.id === selectedId) ?? null;
 
-  // Icône par catégorie
-  const categoryIcon = (cat: string | null): string => {
-    const found = GUIDE_CATEGORIES.find((c) => c.key === cat);
-    return found?.icon || '📍';
-  };
-
   // Centre la carte sur Helsinki
   const centerHelsinki = () => {
     camera.current?.flyTo({ center: [24.9384, 60.1699], zoom: 13, duration: 500 });
   };
 
-  // Zoom in / out
   const zoomIn = () => camera.current?.zoomTo(15, 300);
   const zoomOut = () => camera.current?.zoomTo(11, 300);
+
+  // GeoJSON des POIs filtrés par catégorie active
+  const placesGeoJSON = useMemo(() => {
+    const filtered = guidePlaces.filter((p) =>
+      activeCategories.includes(p.category || 'autre'),
+    );
+    return {
+      type: 'FeatureCollection' as const,
+      features: filtered.map((p) => ({
+        type: 'Feature' as const,
+        properties: {
+          id: p.id,
+          name: p.name,
+          category: p.category,
+          selected: p.id === selectedId,
+        },
+        geometry: {
+          type: 'Point' as const,
+          coordinates: [p.longitude, p.latitude],
+        },
+      })),
+    };
+  }, [guidePlaces, activeCategories, selectedId]);
 
   // GeoJSON des tracés de balades
   const walksGeoJSON = useMemo(() => {
@@ -112,10 +132,23 @@ export function MapScreen() {
         attributionPosition={{ bottom: spacing.sm, right: spacing.sm }}
         onDidFinishLoadingMap={() => setMapLoaded(true)}
         onDidFailLoadingMap={() => setMapFailed(true)}
+        onDidPressMap={async (e) => {
+          // Détecte un tap sur un POI via les features à ce point
+          const features = await camera.current?.queryRenderedFeaturesAtPoint([
+            e.properties?.screenPointX ?? 0,
+            e.properties?.screenPointY ?? 0,
+          ], ['poi-points', 'poi-selected']);
+          if (features && features.length > 0) {
+            const props = features[0].properties as { id?: string } | undefined;
+            if (props?.id) setSelectedId(props.id);
+          } else {
+            setSelectedId(null);
+          }
+        }}
       >
         <Camera ref={camera} initialViewState={{ center: DEFAULT_CENTER, zoom: DEFAULT_ZOOM }} />
 
-        {/* Tracés des balades en lignes GeoJSON */}
+        {/* Tracés des balades */}
         <GeoJSONSource id="walks" data={walksGeoJSON} />
         <Layer
           id="walks-line"
@@ -130,20 +163,51 @@ export function MapScreen() {
           }}
         />
 
-        {/* POIs */}
-        {shownPlaces.map((place) => (
-          <Marker
-            key={place.id}
-            id={place.id}
-            lngLat={[place.longitude, place.latitude]}
-          >
-            <Pressable onPress={() => setSelectedId(place.id)}>
-              <View style={[styles.marker, { backgroundColor: selectedId === place.id ? colors.stamp : colors.paperLight, borderColor: colors.ink }]}>
-                <Text style={{ fontSize: 18 }}>{categoryIcon(place.category)}</Text>
-              </View>
-            </Pressable>
-          </Marker>
-        ))}
+        {/* POIs en points GeoJSON */}
+        <GeoJSONSource id="pois" data={placesGeoJSON} />
+        <Layer
+          id="poi-halo"
+          type="circle"
+          source="pois"
+          paint={{
+            'circle-radius': 14,
+            'circle-color': colors.paperLight,
+            'circle-stroke-width': 2,
+            'circle-stroke-color': colors.ink,
+          }}
+        />
+        <Layer
+          id="poi-points"
+          type="circle"
+          source="pois"
+          paint={{
+            'circle-radius': 9,
+            'circle-color': [
+              'match',
+              ['get', 'category'],
+              'café', '#8B4513',
+              'restaurant', '#CC5500',
+              'musée', '#4169E1',
+              'sauna', '#FF6347',
+              'marché', '#32CD32',
+              'parc', '#228B22',
+              '#666666',
+            ],
+          }}
+        />
+        {/* Points sélectionnés plus grands */}
+        <Layer
+          id="poi-selected"
+          type="circle"
+          source="pois"
+          filter=['==', ['get', 'selected'], true]
+          paint={{
+            'circle-radius': 14,
+            'circle-color': colors.stamp,
+            'circle-stroke-width': 3,
+            'circle-stroke-color': colors.ink,
+          }}
+        />
       </Map>
 
       {/* Toggles de catégories en haut */}
@@ -175,7 +239,6 @@ export function MapScreen() {
               </Pressable>
             );
           })}
-          {/* Toggle balades */}
           <Pressable
             onPress={() => setShowWalks(!showWalks)}
             style={[
@@ -280,14 +343,6 @@ const styles = StyleSheet.create({
   toggleLabel: {
     fontFamily: fonts.bodyBold,
     fontSize: 13,
-  },
-  marker: {
-    width: 36,
-    height: 36,
-    borderRadius: 18,
-    borderWidth: 2,
-    alignItems: 'center',
-    justifyContent: 'center',
   },
   fabColumn: {
     position: 'absolute',
