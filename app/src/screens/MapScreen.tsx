@@ -11,7 +11,7 @@ import { Linking, Pressable, StyleSheet, Text, View } from 'react-native';
 
 import { MapLoading } from '@/components/MapLoading';
 import { DEFAULT_CENTER, DEFAULT_ZOOM } from '@/features/map/mapStyle';
-import { getWalksGeoJSON } from '@/features/demo/demoWalks';
+import { getWalksGeoJSON, getSharedWalks } from '@/features/demo/demoWalks';
 import { GUIDE_CATEGORIES, useGuidePlaces } from '@/features/places/useGuidePlaces';
 import { spacing, radius, fonts } from '@/theme/tokens';
 import { useTheme } from '@/theme/useTheme';
@@ -38,7 +38,7 @@ const OSM_STYLE = {
   ],
 };
 
-// Images PNG des marqueurs POI (générées avec emoji)
+// Images PNG des marqueurs POI (emoji Twemoji en couleur)
 const POI_IMAGES = {
   'poi-café': require('@/assets/poi-markers/poi-café.png'),
   'poi-restaurant': require('@/assets/poi-markers/poi-restaurant.png'),
@@ -49,7 +49,7 @@ const POI_IMAGES = {
   'poi-default': require('@/assets/poi-markers/poi-default.png'),
 };
 
-// Mode démo : carte OSM avec POIs (SymbolLayer + Images PNG), tracés de balades, toggles ronds.
+// Mode démo : carte OSM avec POIs, balades sélectionnables, toggles ronds.
 export function MapScreen() {
   const { colors } = useTheme();
   const guidePlaces = useGuidePlaces();
@@ -67,6 +67,7 @@ export function MapScreen() {
   };
 
   const [selectedId, setSelectedId] = useState<string | null>(null);
+  const [selectedWalkId, setSelectedWalkId] = useState<string | null>(null);
   const [mapLoaded, setMapLoaded] = useState(false);
   const [mapFailed, setMapFailed] = useState(false);
   const camera = useRef<CameraRef>(null);
@@ -75,6 +76,8 @@ export function MapScreen() {
   const position = { latitude: 60.1699, longitude: 24.9384 };
 
   const selected = guidePlaces.find((p) => p.id === selectedId) ?? null;
+  const sharedWalks = useMemo(() => getSharedWalks(), []);
+  const selectedWalk = sharedWalks.find((w) => w.id === selectedWalkId) ?? null;
 
   const centerHelsinki = () => {
     camera.current?.flyTo({ center: [24.9384, 60.1699], zoom: 13, duration: 500 });
@@ -115,8 +118,19 @@ export function MapScreen() {
 
   // GeoJSON des tracés de balades (16 balades Helsinki)
   const walksGeoJSON = useMemo(() => {
-    return showWalks ? getWalksGeoJSON() : { type: 'FeatureCollection' as const, features: [] };
-  }, [showWalks]);
+    if (!showWalks) return { type: 'FeatureCollection' as const, features: [] };
+    const base = getWalksGeoJSON();
+    return {
+      ...base,
+      features: base.features.map((f) => ({
+        ...f,
+        properties: {
+          ...f.properties,
+          selected: f.properties.id === selectedWalkId,
+        },
+      })),
+    };
+  }, [showWalks, selectedWalkId]);
 
   return (
     <View style={styles.screen}>
@@ -131,16 +145,41 @@ export function MapScreen() {
         onDidPressMap={async (e) => {
           const point = e.properties?.screenPoint;
           if (!point) return;
-          const features = await camera.current?.queryRenderedFeaturesAtPoint(
-            [point.x, point.y],
+          const [x, y] = [point.x, point.y];
+
+          // Priorité aux POIs
+          const poiFeatures = await camera.current?.queryRenderedFeaturesAtPoint(
+            [x, y],
             ['poi-icons', 'poi-selected'],
           );
-          if (features && features.length > 0) {
-            const props = features[0].properties as { id?: string } | undefined;
-            if (props?.id) setSelectedId(props.id);
-          } else {
-            setSelectedId(null);
+          if (poiFeatures && poiFeatures.length > 0) {
+            const props = poiFeatures[0].properties as { id?: string } | undefined;
+            if (props?.id) {
+              setSelectedId(props.id);
+              setSelectedWalkId(null);
+              return;
+            }
           }
+
+          // Puis les balades
+          if (showWalks) {
+            const walkFeatures = await camera.current?.queryRenderedFeaturesAtPoint(
+              [x, y],
+              ['walks-line'],
+            );
+            if (walkFeatures && walkFeatures.length > 0) {
+              const props = walkFeatures[0].properties as { id?: string } | undefined;
+              if (props?.id) {
+                setSelectedWalkId(props.id);
+                setSelectedId(null);
+                return;
+              }
+            }
+          }
+
+          // Clic sur vide : désélectionne tout
+          setSelectedId(null);
+          setSelectedWalkId(null);
         }}
       >
         <Camera ref={camera} initialViewState={{ center: DEFAULT_CENTER, zoom: DEFAULT_ZOOM }} />
@@ -156,8 +195,18 @@ export function MapScreen() {
           source="walks"
           layout={{ 'line-cap': 'round', 'line-join': 'round' }}
           paint={{
-            'line-color': colors.stamp,
-            'line-width': 4,
+            'line-color': [
+              'case',
+              ['==', ['get', 'selected'], true],
+              colors.stamp,
+              '#E08E45',
+            ],
+            'line-width': [
+              'case',
+              ['==', ['get', 'selected'], true],
+              6,
+              3,
+            ],
             'line-opacity': 0.8,
             'line-dasharray': [2, 2],
           }}
@@ -262,7 +311,7 @@ export function MapScreen() {
         </Pressable>
       </View>
 
-      {/* Fenêtre d'info du lieu sélectionné */}
+      {/* Fenêtre d'info POI sélectionné */}
       {selected && (
         <View style={[styles.placeCard, { backgroundColor: colors.paperLight, borderColor: colors.ink }]}>
           <Pressable onPress={() => setSelectedId(null)} style={styles.closeButton}>
@@ -294,6 +343,38 @@ export function MapScreen() {
               style={[styles.actionButton, { backgroundColor: colors.paperLight, borderColor: colors.ink, borderWidth: 1.5 }]}
             >
               <Text style={[styles.actionText, { color: colors.ink }]}>ℹ️ Infos</Text>
+            </Pressable>
+          </View>
+        </View>
+      )}
+
+      {/* Fenêtre d'info balade sélectionnée */}
+      {selectedWalk && (
+        <View style={[styles.placeCard, { backgroundColor: colors.paperLight, borderColor: colors.ink }]}>
+          <Pressable onPress={() => setSelectedWalkId(null)} style={styles.closeButton}>
+            <Text style={{ color: colors.ink, fontSize: 20 }}>✕</Text>
+          </Pressable>
+          <View style={styles.placeHeader}>
+            <Text style={{ fontSize: 28 }}>🛤️</Text>
+            <View style={{ flex: 1 }}>
+              <Text style={[styles.placeName, { color: colors.ink }]}>{selectedWalk.name}</Text>
+              <Text style={[styles.placeCategory, { color: colors.muted }]}>
+                {Math.round(selectedWalk.distanceMeters)} m · ~{Math.round(selectedWalk.durationSeconds / 60)} min
+              </Text>
+            </View>
+          </View>
+          <View style={styles.actionRow}>
+            <Pressable
+              onPress={() => {
+                if (selectedWalk.path.length > 0) {
+                  const [lon, lat] = selectedWalk.path[0];
+                  const url = `https://www.google.com/maps/dir/?api=1&origin=${lat},${lon}&destination=${selectedWalk.path[selectedWalk.path.length - 1][1]},${selectedWalk.path[selectedWalk.path.length - 1][0]}`;
+                  Linking.openURL(url);
+                }
+              }}
+              style={[styles.actionButton, { backgroundColor: colors.stamp }]}
+            >
+              <Text style={[styles.actionText, { color: colors.paperLight }]}>🚶 Itinéraire</Text>
             </Pressable>
           </View>
         </View>
