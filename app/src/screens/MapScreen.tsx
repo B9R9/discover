@@ -3,8 +3,8 @@ import {
   Map,
   GeoJSONSource,
   Layer,
+  Images,
   type CameraRef,
-  type MapRef,
 } from '@maplibre/maplibre-react-native';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { Linking, Pressable, StyleSheet, Text, View } from 'react-native';
@@ -40,21 +40,19 @@ const OSM_STYLE = {
 
 // Images PNG des marqueurs POI (générées avec emoji)
 const POI_IMAGES = {
-  'café': require('@/assets/poi-markers/poi-café.png'),
-  'restaurant': require('@/assets/poi-markers/poi-restaurant.png'),
-  'musée': require('@/assets/poi-markers/poi-musée.png'),
-  'sauna': require('@/assets/poi-markers/poi-sauna.png'),
-  'marché': require('@/assets/poi-markers/poi-marché.png'),
-  'parc': require('@/assets/poi-markers/poi-parc.png'),
-  'default': require('@/assets/poi-markers/poi-default.png'),
-  'walks': require('@/assets/poi-markers/poi-walks.png'),
+  'poi-café': require('@/assets/poi-markers/poi-café.png'),
+  'poi-restaurant': require('@/assets/poi-markers/poi-restaurant.png'),
+  'poi-musée': require('@/assets/poi-markers/poi-musée.png'),
+  'poi-sauna': require('@/assets/poi-markers/poi-sauna.png'),
+  'poi-marché': require('@/assets/poi-markers/poi-marché.png'),
+  'poi-parc': require('@/assets/poi-markers/poi-parc.png'),
+  'poi-default': require('@/assets/poi-markers/poi-default.png'),
 };
 
-// Mode démo : carte OSM avec POIs (SymbolLayer + images PNG), tracés de balades, toggles ronds.
+// Mode démo : carte OSM avec POIs (SymbolLayer + Images PNG), tracés de balades, toggles ronds.
 export function MapScreen() {
   const { colors } = useTheme();
   const guidePlaces = useGuidePlaces();
-  const mapRef = useRef<MapRef>(null);
 
   // Toggles par catégorie
   const [activeCategories, setActiveCategories] = useState<string[]>(
@@ -90,16 +88,6 @@ export function MapScreen() {
     const found = GUIDE_CATEGORIES.find((c) => c.key === cat);
     return found?.icon || '📍';
   };
-
-  // Enregistre les images PNG dans MapLibre au chargement de la carte
-  useEffect(() => {
-    if (!mapLoaded || !mapRef.current) return;
-    const images: Record<string, any> = {};
-    for (const [key, img] of Object.entries(POI_IMAGES)) {
-      images[`poi-${key}`] = img;
-    }
-    mapRef.current.setImages(images);
-  }, [mapLoaded]);
 
   // GeoJSON des POIs filtrés par catégorie active
   const placesGeoJSON = useMemo(() => {
@@ -145,7 +133,6 @@ export function MapScreen() {
   return (
     <View style={styles.screen}>
       <Map
-        ref={mapRef}
         style={styles.screen}
         mapStyle={OSM_STYLE}
         logo={false}
@@ -169,6 +156,9 @@ export function MapScreen() {
         }}
       >
         <Camera ref={camera} initialViewState={{ center: DEFAULT_CENTER, zoom: DEFAULT_ZOOM }} />
+
+        {/* Enregistre les images PNG pour les SymbolLayer */}
+        <Images images={POI_IMAGES} />
 
         {/* Tracés des balades */}
         <GeoJSONSource id="walks" data={walksGeoJSON} />
