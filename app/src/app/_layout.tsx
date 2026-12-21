@@ -8,10 +8,12 @@ import { useEffect, useState } from 'react';
 import { DATABASE_NAME } from '@/db/database';
 import { migrate } from '@/db/migrations';
 import { getSetting } from '@/db/settings';
+import { setLanguage } from '@/lib/i18n/language';
 import { FEATURES, hiddenTabs } from '@/features/flags/features';
 import { StoreProvider } from '@/features/purchases/StoreProvider';
 import { t } from '@/lib/i18n/t';
 import { TabBar } from '@/components/TabBar';
+import { AppearanceProvider } from '@/theme/AppearanceProvider';
 import { motion } from '@/theme/tokens';
 import { OnboardingScreen } from '@/screens/OnboardingScreen';
 import { useAppFonts } from '@/theme/useAppFonts';
@@ -25,9 +27,11 @@ export default function RootLayout() {
   if (!ready) return null;
   return (
     <SQLiteProvider databaseName={DATABASE_NAME} onInit={migrate}>
-      <StoreProvider>
-        <App />
-      </StoreProvider>
+      <AppearanceProvider>
+        <StoreProvider>
+          <App />
+        </StoreProvider>
+      </AppearanceProvider>
     </SQLiteProvider>
   );
 }
@@ -38,6 +42,10 @@ function App() {
 
   useEffect(() => {
     getSetting(db, 'onboardingDone').then(setOnboardingDone);
+    // Charge la langue choisie dans les réglages (sinon suit la locale du téléphone).
+    getSetting(db, 'language').then((saved) => {
+      if (saved) setLanguage(saved);
+    });
   }, [db]);
 
   useEffect(() => {
@@ -61,6 +69,8 @@ function App() {
         options={{ title: t(FEATURES.outings ? 'tabs.outings' : 'tabs.walks') }}
       />
       <Tabs.Screen name="photo" options={{ title: t('tabs.photo') }} />
+      {/* Explore désactivé pour le mode démo */}
+      {/* <Tabs.Screen name="explore" options={{ title: t('tabs.explore') }} /> */}
       <Tabs.Screen name="circle" options={{ title: t('tabs.circle') }} />
       <Tabs.Screen name="profile" options={{ title: t('tabs.profile') }} />
     </Tabs>

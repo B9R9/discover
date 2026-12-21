@@ -36,7 +36,8 @@ export function useMaps(db: Db): MapsState {
     useCallback(() => {
       async function load() {
         const owned = [...(await listOwnedMaps(db)), ...purchased];
-        const maps = listMaps(await listCachedAreas(db), owned);
+        const areas = await listCachedAreas(db);
+        const maps = listMaps(areas.filter((area) => area.id === 'helsinki' || area.departmentId === 'helsinki'), owned);
         const country = owned.some((map) => map.areaId === COUNTRY_MAP) ? 'purchased' : 'locked';
         const forSale = [
           ...(country === 'locked' ? [COUNTRY_MAP] : []),

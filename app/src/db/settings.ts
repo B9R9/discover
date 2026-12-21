@@ -1,26 +1,36 @@
 import { NO_FILTER, type MapFilter } from '@/features/filters/mapFilter';
 import { DEFAULT_LANTERN_RANGE, type LanternRange } from '@/features/fog/lanternRange';
 import type { MapStyleKind } from '@/features/map/mapStyle';
+import type { Language } from '@/lib/i18n/language';
 
 import type { Db } from './types';
 
 export interface Settings {
+  nordic: boolean;
+  savedPlaces: string[];
+  hostDemo: string[] | null;
   onboardingDone: boolean;
   backgroundTracking: boolean;
   mapStyle: MapStyleKind;
   lanternRange: LanternRange;
   // Kept between launches (spec filtres-carte, R16).
   mapFilter: MapFilter;
+  // Chosen language (overrides phone locale). null = follow phone locale.
+  language: Language | null;
 }
 
 type SettingKey = keyof Settings;
 
 const DEFAULTS: Settings = {
+  nordic: true,
+  savedPlaces: [],
+  hostDemo: null,
   onboardingDone: false,
   backgroundTracking: true,
   mapStyle: 'carnet',
   lanternRange: DEFAULT_LANTERN_RANGE,
   mapFilter: NO_FILTER,
+  language: null,
 };
 
 export async function getSetting<K extends SettingKey>(db: Db, key: K): Promise<Settings[K]> {

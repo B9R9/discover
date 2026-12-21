@@ -4,10 +4,14 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 
 import { listPlacesWithDiscovery, type CachedPlace } from '@/db/placesCache';
 import type { Db, GeoPoint } from '@/db/types';
+import { DEMO_PLACES } from '@/features/demo/demoData';
 import { usePurchasedMaps } from '@/features/purchases/StoreProvider';
 
 import { nearbyPlaces, type NearbyPlace } from './nearbyPlaces';
 import { syncPlaces } from './syncPlaces';
+
+// Mode démo : retourne les POIs de démo sans appel API ni sync.
+const DEMO_MODE = true;
 
 // Read again each time the map comes back into view: a photo may have discovered a place.
 // lockedArea: the phone is in an area whose map the user does not own, so no places there.
@@ -23,6 +27,16 @@ export function useNearbyPlaces(
   const synced = useRef<string | null>(null);
 
   const reload = useCallback(() => {
+    if (DEMO_MODE) {
+      // Convert demo places to CachedPlace format
+      const demoCached: CachedPlace[] = DEMO_PLACES.map((p) => ({
+        ...p,
+        discovered: false,
+        recommended: p.recommended ?? false,
+      }));
+      setPlaces(demoCached);
+      return;
+    }
     listPlacesWithDiscovery(db).then(setPlaces).catch(console.warn);
   }, [db]);
 
@@ -30,6 +44,7 @@ export function useNearbyPlaces(
 
   // ponytail: one refresh per app launch (and per purchase), for the area of the first position; refresh on area change if users travel mid-session.
   useEffect(() => {
+    if (DEMO_MODE) return;
     if (!position || synced.current === syncKey) return;
     synced.current = syncKey;
     syncPlaces(db, position, undefined, fetch, purchased)
@@ -41,7 +56,7 @@ export function useNearbyPlaces(
   }, [db, position, reload, purchased, syncKey]);
 
   const nearby = useMemo(
-    () => (position ? nearbyPlaces(places, position) : []),
+    () => (position ? nearbyPlaces(places, position) : places),
     [places, position],
   );
   return { places: nearby, lockedArea };

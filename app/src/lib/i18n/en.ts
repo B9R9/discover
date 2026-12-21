@@ -7,6 +7,7 @@ import type { fr } from './fr';
 
 export const en: Record<keyof typeof fr, string> = {
   'tabs.map': 'Map',
+  'tabs.explore': 'Explore',
   'tabs.walks': 'Walks',
   'tabs.outings': 'Outings',
   'tabs.photo': 'Photo',
@@ -79,6 +80,14 @@ export const en: Record<keyof typeof fr, string> = {
   'settings.title': 'Settings',
   'settings.soon': 'soon',
   'settings.account': 'Account',
+  'settings.appearance': 'Appearance',
+  'settings.nordic': 'Nordic style',
+  'settings.nordicOn': 'Deep green, ivory and illustrations. Turn off to return to Notebook.',
+  'settings.nordicOff': 'Notebook style active. Turn on to try Nordic style.',
+  'settings.appearanceError': 'Applied but not saved. Please try again.',
+  'walks.countryLine': 'Finland  /  Walks',
+  'walks.listenCity': 'Listen to Helsinki',
+  'walks.audioOnly': 'Audio',
   'settings.app': 'The app',
   'sheet.close': 'Close',
   'lantern.title': 'Lantern range',

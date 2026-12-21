@@ -1,25 +1,24 @@
-// Gives the Supabase client a localStorage backed by SQLite: SecureStore caps values at 2 KB, a session often goes over.
-import 'expo-sqlite/localStorage/install';
+// Mode démo : mock Supabase qui ne fait rien.
+// Pour réactiver Supabase, restaurer le code original et configurer les variables d'environnement.
 
-import { createClient } from '@supabase/supabase-js';
 import { AppState } from 'react-native';
 
-// Exception to "the app only talks to our API": Supabase Auth handles sign-in and the session, nothing else.
-export const supabase = createClient(
-  process.env.EXPO_PUBLIC_SUPABASE_URL ?? '',
-  process.env.EXPO_PUBLIC_SUPABASE_KEY ?? '',
-  {
-    auth: {
-      storage: localStorage,
-      autoRefreshToken: true,
-      persistSession: true,
-      detectSessionInUrl: false,
-    },
+// Mock minimal pour éviter les erreurs "supabaseUrl is required".
+export const supabase = {
+  auth: {
+    signInWithOtp: async () => ({ error: { code: 'demo_mode', message: 'Mode démo — Supabase désactivé' } }),
+    signOut: async () => ({ error: null }),
+    getSession: async () => ({ data: { session: null }, error: null }),
+    onAuthStateChange: () => ({ data: { subscription: { unsubscribe: () => {} } } }),
+    startAutoRefresh: () => {},
+    stopAutoRefresh: () => {},
   },
-);
+  from: () => ({
+    select: () => ({ data: [], error: null }),
+    insert: () => ({ data: null, error: null }),
+    update: () => ({ data: null, error: null }),
+    delete: () => ({ data: null, error: null }),
+  }),
+};
 
-// Refresh the session only while the app is in front, as Supabase recommends for React Native.
-AppState.addEventListener('change', (state) => {
-  if (state === 'active') supabase.auth.startAutoRefresh();
-  else supabase.auth.stopAutoRefresh();
-});
+AppState.addEventListener('change', () => {});

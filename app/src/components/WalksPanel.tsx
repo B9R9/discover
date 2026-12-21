@@ -1,8 +1,9 @@
 import type { SharedWalk } from '@discover/shared';
 import * as Location from 'expo-location';
 import { useEffect, useMemo, useState } from 'react';
-import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
+import { Image, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 
+import { hasScenes } from '@/features/audioWalk/scenes';
 import { useSession } from '@/features/account/useSession';
 import { deleteWalk, reportWalk } from '@/features/social/walksApi';
 import { filterWalks, type WalkFilter } from '@/features/walks/filterWalks';
@@ -25,7 +26,7 @@ const FILTERS: { key: WalkFilter; label: TranslationKey }[] = [
 
 // The walks made by Détour are open to everyone; drawing, deleting and reporting need an account.
 export function WalksPanel() {
-  const { colors } = useTheme();
+  const { colors, nordic } = useTheme();
   const styles = useMemo(() => createStyles(colors), [colors]);
   const session = useSession();
   // Without the Cercle there is no account: the walks are read only.
@@ -47,7 +48,15 @@ export function WalksPanel() {
       .catch(console.warn);
   }, [filter]);
 
-  const shown = useMemo(() => filterWalks(walks, filter, here), [walks, filter, here]);
+  const [onlyAudio, setOnlyAudio] = useState(false);
+  const shown = useMemo(() => {
+    const list = filterWalks(walks, filter, here);
+    if (onlyAudio) return list.filter(hasScenes);
+    if (nordic && filter === 'all') {
+      return list.sort((a, b) => Number(hasScenes(b)) - Number(hasScenes(a)));
+    }
+    return list;
+  }, [walks, filter, here, nordic, onlyAudio]);
 
   async function act(action: () => ReturnType<typeof deleteWalk>, success?: TranslationKey) {
     const result = await action();
@@ -58,17 +67,35 @@ export function WalksPanel() {
   return (
     <View style={styles.panel}>
       <ScrollView contentContainerStyle={styles.content}>
+        {nordic && (
+          <View style={styles.hero}>
+            <Image
+              source={require('../../assets/images/helsinki.png')}
+              style={styles.skyline}
+              accessible={false}
+            />
+            <Text style={styles.headline}>{t('walks.listenCity')}</Text>
+          </View>
+        )}
         <ScrollView
           horizontal
           showsHorizontalScrollIndicator={false}
           contentContainerStyle={styles.chips}
         >
+          <FilterChip
+            label={t('walks.audioOnly')}
+            selected={onlyAudio}
+            onPress={() => setOnlyAudio(!onlyAudio)}
+          />
           {FILTERS.map(({ key, label }) => (
             <FilterChip
               key={key}
               label={t(label)}
-              selected={filter === key}
-              onPress={() => setFilter(key)}
+              selected={filter === key && !(onlyAudio && key === 'all')}
+              onPress={() => {
+                if (key === 'all') setOnlyAudio(false);
+                setFilter(key);
+              }}
             />
           ))}
         </ScrollView>
@@ -120,6 +147,14 @@ export function WalksPanel() {
 const createStyles = (c: ThemeColors) =>
   StyleSheet.create({
     panel: { flex: 1 },
+    hero: { borderRadius: radius.lg, overflow: 'hidden', backgroundColor: c.tabBar },
+    skyline: { width: '100%', height: 148, resizeMode: 'cover' },
+    headline: {
+      fontFamily: fonts.title,
+      color: c.onTabBar,
+      fontSize: 25,
+      padding: spacing.lg,
+    },
     content: { paddingBottom: 120, gap: spacing.md },
     chips: { gap: spacing.sm },
     // The stamp sticks out 14 px above and 8 px right of a card: a ScrollView would cut it.

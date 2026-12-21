@@ -1,3 +1,4 @@
+import { hasScenes } from '@/features/audioWalk/scenes';
 import type { SharedWalk } from '@discover/shared';
 import { useMemo } from 'react';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
@@ -32,13 +33,30 @@ export function WalkCard({
   onDelete,
   onReport,
 }: WalkCardProps) {
-  const { colors } = useTheme();
+  const { colors, nordic } = useTheme();
   const styles = useMemo(() => createStyles(colors, chosen), [colors, chosen]);
-  const author = walk.pseudo ? t('walks.by', { pseudo: walk.pseudo }) : t('walks.byDetour');
+  const author = hasScenes(walk) ? t('audioWalk.sound') : walk.pseudo ? t('walks.by', { pseudo: walk.pseudo }) : t('walks.byDetour');
   const stats = t('walks.stats', {
     distance: formatDistance(walk.distanceMeters),
     duration: formatWalkDuration(walk.durationSeconds),
   });
+  if (nordic && !signedIn) {
+    return (
+      <Pressable
+        accessibilityRole="button"
+        accessibilityLabel={walk.name + ', ' + author + ', ' + stats}
+        onPress={onOpen}
+        style={({ pressed }) => [styles.nordic, pressed && { opacity: 0.8 }]}
+      >
+        <View style={styles.texts}>
+          <Text style={styles.eyebrow}>{author.toUpperCase()}</Text>
+          <Text style={styles.name}>{walk.name.replace(/^Helsinki : /, '')}</Text>
+          <Text style={styles.meta}>{stats}</Text>
+        </View>
+        <Text style={styles.arrow}>→</Text>
+      </Pressable>
+    );
+  }
   return (
     <View style={styles.card}>
       {chosen && (
@@ -83,6 +101,17 @@ export function WalkCard({
 
 const createStyles = (c: ThemeColors, chosen: boolean) =>
   StyleSheet.create({
+    nordic: {
+      backgroundColor: c.paperLight,
+      borderRadius: radius.md,
+      padding: spacing.lg,
+      flexDirection: 'row',
+      alignItems: 'center',
+      gap: spacing.sm,
+    },
+    eyebrow: { fontFamily: fonts.bodyBold, fontSize: 11, letterSpacing: 1.4, color: c.stamp },
+    meta: { fontFamily: fonts.body, fontSize: 14, color: c.muted },
+    arrow: { fontSize: 26, color: c.stamp },
     card: {
       backgroundColor: chosen ? c.paperWhite : c.paperLight,
       borderWidth: chosen ? 3 : 0,

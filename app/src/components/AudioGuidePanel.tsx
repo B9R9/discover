@@ -1,10 +1,12 @@
+import type { LocationObject } from 'expo-location';
+import { hasScenes } from '@/features/audioWalk/scenes';
 import type { SharedWalk } from '@discover/shared';
 import { useMemo, useState } from 'react';
 import { ScrollView, StyleSheet, Text } from 'react-native';
 
 import { useAudioGuide, type GuideStatus } from '@/features/audioWalk/useAudioGuide';
 import { t } from '@/lib/i18n/t';
-import { fonts, spacing, type ThemeColors } from '@/theme/tokens';
+import { fonts, radius, spacing, type ThemeColors } from '@/theme/tokens';
 import { useTheme } from '@/theme/useTheme';
 import { FEATURES } from '@/features/flags/features';
 
@@ -25,13 +27,15 @@ function statusText(status: GuideStatus, heard: number, count: number, index: nu
 }
 
 // Under the walk's map: listen to its clips as you reach them, or, on your own walk, describe a spot.
-export function AudioGuidePanel({ walk }: { walk: SharedWalk }) {
-  const { colors } = useTheme();
-  const styles = useMemo(() => createStyles(colors), [colors]);
+export function AudioGuidePanel({ walk, fix }: { walk: SharedWalk; fix: LocationObject | null }) {
+  const { colors, nordic } = useTheme();
+  const styles = useMemo(() => createStyles(colors, nordic), [colors, nordic]);
   const [listening, setListening] = useState(false);
   const [recording, setRecording] = useState(false);
   const [showText, setShowText] = useState(false);
-  const guide = useAudioGuide(walk, listening);
+  const [automatic, setAutomatic] = useState(false);
+  const immersive = hasScenes(walk);
+  const guide = useAudioGuide(walk, listening, automatic ? fix : null);
   const count = guide.clips.length;
   const current = guide.status.kind === 'playing' ? guide.status.clip : null;
   const canDescribe =
@@ -44,40 +48,79 @@ export function AudioGuidePanel({ walk }: { walk: SharedWalk }) {
       {count > 0 && <Text style={styles.title}>{t('audioWalk.count', { count })}</Text>}
       {count > 0 && !listening && (
         <>
-          <Text style={styles.hint}>{t('audioWalk.warning')}</Text>
-          <Button label={t('audioWalk.start')} onPress={() => setListening(true)} />
+          <Text style={styles.hint}>{t(immersive ? 'audioWalk.intro' : 'audioWalk.warning')}</Text>
+          <Button onDark={nordic}
+            label={t('audioWalk.auto')}
+            onPress={() => {
+              setAutomatic(true);
+              setListening(true);
+            }}
+          />
+          <Button onDark={nordic}
+            label={t('audioWalk.free')}
+            variant="secondary"
+            onPress={() => {
+              setAutomatic(false);
+              setListening(true);
+            }}
+          />
         </>
       )}
       {listening && (
         <>
           <Text style={styles.status} accessibilityLiveRegion="polite">
-            {statusText(
-              guide.status,
-              guide.heard,
-              count,
-              current ? guide.clips.indexOf(current) + 1 : 0,
-            )}
+            {guide.failed
+              ? t('audioWalk.failed')
+              : guide.paused
+                ? t('audioWalk.paused')
+                : !automatic && !current
+                  ? t('audioWalk.choose')
+                  : statusText(
+                      guide.status,
+                      guide.heard,
+                      count,
+                      current ? guide.clips.indexOf(current) + 1 : 0,
+                    )}
           </Text>
           {current && (
+            <Button onDark={nordic}
+              label={guide.paused && current.story ? 'Relire le récit' : t(guide.paused ? 'audioWalk.resume' : 'audioWalk.pause')}
+              onPress={guide.paused ? guide.resume : guide.pause}
+            />
+          )}
+          {guide.last && (
             <>
-              <Button label={t('audioWalk.replay')} onPress={guide.replay} variant="secondary" />
-              <Button
+              {typeof guide.last.audioUrl === 'number' && (
+                <Text style={styles.title}>{guide.last.transcript.split(' · ')[0]}</Text>
+              )}
+              {showText && <Text style={styles.transcript}>{guide.last.transcript}</Text>}
+              <Button onDark={nordic}
                 label={t('audioWalk.showText')}
                 onPress={() => setShowText(!showText)}
                 variant="secondary"
               />
-              {showText && <Text style={styles.transcript}>{current.transcript}</Text>}
             </>
           )}
-          <Button
+          <Button onDark={nordic}
             label={t('audioWalk.end')}
             onPress={() => setListening(false)}
             variant="secondary"
           />
+          {guide.clips.map((clip, index) => (
+            <Button onDark={nordic}
+              key={clip.id}
+              label={String(index + 1) + ' · ' + clip.transcript.split(' · ')[0]!.slice(0, 21)}
+              variant="secondary"
+              onPress={() => {
+                setAutomatic(false);
+                guide.play(clip);
+              }}
+            />
+          ))}
         </>
       )}
       {canDescribe && !listening && (
-        <Button
+        <Button onDark={nordic}
           label={t('audioWalk.describe')}
           onPress={() => setRecording(true)}
           variant="secondary"
@@ -88,12 +131,14 @@ export function AudioGuidePanel({ walk }: { walk: SharedWalk }) {
   );
 }
 
-const createStyles = (c: ThemeColors) =>
-  StyleSheet.create({
-    scroll: { flexGrow: 0, flexShrink: 1, maxHeight: '50%' },
+const createStyles = (colors: ThemeColors, nordic: boolean) => {
+  const c = nordic ? { ...colors, ink: colors.onTabBar, muted: colors.onTabBar } : colors;
+  return StyleSheet.create({
+    scroll: { flexGrow: 0, flexShrink: 1, maxHeight: '50%', ...(nordic ? { backgroundColor: c.tabBar, borderRadius: radius.md, margin: spacing.sm } : {}) },
     panel: { gap: spacing.sm, padding: spacing.lg },
-    title: { fontFamily: fonts.stamp, fontSize: 14, lineHeight: 20, color: c.ink },
+    title: { fontFamily: nordic ? fonts.bodyBold : fonts.stamp, fontSize: 14, lineHeight: 20, color: nordic ? c.lantern : c.ink },
     status: { fontFamily: fonts.bodyBold, fontSize: 18, lineHeight: 26, color: c.ink },
     hint: { fontFamily: fonts.body, fontSize: 14, lineHeight: 20, color: c.muted },
     transcript: { fontFamily: fonts.body, fontSize: 18, lineHeight: 28, color: c.ink },
   });
+};
