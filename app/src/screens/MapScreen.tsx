@@ -1,4 +1,11 @@
-import { Camera, Map, Marker, type CameraRef } from '@maplibre/maplibre-react-native';
+import {
+  Camera,
+  Map,
+  Marker,
+  GeoJSONSource,
+  LineLayer,
+  type CameraRef,
+} from '@maplibre/maplibre-react-native';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { Linking, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 
@@ -9,10 +16,29 @@ import { GUIDE_CATEGORIES, useGuidePlaces } from '@/features/places/useGuidePlac
 import { spacing, radius, fonts } from '@/theme/tokens';
 import { useTheme } from '@/theme/useTheme';
 
-// Style de carte par défaut pour le mode démo (pas de DB).
-const DEMO_MAP_STYLE = 'https://demotiles.maplibre.org/style.json';
+// Style OpenStreetMap via MapLibre (tuiles OSM publiques).
+const OSM_STYLE = {
+  version: 8,
+  sources: {
+    osm: {
+      type: 'raster',
+      tiles: ['https://tile.openstreetmap.org/{z}/{x}/{y}.png'],
+      tileSize: 256,
+      attribution: '© OpenStreetMap contributors',
+    },
+  },
+  layers: [
+    {
+      id: 'osm',
+      type: 'raster',
+      source: 'osm',
+      minzoom: 0,
+      maxzoom: 19,
+    },
+  ],
+};
 
-// Mode démo : carte avec POIs, tracés de balades, toggles et boutons flottants.
+// Mode démo : carte OSM avec POIs, tracés de balades, toggles et boutons flottants.
 export function MapScreen() {
   const { colors } = useTheme();
   const guidePlaces = useGuidePlaces();
@@ -59,11 +85,28 @@ export function MapScreen() {
   const zoomIn = () => camera.current?.zoomTo(15, 300);
   const zoomOut = () => camera.current?.zoomTo(11, 300);
 
+  // GeoJSON des tracés de balades
+  const walksGeoJSON = useMemo(() => {
+    return {
+      type: 'FeatureCollection' as const,
+      features: showWalks
+        ? DEMO_WALKS.map((walk) => ({
+            type: 'Feature' as const,
+            properties: { id: walk.id, name: walk.name },
+            geometry: {
+              type: 'LineString' as const,
+              coordinates: walk.path,
+            },
+          }))
+        : [],
+    };
+  }, [showWalks]);
+
   return (
     <View style={styles.screen}>
       <Map
         style={styles.screen}
-        mapStyle={DEMO_MAP_STYLE}
+        mapStyle={OSM_STYLE}
         logo={false}
         compass={false}
         attributionPosition={{ bottom: spacing.sm, right: spacing.sm }}
@@ -72,19 +115,18 @@ export function MapScreen() {
       >
         <Camera ref={camera} initialViewState={{ center: DEFAULT_CENTER, zoom: DEFAULT_ZOOM }} />
 
-        {/* Tracés des balades */}
-        {showWalks &&
-          DEMO_WALKS.map((walk) => (
-            <Marker
-              key={`walk-${walk.id}`}
-              id={`walk-${walk.id}`}
-              lngLat={walk.path[0]}
-            >
-              <View style={[styles.walkMarker, { backgroundColor: colors.stamp, borderColor: colors.ink }]}>
-                <Text style={{ fontSize: 14 }}>🛤️</Text>
-              </View>
-            </Marker>
-          ))}
+        {/* Tracés des balades en lignes GeoJSON */}
+        <GeoJSONSource id="walks" data={walksGeoJSON} />
+        <LineLayer
+          id="walks-line"
+          sourceID="walks"
+          style={{
+            'line-color': colors.stamp,
+            'line-width': 4,
+            'line-opacity': 0.8,
+            'line-dasharray': [2, 2],
+          }}
+        />
 
         {/* POIs */}
         {shownPlaces.map((place) => (
@@ -192,13 +234,9 @@ export function MapScreen() {
             </Pressable>
             <Pressable
               onPress={() => {
-                const guidePlace = guidePlaces.find((g) => g.id === selected.id);
-                if (guidePlace) {
-                  // Ouvrir l'URL du guide si disponible
-                  const raw = guide as unknown as Array<{ id: string; url: string }>;
-                  const found = raw.find((g) => g.id === selected.id);
-                  if (found?.url) Linking.openURL(found.url);
-                }
+                const raw = guide as unknown as Array<{ id: string; url: string }>;
+                const found = raw.find((g) => g.id === selected.id);
+                if (found?.url) Linking.openURL(found.url);
               }}
               style={[styles.actionButton, { backgroundColor: colors.paperLight, borderColor: colors.ink, borderWidth: 1.5 }]}
             >
@@ -245,14 +283,6 @@ const styles = StyleSheet.create({
     width: 36,
     height: 36,
     borderRadius: 18,
-    borderWidth: 2,
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-  walkMarker: {
-    width: 32,
-    height: 32,
-    borderRadius: 16,
     borderWidth: 2,
     alignItems: 'center',
     justifyContent: 'center',
