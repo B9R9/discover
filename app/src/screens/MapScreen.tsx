@@ -11,7 +11,7 @@ import { Linking, Pressable, StyleSheet, Text, View } from 'react-native';
 
 import { MapLoading } from '@/components/MapLoading';
 import { DEFAULT_CENTER, DEFAULT_ZOOM } from '@/features/map/mapStyle';
-import { DEMO_WALKS } from '@/features/demo/demoData';
+import { getWalksGeoJSON } from '@/features/demo/demoWalks';
 import { GUIDE_CATEGORIES, useGuidePlaces } from '@/features/places/useGuidePlaces';
 import { spacing, radius, fonts } from '@/theme/tokens';
 import { useTheme } from '@/theme/useTheme';
@@ -113,21 +113,9 @@ export function MapScreen() {
     };
   }, [guidePlaces, activeCategories, selectedId]);
 
-  // GeoJSON des tracés de balades
+  // GeoJSON des tracés de balades (16 balades Helsinki)
   const walksGeoJSON = useMemo(() => {
-    return {
-      type: 'FeatureCollection' as const,
-      features: showWalks
-        ? DEMO_WALKS.map((walk) => ({
-            type: 'Feature' as const,
-            properties: { id: walk.id, name: walk.name },
-            geometry: {
-              type: 'LineString' as const,
-              coordinates: walk.path,
-            },
-          }))
-        : [],
-    };
+    return showWalks ? getWalksGeoJSON() : { type: 'FeatureCollection' as const, features: [] };
   }, [showWalks]);
 
   return (
