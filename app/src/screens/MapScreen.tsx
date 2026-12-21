@@ -165,13 +165,26 @@ export function MapScreen() {
 
         {/* POIs avec images PNG via SymbolLayer */}
         <GeoJSONSource id="pois" data={placesGeoJSON} />
+        {/* Halo autour de chaque POI */}
+        <Layer
+          id="poi-halo"
+          type="circle"
+          source="pois"
+          paint={{
+            'circle-radius': 22,
+            'circle-color': colors.paperLight,
+            'circle-stroke-width': 2,
+            'circle-stroke-color': colors.ink,
+            'circle-opacity': 0.9,
+          }}
+        />
         <Layer
           id="poi-icons"
           type="symbol"
           source="pois"
           layout={{
             'icon-image': ['get', 'icon'],
-            'icon-size': 0.5,
+            'icon-size': 0.4,
             'icon-allow-overlap': true,
             'icon-ignore-placement': true,
           }}
