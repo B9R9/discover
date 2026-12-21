@@ -2,12 +2,11 @@ import type { SharedWalk } from '@discover/shared';
 import { useFocusEffect } from 'expo-router';
 import { useCallback, useState } from 'react';
 
-import { DEMO_WALKS } from '@/features/demo/demoData';
+import { getSharedWalks } from '@/features/demo/demoWalks';
 import { isHelsinkiWalk } from './pilotCity';
 import { fetchWalks } from '@/features/social/walksApi';
 
-// Mode démo : retourne les balades de démo sans appel API.
-// Pour désactiver, remplacer le corps de reload par le code original.
+// Mode démo : retourne les 16 balades Helsinki sans appel API.
 const DEMO_MODE = true;
 
 // The walks made by Détour, and those of the user and their friends when signed in; read again when the tab comes into view.
@@ -15,7 +14,7 @@ export function useWalks(): [SharedWalk[], () => void] {
   const [walks, setWalks] = useState<SharedWalk[]>([]);
   const reload = useCallback(() => {
     if (DEMO_MODE) {
-      setWalks(DEMO_WALKS.filter(isHelsinkiWalk));
+      setWalks(getSharedWalks().filter(isHelsinkiWalk));
       return;
     }
     fetchWalks()
