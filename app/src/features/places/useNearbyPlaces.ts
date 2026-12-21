@@ -30,15 +30,9 @@ export function useNearbyPlaces(
     if (DEMO_MODE) {
       // Convert demo places to CachedPlace format
       const demoCached: CachedPlace[] = DEMO_PLACES.map((p) => ({
-        id: p.id,
-        areaId: 'helsinki',
-        name: p.name,
-        latitude: p.latitude,
-        longitude: p.longitude,
-        category: p.category,
-        description: p.description,
-        discoveredAt: null,
-        photoUrl: null,
+        ...p,
+        discovered: false,
+        recommended: p.recommended ?? false,
       }));
       setPlaces(demoCached);
       return;
