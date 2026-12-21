@@ -1,10 +1,10 @@
 import { Camera, Map, Marker, type CameraRef } from '@maplibre/maplibre-react-native';
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
+import { Linking, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 
 import { MapLoading } from '@/components/MapLoading';
-import { RecenterButton } from '@/components/RecenterButton';
 import { DEFAULT_CENTER, DEFAULT_ZOOM } from '@/features/map/mapStyle';
+import { DEMO_WALKS } from '@/features/demo/demoData';
 import { GUIDE_CATEGORIES, useGuidePlaces } from '@/features/places/useGuidePlaces';
 import { spacing, radius, fonts } from '@/theme/tokens';
 import { useTheme } from '@/theme/useTheme';
@@ -12,8 +12,7 @@ import { useTheme } from '@/theme/useTheme';
 // Style de carte par défaut pour le mode démo (pas de DB).
 const DEMO_MAP_STYLE = 'https://demotiles.maplibre.org/style.json';
 
-// Mode démo : carte simplifiée avec POIs de guide.json + toggles par catégorie.
-// Aucune dépendance SQLite pour éviter les erreurs de resource fermée.
+// Mode démo : carte avec POIs, tracés de balades, toggles et boutons flottants.
 export function MapScreen() {
   const { colors } = useTheme();
   const guidePlaces = useGuidePlaces();
@@ -22,6 +21,7 @@ export function MapScreen() {
   const [activeCategories, setActiveCategories] = useState<string[]>(
     GUIDE_CATEGORIES.map((c) => c.key),
   );
+  const [showWalks, setShowWalks] = useState(true);
 
   const toggleCategory = (key: string) => {
     setActiveCategories((prev) =>
@@ -50,6 +50,15 @@ export function MapScreen() {
     return found?.icon || '📍';
   };
 
+  // Centre la carte sur Helsinki
+  const centerHelsinki = () => {
+    camera.current?.flyTo({ center: [24.9384, 60.1699], zoom: 13, duration: 500 });
+  };
+
+  // Zoom in / out
+  const zoomIn = () => camera.current?.zoomTo(15, 300);
+  const zoomOut = () => camera.current?.zoomTo(11, 300);
+
   return (
     <View style={styles.screen}>
       <Map
@@ -62,6 +71,22 @@ export function MapScreen() {
         onDidFailLoadingMap={() => setMapFailed(true)}
       >
         <Camera ref={camera} initialViewState={{ center: DEFAULT_CENTER, zoom: DEFAULT_ZOOM }} />
+
+        {/* Tracés des balades */}
+        {showWalks &&
+          DEMO_WALKS.map((walk) => (
+            <Marker
+              key={`walk-${walk.id}`}
+              id={`walk-${walk.id}`}
+              lngLat={walk.path[0]}
+            >
+              <View style={[styles.walkMarker, { backgroundColor: colors.stamp, borderColor: colors.ink }]}>
+                <Text style={{ fontSize: 14 }}>🛤️</Text>
+              </View>
+            </Marker>
+          ))}
+
+        {/* POIs */}
         {shownPlaces.map((place) => (
           <Marker
             key={place.id}
@@ -106,26 +131,82 @@ export function MapScreen() {
               </Pressable>
             );
           })}
+          {/* Toggle balades */}
+          <Pressable
+            onPress={() => setShowWalks(!showWalks)}
+            style={[
+              styles.toggle,
+              {
+                backgroundColor: showWalks ? colors.stamp : colors.paperLight,
+                borderColor: colors.ink,
+              },
+            ]}
+          >
+            <Text style={{ fontSize: 16 }}>🛤️</Text>
+            <Text style={[styles.toggleLabel, { color: showWalks ? colors.paperLight : colors.ink }]}>
+              Balades
+            </Text>
+          </Pressable>
         </ScrollView>
       </View>
 
-      {/* Carte d'info du lieu sélectionné */}
+      {/* Boutons ronds flottants à droite */}
+      <View style={styles.fabColumn}>
+        <Pressable
+          onPress={zoomIn}
+          style={[styles.fab, { backgroundColor: colors.paperLight, borderColor: colors.ink }]}
+        >
+          <Text style={[styles.fabText, { color: colors.ink }]}>+</Text>
+        </Pressable>
+        <Pressable
+          onPress={zoomOut}
+          style={[styles.fab, { backgroundColor: colors.paperLight, borderColor: colors.ink }]}
+        >
+          <Text style={[styles.fabText, { color: colors.ink }]}>−</Text>
+        </Pressable>
+        <Pressable
+          onPress={centerHelsinki}
+          style={[styles.fab, { backgroundColor: colors.paperLight, borderColor: colors.ink }]}
+        >
+          <Text style={{ fontSize: 20 }}>🎯</Text>
+        </Pressable>
+      </View>
+
+      {/* Fenêtre d'info du lieu sélectionné */}
       {selected && (
         <View style={[styles.placeCard, { backgroundColor: colors.paperLight, borderColor: colors.ink }]}>
-          <Text style={[styles.placeName, { color: colors.ink }]}>{selected.name}</Text>
-          <Text style={[styles.placeCategory, { color: colors.muted }]}>{selected.category}</Text>
           <Pressable onPress={() => setSelectedId(null)} style={styles.closeButton}>
             <Text style={{ color: colors.ink, fontSize: 20 }}>✕</Text>
           </Pressable>
+          <Text style={[styles.placeName, { color: colors.ink }]}>{selected.name}</Text>
+          <Text style={[styles.placeCategory, { color: colors.muted }]}>{selected.category}</Text>
+          <View style={styles.actionRow}>
+            <Pressable
+              onPress={() => {
+                const url = `https://www.google.com/maps/dir/?api=1&destination=${selected.latitude},${selected.longitude}`;
+                Linking.openURL(url);
+              }}
+              style={[styles.actionButton, { backgroundColor: colors.stamp }]}
+            >
+              <Text style={[styles.actionText, { color: colors.paperLight }]}>🚶 Y aller</Text>
+            </Pressable>
+            <Pressable
+              onPress={() => {
+                const guidePlace = guidePlaces.find((g) => g.id === selected.id);
+                if (guidePlace) {
+                  // Ouvrir l'URL du guide si disponible
+                  const raw = guide as unknown as Array<{ id: string; url: string }>;
+                  const found = raw.find((g) => g.id === selected.id);
+                  if (found?.url) Linking.openURL(found.url);
+                }
+              }}
+              style={[styles.actionButton, { backgroundColor: colors.paperLight, borderColor: colors.ink, borderWidth: 1.5 }]}
+            >
+              <Text style={[styles.actionText, { color: colors.ink }]}>ℹ️ Infos</Text>
+            </Pressable>
+          </View>
         </View>
       )}
-
-      {/* Bouton recentrer */}
-      <RecenterButton
-        bottom={spacing.lg}
-        right={spacing.lg}
-        onPress={() => camera.current?.flyTo({ center: [position.longitude, position.latitude] })}
-      />
 
       {!mapLoaded && <MapLoading failed={mapFailed} />}
     </View>
@@ -168,6 +249,37 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
   },
+  walkMarker: {
+    width: 32,
+    height: 32,
+    borderRadius: 16,
+    borderWidth: 2,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  fabColumn: {
+    position: 'absolute',
+    right: spacing.md,
+    top: '40%',
+    gap: spacing.md,
+  },
+  fab: {
+    width: 48,
+    height: 48,
+    borderRadius: 24,
+    borderWidth: 2,
+    alignItems: 'center',
+    justifyContent: 'center',
+    shadowColor: '#000',
+    shadowOffset: { width: 0, height: 2 },
+    shadowOpacity: 0.2,
+    shadowRadius: 4,
+    elevation: 4,
+  },
+  fabText: {
+    fontSize: 24,
+    fontFamily: fonts.bodyBold,
+  },
   placeCard: {
     position: 'absolute',
     bottom: spacing.lg,
@@ -181,15 +293,32 @@ const styles = StyleSheet.create({
     fontFamily: fonts.title,
     fontSize: 20,
     marginBottom: spacing.xs,
+    paddingRight: spacing.xl,
   },
   placeCategory: {
     fontFamily: fonts.body,
     fontSize: 14,
+    marginBottom: spacing.md,
   },
   closeButton: {
     position: 'absolute',
     top: spacing.sm,
     right: spacing.sm,
     padding: spacing.xs,
+  },
+  actionRow: {
+    flexDirection: 'row',
+    gap: spacing.sm,
+  },
+  actionButton: {
+    flex: 1,
+    paddingVertical: spacing.sm,
+    paddingHorizontal: spacing.md,
+    borderRadius: radius.md,
+    alignItems: 'center',
+  },
+  actionText: {
+    fontFamily: fonts.bodyBold,
+    fontSize: 14,
   },
 });
