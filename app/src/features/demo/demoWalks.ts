@@ -1,21 +1,21 @@
 // Balades Helsinki depuis discover-main/server/walks/
 // Format : { name: string, waypoints: [longitude, latitude][] }
 
-import helsinkiArchitecture from '@/assets/walks/helsinki-architecture.json';
-import helsinkiCentre from '@/assets/walks/helsinki-centre.json';
-import helsinkiDesign from '@/assets/walks/helsinki-design.json';
-import helsinkiHalles from '@/assets/walks/helsinki-halles.json';
-import helsinkiJardins from '@/assets/walks/helsinki-jardins.json';
-import helsinkiKaivopuisto from '@/assets/walks/helsinki-kaivopuisto.json';
-import helsinkiKallioBars from '@/assets/walks/helsinki-kallio-bars.json';
-import helsinkiKallio from '@/assets/walks/helsinki-kallio.json';
-import helsinkiKatajanokkaJugend from '@/assets/walks/helsinki-katajanokka-jugend.json';
-import helsinkiSaunasMer from '@/assets/walks/helsinki-saunas-mer.json';
-import helsinkiSeurasaari from '@/assets/walks/helsinki-seurasaari.json';
-import helsinkiSibelius from '@/assets/walks/helsinki-sibelius.json';
-import helsinkiStreetArt from '@/assets/walks/helsinki-street-art.json';
-import helsinkiSuomenlinna from '@/assets/walks/helsinki-suomenlinna.json';
-import helsinkiToolonlahti from '@/assets/walks/helsinki-toolonlahti.json';
+import helsinkiArchitecture from '../../../assets/walks/helsinki-architecture.json';
+import helsinkiCentre from '../../../assets/walks/helsinki-centre.json';
+import helsinkiDesign from '../../../assets/walks/helsinki-design.json';
+import helsinkiHalles from '../../../assets/walks/helsinki-halles.json';
+import helsinkiJardins from '../../../assets/walks/helsinki-jardins.json';
+import helsinkiKaivopuisto from '../../../assets/walks/helsinki-kaivopuisto.json';
+import helsinkiKallioBars from '../../../assets/walks/helsinki-kallio-bars.json';
+import helsinkiKallio from '../../../assets/walks/helsinki-kallio.json';
+import helsinkiKatajanokkaJugend from '../../../assets/walks/helsinki-katajanokka-jugend.json';
+import helsinkiSaunasMer from '../../../assets/walks/helsinki-saunas-mer.json';
+import helsinkiSeurasaari from '../../../assets/walks/helsinki-seurasaari.json';
+import helsinkiSibelius from '../../../assets/walks/helsinki-sibelius.json';
+import helsinkiStreetArt from '../../../assets/walks/helsinki-street-art.json';
+import helsinkiSuomenlinna from '../../../assets/walks/helsinki-suomenlinna.json';
+import helsinkiToolonlahti from '../../../assets/walks/helsinki-toolonlahti.json';
 
 interface WalkData {
   name: string;
