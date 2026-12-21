@@ -200,7 +200,7 @@ export function MapScreen() {
           id="poi-selected"
           type="circle"
           source="pois"
-          filter=['==', ['get', 'selected'], true]
+          filter={['==', ['get', 'selected'], true]}
           paint={{
             'circle-radius': 14,
             'circle-color': colors.stamp,
