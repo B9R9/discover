@@ -5,6 +5,7 @@ import {
   Layer,
   Images,
   type CameraRef,
+  type MapRef,
 } from '@maplibre/maplibre-react-native';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { Linking, Pressable, StyleSheet, Text, View } from 'react-native';
@@ -65,10 +66,11 @@ async function fetchRoute(start: [number, number], end: [number, number]): Promi
   return null;
 }
 
-// Mode démo : carte OSM avec POIs, balades, itinéraires calculés dans l'app.
+// Mode démo : carte OSM avec POIs cliquables, balades, itinéraires OSRM.
 export function MapScreen() {
   const { colors } = useTheme();
   const guidePlaces = useGuidePlaces();
+  const mapRef = useRef<MapRef>(null);
 
   // Toggles par catégorie
   const [activeCategories, setActiveCategories] = useState<string[]>(
@@ -93,7 +95,7 @@ export function MapScreen() {
     { id: string; name: string; coordinates: [number, number][] }[]
   >([]);
 
-  // Itinéraire calculé à la demande (pour "Y aller")
+  // Itinéraire calculé à la demande (pour "Itinéraire")
   const [userRoute, setUserRoute] = useState<[number, number][] | null>(null);
   const [routeLoading, setRouteLoading] = useState(false);
 
@@ -140,7 +142,6 @@ export function MapScreen() {
     setRouteLoading(false);
     if (route) {
       setUserRoute(route);
-      // Centre la carte pour voir tout l'itinéraire
       const lats = route.map((c) => c[1]);
       const lons = route.map((c) => c[0]);
       const midLat = (Math.min(...lats) + Math.max(...lats)) / 2;
@@ -154,7 +155,6 @@ export function MapScreen() {
     if (!selectedWalk || selectedWalk.path.length < 2) return;
     setRouteLoading(true);
     const start = selectedWalk.path[0];
-    const end = selectedWalk.path[selectedWalk.path.length - 1];
     const route = await fetchRoute(userPos, start);
     setRouteLoading(false);
     if (route) {
@@ -256,9 +256,52 @@ export function MapScreen() {
     };
   }, [userRoute]);
 
+  // Gère le clic sur la carte : interroge les features aux layers POI et balades
+  const handleMapPress = async (e: any) => {
+    const point = e.nativeEvent.point as [number, number];
+    if (!point || !mapRef.current) return;
+
+    // Priorité aux POIs
+    const poiFeatures = await mapRef.current.queryRenderedFeatures(point, {
+      layerIds: ['poi-icons', 'poi-selected', 'poi-halo'],
+    });
+    if (poiFeatures && poiFeatures.length > 0) {
+      const props = poiFeatures[0].properties as { id?: string } | undefined;
+      if (props?.id) {
+        setSelectedId(props.id);
+        setSelectedWalkId(null);
+        return;
+      }
+    }
+
+    // Puis les balades
+    if (showWalks) {
+      const walkFeatures = await mapRef.current.queryRenderedFeatures(point, {
+        layerIds: ['walks-line', 'walks-outline', 'walk-start', 'walk-end'],
+      });
+      if (walkFeatures && walkFeatures.length > 0) {
+        const props = walkFeatures[0].properties as
+          | { id?: string; walkId?: string; kind?: string }
+          | undefined;
+        const walkId = props?.walkId || (props?.kind === 'line' ? props?.id : undefined);
+        if (walkId) {
+          setSelectedWalkId(walkId);
+          setSelectedId(null);
+          return;
+        }
+      }
+    }
+
+    // Clic sur vide : désélectionne tout
+    setSelectedId(null);
+    setSelectedWalkId(null);
+    setUserRoute(null);
+  };
+
   return (
     <View style={styles.screen}>
       <Map
+        ref={mapRef}
         style={styles.screen}
         mapStyle={OSM_STYLE}
         logo={false}
@@ -266,49 +309,7 @@ export function MapScreen() {
         attributionPosition={{ bottom: spacing.sm, right: spacing.sm }}
         onDidFinishLoadingMap={() => setMapLoaded(true)}
         onDidFailLoadingMap={() => setMapFailed(true)}
-        onDidPressMap={async (e) => {
-          const point = e.properties?.screenPoint;
-          if (!point) return;
-          const [x, y] = [point.x, point.y];
-
-          // Priorité aux POIs
-          const poiFeatures = await camera.current?.queryRenderedFeaturesAtPoint(
-            [x, y],
-            ['poi-icons', 'poi-selected'],
-          );
-          if (poiFeatures && poiFeatures.length > 0) {
-            const props = poiFeatures[0].properties as { id?: string } | undefined;
-            if (props?.id) {
-              setSelectedId(props.id);
-              setSelectedWalkId(null);
-              return;
-            }
-          }
-
-          // Puis les balades
-          if (showWalks) {
-            const walkFeatures = await camera.current?.queryRenderedFeaturesAtPoint(
-              [x, y],
-              ['walks-line', 'walks-outline', 'walk-start', 'walk-end'],
-            );
-            if (walkFeatures && walkFeatures.length > 0) {
-              const props = walkFeatures[0].properties as
-                | { id?: string; walkId?: string; kind?: string }
-                | undefined;
-              const walkId = props?.walkId || (props?.kind === 'line' ? props?.id : undefined);
-              if (walkId) {
-                setSelectedWalkId(walkId);
-                setSelectedId(null);
-                return;
-              }
-            }
-          }
-
-          // Clic sur vide : désélectionne tout
-          setSelectedId(null);
-          setSelectedWalkId(null);
-          setUserRoute(null);
-        }}
+        onPress={handleMapPress}
       >
         <Camera ref={camera} initialViewState={{ center: DEFAULT_CENTER, zoom: DEFAULT_ZOOM }} />
 
