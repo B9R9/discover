@@ -1,4 +1,4 @@
-import { Camera, Map, MarkerView, type CameraRef } from '@maplibre/maplibre-react-native';
+import { Camera, Map, Marker, type CameraRef } from '@maplibre/maplibre-react-native';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 
@@ -70,15 +70,17 @@ export function MapScreen() {
       >
         <Camera ref={camera} initialViewState={{ center: DEFAULT_CENTER, zoom: DEFAULT_ZOOM }} />
         {shownPlaces.map((place) => (
-          <MarkerView
+          <Marker
             key={place.id}
-            coordinate={[place.longitude, place.latitude]}
-            onPress={() => setSelectedId(place.id)}
+            id={place.id}
+            lngLat={[place.longitude, place.latitude]}
           >
-            <View style={[styles.marker, { backgroundColor: selectedId === place.id ? colors.stamp : colors.paperLight, borderColor: colors.ink }]}>
-              <Text style={{ fontSize: 18 }}>{categoryIcon(place.category)}</Text>
-            </View>
-          </MarkerView>
+            <Pressable onPress={() => setSelectedId(place.id)}>
+              <View style={[styles.marker, { backgroundColor: selectedId === place.id ? colors.stamp : colors.paperLight, borderColor: colors.ink }]}>
+                <Text style={{ fontSize: 18 }}>{categoryIcon(place.category)}</Text>
+              </View>
+            </Pressable>
+          </Marker>
         ))}
         <UserDot {...position} colors={DEMO_COLORS} />
       </Map>
