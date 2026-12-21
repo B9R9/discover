@@ -1,19 +1,16 @@
-import { Camera, Map, type CameraRef } from '@maplibre/maplibre-react-native';
-import type { PlaceId } from '@discover/shared';
+import { Camera, Map, MarkerView, type CameraRef } from '@maplibre/maplibre-react-native';
 import { useFocusEffect } from 'expo-router';
 import { useSQLiteContext } from 'expo-sqlite';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 
 import { MapLoading } from '@/components/MapLoading';
-import { PlaceLayers } from '@/components/PlaceLayers';
-import { RecenterButton, RECENTER_SIZE } from '@/components/RecenterButton';
+import { RecenterButton } from '@/components/RecenterButton';
 import { UserDot } from '@/components/UserDot';
 import { useLocationTracking } from '@/features/location/useLocationTracking';
 import { DEFAULT_CENTER, DEFAULT_ZOOM } from '@/features/map/mapStyle';
 import { useMapStyle } from '@/features/map/useMapStyle';
-import { useGuidePlaces, GUIDE_CATEGORIES } from '@/features/places/useGuidePlaces';
-import { useNearbyPlaces } from '@/features/places/useNearbyPlaces';
+import { GUIDE_CATEGORIES, useGuidePlaces } from '@/features/places/useGuidePlaces';
 import { spacing, radius, fonts } from '@/theme/tokens';
 import { useTheme } from '@/theme/useTheme';
 
@@ -24,39 +21,25 @@ export function MapScreen() {
   const [look, reloadMapStyle] = useMapStyle(db);
   const location = useLocationTracking(db);
   const position = location?.coords ?? null;
-  const { places: nearbyPlaces } = useNearbyPlaces(db, position);
   const guidePlaces = useGuidePlaces();
 
-  // Combine les POIs de NearbyPlaces et de guide.json
-  const allPlaces = useMemo(() => {
-    const map = new Map<string, typeof nearbyPlaces[0]>();
-    nearbyPlaces.forEach((p) => map.set(p.id, p));
-    guidePlaces.forEach((p) => {
-      if (!map.has(p.id)) map.set(p.id, p);
-    });
-    return Array.from(map.values());
-  }, [nearbyPlaces, guidePlaces]);
-
   // Toggles par catégorie
-  const [activeCategories, setActiveCategories] = useState<Set<string>>(
-    new Set(GUIDE_CATEGORIES.map((c) => c.key)),
+  const [activeCategories, setActiveCategories] = useState<string[]>(
+    GUIDE_CATEGORIES.map((c) => c.key),
   );
 
   const toggleCategory = (key: string) => {
-    setActiveCategories((prev) => {
-      const next = new Set(prev);
-      if (next.has(key)) next.delete(key);
-      else next.add(key);
-      return next;
-    });
+    setActiveCategories((prev) =>
+      prev.includes(key) ? prev.filter((k) => k !== key) : [...prev, key],
+    );
   };
 
   // Filtre les places par catégorie active
   const shownPlaces = useMemo(() => {
-    return allPlaces.filter((p) => activeCategories.has(p.category || 'autre'));
-  }, [allPlaces, activeCategories]);
+    return guidePlaces.filter((p) => activeCategories.includes(p.category || 'autre'));
+  }, [guidePlaces, activeCategories]);
 
-  const [selectedId, setSelectedId] = useState<PlaceId | null>(null);
+  const [selectedId, setSelectedId] = useState<string | null>(null);
   const [mapLoaded, setMapLoaded] = useState(false);
   const [mapFailed, setMapFailed] = useState(false);
   const camera = useRef<CameraRef>(null);
@@ -69,7 +52,13 @@ export function MapScreen() {
     camera.current?.jumpTo({ center: [position.longitude, position.latitude] });
   }, [hasFix]);
 
-  const selected = allPlaces.find((p) => p.id === selectedId) ?? null;
+  const selected = guidePlaces.find((p) => p.id === selectedId) ?? null;
+
+  // Icône par catégorie
+  const categoryIcon = (cat: string | null): string => {
+    const found = GUIDE_CATEGORIES.find((c) => c.key === cat);
+    return found?.icon || '📍';
+  };
 
   return (
     <View style={styles.screen}>
@@ -83,14 +72,17 @@ export function MapScreen() {
         onDidFailLoadingMap={() => setMapFailed(true)}
       >
         <Camera ref={camera} initialViewState={{ center: DEFAULT_CENTER, zoom: DEFAULT_ZOOM }} />
-        <PlaceLayers
-          places={shownPlaces}
-          route={null}
-          selectedId={selectedId}
-          colors={look.colors}
-          onSelect={setSelectedId}
-          onOpenPile={(center, zoom) => camera.current?.easeTo({ center, zoom, duration: 400 })}
-        />
+        {shownPlaces.map((place) => (
+          <MarkerView
+            key={place.id}
+            coordinate={[place.longitude, place.latitude]}
+            onPress={() => setSelectedId(place.id)}
+          >
+            <View style={[styles.marker, { backgroundColor: selectedId === place.id ? colors.stamp : colors.paperLight, borderColor: colors.ink }]}>
+              <Text style={{ fontSize: 18 }}>{categoryIcon(place.category)}</Text>
+            </View>
+          </MarkerView>
+        ))}
         {position && <UserDot {...position} colors={look.colors} />}
       </Map>
 
@@ -98,7 +90,7 @@ export function MapScreen() {
       <View style={[styles.topBar, { backgroundColor: colors.paperLight, borderColor: colors.ink }]}>
         <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={styles.togglesRow}>
           {GUIDE_CATEGORIES.map((cat) => {
-            const active = activeCategories.has(cat.key);
+            const active = activeCategories.includes(cat.key);
             return (
               <Pressable
                 key={cat.key}
@@ -131,10 +123,7 @@ export function MapScreen() {
         <View style={[styles.placeCard, { backgroundColor: colors.paperLight, borderColor: colors.ink }]}>
           <Text style={[styles.placeName, { color: colors.ink }]}>{selected.name}</Text>
           <Text style={[styles.placeCategory, { color: colors.muted }]}>{selected.category}</Text>
-          <Pressable
-            onPress={() => setSelectedId(null)}
-            style={styles.closeButton}
-          >
+          <Pressable onPress={() => setSelectedId(null)} style={styles.closeButton}>
             <Text style={{ color: colors.ink, fontSize: 20 }}>✕</Text>
           </Pressable>
         </View>
@@ -181,6 +170,14 @@ const styles = StyleSheet.create({
   toggleLabel: {
     fontFamily: fonts.bodyBold,
     fontSize: 13,
+  },
+  marker: {
+    width: 36,
+    height: 36,
+    borderRadius: 18,
+    borderWidth: 2,
+    alignItems: 'center',
+    justifyContent: 'center',
   },
   placeCard: {
     position: 'absolute',
