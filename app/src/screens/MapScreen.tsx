@@ -3,7 +3,7 @@ import {
   Map,
   Marker,
   GeoJSONSource,
-  LineLayer,
+  Layer,
   type CameraRef,
 } from '@maplibre/maplibre-react-native';
 import { useEffect, useMemo, useRef, useState } from 'react';
@@ -117,14 +117,18 @@ export function MapScreen() {
 
         {/* Tracés des balades en lignes GeoJSON */}
         <GeoJSONSource id="walks" data={walksGeoJSON} />
-        <LineLayer
+        <Layer
           id="walks-line"
           sourceID="walks"
           style={{
-            'line-color': colors.stamp,
-            'line-width': 4,
-            'line-opacity': 0.8,
-            'line-dasharray': [2, 2],
+            type: 'line',
+            layout: { 'line-cap': 'round', 'line-join': 'round' },
+            paint: {
+              'line-color': colors.stamp,
+              'line-width': 4,
+              'line-opacity': 0.8,
+              'line-dasharray': [2, 2],
+            },
           }}
         />
 
