@@ -1,6 +1,7 @@
 import {
   Camera,
   Map,
+  Marker,
   GeoJSONSource,
   Layer,
   type CameraRef,
@@ -37,7 +38,7 @@ const OSM_STYLE = {
   ],
 };
 
-// Mode démo : carte OSM avec POIs (CircleLayer), tracés de balades, toggles ronds sur le côté.
+// Mode démo : carte OSM avec POIs (Markers emoji), tracés de balades, toggles ronds.
 export function MapScreen() {
   const { colors } = useTheme();
   const guidePlaces = useGuidePlaces();
@@ -71,28 +72,10 @@ export function MapScreen() {
   const zoomIn = () => camera.current?.zoomTo(15, 300);
   const zoomOut = () => camera.current?.zoomTo(11, 300);
 
-  // GeoJSON des POIs filtrés par catégorie active
-  const placesGeoJSON = useMemo(() => {
-    const filtered = guidePlaces.filter((p) =>
-      activeCategories.includes(p.category || 'autre'),
-    );
-    return {
-      type: 'FeatureCollection' as const,
-      features: filtered.map((p) => ({
-        type: 'Feature' as const,
-        properties: {
-          id: p.id,
-          name: p.name,
-          category: p.category,
-          selected: p.id === selectedId,
-        },
-        geometry: {
-          type: 'Point' as const,
-          coordinates: [p.longitude, p.latitude],
-        },
-      })),
-    };
-  }, [guidePlaces, activeCategories, selectedId]);
+  // Filtre les places par catégorie active
+  const shownPlaces = useMemo(() => {
+    return guidePlaces.filter((p) => activeCategories.includes(p.category || 'autre'));
+  }, [guidePlaces, activeCategories]);
 
   // GeoJSON des tracés de balades
   const walksGeoJSON = useMemo(() => {
@@ -110,6 +93,12 @@ export function MapScreen() {
         : [],
     };
   }, [showWalks]);
+
+  // Icône emoji par catégorie (même que les toggles)
+  const categoryIcon = (cat: string | null): string => {
+    const found = GUIDE_CATEGORIES.find((c) => c.key === cat);
+    return found?.icon || '📍';
+  };
 
   return (
     <View style={styles.screen}>
@@ -139,50 +128,28 @@ export function MapScreen() {
           }}
         />
 
-        {/* POIs en points GeoJSON */}
-        <GeoJSONSource id="pois" data={placesGeoJSON} />
-        <Layer
-          id="poi-halo"
-          type="circle"
-          source="pois"
-          paint={{
-            'circle-radius': 14,
-            'circle-color': colors.paperLight,
-            'circle-stroke-width': 2,
-            'circle-stroke-color': colors.ink,
-          }}
-        />
-        <Layer
-          id="poi-points"
-          type="circle"
-          source="pois"
-          paint={{
-            'circle-radius': 9,
-            'circle-color': [
-              'match',
-              ['get', 'category'],
-              'café', '#8B4513',
-              'restaurant', '#CC5500',
-              'musée', '#4169E1',
-              'sauna', '#FF6347',
-              'marché', '#32CD32',
-              'parc', '#228B22',
-              '#666666',
-            ],
-          }}
-        />
-        <Layer
-          id="poi-selected"
-          type="circle"
-          source="pois"
-          filter={['==', ['get', 'selected'], true]}
-          paint={{
-            'circle-radius': 14,
-            'circle-color': colors.stamp,
-            'circle-stroke-width': 3,
-            'circle-stroke-color': colors.ink,
-          }}
-        />
+        {/* POIs avec emoji des toggles */}
+        {shownPlaces.map((place) => (
+          <Marker
+            key={place.id}
+            id={place.id}
+            lngLat={[place.longitude, place.latitude]}
+          >
+            <Pressable onPress={() => setSelectedId(place.id)}>
+              <View
+                style={[
+                  styles.poiMarker,
+                  {
+                    backgroundColor: selectedId === place.id ? colors.stamp : colors.paperLight,
+                    borderColor: colors.ink,
+                  },
+                ]}
+              >
+                <Text style={{ fontSize: 18 }}>{categoryIcon(place.category)}</Text>
+              </View>
+            </Pressable>
+          </Marker>
+        ))}
       </Map>
 
       {/* Toggles ronds de catégories sur le côté gauche */}
@@ -206,7 +173,6 @@ export function MapScreen() {
             </Pressable>
           );
         })}
-        {/* Toggle balades */}
         <Pressable
           onPress={() => setShowWalks(!showWalks)}
           style={[
@@ -301,6 +267,19 @@ const styles = StyleSheet.create({
     shadowOpacity: 0.15,
     shadowRadius: 3,
     elevation: 3,
+  },
+  poiMarker: {
+    width: 36,
+    height: 36,
+    borderRadius: 18,
+    borderWidth: 2,
+    alignItems: 'center',
+    justifyContent: 'center',
+    shadowColor: '#000',
+    shadowOffset: { width: 0, height: 1 },
+    shadowOpacity: 0.2,
+    shadowRadius: 2,
+    elevation: 2,
   },
   fabColumn: {
     position: 'absolute',
