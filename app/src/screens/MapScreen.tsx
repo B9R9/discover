@@ -1,26 +1,28 @@
 import { Camera, Map, MarkerView, type CameraRef } from '@maplibre/maplibre-react-native';
-import { useFocusEffect } from 'expo-router';
-import { useSQLiteContext } from 'expo-sqlite';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 
 import { MapLoading } from '@/components/MapLoading';
 import { RecenterButton } from '@/components/RecenterButton';
 import { UserDot } from '@/components/UserDot';
-import { useLocationTracking } from '@/features/location/useLocationTracking';
 import { DEFAULT_CENTER, DEFAULT_ZOOM } from '@/features/map/mapStyle';
-import { useMapStyle } from '@/features/map/useMapStyle';
 import { GUIDE_CATEGORIES, useGuidePlaces } from '@/features/places/useGuidePlaces';
 import { spacing, radius, fonts } from '@/theme/tokens';
 import { useTheme } from '@/theme/useTheme';
 
+// Style de carte par défaut pour le mode démo (pas de DB).
+const DEMO_MAP_STYLE = 'https://demotiles.maplibre.org/style.json';
+const DEMO_COLORS = {
+  ink: '#2A2630',
+  paperLight: '#F5F0E8',
+  stamp: '#C4A35A',
+  muted: '#8B7355',
+};
+
 // Mode démo : carte simplifiée avec POIs de guide.json + toggles par catégorie.
+// Aucune dépendance SQLite pour éviter les erreurs de resource fermée.
 export function MapScreen() {
-  const db = useSQLiteContext();
   const { colors } = useTheme();
-  const [look, reloadMapStyle] = useMapStyle(db);
-  const location = useLocationTracking(db);
-  const position = location?.coords ?? null;
   const guidePlaces = useGuidePlaces();
 
   // Toggles par catégorie
@@ -43,14 +45,9 @@ export function MapScreen() {
   const [mapLoaded, setMapLoaded] = useState(false);
   const [mapFailed, setMapFailed] = useState(false);
   const camera = useRef<CameraRef>(null);
-  const hasFix = position !== null;
 
-  useFocusEffect(reloadMapStyle);
-
-  useEffect(() => {
-    if (!position) return;
-    camera.current?.jumpTo({ center: [position.longitude, position.latitude] });
-  }, [hasFix]);
+  // Position simulée au centre d'Helsinki pour le mode démo
+  const position = { latitude: 60.1699, longitude: 24.9384 };
 
   const selected = guidePlaces.find((p) => p.id === selectedId) ?? null;
 
@@ -64,7 +61,7 @@ export function MapScreen() {
     <View style={styles.screen}>
       <Map
         style={styles.screen}
-        mapStyle={look.mapStyle}
+        mapStyle={DEMO_MAP_STYLE}
         logo={false}
         compass={false}
         attributionPosition={{ bottom: spacing.sm, right: spacing.sm }}
@@ -83,7 +80,7 @@ export function MapScreen() {
             </View>
           </MarkerView>
         ))}
-        {position && <UserDot {...position} colors={look.colors} />}
+        <UserDot {...position} colors={DEMO_COLORS} />
       </Map>
 
       {/* Toggles de catégories en haut */}
@@ -130,13 +127,11 @@ export function MapScreen() {
       )}
 
       {/* Bouton recentrer */}
-      {position && (
-        <RecenterButton
-          bottom={spacing.lg}
-          right={spacing.lg}
-          onPress={() => camera.current?.flyTo({ center: [position.longitude, position.latitude] })}
-        />
-      )}
+      <RecenterButton
+        bottom={spacing.lg}
+        right={spacing.lg}
+        onPress={() => camera.current?.flyTo({ center: [position.longitude, position.latitude] })}
+      />
 
       {!mapLoaded && <MapLoading failed={mapFailed} />}
     </View>
