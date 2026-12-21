@@ -119,16 +119,14 @@ export function MapScreen() {
         <GeoJSONSource id="walks" data={walksGeoJSON} />
         <Layer
           id="walks-line"
-          sourceID="walks"
-          style={{
-            type: 'line',
-            layout: { 'line-cap': 'round', 'line-join': 'round' },
-            paint: {
-              'line-color': colors.stamp,
-              'line-width': 4,
-              'line-opacity': 0.8,
-              'line-dasharray': [2, 2],
-            },
+          type="line"
+          source="walks"
+          layout={{ 'line-cap': 'round', 'line-join': 'round' }}
+          paint={{
+            'line-color': colors.stamp,
+            'line-width': 4,
+            'line-opacity': 0.8,
+            'line-dasharray': [2, 2],
           }}
         />
 
