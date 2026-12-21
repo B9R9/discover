@@ -3,10 +3,13 @@ import {
   Map,
   GeoJSONSource,
   Layer,
+  ImageSource,
   type CameraRef,
+  type MapRef,
 } from '@maplibre/maplibre-react-native';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { Linking, Pressable, StyleSheet, Text, View } from 'react-native';
+import { Svg, Circle, Text as SvgText } from 'react-native-svg';
 
 import { MapLoading } from '@/components/MapLoading';
 import { DEFAULT_CENTER, DEFAULT_ZOOM } from '@/features/map/mapStyle';
@@ -37,16 +40,28 @@ const OSM_STYLE = {
   ],
 };
 
-// Mode démo : carte OSM avec POIs (CircleLayer intégré), tracés de balades, toggles ronds.
+// Couleurs par catégorie
+const CATEGORY_COLORS: Record<string, string> = {
+  'café': '#8B4513',
+  'restaurant': '#CC5500',
+  'musée': '#4169E1',
+  'sauna': '#FF6347',
+  'marché': '#32CD32',
+  'parc': '#228B22',
+};
+
+// Mode démo : carte OSM avec POIs (SymbolLayer + images), tracés de balades, toggles ronds.
 export function MapScreen() {
   const { colors } = useTheme();
   const guidePlaces = useGuidePlaces();
+  const mapRef = useRef<MapRef>(null);
 
   // Toggles par catégorie
   const [activeCategories, setActiveCategories] = useState<string[]>(
     GUIDE_CATEGORIES.map((c) => c.key),
   );
   const [showWalks, setShowWalks] = useState(true);
+  const [imagesReady, setImagesReady] = useState(false);
 
   const toggleCategory = (key: string) => {
     setActiveCategories((prev) =>
@@ -71,11 +86,18 @@ export function MapScreen() {
   const zoomIn = () => camera.current?.zoomTo(15, 300);
   const zoomOut = () => camera.current?.zoomTo(11, 300);
 
-  // Icône emoji par catégorie (pour la fenêtre d'info)
+  // Icône emoji par catégorie
   const categoryIcon = (cat: string | null): string => {
     const found = GUIDE_CATEGORIES.find((c) => c.key === cat);
     return found?.icon || '📍';
   };
+
+  // Enregistre les images de marqueurs au chargement de la carte
+  useEffect(() => {
+    if (!mapLoaded || imagesReady) return;
+    // Les images sont enregistrées via ImageSource dans le JSX ci-dessous
+    setImagesReady(true);
+  }, [mapLoaded, imagesReady]);
 
   // GeoJSON des POIs filtrés par catégorie active
   const placesGeoJSON = useMemo(() => {
@@ -90,6 +112,7 @@ export function MapScreen() {
           id: p.id,
           name: p.name,
           category: p.category,
+          icon: `poi-${p.category || 'default'}`,
           selected: p.id === selectedId,
         },
         geometry: {
@@ -120,6 +143,7 @@ export function MapScreen() {
   return (
     <View style={styles.screen}>
       <Map
+        ref={mapRef}
         style={styles.screen}
         mapStyle={OSM_STYLE}
         logo={false}
@@ -132,7 +156,7 @@ export function MapScreen() {
           if (!point) return;
           const features = await camera.current?.queryRenderedFeaturesAtPoint(
             [point.x, point.y],
-            ['poi-points', 'poi-selected'],
+            ['poi-icons', 'poi-selected'],
           );
           if (features && features.length > 0) {
             const props = features[0].properties as { id?: string } | undefined;
@@ -143,6 +167,20 @@ export function MapScreen() {
         }}
       >
         <Camera ref={camera} initialViewState={{ center: DEFAULT_CENTER, zoom: DEFAULT_ZOOM }} />
+
+        {/* Images de marqueurs par catégorie */}
+        {GUIDE_CATEGORIES.map((cat) => (
+          <ImageSource
+            key={cat.key}
+            id={`poi-${cat.key}`}
+            // Image SVG data URI avec emoji
+            url={`data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='40' height='40'><circle cx='20' cy='20' r='18' fill='${CATEGORY_COLORS[cat.key] || '#666'}' stroke='white' stroke-width='2'/><text x='20' y='27' font-size='20' text-anchor='middle'>${cat.icon}</text></svg>`}
+          />
+        ))}
+        <ImageSource
+          id="poi-default"
+          url={`data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='40' height='40'><circle cx='20' cy='20' r='18' fill='#666' stroke='white' stroke-width='2'/><text x='20' y='27' font-size='20' text-anchor='middle'>📍</text></svg>`}
+        />
 
         {/* Tracés des balades */}
         <GeoJSONSource id="walks" data={walksGeoJSON} />
@@ -159,48 +197,29 @@ export function MapScreen() {
           }}
         />
 
-        {/* POIs en points GeoJSON — intégrés dans la carte */}
+        {/* POIs avec images emoji via SymbolLayer */}
         <GeoJSONSource id="pois" data={placesGeoJSON} />
         <Layer
-          id="poi-halo"
-          type="circle"
+          id="poi-icons"
+          type="symbol"
           source="pois"
-          paint={{
-            'circle-radius': 16,
-            'circle-color': colors.paperLight,
-            'circle-stroke-width': 2,
-            'circle-stroke-color': colors.ink,
+          layout={{
+            'icon-image': ['get', 'icon'],
+            'icon-size': 1,
+            'icon-allow-overlap': true,
           }}
         />
-        <Layer
-          id="poi-points"
-          type="circle"
-          source="pois"
-          paint={{
-            'circle-radius': 10,
-            'circle-color': [
-              'match',
-              ['get', 'category'],
-              'café', '#8B4513',
-              'restaurant', '#CC5500',
-              'musée', '#4169E1',
-              'sauna', '#FF6347',
-              'marché', '#32CD32',
-              'parc', '#228B22',
-              '#666666',
-            ],
-          }}
-        />
+        {/* Halo pour le POI sélectionné */}
         <Layer
           id="poi-selected"
           type="circle"
           source="pois"
           filter={['==', ['get', 'selected'], true]}
           paint={{
-            'circle-radius': 16,
-            'circle-color': colors.stamp,
+            'circle-radius': 22,
+            'circle-color': 'rgba(0,0,0,0)',
             'circle-stroke-width': 3,
-            'circle-stroke-color': colors.ink,
+            'circle-stroke-color': colors.stamp,
           }}
         />
       </Map>
