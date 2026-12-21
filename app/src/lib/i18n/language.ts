@@ -1,4 +1,4 @@
-export type Language = 'fr' | 'en';
+export type Language = 'fr' | 'en' | 'fi' | 'sv';
 
 // Hermes reads the phone's locale through Intl, so no extra native module is needed.
 function phoneLocale(): string {
@@ -9,9 +9,13 @@ function phoneLocale(): string {
   }
 }
 
-// French speakers get French; everyone else, Finnish speakers in Helsinki included, gets English.
+// Détecte la langue du téléphone : fr, en, fi, sv. Par défaut : en.
 export function languageOf(locale: string): Language {
-  return locale.toLowerCase().startsWith('fr') ? 'fr' : 'en';
+  const l = locale.toLowerCase();
+  if (l.startsWith('fr')) return 'fr';
+  if (l.startsWith('fi')) return 'fi';
+  if (l.startsWith('sv')) return 'sv';
+  return 'en';
 }
 
 let current: Language = languageOf(phoneLocale());
@@ -26,5 +30,14 @@ export function setLanguage(language: Language): void {
 
 // Locale for dates and times, so they read naturally in the chosen language.
 export function dateLocale(): string {
-  return current === 'fr' ? 'fr-FR' : 'en-GB';
+  switch (current) {
+    case 'fr':
+      return 'fr-FR';
+    case 'fi':
+      return 'fi-FI';
+    case 'sv':
+      return 'sv-SE';
+    default:
+      return 'en-GB';
+  }
 }
