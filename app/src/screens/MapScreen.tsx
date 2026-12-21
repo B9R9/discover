@@ -452,9 +452,9 @@ export function MapScreen() {
           source="walks"
           filter={['==', ['get', 'kind'], 'start']}
           paint={{
-            'circle-radius': 10,
+            'circle-radius': 14,
             'circle-color': '#2E9E4F',
-            'circle-stroke-width': 2,
+            'circle-stroke-width': 3,
             'circle-stroke-color': '#FFFFFF',
           }}
         />
@@ -464,9 +464,9 @@ export function MapScreen() {
           source="walks"
           filter={['==', ['get', 'kind'], 'end']}
           paint={{
-            'circle-radius': 10,
+            'circle-radius': 14,
             'circle-color': '#D63031',
-            'circle-stroke-width': 2,
+            'circle-stroke-width': 3,
             'circle-stroke-color': '#FFFFFF',
           }}
         />
