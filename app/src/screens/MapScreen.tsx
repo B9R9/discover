@@ -171,9 +171,9 @@ export function MapScreen() {
           type="circle"
           source="pois"
           paint={{
-            'circle-radius': 22,
+            'circle-radius': 16,
             'circle-color': colors.paperLight,
-            'circle-stroke-width': 2,
+            'circle-stroke-width': 1.5,
             'circle-stroke-color': colors.ink,
             'circle-opacity': 0.9,
           }}
@@ -184,7 +184,7 @@ export function MapScreen() {
           source="pois"
           layout={{
             'icon-image': ['get', 'icon'],
-            'icon-size': 0.4,
+            'icon-size': 0.3,
             'icon-allow-overlap': true,
             'icon-ignore-placement': true,
           }}
