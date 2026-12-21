@@ -6,7 +6,7 @@ import {
   type CameraRef,
 } from '@maplibre/maplibre-react-native';
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { Linking, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
+import { Linking, Pressable, StyleSheet, Text, View } from 'react-native';
 
 import { MapLoading } from '@/components/MapLoading';
 import { DEFAULT_CENTER, DEFAULT_ZOOM } from '@/features/map/mapStyle';
@@ -37,17 +37,7 @@ const OSM_STYLE = {
   ],
 };
 
-// Couleurs par catégorie pour les points POI
-const CATEGORY_COLORS: Record<string, string> = {
-  'café': '#8B4513',
-  'restaurant': '#CC5500',
-  'musée': '#4169E1',
-  'sauna': '#FF6347',
-  'marché': '#32CD32',
-  'parc': '#228B22',
-};
-
-// Mode démo : carte OSM avec POIs (CircleLayer), tracés de balades, toggles et FABs.
+// Mode démo : carte OSM avec POIs (CircleLayer), tracés de balades, toggles ronds sur le côté.
 export function MapScreen() {
   const { colors } = useTheme();
   const guidePlaces = useGuidePlaces();
@@ -74,7 +64,6 @@ export function MapScreen() {
 
   const selected = guidePlaces.find((p) => p.id === selectedId) ?? null;
 
-  // Centre la carte sur Helsinki
   const centerHelsinki = () => {
     camera.current?.flyTo({ center: [24.9384, 60.1699], zoom: 13, duration: 500 });
   };
@@ -132,19 +121,6 @@ export function MapScreen() {
         attributionPosition={{ bottom: spacing.sm, right: spacing.sm }}
         onDidFinishLoadingMap={() => setMapLoaded(true)}
         onDidFailLoadingMap={() => setMapFailed(true)}
-        onDidPressMap={async (e) => {
-          // Détecte un tap sur un POI via les features à ce point
-          const features = await camera.current?.queryRenderedFeaturesAtPoint([
-            e.properties?.screenPointX ?? 0,
-            e.properties?.screenPointY ?? 0,
-          ], ['poi-points', 'poi-selected']);
-          if (features && features.length > 0) {
-            const props = features[0].properties as { id?: string } | undefined;
-            if (props?.id) setSelectedId(props.id);
-          } else {
-            setSelectedId(null);
-          }
-        }}
       >
         <Camera ref={camera} initialViewState={{ center: DEFAULT_CENTER, zoom: DEFAULT_ZOOM }} />
 
@@ -195,7 +171,6 @@ export function MapScreen() {
             ],
           }}
         />
-        {/* Points sélectionnés plus grands */}
         <Layer
           id="poi-selected"
           type="circle"
@@ -210,54 +185,44 @@ export function MapScreen() {
         />
       </Map>
 
-      {/* Toggles de catégories en haut */}
-      <View style={[styles.topBar, { backgroundColor: colors.paperLight, borderColor: colors.ink }]}>
-        <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={styles.togglesRow}>
-          {GUIDE_CATEGORIES.map((cat) => {
-            const active = activeCategories.includes(cat.key);
-            return (
-              <Pressable
-                key={cat.key}
-                onPress={() => toggleCategory(cat.key)}
-                style={[
-                  styles.toggle,
-                  {
-                    backgroundColor: active ? colors.stamp : colors.paperLight,
-                    borderColor: colors.ink,
-                  },
-                ]}
-              >
-                <Text style={{ fontSize: 16 }}>{cat.icon}</Text>
-                <Text
-                  style={[
-                    styles.toggleLabel,
-                    { color: active ? colors.paperLight : colors.ink },
-                  ]}
-                >
-                  {cat.label}
-                </Text>
-              </Pressable>
-            );
-          })}
-          <Pressable
-            onPress={() => setShowWalks(!showWalks)}
-            style={[
-              styles.toggle,
-              {
-                backgroundColor: showWalks ? colors.stamp : colors.paperLight,
-                borderColor: colors.ink,
-              },
-            ]}
-          >
-            <Text style={{ fontSize: 16 }}>🛤️</Text>
-            <Text style={[styles.toggleLabel, { color: showWalks ? colors.paperLight : colors.ink }]}>
-              Balades
-            </Text>
-          </Pressable>
-        </ScrollView>
+      {/* Toggles ronds de catégories sur le côté gauche */}
+      <View style={styles.categoryColumn}>
+        {GUIDE_CATEGORIES.map((cat) => {
+          const active = activeCategories.includes(cat.key);
+          return (
+            <Pressable
+              key={cat.key}
+              onPress={() => toggleCategory(cat.key)}
+              style={[
+                styles.roundToggle,
+                {
+                  backgroundColor: active ? colors.stamp : colors.paperLight,
+                  borderColor: colors.ink,
+                  opacity: active ? 1 : 0.5,
+                },
+              ]}
+            >
+              <Text style={{ fontSize: 20 }}>{cat.icon}</Text>
+            </Pressable>
+          );
+        })}
+        {/* Toggle balades */}
+        <Pressable
+          onPress={() => setShowWalks(!showWalks)}
+          style={[
+            styles.roundToggle,
+            {
+              backgroundColor: showWalks ? colors.stamp : colors.paperLight,
+              borderColor: colors.ink,
+              opacity: showWalks ? 1 : 0.5,
+            },
+          ]}
+        >
+          <Text style={{ fontSize: 20 }}>🛤️</Text>
+        </Pressable>
       </View>
 
-      {/* Boutons ronds flottants à droite */}
+      {/* Boutons ronds flottants à droite (zoom/centre) */}
       <View style={styles.fabColumn}>
         <Pressable
           onPress={zoomIn}
@@ -318,31 +283,24 @@ export function MapScreen() {
 
 const styles = StyleSheet.create({
   screen: { flex: 1 },
-  topBar: {
+  categoryColumn: {
     position: 'absolute',
-    top: spacing.lg,
     left: spacing.md,
-    right: spacing.md,
-    borderWidth: 2,
-    borderRadius: radius.card,
-    paddingVertical: spacing.sm,
-  },
-  togglesRow: {
+    top: '20%',
     gap: spacing.sm,
-    paddingHorizontal: spacing.sm,
   },
-  toggle: {
-    flexDirection: 'row',
+  roundToggle: {
+    width: 44,
+    height: 44,
+    borderRadius: 22,
+    borderWidth: 2,
     alignItems: 'center',
-    gap: spacing.xs,
-    paddingHorizontal: spacing.md,
-    paddingVertical: spacing.sm,
-    borderRadius: radius.md,
-    borderWidth: 1.5,
-  },
-  toggleLabel: {
-    fontFamily: fonts.bodyBold,
-    fontSize: 13,
+    justifyContent: 'center',
+    shadowColor: '#000',
+    shadowOffset: { width: 0, height: 2 },
+    shadowOpacity: 0.15,
+    shadowRadius: 3,
+    elevation: 3,
   },
   fabColumn: {
     position: 'absolute',
