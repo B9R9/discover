@@ -64,7 +64,8 @@ function App() {
         options={{ title: t(FEATURES.outings ? 'tabs.outings' : 'tabs.walks') }}
       />
       <Tabs.Screen name="photo" options={{ title: t('tabs.photo') }} />
-      <Tabs.Screen name="explore" options={{ title: t('tabs.explore') }} />
+      {/* Explore désactivé pour le mode démo */}
+      {/* <Tabs.Screen name="explore" options={{ title: t('tabs.explore') }} /> */}
       <Tabs.Screen name="circle" options={{ title: t('tabs.circle') }} />
       <Tabs.Screen name="profile" options={{ title: t('tabs.profile') }} />
     </Tabs>

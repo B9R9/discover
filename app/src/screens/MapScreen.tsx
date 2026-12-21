@@ -108,7 +108,8 @@ export function MapScreen() {
         />
         {position && <UserDot {...position} colors={look.colors} />}
       </Map>
-      <PlacesPanel
+      {/* PlacesPanel désactivé pour le mode démo */}
+      {/* <PlacesPanel
         places={places}
         hasPosition={hasFix}
         recommendedOnly={recommendedOnly}
@@ -120,7 +121,7 @@ export function MapScreen() {
         route={route}
         onHeightChange={setPanelHeight}
         maxHeight={panelMaxHeight(screenHeight, topBarBottom)}
-      />
+      /> */}
       <MapTopBar
         activeTrip={trips.active?.trip ?? null}
         reminderDays={trips.reminderDays}
