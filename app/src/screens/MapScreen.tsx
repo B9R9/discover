@@ -4,7 +4,6 @@ import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 
 import { MapLoading } from '@/components/MapLoading';
 import { RecenterButton } from '@/components/RecenterButton';
-import { UserDot } from '@/components/UserDot';
 import { DEFAULT_CENTER, DEFAULT_ZOOM } from '@/features/map/mapStyle';
 import { GUIDE_CATEGORIES, useGuidePlaces } from '@/features/places/useGuidePlaces';
 import { spacing, radius, fonts } from '@/theme/tokens';
@@ -12,12 +11,6 @@ import { useTheme } from '@/theme/useTheme';
 
 // Style de carte par défaut pour le mode démo (pas de DB).
 const DEMO_MAP_STYLE = 'https://demotiles.maplibre.org/style.json';
-const DEMO_COLORS = {
-  ink: '#2A2630',
-  paperLight: '#F5F0E8',
-  stamp: '#C4A35A',
-  muted: '#8B7355',
-};
 
 // Mode démo : carte simplifiée avec POIs de guide.json + toggles par catégorie.
 // Aucune dépendance SQLite pour éviter les erreurs de resource fermée.
@@ -82,7 +75,6 @@ export function MapScreen() {
             </Pressable>
           </Marker>
         ))}
-        <UserDot {...position} colors={DEMO_COLORS} />
       </Map>
 
       {/* Toggles de catégories en haut */}
