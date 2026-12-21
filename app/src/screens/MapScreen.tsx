@@ -96,7 +96,8 @@ export function MapScreen() {
         contentInset={{ bottom: panelHeight }}
       >
         <Camera ref={camera} initialViewState={{ center: DEFAULT_CENTER, zoom: DEFAULT_ZOOM }} />
-        <FogLayers {...fog} colors={look.colors} hatch={look.hatch} />
+        {/* Fog désactivé pour le mode démo */}
+        {/* <FogLayers {...fog} colors={look.colors} hatch={look.hatch} /> */}
         <PlaceLayers
           places={shownPlaces}
           route={route}

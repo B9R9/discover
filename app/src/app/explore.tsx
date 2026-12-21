@@ -1,4 +1,5 @@
 import * as Location from 'expo-location';
+import { router } from 'expo-router';
 import { useSQLiteContext } from 'expo-sqlite';
 import { useEffect, useRef, useState } from 'react';
 import { Alert, Linking, Pressable, ScrollView, Text, TextInput, View } from 'react-native';
@@ -141,9 +142,6 @@ export default function Explore() {
             <FilterChip key={label} label={label} selected={kind === i - 1} onPress={() => select(i - 1)} />
           ))}
         </View>
-        <Pressable accessibilityRole="button" disabled={busy} onPress={locate}>
-          <Text style={link}>{busy ? '…' : here ? (fr ? 'Annuler le tri par distance' : 'Clear distance sort') : (fr ? 'Autour de moi' : 'Near me')}</Text>
-        </Pressable>
         {items.length === 0 && <Text style={{ color: c.ink }}>{fr ? 'Aucune adresse dans cette sélection.' : 'No matches.'}</Text>}
         {items.map((p) => (
           <View key={p.id} style={{ gap: spacing.sm, backgroundColor: c.paperLight, padding: spacing.lg, borderRadius: nordic ? radius.md : radius.card }}>
@@ -158,8 +156,8 @@ export default function Explore() {
             <Text style={{ color: c.muted }}>{p.address}</Text>
             <Text style={{ color: c.ink, fontFamily: fonts.body, lineHeight: 22 }}>{p[lang]}</Text>
             <View style={{flexDirection: 'row', flexWrap: 'wrap', gap: spacing.xl}}>
-              <Pressable accessibilityRole="link" onPress={() => Linking.openURL('https://www.google.com/maps/dir/?api=1&travelmode=walking&destination=' + encodeURIComponent(p.name + ', ' + p.address + ', Helsinki, Finland')).catch(error)}>
-                <Text style={link}>{fr ? 'Y aller à pied ↗' : 'Walk there ↗'}</Text>
+              <Pressable accessibilityRole="link" onPress={() => router.push({ pathname: '/(tabs)', params: { placeId: p.id, lat: p.latitude?.toString(), lng: p.longitude?.toString() } })}>
+                <Text style={link}>{fr ? 'Y aller ↗' : 'Go there ↗'}</Text>
               </Pressable>
               <Pressable accessibilityRole="link" onPress={() => Linking.openURL(p.url).catch(error)}>
                 <Text style={link}>{fr ? 'Infos et horaires ↗' : 'Info and hours ↗'}</Text>
