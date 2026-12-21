@@ -1,7 +1,6 @@
 import { useSQLiteContext } from 'expo-sqlite';
 import { useEffect, useMemo, useState } from 'react';
-import { Pressable, StyleSheet, Text, View } from 'react-native';
-import * as Updates from 'expo-updates';
+import { DevSettings, Pressable, StyleSheet, Text, View } from 'react-native';
 
 import { getSetting, setSetting } from '@/db/settings';
 import { setBackgroundTracking } from '@/features/location/backgroundSetting';
@@ -51,10 +50,8 @@ export function SettingsModal({ visible, onClose }: { visible: boolean; onClose:
     setLanguage(lang);
     setLanguageState(lang);
     await setSetting(db, 'language', lang);
-    // Recharge l'app pour appliquer la nouvelle langue partout.
-    if (Updates.isEnabled) {
-      await Updates.reloadAsync();
-    }
+    // Recharge le JS bundle pour appliquer la nouvelle langue partout.
+    DevSettings.reload();
   }
 
   return (
