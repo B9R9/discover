@@ -3,104 +3,89 @@ import type { PlaceId } from '@discover/shared';
 import { useFocusEffect } from 'expo-router';
 import { useSQLiteContext } from 'expo-sqlite';
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { StyleSheet, View } from 'react-native';
+import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 
 import { MapLoading } from '@/components/MapLoading';
-import { FogLayers } from '@/components/FogLayers';
 import { PlaceLayers } from '@/components/PlaceLayers';
-import { PlacesPanel } from '@/components/PlacesPanel';
-import { RECENTER_SIZE, RecenterButton } from '@/components/RecenterButton';
-import { FiltersSheet } from '@/components/FiltersSheet';
-import { MapTopBar } from '@/components/MapTopBar';
-import { TripAutoStopSheet } from '@/components/TripAutoStopSheet';
-import { TripStopSheet } from '@/components/TripStopSheet';
+import { RecenterButton, RECENTER_SIZE } from '@/components/RecenterButton';
 import { UserDot } from '@/components/UserDot';
-import { useMapFilter } from '@/features/filters/useMapFilter';
-import { useFog } from '@/features/fog/useFog';
 import { useLocationTracking } from '@/features/location/useLocationTracking';
 import { DEFAULT_CENTER, DEFAULT_ZOOM } from '@/features/map/mapStyle';
 import { useMapStyle } from '@/features/map/useMapStyle';
-import { useHeading } from '@/features/places/useHeading';
-import { onlyRecommended } from '@/features/places/nearbyPlaces';
+import { useGuidePlaces, GUIDE_CATEGORIES } from '@/features/places/useGuidePlaces';
 import { useNearbyPlaces } from '@/features/places/useNearbyPlaces';
-import { useWalkingRoute } from '@/features/places/useWalkingRoute';
-import { useTripStop } from '@/features/trips/useTripStop';
-import { useTrips } from '@/features/trips/useTrips';
-import { spacing } from '@/theme/tokens';
+import { spacing, radius, fonts } from '@/theme/tokens';
+import { useTheme } from '@/theme/useTheme';
 
+// Mode démo : carte simplifiée avec POIs de guide.json + toggles par catégorie.
 export function MapScreen() {
   const db = useSQLiteContext();
-  const [fog, refreshFog] = useFog(db);
+  const { colors } = useTheme();
   const [look, reloadMapStyle] = useMapStyle(db);
-  const [trips, reloadTrips] = useTrips(db);
-  const mapFilter = useMapFilter(db, refreshFog);
-  const [filtersOpen, setFiltersOpen] = useState(false);
-  const [stoppingTrip, openTripStop, closeTripStop] = useTripStop(db);
   const location = useLocationTracking(db);
   const position = location?.coords ?? null;
-  const { places: allPlaces, lockedArea } = useNearbyPlaces(db, position);
-  const [recommendedOnly, setRecommendedOnly] = useState(false);
-  const places = useMemo(
-    () => (recommendedOnly ? onlyRecommended(allPlaces) : allPlaces),
-    [allPlaces, recommendedOnly],
+  const { places: nearbyPlaces } = useNearbyPlaces(db, position);
+  const guidePlaces = useGuidePlaces();
+
+  // Combine les POIs de NearbyPlaces et de guide.json
+  const allPlaces = useMemo(() => {
+    const map = new Map<string, typeof nearbyPlaces[0]>();
+    nearbyPlaces.forEach((p) => map.set(p.id, p));
+    guidePlaces.forEach((p) => {
+      if (!map.has(p.id)) map.set(p.id, p);
+    });
+    return Array.from(map.values());
+  }, [nearbyPlaces, guidePlaces]);
+
+  // Toggles par catégorie
+  const [activeCategories, setActiveCategories] = useState<Set<string>>(
+    new Set(GUIDE_CATEGORIES.map((c) => c.key)),
   );
+
+  const toggleCategory = (key: string) => {
+    setActiveCategories((prev) => {
+      const next = new Set(prev);
+      if (next.has(key)) next.delete(key);
+      else next.add(key);
+      return next;
+    });
+  };
+
+  // Filtre les places par catégorie active
+  const shownPlaces = useMemo(() => {
+    return allPlaces.filter((p) => activeCategories.has(p.category || 'autre'));
+  }, [allPlaces, activeCategories]);
+
   const [selectedId, setSelectedId] = useState<PlaceId | null>(null);
-  const [panelHeight, setPanelHeight] = useState(0);
-  const [screenHeight, setScreenHeight] = useState(0);
-  const [topBarBottom, setTopBarBottom] = useState(0);
   const [mapLoaded, setMapLoaded] = useState(false);
   const [mapFailed, setMapFailed] = useState(false);
-  const { visibleIds } = mapFilter;
-  // A filter hides discovered places outside it; undiscovered ones never had a marker.
-  const shownPlaces = visibleIds
-    ? places.filter((place) => !place.discovered || visibleIds.has(place.id))
-    : places;
-  const selected = places.find((place) => place.id === selectedId) ?? null;
-  const heading = useHeading(selected !== null && !selected.discovered);
-  const route = useWalkingRoute(db, selected, position);
   const camera = useRef<CameraRef>(null);
   const hasFix = position !== null;
-  const newest = fog.fresh.at(-1);
 
-  // Back from the camera: show the new discovery now, not at the next timer tick.
-  useFocusEffect(refreshFog);
-  // The map type is changed in the Profile: read it again when coming back.
   useFocusEffect(reloadMapStyle);
-
-  useEffect(() => {
-    if (newest) camera.current?.jumpTo({ center: [newest.longitude, newest.latitude] });
-  }, [newest]);
 
   useEffect(() => {
     if (!position) return;
     camera.current?.jumpTo({ center: [position.longitude, position.latitude] });
-    // Center once on the first fix, then let the user move the map freely.
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [hasFix]);
 
+  const selected = allPlaces.find((p) => p.id === selectedId) ?? null;
+
   return (
-    <View
-      style={styles.screen}
-      onLayout={(event) => setScreenHeight(event.nativeEvent.layout.height)}
-    >
+    <View style={styles.screen}>
       <Map
         style={styles.screen}
         mapStyle={look.mapStyle}
         logo={false}
         compass={false}
-        // Android puts the attribution bottom left, where the panel would hide it.
-        attributionPosition={{ bottom: panelHeight + spacing.sm, left: spacing.sm }}
+        attributionPosition={{ bottom: spacing.sm, right: spacing.sm }}
         onDidFinishLoadingMap={() => setMapLoaded(true)}
         onDidFailLoadingMap={() => setMapFailed(true)}
-        // The panel covers the bottom of the map: center the camera on the visible part.
-        contentInset={{ bottom: panelHeight }}
       >
         <Camera ref={camera} initialViewState={{ center: DEFAULT_CENTER, zoom: DEFAULT_ZOOM }} />
-        {/* Fog désactivé pour le mode démo */}
-        {/* <FogLayers {...fog} colors={look.colors} hatch={look.hatch} /> */}
         <PlaceLayers
           places={shownPlaces}
-          route={route}
+          route={null}
           selectedId={selectedId}
           colors={look.colors}
           onSelect={setSelectedId}
@@ -108,62 +93,117 @@ export function MapScreen() {
         />
         {position && <UserDot {...position} colors={look.colors} />}
       </Map>
-      {/* PlacesPanel désactivé pour le mode démo */}
-      {/* <PlacesPanel
-        places={places}
-        hasPosition={hasFix}
-        recommendedOnly={recommendedOnly}
-        onToggleRecommended={() => setRecommendedOnly((on) => !on)}
-        lockedAreaName={lockedArea?.name ?? null}
-        selected={selected}
-        onSelect={(id) => setSelectedId((current) => (current === id ? null : id))}
-        heading={heading}
-        route={route}
-        onHeightChange={setPanelHeight}
-        maxHeight={panelMaxHeight(screenHeight, topBarBottom)}
-      /> */}
-      <MapTopBar
-        activeTrip={trips.active?.trip ?? null}
-        reminderDays={trips.reminderDays}
-        onStopTrip={openTripStop}
-        filter={mapFilter.filter}
-        trips={mapFilter.trips}
-        shown={visibleIds?.size ?? mapFilter.discoveries.length}
-        total={mapFilter.discoveries.length}
-        onOpenFilters={() => setFiltersOpen(true)}
-        onChangeFilter={mapFilter.change}
-        onBottomChange={setTopBarBottom}
-      />
-      <FiltersSheet
-        visible={filtersOpen}
-        filter={mapFilter.filter}
-        trips={mapFilter.trips}
-        discoveries={mapFilter.discoveries}
-        onChange={mapFilter.change}
-        onClose={() => setFiltersOpen(false)}
-      />
-      <TripStopSheet summary={stoppingTrip} onClose={closeTripStop} onChanged={reloadTrips} />
-      <TripAutoStopSheet summary={trips.autoStopped} onChanged={reloadTrips} />
+
+      {/* Toggles de catégories en haut */}
+      <View style={[styles.topBar, { backgroundColor: colors.paperLight, borderColor: colors.ink }]}>
+        <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={styles.togglesRow}>
+          {GUIDE_CATEGORIES.map((cat) => {
+            const active = activeCategories.has(cat.key);
+            return (
+              <Pressable
+                key={cat.key}
+                onPress={() => toggleCategory(cat.key)}
+                style={[
+                  styles.toggle,
+                  {
+                    backgroundColor: active ? colors.stamp : colors.paperLight,
+                    borderColor: colors.ink,
+                  },
+                ]}
+              >
+                <Text style={{ fontSize: 16 }}>{cat.icon}</Text>
+                <Text
+                  style={[
+                    styles.toggleLabel,
+                    { color: active ? colors.paperLight : colors.ink },
+                  ]}
+                >
+                  {cat.label}
+                </Text>
+              </Pressable>
+            );
+          })}
+        </ScrollView>
+      </View>
+
+      {/* Carte d'info du lieu sélectionné */}
+      {selected && (
+        <View style={[styles.placeCard, { backgroundColor: colors.paperLight, borderColor: colors.ink }]}>
+          <Text style={[styles.placeName, { color: colors.ink }]}>{selected.name}</Text>
+          <Text style={[styles.placeCategory, { color: colors.muted }]}>{selected.category}</Text>
+          <Pressable
+            onPress={() => setSelectedId(null)}
+            style={styles.closeButton}
+          >
+            <Text style={{ color: colors.ink, fontSize: 20 }}>✕</Text>
+          </Pressable>
+        </View>
+      )}
+
+      {/* Bouton recentrer */}
       {position && (
         <RecenterButton
-          bottom={panelHeight + spacing.lg}
+          bottom={spacing.lg}
+          right={spacing.lg}
           onPress={() => camera.current?.flyTo({ center: [position.longitude, position.latitude] })}
         />
       )}
-      {/* The launch scene covers the whole screen (charter), top bar and panel included. */}
+
       {!mapLoaded && <MapLoading failed={mapFailed} />}
     </View>
   );
 }
 
-// Room kept between the top bar and the panel for the recenter button, so nothing overlaps on small screens.
-const RECENTER_ROOM = RECENTER_SIZE + spacing.lg * 2;
-
-function panelMaxHeight(screenHeight: number, topBarBottom: number): number | undefined {
-  if (screenHeight === 0) return undefined;
-  return Math.max(screenHeight - topBarBottom - RECENTER_ROOM, 0);
-}
-
 const styles = StyleSheet.create({
   screen: { flex: 1 },
+  topBar: {
+    position: 'absolute',
+    top: spacing.lg,
+    left: spacing.md,
+    right: spacing.md,
+    borderWidth: 2,
+    borderRadius: radius.card,
+    paddingVertical: spacing.sm,
+  },
+  togglesRow: {
+    gap: spacing.sm,
+    paddingHorizontal: spacing.sm,
+  },
+  toggle: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: spacing.xs,
+    paddingHorizontal: spacing.md,
+    paddingVertical: spacing.sm,
+    borderRadius: radius.md,
+    borderWidth: 1.5,
+  },
+  toggleLabel: {
+    fontFamily: fonts.bodyBold,
+    fontSize: 13,
+  },
+  placeCard: {
+    position: 'absolute',
+    bottom: spacing.lg,
+    left: spacing.md,
+    right: spacing.md,
+    borderWidth: 2,
+    borderRadius: radius.card,
+    padding: spacing.md,
+  },
+  placeName: {
+    fontFamily: fonts.title,
+    fontSize: 20,
+    marginBottom: spacing.xs,
+  },
+  placeCategory: {
+    fontFamily: fonts.body,
+    fontSize: 14,
+  },
+  closeButton: {
+    position: 'absolute',
+    top: spacing.sm,
+    right: spacing.sm,
+    padding: spacing.xs,
+  },
 });
