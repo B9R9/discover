@@ -89,6 +89,7 @@ export const sv = {
   'walks.countryLine': 'Finland  /  Promenader',
   'walks.countryLineFrance': 'Frankrike  /  Promenader',
   'walks.listenCity': 'Helsingfors i örat',
+  'walks.listenParis': 'Paris i örat',
   'walks.audioOnly': 'Ljud',
   'settings.app': 'Appen',
   'sheet.close': 'Stäng',

@@ -88,6 +88,7 @@ export const en: Record<keyof typeof fr, string> = {
   'walks.countryLine': 'Finland  /  Walks',
   'walks.countryLineFrance': 'France  /  Walks',
   'walks.listenCity': 'Listen to Helsinki',
+  'walks.listenParis': 'Listen to Paris',
   'walks.audioOnly': 'Audio',
   'settings.app': 'The app',
   'sheet.close': 'Close',

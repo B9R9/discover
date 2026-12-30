@@ -88,6 +88,7 @@ export const fr = {
   'walks.countryLine': 'Finlande  /  Balades',
   'walks.countryLineFrance': 'France  /  Balades',
   'walks.listenCity': 'Helsinki à l’oreille',
+  'walks.listenParis': 'Paris à l’oreille',
   'walks.audioOnly': 'Audio',
   'settings.app': "L'app",
   'sheet.close': 'Fermer',

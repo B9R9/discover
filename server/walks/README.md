@@ -33,7 +33,7 @@ Même méthode que pour Helsinki : étapes placées à la main, à environ 100 m
 
 | Fichier | Thème | Étapes |
 |---|---|---|
-| `paris-centre.json` | Incontournables | Notre-Dame, Sainte-Chapelle, pont des Arts, Louvre, Orangerie |
+| `paris-centre.json` | Incontournables | Parvis de Notre-Dame, Sainte-Chapelle, pont des Arts, Louvre, Orangerie |
 | `paris-passages-couverts.json` | Passages couverts | Véro-Dodat, Vivienne, Panoramas, Jouffroy, Verdeau (ferment le soir, certains le dimanche) |
 | `paris-art-nouveau-auteuil.json` | Architecture | Castel Béranger, immeubles Agar, hôtel Mezzara, hôtel Guimard, maison La Roche, rue Mallet-Stevens |
 | `paris-street-art-13e.json` | Street art | Boulevard Vincent-Auriol (171 à 81), place Pinel, rue du Chevaleret |
@@ -44,3 +44,5 @@ Même méthode que pour Helsinki : étapes placées à la main, à environ 100 m
 | `paris-coulee-verte.json` | Nature | Bastille, viaduc des Arts, jardin de Reuilly, allée Vivaldi, square Charles-Péguy (la promenade est en hauteur : vérifier que le tracé ne suit pas l'avenue Daumesnil) |
 | `paris-quartier-latin.json` | Jardins, histoire | Saint-Julien-le-Pauvre, Cluny, Panthéon, arènes de Lutèce, Grande Mosquée, Grandes Serres |
 | `paris-faubourg-marches.json` | Marchés | Marché d'Aligre, cour de l'Étoile-d'Or, cour Damoye, marché Bastille (jeudi et dimanche) |
+
+Récits audio (`app/src/features/audioWalk/catalogParis.json`) pour centre, Montmartre, Marais et passages couverts. Leurs étapes sont des étapes de la balade : déplacer un point ici demande de le déplacer aussi là-bas (un test le vérifie). Sources des faits, vérifiées le 2026-12-30 : Wikipédia (pont des Arts, pyramide du Louvre, Moulin de la Galette, Lapin Agile, Sacré-Cœur, place des Vosges, musée Carnavalet, galeries Véro-Dodat et Vivienne, passages des Panoramas et Verdeau), musée de l'Orangerie (Nymphéas), paris.fr (mur des je t'aime), Paris ZigZag (place de Grève), Sortir à Paris (boulet de l'hôtel de Sens), Brut (dates de Notre-Dame).

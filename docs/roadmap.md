@@ -473,7 +473,7 @@ Demande de Baptiste : reproduire pour Paris ce qui a été fait pour Helsinki.
 - [x] Semis : les mots français courants (musée, place, des…) ne suffisent plus à faire correspondre deux lieux
 - [ ] Vérifier les positions et les tracés sur le téléphone
 - [ ] Mettre Paris en ligne : collecte, semis, ouverture de la zone (runbook 10 ter)
-- [ ] Récits audio pour Paris
+- [x] Récits audio pour Paris : 4 balades, 16 étapes (à écouter sur le téléphone et à faire relire)
 
 Bilan : contenu et choix de la ville codés et testés, pas encore vus sur un téléphone.
 

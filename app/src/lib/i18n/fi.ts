@@ -89,6 +89,7 @@ export const fi = {
   'walks.countryLine': 'Suomi  /  Retket',
   'walks.countryLineFrance': 'Ranska  /  Retket',
   'walks.listenCity': 'Helsinki korvalla',
+  'walks.listenParis': 'Pariisi korvalla',
   'walks.audioOnly': 'Ääni',
   'settings.app': 'Sovellus',
   'sheet.close': 'Sulje',

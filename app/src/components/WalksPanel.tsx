@@ -3,6 +3,7 @@ import * as Location from 'expo-location';
 import { useEffect, useMemo, useState } from 'react';
 import { Image, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 
+import { useCity } from '@/features/city/useCity';
 import { hasScenes } from '@/features/audioWalk/scenes';
 import { useSession } from '@/features/account/useSession';
 import { deleteWalk, reportWalk } from '@/features/social/walksApi';
@@ -31,6 +32,7 @@ export function WalksPanel() {
   const session = useSession();
   // Without the Cercle there is no account: the walks are read only.
   const signedIn = FEATURES.circle && Boolean(session);
+  const city = useCity();
   const [walks, reload] = useWalks();
   const [filter, setFilter] = useState<WalkFilter>('all');
   const [here, setHere] = useState<[number, number] | null>(null);
@@ -72,12 +74,14 @@ export function WalksPanel() {
       <ScrollView contentContainerStyle={styles.content}>
         {nordic && hasAudio && (
           <View style={styles.hero}>
-            <Image
-              source={require('../../assets/images/helsinki.png')}
-              style={styles.skyline}
-              accessible={false}
-            />
-            <Text style={styles.headline}>{t('walks.listenCity')}</Text>
+            {city.id === 'helsinki' && (
+              <Image
+                source={require('../../assets/images/helsinki.png')}
+                style={styles.skyline}
+                accessible={false}
+              />
+            )}
+            <Text style={styles.headline}>{t(city.listenLine)}</Text>
           </View>
         )}
         <ScrollView
