@@ -87,6 +87,7 @@ export const sv = {
   'settings.nordicOff': 'Bok-stil aktiv. Aktivera för att prova nordisk stil.',
   'settings.appearanceError': 'Valet tillämpat men inte sparat. Försök igen.',
   'walks.countryLine': 'Finland  /  Promenader',
+  'walks.countryLineFrance': 'Frankrike  /  Promenader',
   'walks.listenCity': 'Helsingfors i örat',
   'walks.audioOnly': 'Ljud',
   'settings.app': 'Appen',

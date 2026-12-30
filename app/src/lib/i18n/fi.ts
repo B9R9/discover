@@ -87,6 +87,7 @@ export const fi = {
   'settings.nordicOff': 'Viho-tyyli käytössä. Ota käyttöön pohjoismainen tyyli.',
   'settings.appearanceError': 'Valinta käytetty mutta ei tallennettu. Yritä uudelleen.',
   'walks.countryLine': 'Suomi  /  Retket',
+  'walks.countryLineFrance': 'Ranska  /  Retket',
   'walks.listenCity': 'Helsinki korvalla',
   'walks.audioOnly': 'Ääni',
   'settings.app': 'Sovellus',

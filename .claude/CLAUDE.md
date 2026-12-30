@@ -148,7 +148,7 @@ Installation, téléphone Android, JDK et pannes connues : `docs/runbook.md`.
 
 ## État actuel
 
-- Pour le moment, une seule carte : Helsinki. La France est mise de côté (code gardé, collecte hebdomadaire arrêtée). Aucune carte vendue dans l'app (`MAP_SALES_OPEN`), l'API ne sert que les zones de `OPEN_DEPARTMENTS`.
+- L'app de démo montre deux villes, Helsinki et Paris (contenu embarqué, `app/src/features/city/`). En ligne, une seule carte : Helsinki. La France est mise de côté (code gardé, collecte hebdomadaire arrêtée). Aucune carte vendue dans l'app (`MAP_SALES_OPEN`), l'API ne sert que les zones de `OPEN_DEPARTMENTS`.
 - v1 simplifiée (2026-12-17) : Cercle, partage d'un voyage, import galerie, rappels de voyage, enregistrement audio et sorties sont cachés par `app/src/features/flags/features.ts`. Le code reste : on les rallume là, pas en le supprimant.
 - Prototype Helsinki : 50 lieux recommandés (`server/recommended/helsinki.json`), filtre « Recommandés » sur la carte et 10 balades thématiques (`server/walks/`) codés ; migration `20261217000000` et semis à faire.
 

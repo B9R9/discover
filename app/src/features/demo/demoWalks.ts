@@ -1,4 +1,4 @@
-// Balades Helsinki depuis discover-main/server/walks/
+// Balades d'Helsinki et de Paris, copiées de server/walks/
 // Format : { name: string, waypoints: [longitude, latitude][] }
 // Les tracés sont calculés via OSRM (API gratuite, suit les routes piétonnes).
 
@@ -17,13 +17,26 @@ import helsinkiSibelius from '../../../assets/walks/helsinki-sibelius.json';
 import helsinkiStreetArt from '../../../assets/walks/helsinki-street-art.json';
 import helsinkiSuomenlinna from '../../../assets/walks/helsinki-suomenlinna.json';
 import helsinkiToolonlahti from '../../../assets/walks/helsinki-toolonlahti.json';
+import parisArtNouveauAuteuil from '../../../assets/walks/paris-art-nouveau-auteuil.json';
+import parisBellevilleBars from '../../../assets/walks/paris-belleville-bars.json';
+import parisCanalSaintMartin from '../../../assets/walks/paris-canal-saint-martin.json';
+import parisCentre from '../../../assets/walks/paris-centre.json';
+import parisCouleeVerte from '../../../assets/walks/paris-coulee-verte.json';
+import parisFaubourgMarches from '../../../assets/walks/paris-faubourg-marches.json';
+import parisMarais from '../../../assets/walks/paris-marais.json';
+import parisMontmartre from '../../../assets/walks/paris-montmartre.json';
+import parisPassagesCouverts from '../../../assets/walks/paris-passages-couverts.json';
+import parisQuartierLatin from '../../../assets/walks/paris-quartier-latin.json';
+import parisStreetArt13e from '../../../assets/walks/paris-street-art-13e.json';
+import { isInCity, type City } from '@/features/city/cities';
 
 interface WalkData {
   name: string;
   waypoints: [number, number][];
 }
 
-const walksData: WalkData[] = [
+// JSON imports type a waypoint as number[]: demoWalks.test.ts checks that each one is a pair.
+const walksData = [
   helsinkiArchitecture,
   helsinkiCentre,
   helsinkiDesign,
@@ -39,7 +52,25 @@ const walksData: WalkData[] = [
   helsinkiStreetArt,
   helsinkiSuomenlinna,
   helsinkiToolonlahti,
-];
+  parisArtNouveauAuteuil,
+  parisBellevilleBars,
+  parisCanalSaintMartin,
+  parisCentre,
+  parisCouleeVerte,
+  parisFaubourgMarches,
+  parisMarais,
+  parisMontmartre,
+  parisPassagesCouverts,
+  parisQuartierLatin,
+  parisStreetArt13e,
+] as WalkData[];
+
+// The ids stay the position in the whole list, so a walk keeps its id whatever the city shown.
+export function cityWalks(city: City): { index: number; walk: WalkData }[] {
+  return walksData
+    .map((walk, index) => ({ index, walk }))
+    .filter(({ walk }) => isInCity(city, walk.waypoints[0]!));
+}
 
 // Appelle OSRM pour obtenir la géométrie piétonne entre les waypoints.
 // OSRM public : https://router.project-osrm.org (gratuit, pas de clé)
@@ -60,12 +91,12 @@ async function fetchRouteGeometry(waypoints: [number, number][]): Promise<[numbe
   return waypoints;
 }
 
-// Charge les géométries OSRM pour toutes les balades.
-export async function loadWalksWithRoutes(): Promise<
-  { id: string; name: string; coordinates: [number, number][] }[]
-> {
+// Charge les géométries OSRM pour les balades de la ville.
+export async function loadWalksWithRoutes(
+  city: City,
+): Promise<{ id: string; name: string; coordinates: [number, number][] }[]> {
   return Promise.all(
-    walksData.map(async (walk, i) => {
+    cityWalks(city).map(async ({ walk, index: i }) => {
       const coordinates = await fetchRouteGeometry(walk.waypoints);
       return { id: `walk-${i}`, name: walk.name, coordinates };
     }),
@@ -87,8 +118,8 @@ export function getWalksGeoJSON(): GeoJSON.FeatureCollection {
 // Convertit au format SharedWalk pour l'onglet Balades
 import type { SharedWalk, WalkStop } from '@discover/shared';
 
-export function getSharedWalks(): SharedWalk[] {
-  return walksData.map((walk, i) => {
+export function getSharedWalks(city: City): SharedWalk[] {
+  return cityWalks(city).map(({ walk, index: i }) => {
     const stops: WalkStop[] = walk.waypoints.map((wp, j) => ({
       name: `Étape ${j + 1}`,
       position: wp,

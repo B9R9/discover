@@ -48,7 +48,10 @@ export function WalksPanel() {
       .catch(console.warn);
   }, [filter]);
 
-  const [onlyAudio, setOnlyAudio] = useState(false);
+  const [audioChosen, setOnlyAudio] = useState(false);
+  // A city without audio walks yet has neither the filter nor the "listen to the city" banner.
+  const hasAudio = walks.some(hasScenes);
+  const onlyAudio = audioChosen && hasAudio;
   const shown = useMemo(() => {
     const list = filterWalks(walks, filter, here);
     if (onlyAudio) return list.filter(hasScenes);
@@ -67,7 +70,7 @@ export function WalksPanel() {
   return (
     <View style={styles.panel}>
       <ScrollView contentContainerStyle={styles.content}>
-        {nordic && (
+        {nordic && hasAudio && (
           <View style={styles.hero}>
             <Image
               source={require('../../assets/images/helsinki.png')}
@@ -82,11 +85,13 @@ export function WalksPanel() {
           showsHorizontalScrollIndicator={false}
           contentContainerStyle={styles.chips}
         >
-          <FilterChip
-            label={t('walks.audioOnly')}
-            selected={onlyAudio}
-            onPress={() => setOnlyAudio(!onlyAudio)}
-          />
+          {hasAudio && (
+            <FilterChip
+              label={t('walks.audioOnly')}
+              selected={onlyAudio}
+              onPress={() => setOnlyAudio(!onlyAudio)}
+            />
+          )}
           {FILTERS.map(({ key, label }) => (
             <FilterChip
               key={key}

@@ -86,6 +86,7 @@ export const fr = {
   'settings.nordicOff': 'Style Carnet actif. Active pour essayer le style nordique.',
   'settings.appearanceError': 'Choix appliqué mais non enregistré. Réessaie.',
   'walks.countryLine': 'Finlande  /  Balades',
+  'walks.countryLineFrance': 'France  /  Balades',
   'walks.listenCity': 'Helsinki à l’oreille',
   'walks.audioOnly': 'Audio',
   'settings.app': "L'app",

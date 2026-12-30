@@ -1,12 +1,13 @@
 import type { SharedWalk, WalkStop } from '@discover/shared';
 import { useFocusEffect } from 'expo-router';
-import { useCallback, useState } from 'react';
+import { useCallback, useMemo, useState } from 'react';
 
 import { fetchWalks } from '@/features/social/walksApi';
-import { ALL_WALKS } from '@/features/demo/demoWalks';
-import { isHelsinkiWalk } from './pilotCity';
+import { cityWalks, type ALL_WALKS } from '@/features/demo/demoWalks';
+import { isCityWalk } from '@/features/city/cities';
+import { useCity } from '@/features/city/useCity';
 
-// Mode démo : charge les 16 balades Helsinki avec les routes OSRM (suit les rues).
+// Mode démo : charge les balades de la ville choisie avec les routes OSRM (suit les rues).
 const DEMO_MODE = true;
 
 // Cache des routes OSRM par index de balade
@@ -70,21 +71,24 @@ async function toSharedWalk(walk: (typeof ALL_WALKS)[0], index: number): Promise
 
 // The walks made by Détour, and those of the user and their friends when signed in; read again when the tab comes into view.
 export function useWalks(): [SharedWalk[], () => void] {
+  const city = useCity();
   const [walks, setWalks] = useState<SharedWalk[]>([]);
   const reload = useCallback(() => {
     if (DEMO_MODE) {
-      Promise.all(ALL_WALKS.map((w, i) => toSharedWalk(w, i)))
-        .then((result) => setWalks(result.filter(isHelsinkiWalk)))
+      Promise.all(cityWalks(city).map(({ walk, index }) => toSharedWalk(walk, index)))
+        .then(setWalks)
         .catch(console.warn);
       return;
     }
     fetchWalks()
       .then((result) => {
-        if (result.ok) setWalks(result.value.filter(isHelsinkiWalk));
+        if (result.ok) setWalks(result.value);
       })
       .catch(console.warn);
-  }, []);
+  }, [city]);
 
   useFocusEffect(reload);
-  return [walks, reload];
+  // Filtered here, not when stored: the walks of the previous city may still be loading.
+  const shown = useMemo(() => walks.filter((walk) => isCityWalk(city, walk)), [walks, city]);
+  return [shown, reload];
 }
