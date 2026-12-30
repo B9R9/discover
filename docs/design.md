@@ -103,6 +103,7 @@ Ces éléments donnent le caractère de l'app. Chacun a une règle.
 - **Champ** : contour 2 px `ink`, fond `paperWhite`, 48 à 52 px. Libellé visible au-dessus, en capitales `stamp`.
 - **Bouton retour** : rond de 44 px, contour 2 px `ink`.
 - **Carte « fiche »** : `paperWhite`, ombre portée, scotch, rotation légère.
+- **Infobulle de la carte** (`MapBubble`) : carte « fiche » droite (elle porte des boutons), `paperWhite`, scotch, ombre chaude, posée 16 px au-dessus de la barre d'onglets. Dans l'ordre : pastille ronde de 44 px à contour `stamp`, kicker `postalText`, titre Fraunces 22, longueur et durée en `muted`, texte court, bouton principal pleine largeur, puis deux boutons secondaires au plus.
 - **Cible tactile** : 44 px minimum, partout.
 
 ## La carte

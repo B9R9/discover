@@ -49,7 +49,7 @@ const styles = StyleSheet.create({
     paddingHorizontal: spacing.xl,
   },
   soft: { borderRadius: radius.photo, minHeight: 52, height: 'auto', paddingVertical: spacing.sm },
-  modern: { fontFamily: fonts.bodyBold, letterSpacing: 0, textAlign: 'center' },
+  modern: { fontFamily: fonts.bodyBold, letterSpacing: 0 },
   pressed: { opacity: 0.8 },
-  label: { fontFamily: fonts.stamp, fontSize: 15, lineHeight: 20, letterSpacing: 1.8 },
+  label: { fontFamily: fonts.stamp, fontSize: 15, lineHeight: 20, letterSpacing: 1.8, textAlign: 'center' },
 });

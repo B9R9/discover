@@ -89,3 +89,6 @@ Format :
 - **Erreur** : la PR 14 partait de `main` (sans l'anglais de la PR 10) ; fusionnée sur la pile, ses clés n'avaient pas de texte anglais et un test construisait `CachedPlace` sans `recommended`.
 - **Règle** : une branche qui ne part pas de la pile se fusionne dessus avant d'ajouter quoi que ce soit, puis typecheck tout de suite ; chaque nouvelle clé de `fr*.ts` a son texte dans `en*.ts`.
 - Cacher une fonctionnalité, c'est passer son interrupteur à `false` dans `app/src/features/flags/features.ts`, pas supprimer son code ; ses tests forcent l'interrupteur à `true`.
+
+- **Erreur** : `queryRenderedFeatures(point, { layerIds })` : MapLibre React Native 11 attend `layers` et ignore le reste sans rien dire. Toutes les couches répondaient, un départ de balade passait pour un lieu inconnu et aucune infobulle ne s'ouvrait. TypeScript le signalait, mais `main` avait déjà des dizaines d'erreurs de types.
+- **Règle** : ne pas fusionner avec un typecheck rouge ; une erreur « No overload matches this call » sur une API native est un bug à corriger, pas du bruit.
