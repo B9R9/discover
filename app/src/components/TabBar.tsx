@@ -21,9 +21,10 @@ export function TabBar({
 }: BottomTabBarProps & { hidden?: readonly string[] }) {
   const { colors } = useTheme();
   const insets = useSafeAreaInsets();
+  const cameraRise = hidden.includes(CAMERA_ROUTE) ? 0 : CAMERA_RISE;
 
   return (
-    <View style={{ paddingTop: CAMERA_RISE, backgroundColor: colors.paper }}>
+    <View style={{ paddingTop: cameraRise, backgroundColor: colors.paper }}>
       <View
         style={[
           styles.bar,

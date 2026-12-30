@@ -95,7 +95,7 @@ Ces éléments donnent le caractère de l'app. Chacun a une règle.
 
 ## Composants
 
-- **Barre d'onglets** : fond `ink`, 76 px. Cinq entrées : Carte, Sorties, appareil photo (rond `stamp`, 56 px, bordure `paper`, qui dépasse de 26 px), Cercle, Moi. Onglet actif en `lantern`, les autres en `paper`. Libellés en Special Elite 12 px.
+- **Barre d'onglets** : fond `ink`, 76 px. Cinq entrées : Carte, Sorties, appareil photo (rond `stamp`, 56 px, bordure `paper`, qui dépasse de 26 px), Cercle, Moi. Onglet actif en `lantern`, les autres en `paper`. Libellés en Special Elite 12 px. En v1, l'appareil photo et le Cercle sont cachés (`features/flags/features.ts`) ; sans l'appareil photo, la marge de 26 px au-dessus de la barre disparaît.
 - **Bouton principal** : fond `stamp`, texte `paperWhite`, Special Elite, capitales, 52 px de haut, coins 4 px.
 - **Bouton secondaire** : contour 2 px `ink`, fond transparent. Variante danger : contour `stamp`.
 - **Pastille de filtre** : 44 px de haut, contour 2 px. Active : fond `ink`, texte `paper`.

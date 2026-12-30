@@ -293,6 +293,8 @@ node -e "const {DatabaseSync}=require('node:sqlite');const d=new DatabaseSync('/
 
 ## Tester la photo sans se déplacer (téléphone de développement)
 
+Le bouton appareil photo est caché : passe d'abord `camera` à `true` dans `app/src/features/flags/features.ts`.
+
 Pose un faux lieu à la dernière position enregistrée, puis prends une photo depuis l'onglet Photo. Le lieu `dev` (zone `dev`) n'est pas effacé par la mise à jour des lieux, qui ne remplace que la zone du téléphone. App arrêtée, base copiée et renvoyée :
 
 ```
