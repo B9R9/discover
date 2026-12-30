@@ -4,9 +4,16 @@ import { currentLanguage } from '@/lib/i18n/language';
 
 import catalog from './catalog.json';
 import catalogParis from './catalogParis.json';
+import { narrations } from './narrations';
 import scenes from './scenes.json';
 
-export type GuideClip = Omit<WalkClip, 'audioUrl'> & { audioUrl: string | number; story?: string };
+export type GuideClip = Omit<WalkClip, 'audioUrl'> & {
+  audioUrl: string | number;
+  // Read aloud by the phone's voice over the sound.
+  story?: string;
+  // The sound is already the story, read by a recorded synthetic voice.
+  narrated?: boolean;
+};
 
 const sounds: number[] = [
   require('../../../assets/audio/hel0.mp3'),
@@ -25,29 +32,14 @@ const sounds: number[] = [
   require('../../../assets/audio/walk9.mp3'),
   require('../../../assets/audio/walk10.mp3'),
   require('../../../assets/audio/walk11.mp3'),
-  require('../../../assets/audio/par0.mp3'),
-  require('../../../assets/audio/par1.mp3'),
-  require('../../../assets/audio/par2.mp3'),
-  require('../../../assets/audio/par3.mp3'),
-  require('../../../assets/audio/par4.mp3'),
-  require('../../../assets/audio/par5.mp3'),
-  require('../../../assets/audio/par6.mp3'),
-  require('../../../assets/audio/par7.mp3'),
-  require('../../../assets/audio/par8.mp3'),
-  require('../../../assets/audio/par9.mp3'),
-  require('../../../assets/audio/par10.mp3'),
-  require('../../../assets/audio/par11.mp3'),
-  require('../../../assets/audio/par12.mp3'),
-  require('../../../assets/audio/par13.mp3'),
-  require('../../../assets/audio/par14.mp3'),
-  require('../../../assets/audio/par15.mp3'),
 ];
 
-const walks = [
+const phoneRead = [
   { slug: 'centre', name: "Le centre d'Helsinki, de la gare à la cathédrale", scenes },
   ...catalog,
-  ...catalogParis,
 ];
+
+const walks = [...phoneRead, ...catalogParis];
 
 function routeIndex(walk: SharedWalk) {
   if (walk.mine || walk.pseudo !== null) return -1;
@@ -71,18 +63,31 @@ export function localScenes(walk: SharedWalk): GuideClip[] {
   const index = routeIndex(walk);
   const route = walks[index];
   if (!route) return [];
-  return route.scenes.map((scene, i) => ({
-    id: route.slug + '-' + i,
-    kind: 'description',
-    safetyTags: [],
-    position: [scene.position[0]!, scene.position[1]!],
-    accuracyMeters: 40,
-    durationMs: 22000,
-    story: currentLanguage() === 'fr' ? scene.story : undefined,
-    transcript: currentLanguage() === 'fr'
-      ? scene.fr.split(' · ')[0] + ' · ' + scene.story
-      : scene.en,
-    audioUrl: sounds[index * 4 + i]!,
-    mine: false,
-  }));
+  const french = currentLanguage() === 'fr';
+  return route.scenes.map((scene, i) => {
+    const clip = {
+      id: route.slug + '-' + i,
+      kind: 'description' as const,
+      safetyTags: [],
+      position: [scene.position[0]!, scene.position[1]!] as [number, number],
+      accuracyMeters: 40,
+      durationMs: 22000,
+      mine: false,
+    };
+    if (!('story' in scene) || typeof scene.story !== 'string') {
+      const sound = (index - phoneRead.length) * 4 + i;
+      return {
+        ...clip,
+        transcript: french ? scene.fr : scene.en,
+        audioUrl: narrations[french ? 'fr' : 'en'][sound]!,
+        narrated: true,
+      };
+    }
+    return {
+      ...clip,
+      story: french ? scene.story : undefined,
+      transcript: french ? scene.fr.split(' · ')[0] + ' · ' + scene.story : scene.en,
+      audioUrl: sounds[index * 4 + i]!,
+    };
+  });
 }

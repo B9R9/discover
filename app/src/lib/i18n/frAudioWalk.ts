@@ -2,6 +2,8 @@
 export const frAudioWalk = {
   'audioWalk.sound': 'Immersion sonore',
   'audioWalk.intro': 'Quatre récits avec la voix française de ton appareil et une ambiance sonore. Après une pause, le récit reprend au début. Garde le volume bas et reste attentif à la circulation. En mode GPS, garde la balade ouverte. Le récit démarre à moins de 40 m. Choisir une étape passe en écoute libre. Sinon, choisis une étape à la main.',
+  'audioWalk.introRecorded':
+    'Quatre récits enregistrés, lus par une voix de synthèse. Garde le volume bas et reste attentif à la circulation. En mode GPS, garde la balade ouverte : le récit démarre à moins de 40 m. Sinon, choisis une étape à la main.',
   'audioWalk.pause': 'Pause',
   'audioWalk.resume': 'Reprendre',
   'audioWalk.failed': 'Lecture impossible. Réessaie ou lis le texte.',
