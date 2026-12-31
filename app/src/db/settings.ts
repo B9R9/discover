@@ -11,6 +11,7 @@ export interface Settings {
   city: CityId;
   savedPlaces: string[];
   hostDemo: string[] | null;
+  hostDemoParis: string[] | null;
   onboardingDone: boolean;
   backgroundTracking: boolean;
   mapStyle: MapStyleKind;
@@ -28,6 +29,7 @@ const DEFAULTS: Settings = {
   city: 'helsinki',
   savedPlaces: [],
   hostDemo: null,
+  hostDemoParis: null,
   onboardingDone: false,
   backgroundTracking: true,
   mapStyle: 'carnet',

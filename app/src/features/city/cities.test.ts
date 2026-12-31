@@ -2,6 +2,7 @@ import { readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 
 import { ALL_WALKS, cityWalks, getSharedWalks } from '@/features/demo/demoWalks';
+import { MOODS, SHORT_STOPS } from '@/features/places/guideMoods';
 import { GUIDES } from '@/features/places/useGuidePlaces';
 import { distanceMeters } from '@/lib/geo';
 
@@ -52,4 +53,18 @@ test('guide places have unique ids and sit in their city', () => {
       expect(isInCity(CITIES[id], [place.longitude, place.latitude])).toBe(true);
     }
   }
+});
+
+test('each mood of Explore only suggests places of its city', () => {
+  const keys = MOODS.helsinki.map((mood) => mood.key);
+  for (const id of CITY_IDS) {
+    const known = GUIDES[id].map((place) => place.id);
+    expect(MOODS[id].map((mood) => mood.key)).toEqual(keys);
+    for (const mood of MOODS[id]) {
+      expect(mood.ids.length).toBeGreaterThan(0);
+      expect(mood.ids.filter((place) => !known.includes(place))).toEqual([]);
+    }
+  }
+  const all = CITY_IDS.flatMap((id) => GUIDES[id].map((place) => place.id));
+  expect(SHORT_STOPS.filter((place) => !all.includes(place))).toEqual([]);
 });

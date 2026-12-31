@@ -19,7 +19,7 @@ ROOT = Path(__file__).resolve().parent.parent
 CATALOG = ROOT / "app/src/features/audioWalk/catalogParis.json"
 AUDIO = ROOT / "app/assets/audio"
 # Voice number and speed for each language.
-VOICES = {"fr": (9, 0.97), "en": (5, 0.95)}
+VOICES = {"fr": (5, 0.97), "en": (5, 0.95)}
 SILENT_Z = {"chez", "assez", "nez"}
 
 
