@@ -31,7 +31,7 @@ test('every bundled walk belongs to one city, whole, with steps a walker can lin
 
 test('a walk is listed in its own city only', () => {
   const paris = getSharedWalks(CITIES.paris);
-  expect(paris).toHaveLength(11);
+  expect(paris).toHaveLength(16);
   expect(paris.every((walk) => isCityWalk(CITIES.paris, walk))).toBe(true);
   expect(paris.some((walk) => isCityWalk(CITIES.helsinki, walk))).toBe(false);
   expect(walkTitle('Paris : Montmartre')).toBe('Montmartre');

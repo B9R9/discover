@@ -28,6 +28,11 @@ import parisMontmartre from '../../../assets/walks/paris-montmartre.json';
 import parisPassagesCouverts from '../../../assets/walks/paris-passages-couverts.json';
 import parisQuartierLatin from '../../../assets/walks/paris-quartier-latin.json';
 import parisStreetArt13e from '../../../assets/walks/paris-street-art-13e.json';
+import parisPereLachaise from '../../../assets/walks/paris-pere-lachaise.json';
+import parisThermopyles from '../../../assets/walks/paris-thermopyles.json';
+import parisPassagesSentier from '../../../assets/walks/paris-passages-sentier.json';
+import parisAlleesMenilmontant from '../../../assets/walks/paris-allees-menilmontant.json';
+import parisAlleesMouzaia from '../../../assets/walks/paris-allees-mouzaia.json';
 import { isInCity, type City } from '@/features/city/cities';
 
 interface WalkData {
@@ -63,6 +68,12 @@ const walksData = [
   parisPassagesCouverts,
   parisQuartierLatin,
   parisStreetArt13e,
+  // Added at the end: a walk's id is its place in this list.
+  parisPereLachaise,
+  parisThermopyles,
+  parisPassagesSentier,
+  parisAlleesMenilmontant,
+  parisAlleesMouzaia,
 ] as WalkData[];
 
 // The ids stay the position in the whole list, so a walk keeps its id whatever the city shown.

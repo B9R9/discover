@@ -45,4 +45,16 @@ Même méthode que pour Helsinki : étapes placées à la main, à environ 100 m
 | `paris-quartier-latin.json` | Jardins, histoire | Saint-Julien-le-Pauvre, Cluny, Panthéon, arènes de Lutèce, Grande Mosquée, Grandes Serres |
 | `paris-faubourg-marches.json` | Marchés | Marché d'Aligre, cour de l'Étoile-d'Or, cour Damoye, marché Bastille (jeudi et dimanche) |
 
+Ajoutées le 2026-12-31, à la demande de Baptiste :
+
+| Fichier | Thème | Étapes |
+|---|---|---|
+| `paris-pere-lachaise.json` | Cimetière | Avenue principale, Jim Morrison (6e division), chemin Molière et La Fontaine, maréchaux d'Empire, Mur des Fédérés et Édith Piaf (97e), Oscar Wilde (89e), crématorium, porte Gambetta |
+| `paris-thermopyles.json` | Ruelles du 14e | Rue Daguerre, rue Hallé, rue du Moulin-Vert, cité Bauer, rue des Thermopyles, Notre-Dame-du-Travail |
+| `paris-passages-sentier.json` | Passages couverts | Choiseul, Grand-Cerf, Bourg-l'Abbé, Prado, Brady |
+| `paris-allees-menilmontant.json` | Allées | Villa de l'Ermitage, cité Leroy, passage des Soupirs, la Campagne à Paris (escaliers) |
+| `paris-allees-mouzaia.json` | Allées | Botzaris, rue de Mouzaïa et ses villas, rue de la Liberté, Danube |
+
+Accès vérifiés le 2026-12-31. Père-Lachaise : jusqu'à 17 h 30 en hiver (6 nov. 2026 au 15 mars 2027), dernier accès 15 min avant ; musique, vélos et chiens interdits ; tombe d'Héloïse et Abélard en restauration jusqu'en août 2027 (paris.fr). Passages Choiseul, Grand-Cerf et Bourg-l'Abbé fermés le dimanche ; passage du Caire laissé de côté, annoncé fermé pour travaux (passagesetgaleries.fr). Hameau du Danube laissé de côté : privé. Les allées sont habitées : y marcher sans bruit. Positions : visorando.com (Père-Lachaise), etvoila.paris (Thermopyles, Bourg-l'Abbé), Wikipédia (tombe d'Oscar Wilde, passage Brady) ; les autres à la main, à environ 100 m près.
+
 Récits audio (`app/src/features/audioWalk/catalogParis.json`) pour centre, Montmartre, Marais et passages couverts. Leurs étapes sont des étapes de la balade : déplacer un point ici demande de le déplacer aussi là-bas (un test le vérifie). Sources des faits, vérifiées le 2026-12-30 : Wikipédia (pont des Arts, pyramide du Louvre, Moulin de la Galette, Lapin Agile, Sacré-Cœur, place des Vosges, musée Carnavalet, galeries Véro-Dodat et Vivienne, passages des Panoramas et Verdeau), musée de l'Orangerie (Nymphéas), paris.fr (mur des je t'aime), Paris ZigZag (place de Grève), Sortir à Paris (boulet de l'hôtel de Sens), Brut (dates de Notre-Dame).
