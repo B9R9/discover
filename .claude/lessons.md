@@ -95,3 +95,6 @@ Format :
 - **Erreur** : une image d'Helsinki masquée pour Paris au lieu d'être remplacée. **Règle** : quand on ajoute une ville, chercher chaque élément propre à l'ancienne (images comprises) et fournir son équivalent.
 - L'écran Explorer (`app/src/app/explore.tsx`) était resté sur Helsinki, jugé « désactivé » à tort : une route absente de `_layout.tsx` garde quand même son onglet. Avant d'écarter un écran, vérifier qu'il n'est vraiment pas accessible.
 - `router.project-osrm.org` ignore le profil `foot` de l'URL et calcule pour la voiture. Pour un tracé à pied : `features/walks/footRoute.ts`.
+
+- **Erreur** : recherche de sons par script sur Freesound avant d'avoir lu son `robots.txt`, qui interdit les robots de Claude.
+- **Règle** : lire le `robots.txt` d'un site avant la première requête par script, y compris pour des fichiers sous licence libre.

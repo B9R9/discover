@@ -477,6 +477,7 @@ Demande de Baptiste : reproduire pour Paris ce qui a été fait pour Helsinki.
 - [ ] Mettre Paris en ligne : collecte, semis, ouverture de la zone (runbook 10 ter)
 - [x] Récits audio pour Paris : 4 balades, 16 étapes. Première version (ambiances fabriquées par programme, voix du téléphone) rejetée par Baptiste ; refaite avec une voix de synthèse enregistrée, sans ambiance, en français et en anglais (à écouter et à faire relire)
 - [x] Récits français de Paris refaits avec la voix Aurore d'ElevenLabs (compte gratuit, prototype seulement)
+- [x] Vraies ambiances de Paris sous les 16 récits français (enregistrements du domaine public, archive.org), à écouter par Baptiste ; l'anglais reste sans ambiance
 - [ ] Refaire les récits avec un forfait ElevenLabs payant avant de vendre l'app ; voix femme ou homme au choix en français, anglais et finnois
 - [x] Illustration « Paris à l'oreille » dans l'onglet Balades
 
