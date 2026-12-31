@@ -1,98 +1,75 @@
 import { useEffect, useMemo, useState } from 'react';
-import { type LayoutChangeEvent, StyleSheet, Text, View } from 'react-native';
+import { Image, type LayoutChangeEvent, StyleSheet, Text, View } from 'react-native';
 import Animated, {
   Easing,
   interpolate,
   useAnimatedStyle,
   useReducedMotion,
   useSharedValue,
+  withDelay,
   withRepeat,
   withTiming,
-  type SharedValue,
 } from 'react-native-reanimated';
 
-import { routeDots, ROUTE_SPACE } from '@/lib/routeDots';
 import { t } from '@/lib/i18n/t';
-import { fonts, spacing, type ThemeColors } from '@/theme/tokens';
+import { loadingLayout } from '@/lib/loadingLayout';
+import { brand, fonts, motion, spacing, type BrandScene } from '@/theme/tokens';
 import { useTheme } from '@/theme/useTheme';
 
-const LOOP_MS = 8000;
-const DOT_COUNT = 36;
-const DOT_SIZE = 6;
-const DRAW_END = 0.7;
-const GRID_LINES = 14;
+import { LoadingMistBar, MIST_BARS } from './LoadingMist';
 
-const DOTS = routeDots(DOT_COUNT);
-
-function RouteDot({ progress, index, x, y, color }: DotProps) {
-  const style = useAnimatedStyle(() => ({
-    opacity: progress.value >= (index / DOT_COUNT) * DRAW_END ? 1 : 0,
-  }));
-  return (
-    <Animated.View
-      style={[
-        { position: 'absolute', left: x - DOT_SIZE / 2, top: y - DOT_SIZE / 2 },
-        { width: DOT_SIZE, height: DOT_SIZE, borderRadius: DOT_SIZE / 2, backgroundColor: color },
-        style,
-      ]}
-    />
-  );
-}
-type DotProps = {
-  progress: SharedValue<number>;
-  index: number;
-  x: number;
-  y: number;
-  color: string;
+const IMAGES = {
+  light: {
+    city: require('../../assets/images/city-light.png') as number,
+    logotype: require('../../assets/images/logotype-light.png') as number,
+  },
+  dark: {
+    city: require('../../assets/images/city-dark.png') as number,
+    logotype: require('../../assets/images/logotype-dark.png') as number,
+  },
 };
+const CLEAR_DELAY = 550;
+const DRIFT_MS = 2800;
+const SUN = 172;
 
-// Full-screen loading scene: a fog opening, a dotted route drawn to an X, the app name.
-// `place` completes the kicker ("Carnet de route · Biscarrosse") when it is known.
-export function LoadingScene({ place }: { place?: string }) {
-  const { colors } = useTheme();
-  const styles = useMemo(() => createStyles(colors), [colors]);
+// A town coming out of the mist, then the name. `intro` plays it once, for the launch;
+// without it the scene is already clear and only the mist drifts while something loads.
+export function LoadingScene({ intro = false }: { intro?: boolean }) {
+  const { scheme } = useTheme();
+  const scene = brand[scheme];
+  const styles = useMemo(() => createStyles(scene), [scene]);
   const reducedMotion = useReducedMotion();
-  const progress = useSharedValue(1);
-  const [size, setSize] = useState({ width: ROUTE_SPACE.width, height: ROUTE_SPACE.height });
+  const still = reducedMotion || !intro;
+  const clear = useSharedValue(still ? 1 : 0);
+  const drift = useSharedValue(0.5);
+  const [size, setSize] = useState({ width: 0, height: 0 });
+  const { scale, horizon, cityTop, compact } = loadingLayout(size.width, size.height);
 
   useEffect(() => {
-    if (reducedMotion) {
-      progress.value = 1;
-      return;
+    if (!still) {
+      const timing = { duration: motion.fog, easing: Easing.out(Easing.cubic) };
+      clear.value = withDelay(CLEAR_DELAY, withTiming(1, timing));
     }
-    progress.value = 0;
-    progress.value = withRepeat(withTiming(1, { duration: LOOP_MS, easing: Easing.linear }), -1);
-  }, [progress, reducedMotion]);
+    if (!reducedMotion) {
+      const timing = { duration: DRIFT_MS, easing: Easing.inOut(Easing.sin) };
+      drift.value = withRepeat(withTiming(1, timing), -1, true);
+    }
+  }, [clear, drift, reducedMotion, still]);
 
-  const onLayout = (e: LayoutChangeEvent) => setSize(e.nativeEvent.layout);
-  const sx = size.width / ROUTE_SPACE.width;
-  const sy = size.height / ROUTE_SPACE.height;
-
-  const scene = useAnimatedStyle(() => ({
-    opacity: reducedMotion ? 1 : interpolate(progress.value, [0, 0.05, 0.92, 1], [0, 1, 1, 0]),
-  }));
-  const fog = useAnimatedStyle(() => ({
-    transform: [{ scale: interpolate(progress.value, [0, 1], [0.45, 1.25]) }],
-  }));
-  const cross = useAnimatedStyle(() => ({
-    opacity: progress.value >= DRAW_END ? 1 : 0,
-    transform: [
-      { scale: interpolate(progress.value, [DRAW_END, DRAW_END + 0.05], [0.3, 1], 'clamp') },
-    ],
+  const sun = useAnimatedStyle(() => ({
+    transform: [{ translateY: interpolate(clear.value, [0, 1], [100 * scale, 0]) }],
   }));
   const word = useAnimatedStyle(() => ({
-    opacity: interpolate(progress.value, [0, 0.15], [0, 1], 'clamp'),
-    transform: [{ translateY: interpolate(progress.value, [0, 0.15], [12, 0], 'clamp') }],
+    opacity: interpolate(clear.value, [0.3, 0.8], [0, 1], 'clamp'),
+    transform: [{ translateY: interpolate(clear.value, [0.3, 0.8], [14, 0], 'clamp') }],
   }));
-  const tag = useAnimatedStyle(() => ({
-    opacity: interpolate(progress.value, [0.15, 0.3], [0, 1], 'clamp'),
-  }));
-  const blink = useAnimatedStyle(() => ({
-    opacity: 0.3 + 0.7 * (Math.floor(progress.value * 12) % 2),
+  const texts = useAnimatedStyle(() => ({
+    opacity: interpolate(clear.value, [0.8, 1], [0, 1], 'clamp'),
   }));
 
-  const end = DOTS[DOTS.length - 1] ?? { x: 0, y: 0 };
-  const kicker = place ? `${t('loading.kicker')} · ${place}` : t('loading.kicker');
+  const onLayout = (e: LayoutChangeEvent) => setSize(e.nativeEvent.layout);
+  const images = IMAGES[scheme];
+  const sunSize = SUN * scale;
 
   return (
     <View
@@ -102,102 +79,75 @@ export function LoadingScene({ place }: { place?: string }) {
       accessibilityLiveRegion="polite"
       accessibilityLabel={t('loading.maps')}
     >
-      <Animated.View style={[StyleSheet.absoluteFill, scene]} pointerEvents="none">
-        {Array.from({ length: GRID_LINES }, (_, i) => (
-          <View
-            key={i}
-            style={[styles.gridLine, { top: ((i + 1) / (GRID_LINES + 1)) * size.height }]}
+      {size.width > 0 && (
+        <>
+          <Animated.View
+            style={[
+              styles.sun,
+              {
+                left: 176 * scale,
+                top: cityTop - 88 * scale,
+                width: sunSize,
+                height: sunSize,
+                borderRadius: sunSize / 2,
+              },
+              sun,
+            ]}
           />
-        ))}
-        <Animated.View
-          style={[
-            styles.fog,
-            { left: size.width * 0.62 - 140, top: size.height * 0.46 - 140 },
-            fog,
-          ]}
-        />
-        {DOTS.map((p, i) => (
-          <RouteDot
-            key={i}
-            progress={progress}
-            index={i}
-            x={p.x * sx}
-            y={p.y * sy}
-            color={colors.stamp}
+          <Image
+            source={images.city}
+            style={[styles.city, { top: cityTop, width: size.width, height: 200 * scale }]}
           />
-        ))}
-        <Animated.Text
-          style={[styles.cross, { left: end.x * sx - 14, top: end.y * sy - 22 }, cross]}
-        >
-          ×
-        </Animated.Text>
-        <View style={styles.center}>
-          <Text style={styles.kicker}>{kicker.toUpperCase()}</Text>
-          <Animated.Text style={[styles.word, word]}>{t('loading.title')}</Animated.Text>
-          <Animated.Text style={[styles.tagline, tag]}>{t('loading.tagline')}</Animated.Text>
-        </View>
-        <Animated.Text style={[styles.footer, blink]}>
-          {t('loading.maps').toUpperCase()}
-        </Animated.Text>
-      </Animated.View>
+          <View style={[styles.ground, { top: horizon - 2 }]} />
+          {MIST_BARS.map((bar) => (
+            <LoadingMistBar
+              key={`${bar.x}:${bar.y}`}
+              {...{ bar, clear, drift, scale, horizon }}
+              color={scene.mist}
+            />
+          ))}
+          {!compact && (
+            <View style={[styles.words, { top: horizon + 60 * scale }]}>
+              <Animated.View style={word}>
+                <Image
+                  source={images.logotype}
+                  style={{ width: 260 * scale, height: 66 * scale }}
+                />
+              </Animated.View>
+              <Animated.View style={texts}>
+                <Text style={styles.tagline}>{t('loading.tagline')}</Text>
+              </Animated.View>
+            </View>
+          )}
+          <Animated.Text style={[styles.footer, texts]}>{t('loading.maps')}</Animated.Text>
+        </>
+      )}
     </View>
   );
 }
 
-const createStyles = (c: ThemeColors) =>
+const createStyles = (c: BrandScene) =>
   StyleSheet.create({
-    root: { ...StyleSheet.absoluteFill, backgroundColor: c.paper, overflow: 'hidden' },
-    gridLine: {
+    root: { ...StyleSheet.absoluteFill, backgroundColor: c.sky, overflow: 'hidden' },
+    sun: { position: 'absolute', backgroundColor: c.sun },
+    city: { position: 'absolute', left: 0 },
+    ground: { position: 'absolute', left: 0, right: 0, bottom: 0, backgroundColor: c.mist },
+    words: {
       position: 'absolute',
-      left: 0,
-      right: 0,
-      height: StyleSheet.hairlineWidth,
-      backgroundColor: c.kraft,
-      opacity: 0.5,
-    },
-    fog: {
-      position: 'absolute',
-      width: 280,
-      height: 280,
-      borderRadius: 140,
-      backgroundColor: c.fog,
-      borderWidth: 1.5,
-      borderStyle: 'dashed',
-      borderColor: c.kraft,
-      opacity: 0.8,
-    },
-    cross: {
-      position: 'absolute',
-      width: 28,
-      fontFamily: fonts.stamp,
-      fontSize: 44,
-      lineHeight: 44,
-      color: c.stamp,
-      textAlign: 'center',
-    },
-    center: {
-      position: 'absolute',
-      left: 0,
-      right: 0,
-      top: '14%',
+      left: spacing.lg,
+      right: spacing.lg,
       alignItems: 'center',
-      gap: spacing.sm,
+      gap: spacing.xl,
     },
-    kicker: { fontFamily: fonts.stamp, fontSize: 12, letterSpacing: 2.6, color: c.stamp },
-    word: { fontFamily: fonts.title, fontSize: 96, lineHeight: 104, color: c.ink },
-    tagline: {
-      fontFamily: fonts.hand,
-      fontSize: 30,
-      color: c.ink,
-      transform: [{ rotate: '-2deg' }],
-    },
+    tagline: { fontFamily: fonts.hand, fontSize: 27, color: c.text, textAlign: 'center' },
     footer: {
       position: 'absolute',
-      bottom: spacing.xl,
-      alignSelf: 'center',
-      fontFamily: fonts.stamp,
-      fontSize: 12,
-      letterSpacing: 2.4,
+      left: spacing.lg,
+      right: spacing.lg,
+      bottom: spacing.xxl,
+      fontFamily: fonts.bodyMedium,
+      fontSize: 14,
       color: c.muted,
+      textAlign: 'center',
     },
   });

@@ -251,8 +251,6 @@ export const fr = {
   'friendMap.empty': '{pseudo} ne partage pas sa carte.',
   'friendMap.close': 'Fermer',
   'map.loading': 'Chargement de la carte…',
-  'loading.kicker': 'Carnet de route',
-  'loading.title': 'détour',
   'loading.tagline': 'flâner, ce n’est pas se perdre.',
   'loading.maps': 'Chargement des cartes…',
   'map.loadFailed': 'La carte ne s’est pas chargée. Vérifie ta connexion.',
