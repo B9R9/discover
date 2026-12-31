@@ -86,6 +86,8 @@ export const sv = {
   'settings.nordicOn': 'Djup grön, elfenben och illustrationer. Stäng av för att återgå till Bok-stil.',
   'settings.nordicOff': 'Bok-stil aktiv. Aktivera för att prova nordisk stil.',
   'settings.appearanceError': 'Valet tillämpat men inte sparat. Försök igen.',
+  'city.finland': 'Finland',
+  'city.france': 'Frankrike',
   'walks.countryLine': 'Finland  /  Promenader',
   'walks.countryLineFrance': 'Frankrike  /  Promenader',
   'walks.listenCity': 'Helsingfors i örat',

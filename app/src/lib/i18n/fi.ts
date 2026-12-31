@@ -86,6 +86,8 @@ export const fi = {
   'settings.nordicOn': 'Syvä vihreä, norsunluu ja kuvitukset. Poista käytöstä palataksesi Viho-tyyliin.',
   'settings.nordicOff': 'Viho-tyyli käytössä. Ota käyttöön pohjoismainen tyyli.',
   'settings.appearanceError': 'Valinta käytetty mutta ei tallennettu. Yritä uudelleen.',
+  'city.finland': 'Suomi',
+  'city.france': 'Ranska',
   'walks.countryLine': 'Suomi  /  Retket',
   'walks.countryLineFrance': 'Ranska  /  Retket',
   'walks.listenCity': 'Helsinki korvalla',

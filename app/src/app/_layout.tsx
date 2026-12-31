@@ -13,6 +13,7 @@ import { setLanguage } from '@/lib/i18n/language';
 import { FEATURES, hiddenTabs } from '@/features/flags/features';
 import { StoreProvider } from '@/features/purchases/StoreProvider';
 import { t } from '@/lib/i18n/t';
+import { CityChangeOverlay } from '@/components/CityChangeOverlay';
 import { LaunchOverlay } from '@/components/LaunchOverlay';
 import { TabBar } from '@/components/TabBar';
 import { AppearanceProvider } from '@/theme/AppearanceProvider';
@@ -30,6 +31,7 @@ export default function RootLayout() {
       <AppearanceProvider>
         <StoreProvider>
           <App />
+          <CityChangeOverlay />
           <LaunchOverlay />
         </StoreProvider>
       </AppearanceProvider>

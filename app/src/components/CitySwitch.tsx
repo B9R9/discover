@@ -3,7 +3,8 @@ import { Pressable, StyleSheet, Text, View } from 'react-native';
 
 import { setSetting } from '@/db/settings';
 import { CITIES, CITY_IDS, type CityId } from '@/features/city/cities';
-import { setCurrentCity, useCity } from '@/features/city/useCity';
+import { startCityChange } from '@/features/city/cityChange';
+import { useCity } from '@/features/city/useCity';
 import { fonts, radius, spacing } from '@/theme/tokens';
 import { useTheme } from '@/theme/useTheme';
 
@@ -14,7 +15,7 @@ export function CitySwitch() {
   const city = useCity();
 
   function choose(id: CityId) {
-    setCurrentCity(id);
+    if (!startCityChange(id)) return;
     setSetting(db, 'city', id).catch(console.warn);
   }
 

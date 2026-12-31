@@ -41,6 +41,8 @@ export const colorsDark: ThemeColors = {
 // The logo and the loading scene keep their own colors, whatever the chosen appearance.
 export const brand = {
   cover: '#103D3B',
+  // Edges of the city illustrations, so the picture runs into the rest of the screen.
+  city: { sky: '#B0CBC2', water: '#347873', text: '#FFF7E6' },
   light: {
     sky: '#B0CBC1',
     sun: '#FFC480',
@@ -84,7 +86,14 @@ export const radius = {
   lg: 24,
 } as const;
 
-export const motion = { tab: 320, polaroid: 450, stamp: 140, fog: 900, splash: 2200 } as const;
+export const motion = {
+  tab: 320,
+  polaroid: 450,
+  stamp: 140,
+  fog: 900,
+  splash: 2200,
+  city: 3000,
+} as const;
 
 /**
  * @deprecated Old light/dark palette, kept so the screens not yet redone still compile and

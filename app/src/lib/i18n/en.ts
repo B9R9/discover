@@ -85,6 +85,8 @@ export const en: Record<keyof typeof fr, string> = {
   'settings.nordicOn': 'Deep green, ivory and illustrations. Turn off to return to Notebook.',
   'settings.nordicOff': 'Notebook style active. Turn on to try Nordic style.',
   'settings.appearanceError': 'Applied but not saved. Please try again.',
+  'city.finland': 'Finland',
+  'city.france': 'France',
   'walks.countryLine': 'Finland  /  Walks',
   'walks.countryLineFrance': 'France  /  Walks',
   'walks.listenCity': 'Listen to Helsinki',
