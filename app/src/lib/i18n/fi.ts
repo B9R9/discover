@@ -252,8 +252,6 @@ export const fi = {
   'friendMap.empty': '{pseudo} ei jaa karttaansa.',
   'friendMap.close': 'Sulje',
   'map.loading': 'Karttaa ladataan…',
-  'loading.kicker': 'Matkaviho',
-  'loading.title': 'détour',
   'loading.tagline': 'kuljeskelu, se ei ole eksymistä.',
   'loading.maps': 'Karttoja ladataan…',
   'map.loadFailed': 'Kartta ei latautunut. Tarkista yhteytesi.',

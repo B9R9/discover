@@ -252,8 +252,6 @@ export const sv = {
   'friendMap.empty': '{pseudo} delar inte sin karta.',
   'friendMap.close': 'Stäng',
   'map.loading': 'Kartan laddas…',
-  'loading.kicker': 'Resebok',
-  'loading.title': 'détour',
   'loading.tagline': 'att ströva, det är inte att gå vilse.',
   'loading.maps': 'Kartor laddas…',
   'map.loadFailed': 'Kartan laddades inte. Kontrollera din anslutning.',

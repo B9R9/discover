@@ -250,8 +250,6 @@ export const en: Record<keyof typeof fr, string> = {
   'friendMap.empty': '{pseudo} is not sharing their map.',
   'friendMap.close': 'Close',
   'map.loading': 'Loading the map…',
-  'loading.kicker': 'Travel notebook',
-  'loading.title': 'détour',
   'loading.tagline': 'wandering is not getting lost.',
   'loading.maps': 'Loading the maps…',
   'map.loadFailed': 'The map did not load. Check your connection.',
