@@ -17,6 +17,9 @@ Format :
 - **Erreur** : la doc et le runbook n'étaient pas prévus dans le workflow ; rien ne forçait à les écrire pendant le développement.
 - **Règle** : chaque changement met à jour `docs/README.md` et `docs/runbook.md` dans le même commit, et `.claude/lessons.md` avant de clore la tâche (règle 7 de `.claude/CLAUDE.md`).
 
+- **Erreur** : avec « réduire les animations », `withDelay` et `withTiming` de Reanimated sautent aussi le délai : l'écran de lancement aurait disparu tout de suite. Vu seulement en rendant l'écran dans ce mode.
+- **Règle** : un fondu qui sert de minuterie passe `ReduceMotion.Never` au délai et à l'animation. Vérifier chaque écran animé aussi avec les animations réduites.
+
 - **Erreur** : après ajout d'`expo-task-manager`, l'app plantait sur le téléphone dès qu'une position arrivait en arrière-plan (permission `RECEIVE_BOOT_COMPLETED` manquante). Les tests Jest ne pouvaient pas le voir.
 - **Règle** : après tout ajout de module natif, vérifier le manifeste généré (`app/android/app/src/main/AndroidManifest.xml`) et lancer l'app sur le téléphone en lisant `adb logcat | grep -E "FATAL|AndroidRuntime"` avant de dire que c'est fini.
 
@@ -89,6 +92,3 @@ Format :
 - **Erreur** : la PR 14 partait de `main` (sans l'anglais de la PR 10) ; fusionnée sur la pile, ses clés n'avaient pas de texte anglais et un test construisait `CachedPlace` sans `recommended`.
 - **Règle** : une branche qui ne part pas de la pile se fusionne dessus avant d'ajouter quoi que ce soit, puis typecheck tout de suite ; chaque nouvelle clé de `fr*.ts` a son texte dans `en*.ts`.
 - Cacher une fonctionnalité, c'est passer son interrupteur à `false` dans `app/src/features/flags/features.ts`, pas supprimer son code ; ses tests forcent l'interrupteur à `true`.
-
-- **Erreur** : avec « réduire les animations », `withDelay` et `withTiming` de Reanimated sautent aussi le délai : l'écran de lancement aurait disparu tout de suite. Vu seulement en rendant l'écran dans ce mode.
-- **Règle** : un fondu qui sert de minuterie passe `ReduceMotion.Never` au délai et à l'animation. Vérifier chaque écran animé aussi avec les animations réduites.
