@@ -1,0 +1,66 @@
+[
+  {
+    "key": "rain",
+    "fr": "Il pleut",
+    "en": "Rainy day",
+    "tip": "À l’abri dans un musée, une halle ou une serre. Pensez à vérifier les horaires.",
+    "hint": "Shelter in a museum, a covered market or a glasshouse. Check opening hours first.",
+    "ids": ["par-9", "par-8", "par-7", "par-10", "par-17", "par-14", "par-2"]
+  },
+  {
+    "key": "date",
+    "fr": "Soirée à deux",
+    "en": "Date night",
+    "tip": "Un bistrot près de la place des Vosges ou une table à Belleville. Vérifiez les services du soir et réservez.",
+    "hint": "A bistro near the Place des Vosges or a table in Belleville. Check dinner service and reserve.",
+    "ids": ["par-5", "par-6", "par-4"]
+  },
+  {
+    "key": "family",
+    "fr": "En famille",
+    "en": "Family time",
+    "tip": "De la place pour courir aux Buttes-Chaumont, puis la forêt tropicale des Grandes Serres.",
+    "hint": "Room to run at the Buttes-Chaumont, then the rainforest in the great glasshouses.",
+    "ids": ["par-16", "par-17", "par-15", "par-3", "par-14"]
+  },
+  {
+    "key": "green",
+    "fr": "Besoin de nature",
+    "en": "Outdoors",
+    "tip": "Des falaises, une grande vue ou une chaise au soleil.",
+    "hint": "Cliffs, a wide view or a chair in the sun.",
+    "ids": ["par-16", "par-18", "par-15", "par-17"]
+  },
+  {
+    "key": "sweet",
+    "fr": "Pause café",
+    "en": "Coffee break",
+    "tip": "Un filtre près du canal ou un café dans une ancienne librairie ?",
+    "hint": "Filter coffee by the canal or a cup in a former bookshop?",
+    "ids": ["par-1", "par-2", "par-0"]
+  },
+  {
+    "key": "local",
+    "fr": "Pépites locales",
+    "en": "Local gems",
+    "tip": "Paris au rythme des quartiers, entre marché, hammam et table de Belleville.",
+    "hint": "Neighbourhood Paris, through markets, hammams and a Belleville table.",
+    "ids": ["par-13", "par-14", "par-6", "par-18", "par-11", "par-12"]
+  },
+  {
+    "key": "hour",
+    "fr": "J’ai une heure",
+    "en": "One hour",
+    "tip": "Choisissez une seule halte. Durées suggérées sur place, hors trajet et attente.",
+    "hint": "Pick one stop. Suggested time on site excludes travel and queues.",
+    "ids": ["par-0", "par-1", "par-2", "par-15", "par-13", "par-14", "par-18"]
+  },
+  {
+    "key": "host",
+    "fr": "Les coups de cœur de votre Welcome Host",
+    "en": "Your Welcome Host’s picks",
+    "tip": "Sélection de démonstration modifiable sur cet appareil.",
+    "hint": "Sample selection editable on this device.",
+    "ids": ["par-1", "par-5", "par-9", "par-13", "par-16"]
+  }
+]

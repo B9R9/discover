@@ -92,3 +92,9 @@ Format :
 - **Erreur** : la PR 14 partait de `main` (sans l'anglais de la PR 10) ; fusionnée sur la pile, ses clés n'avaient pas de texte anglais et un test construisait `CachedPlace` sans `recommended`.
 - **Règle** : une branche qui ne part pas de la pile se fusionne dessus avant d'ajouter quoi que ce soit, puis typecheck tout de suite ; chaque nouvelle clé de `fr*.ts` a son texte dans `en*.ts`.
 - Cacher une fonctionnalité, c'est passer son interrupteur à `false` dans `app/src/features/flags/features.ts`, pas supprimer son code ; ses tests forcent l'interrupteur à `true`.
+
+- **Erreur** : livrer à Baptiste des ambiances sonores fabriquées par programme, sans pouvoir les écouter. Il les a trouvées affreuses.
+- **Règle** : pas de son d'ambiance synthétisé ; une voix enregistrée seule, ou un vrai enregistrement libre de droits. Dire clairement ce qui n'a pas été écouté, et livrer une page d'écoute avant de brancher tout le contenu.
+- **Erreur** : une image d'Helsinki masquée pour Paris au lieu d'être remplacée. **Règle** : quand on ajoute une ville, chercher chaque élément propre à l'ancienne (images comprises) et fournir son équivalent.
+- L'écran Explorer (`app/src/app/explore.tsx`) était resté sur Helsinki, jugé « désactivé » à tort : une route absente de `_layout.tsx` garde quand même son onglet. Avant d'écarter un écran, vérifier qu'il n'est vraiment pas accessible.
+- `router.project-osrm.org` ignore le profil `foot` de l'URL et calcule pour la voiture. Pour un tracé à pied : `features/walks/footRoute.ts`.

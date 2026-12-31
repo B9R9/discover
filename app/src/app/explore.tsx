@@ -4,12 +4,15 @@ import { useSQLiteContext } from 'expo-sqlite';
 import { useEffect, useRef, useState } from 'react';
 import { Alert, Linking, Pressable, ScrollView, Text, TextInput, View } from 'react-native';
 
+import { CitySwitch } from '@/components/CitySwitch';
 import { FilterChip } from '@/components/FilterChip';
 import { Screen } from '@/components/Screen';
 import { getSetting, setSetting } from '@/db/settings';
 import type { GeoPoint } from '@/db/types';
-import places from '@/features/places/guide.json';
-import moods from '@/features/places/moods.json';
+import type { City } from '@/features/city/cities';
+import { useCity } from '@/features/city/useCity';
+import { HOST_PICKS_KEY, MOODS, SHORT_STOPS, type Mood } from '@/features/places/guideMoods';
+import { GUIDES } from '@/features/places/useGuidePlaces';
 import { distanceMeters } from '@/lib/geo';
 import { currentLanguage } from '@/lib/i18n/language';
 import { fonts, radius, spacing } from '@/theme/tokens';
@@ -17,17 +20,27 @@ import { useTheme } from '@/theme/useTheme';
 
 const clean = (s: string) => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
 
+// Changing city starts from a clean screen: search, filters and local picks belong to one city.
 export default function Explore() {
+  const city = useCity();
+  return <CityGuide key={city.id} city={city} />;
+}
+
+function CityGuide({ city }: { city: City }) {
+  const places = GUIDES[city.id];
+  const moods = MOODS[city.id];
+  const hostKey = HOST_PICKS_KEY[city.id];
   const { colors: c, nordic } = useTheme();
-  const lang = currentLanguage();
-  const fr = lang === 'fr';
+  // The guide is only written in French and English: the other languages read the English one.
+  const fr = currentLanguage() === 'fr';
+  const lang = fr ? 'fr' : 'en';
   const labels = fr
     ? ['Cafés', 'Restaurants', 'Musées', 'Saunas', 'Marchés', 'Parcs et jardins']
     : ['Cafés', 'Restaurants', 'Museums', 'Saunas', 'Markets', 'Parks and gardens'];
   const db = useSQLiteContext();
   const [saved, save] = useState<string[] | null>(null);
   const queue = useRef(Promise.resolve());
-  const [mood, choose] = useState<(typeof moods)[number] | null>(null);
+  const [mood, choose] = useState<Mood | null>(null);
   const [host, setHost] = useState<string[] | null>(null);
   const [edit, setEdit] = useState(false);
   const hostMode = mood?.key === 'host';
@@ -39,9 +52,9 @@ export default function Explore() {
   const error = () => Alert.alert(fr ? 'Action indisponible. Réessaie.' : 'Unavailable. Try again.');
   useEffect(() => {
     const defaults = moods.find((m) => m.key === 'host')!.ids;
-    getSetting(db, 'hostDemo').then((ids) => setHost(ids ?? defaults)).catch(() => setHost(defaults));
+    getSetting(db, hostKey).then((ids) => setHost(ids ?? defaults)).catch(() => setHost(defaults));
     getSetting(db, 'savedPlaces').then(save).catch(() => save([]));
-  }, [db]);
+  }, [db, hostKey, moods]);
 
   function toggle(id: string) {
     if (!saved) return;
@@ -56,7 +69,7 @@ export default function Explore() {
     if (!host) return;
     const next = host.includes(id) ? host.filter((v) => v !== id) : [...host, id];
     setHost(next);
-    queue.current = queue.current.then(() => setSetting(db, 'hostDemo', next)).catch(error);
+    queue.current = queue.current.then(() => setSetting(db, hostKey, next)).catch(error);
   }
 
   async function locate() {
@@ -85,10 +98,11 @@ export default function Explore() {
   return (
     <Screen edges={['top', 'right', 'left']}>
       <ScrollView keyboardShouldPersistTaps="handled" contentContainerStyle={{ gap: spacing.md, paddingBottom: 100 }}>
-        <Text style={{ color: c.stamp, fontFamily: fonts.bodyBold }}>HELSINKI</Text>
+        <Text style={{ color: c.stamp, fontFamily: fonts.bodyBold }}>{city.name.toUpperCase()}</Text>
         <Text accessibilityRole="header" style={{ color: c.ink, fontFamily: fonts.title, fontSize: 34 }}>
           {fr ? 'Bonnes adresses' : 'Local picks'}
         </Text>
+        <CitySwitch />
         <Text style={{ color: c.ink, fontFamily: fonts.bodyBold, fontSize: 18 }}>
           {fr ? 'De quoi avez-vous envie ?' : 'What are you in the mood for?'}
         </Text>
@@ -146,7 +160,7 @@ export default function Explore() {
         {items.map((p) => (
           <View key={p.id} style={{ gap: spacing.sm, backgroundColor: c.paperLight, padding: spacing.lg, borderRadius: nordic ? radius.md : radius.card }}>
             <View style={{flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between'}}>
-              <Text style={{ flex: 1, color: c.stamp, fontFamily: fonts.bodyBold }}>{labels[p.kind]}{mood?.key === 'hour' ? (['hel-0','hel-2','hel-8','hel-34'].includes(p.id) ? ' · 20–30 min' : ' · 30–45 min') : ''}{here ? ' · ≈ ' + Math.round(p.meters / 10) * 10 + ' m' : ''}</Text>
+              <Text style={{ flex: 1, color: c.stamp, fontFamily: fonts.bodyBold }}>{labels[p.kind]}{mood?.key === 'hour' ? (SHORT_STOPS.includes(p.id) ? ' · 20–30 min' : ' · 30–45 min') : ''}{here ? ' · ≈ ' + Math.round(p.meters / 10) * 10 + ' m' : ''}</Text>
               <Pressable accessibilityRole="button" accessibilityLabel={(fr ? 'Favori ' : 'Favourite ') + p.name}
                 accessibilityState={{ selected: !!saved?.includes(p.id) }} disabled={!saved} onPress={() => toggle(p.id)}>
                 <Text style={{ color: c.stamp, fontSize: 26, padding: spacing.sm }}>{saved?.includes(p.id) ? '★' : '☆'}</Text>

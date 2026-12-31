@@ -7,71 +7,36 @@ import {
   type CameraRef,
   type MapRef,
 } from '@maplibre/maplibre-react-native';
+import { useSQLiteContext } from 'expo-sqlite';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { Linking, Pressable, StyleSheet, Text, View } from 'react-native';
 import * as Location from 'expo-location';
+import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { MapLoading } from '@/components/MapLoading';
-import { DEFAULT_CENTER, DEFAULT_ZOOM } from '@/features/map/mapStyle';
+import { CitySwitch } from '@/components/CitySwitch';
+import type { City } from '@/features/city/cities';
+import { useCity } from '@/features/city/useCity';
+import { OSM_STYLE, POI_IMAGES } from '@/features/demo/demoMap';
+import { DEFAULT_ZOOM } from '@/features/map/mapStyle';
 import { loadWalksWithRoutes, getSharedWalks } from '@/features/demo/demoWalks';
-import { GUIDE_CATEGORIES, useGuidePlaces } from '@/features/places/useGuidePlaces';
+import { GUIDE_CATEGORIES, GUIDES, useGuidePlaces } from '@/features/places/useGuidePlaces';
 import { useGPSTracking } from '@/features/location/useGPSTracking';
 import { useHeading } from '@/features/places/useHeading';
-import guide from '@/features/places/guide.json';
+import { fetchFootRoute } from '@/features/walks/footRoute';
 import { spacing, radius, fonts } from '@/theme/tokens';
 import { useTheme } from '@/theme/useTheme';
 
-// Style OpenStreetMap via MapLibre (tuiles OSM publics).
-const OSM_STYLE = {
-  version: 8,
-  sources: {
-    osm: {
-      type: 'raster',
-      tiles: ['https://tile.openstreetmap.org/{z}/{x}/{y}.png'],
-      tileSize: 256,
-      attribution: '© OpenStreetMap contributors',
-    },
-  },
-  layers: [
-    {
-      id: 'osm',
-      type: 'raster',
-      source: 'osm',
-      minzoom: 0,
-      maxzoom: 19,
-    },
-  ],
-};
-
-// Images PNG des marqueurs POI (emoji Twemoji en couleur)
-const POI_IMAGES = {
-  'poi-café': require('@/assets/poi-markers/poi-café.png'),
-  'poi-restaurant': require('@/assets/poi-markers/poi-restaurant.png'),
-  'poi-musée': require('@/assets/poi-markers/poi-musée.png'),
-  'poi-sauna': require('@/assets/poi-markers/poi-sauna.png'),
-  'poi-marché': require('@/assets/poi-markers/poi-marché.png'),
-  'poi-parc': require('@/assets/poi-markers/poi-parc.png'),
-  'poi-default': require('@/assets/poi-markers/poi-default.png'),
-};
-
-// Calcule un itinéraire piéton via OSRM entre deux points.
-async function fetchRoute(start: [number, number], end: [number, number]): Promise<[number, number][] | null> {
-  const url = `https://router.project-osrm.org/route/v1/foot/${start[0]},${start[1]};${end[0]},${end[1]}?geometries=geojson&overview=full&steps=true`;
-  try {
-    const res = await fetch(url);
-    const data = await res.json();
-    if (data.code === 'Ok' && data.routes?.[0]?.geometry?.coordinates) {
-      return data.routes[0].geometry.coordinates as [number, number][];
-    }
-  } catch (e) {
-    console.warn('OSRM route failed', e);
-  }
-  return null;
-}
-
 // Mode démo : carte OSM avec POIs, balades, mode navigation GPS.
 export function MapScreen() {
+  const city = useCity();
+  // A new city starts from a fresh map: camera, selection and route all belong to the previous one.
+  return <CityMap key={city.id} city={city} />;
+}
+
+function CityMap({ city }: { city: City }) {
   const { colors } = useTheme();
+  const db = useSQLiteContext();
   const guidePlaces = useGuidePlaces();
   const mapRef = useRef<MapRef>(null);
 
@@ -98,7 +63,7 @@ export function MapScreen() {
   const { position: gpsPosition, permissionGranted, requestPermission } = useGPSTracking(navigationMode);
   const heading = useHeading(navigationMode);
 
-  // Routes OSRM chargées (géométries suivant les rues piétonnes)
+  // Tracés à pied des balades
   const [walksRoutes, setWalksRoutes] = useState<
     { id: string; name: string; coordinates: [number, number][] }[]
   >([]);
@@ -107,19 +72,19 @@ export function MapScreen() {
   const [userRoute, setUserRoute] = useState<[number, number][] | null>(null);
   const [routeLoading, setRouteLoading] = useState(false);
 
-  // Charge les routes OSRM au montage
+  // Charge les tracés au montage
   useEffect(() => {
-    loadWalksWithRoutes().then(setWalksRoutes).catch(console.warn);
-  }, []);
+    loadWalksWithRoutes(db, city).then(setWalksRoutes).catch(console.warn);
+  }, [db, city]);
 
   // Position : GPS réel en mode navigation, simulée sinon
   const position = navigationMode && gpsPosition
     ? { latitude: gpsPosition.latitude, longitude: gpsPosition.longitude }
-    : { latitude: 60.1699, longitude: 24.9384 };
+    : { latitude: city.center[1], longitude: city.center[0] };
   const userPos: [number, number] = [position.longitude, position.latitude];
 
   const selected = guidePlaces.find((p) => p.id === selectedId) ?? null;
-  const sharedWalks = useMemo(() => getSharedWalks(), []);
+  const sharedWalks = useMemo(() => getSharedWalks(city), [city]);
   const selectedWalk = sharedWalks.find((w) => w.id === selectedWalkId) ?? null;
 
   // Active le mode navigation GPS (demande la permission)
@@ -150,17 +115,16 @@ export function MapScreen() {
   // Description courte du POI
   const selectedDescription = useMemo(() => {
     if (!selected) return null;
-    const raw = guide as unknown as Array<{ id: string; fr: string; en: string }>;
-    const found = raw.find((g) => g.id === selected.id);
+    const found = GUIDES[city.id].find((g) => g.id === selected.id);
     if (!found) return null;
     return found.fr || found.en;
-  }, [selected]);
+  }, [selected, city]);
 
   // Calcule l'itinéraire vers le POI
   const showRouteToPoi = async () => {
     if (!selected) return;
     setRouteLoading(true);
-    const route = await fetchRoute(userPos, [selected.longitude, selected.latitude]);
+    const route = await fetchFootRoute([userPos, [selected.longitude, selected.latitude]]);
     setRouteLoading(false);
     if (route) {
       setUserRoute(route);
@@ -177,7 +141,7 @@ export function MapScreen() {
     if (!selectedWalk || selectedWalk.path.length < 2) return;
     setRouteLoading(true);
     const start = selectedWalk.path[0];
-    const route = await fetchRoute(userPos, start);
+    const route = await fetchFootRoute([userPos, start]);
     setRouteLoading(false);
     if (route) {
       setUserRoute(route);
@@ -341,7 +305,7 @@ export function MapScreen() {
         onDidFailLoadingMap={() => setMapFailed(true)}
         onPress={handleMapPress}
       >
-        <Camera ref={camera} initialViewState={{ center: DEFAULT_CENTER, zoom: DEFAULT_ZOOM }} />
+        <Camera ref={camera} initialViewState={{ center: city.center, zoom: DEFAULT_ZOOM }} />
 
         <Images images={POI_IMAGES} />
 
@@ -510,6 +474,10 @@ export function MapScreen() {
         />
       </Map>
 
+      <SafeAreaView edges={['top']} style={styles.cities} pointerEvents="box-none">
+        <CitySwitch />
+      </SafeAreaView>
+
       {/* Boussole / indication nord en mode navigation */}
       {navigationMode && heading !== null && (
         <View style={[styles.compass, { backgroundColor: colors.paperLight, borderColor: colors.ink }]}>
@@ -632,8 +600,7 @@ export function MapScreen() {
             </Pressable>
             <Pressable
               onPress={() => {
-                const raw = guide as unknown as Array<{ id: string; url: string }>;
-                const found = raw.find((g) => g.id === selected.id);
+                const found = GUIDES[city.id].find((g) => g.id === selected.id);
                 if (found?.url) Linking.openURL(found.url);
               }}
               style={[styles.actionButton, { backgroundColor: colors.paperLight, borderColor: colors.ink, borderWidth: 1.5 }]}
@@ -680,6 +647,7 @@ export function MapScreen() {
 
 const styles = StyleSheet.create({
   screen: { flex: 1 },
+  cities: { position: 'absolute', top: spacing.sm, left: spacing.md },
   categoryColumn: {
     position: 'absolute',
     left: spacing.md,
@@ -702,7 +670,7 @@ const styles = StyleSheet.create({
   compass: {
     position: 'absolute',
     top: spacing.lg,
-    alignSelf: 'center',
+    right: spacing.md,
     flexDirection: 'row',
     alignItems: 'center',
     gap: spacing.xs,

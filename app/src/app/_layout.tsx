@@ -8,6 +8,7 @@ import { useEffect, useState } from 'react';
 import { DATABASE_NAME } from '@/db/database';
 import { migrate } from '@/db/migrations';
 import { getSetting } from '@/db/settings';
+import { setCurrentCity } from '@/features/city/useCity';
 import { setLanguage } from '@/lib/i18n/language';
 import { FEATURES, hiddenTabs } from '@/features/flags/features';
 import { StoreProvider } from '@/features/purchases/StoreProvider';
@@ -42,6 +43,7 @@ function App() {
 
   useEffect(() => {
     getSetting(db, 'onboardingDone').then(setOnboardingDone);
+    getSetting(db, 'city').then(setCurrentCity).catch(console.warn);
     // Charge la langue choisie dans les réglages (sinon suit la locale du téléphone).
     getSetting(db, 'language').then((saved) => {
       if (saved) setLanguage(saved);
