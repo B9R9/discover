@@ -7,6 +7,7 @@ import {
   type CameraRef,
   type MapRef,
 } from '@maplibre/maplibre-react-native';
+import { useSQLiteContext } from 'expo-sqlite';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { Linking, Pressable, StyleSheet, Text, View } from 'react-native';
 import * as Location from 'expo-location';
@@ -16,12 +17,13 @@ import { MapLoading } from '@/components/MapLoading';
 import { CitySwitch } from '@/components/CitySwitch';
 import type { City } from '@/features/city/cities';
 import { useCity } from '@/features/city/useCity';
-import { fetchRoute, OSM_STYLE, POI_IMAGES } from '@/features/demo/demoMap';
+import { OSM_STYLE, POI_IMAGES } from '@/features/demo/demoMap';
 import { DEFAULT_ZOOM } from '@/features/map/mapStyle';
 import { loadWalksWithRoutes, getSharedWalks } from '@/features/demo/demoWalks';
 import { GUIDE_CATEGORIES, GUIDES, useGuidePlaces } from '@/features/places/useGuidePlaces';
 import { useGPSTracking } from '@/features/location/useGPSTracking';
 import { useHeading } from '@/features/places/useHeading';
+import { fetchFootRoute } from '@/features/walks/footRoute';
 import { spacing, radius, fonts } from '@/theme/tokens';
 import { useTheme } from '@/theme/useTheme';
 
@@ -34,6 +36,7 @@ export function MapScreen() {
 
 function CityMap({ city }: { city: City }) {
   const { colors } = useTheme();
+  const db = useSQLiteContext();
   const guidePlaces = useGuidePlaces();
   const mapRef = useRef<MapRef>(null);
 
@@ -60,7 +63,7 @@ function CityMap({ city }: { city: City }) {
   const { position: gpsPosition, permissionGranted, requestPermission } = useGPSTracking(navigationMode);
   const heading = useHeading(navigationMode);
 
-  // Routes OSRM chargées (géométries suivant les rues piétonnes)
+  // Tracés à pied des balades
   const [walksRoutes, setWalksRoutes] = useState<
     { id: string; name: string; coordinates: [number, number][] }[]
   >([]);
@@ -69,10 +72,10 @@ function CityMap({ city }: { city: City }) {
   const [userRoute, setUserRoute] = useState<[number, number][] | null>(null);
   const [routeLoading, setRouteLoading] = useState(false);
 
-  // Charge les routes OSRM au montage
+  // Charge les tracés au montage
   useEffect(() => {
-    loadWalksWithRoutes(city).then(setWalksRoutes).catch(console.warn);
-  }, [city]);
+    loadWalksWithRoutes(db, city).then(setWalksRoutes).catch(console.warn);
+  }, [db, city]);
 
   // Position : GPS réel en mode navigation, simulée sinon
   const position = navigationMode && gpsPosition
@@ -121,7 +124,7 @@ function CityMap({ city }: { city: City }) {
   const showRouteToPoi = async () => {
     if (!selected) return;
     setRouteLoading(true);
-    const route = await fetchRoute(userPos, [selected.longitude, selected.latitude]);
+    const route = await fetchFootRoute([userPos, [selected.longitude, selected.latitude]]);
     setRouteLoading(false);
     if (route) {
       setUserRoute(route);
@@ -138,7 +141,7 @@ function CityMap({ city }: { city: City }) {
     if (!selectedWalk || selectedWalk.path.length < 2) return;
     setRouteLoading(true);
     const start = selectedWalk.path[0];
-    const route = await fetchRoute(userPos, start);
+    const route = await fetchFootRoute([userPos, start]);
     setRouteLoading(false);
     if (route) {
       setUserRoute(route);

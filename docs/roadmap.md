@@ -472,7 +472,8 @@ Demande de Baptiste : reproduire pour Paris ce qui a été fait pour Helsinki.
 - [x] Choix de la ville sur la carte et dans Balades, 19 adresses de Paris sur la carte
 - [x] Semis : les mots français courants (musée, place, des…) ne suffisent plus à faire correspondre deux lieux
 - [x] 5 balades de plus demandées par Baptiste (2026-12-31) : Père-Lachaise, rue des Thermopyles, passages du Sentier, allées de Ménilmontant et de la Mouzaïa
-- [ ] Vérifier les positions et les tracés sur le téléphone (l'app calcule les tracés avec le serveur de démonstration d'OSRM, prévu pour la voiture : les allées piétonnes risquent d'être contournées)
+- [ ] Vérifier les positions et les tracés sur le téléphone
+- [x] Tracés calculés pour des piétons, à Paris et à Helsinki (2026-12-31), au lieu du serveur de démonstration d'OSRM prévu pour la voiture ; gardés sur le téléphone
 - [ ] Mettre Paris en ligne : collecte, semis, ouverture de la zone (runbook 10 ter)
 - [x] Récits audio pour Paris : 4 balades, 16 étapes. Première version (ambiances fabriquées par programme, voix du téléphone) rejetée par Baptiste ; refaite avec une voix de synthèse enregistrée, sans ambiance, en français et en anglais (à écouter et à faire relire)
 - [x] Illustration « Paris à l'oreille » dans l'onglet Balades

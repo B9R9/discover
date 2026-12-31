@@ -272,7 +272,7 @@ Après un ajout de module natif comme `expo-iap`, `prebuild --clean` efface `and
 curl -s -o /dev/null -w "%{http_code}\n" -X POST https://api.openrouteservice.org/v2/directions/foot-walking/geojson -H "Authorization: $EXPO_PUBLIC_ORS_KEY" -H 'Content-Type: application/json' -d '{"coordinates":[[-1.1495,44.3908],[-1.1563,44.3931]]}'
 ```
 
-`200` = OK, `401`/`403` = clé absente ou invalide. Sans clé, l'app affiche « Itinéraire indisponible pour le moment. ». Quota : tableau de bord ORS.
+`200` = OK, `401`/`403` = clé absente ou invalide. Sans clé, l'app affiche « Itinéraire indisponible pour le moment. ». Quota : tableau de bord ORS. Les balades et « Y aller » de la carte marchent aussi sans clé, avec le serveur piéton de FOSSGIS, plus lent (une balade par seconde au premier affichage).
 
 ## Ajouter ou retirer une découverte factice (téléphone de développement)
 

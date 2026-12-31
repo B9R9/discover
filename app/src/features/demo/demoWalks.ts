@@ -1,6 +1,6 @@
 // Balades d'Helsinki et de Paris, copiées de server/walks/
 // Format : { name: string, waypoints: [longitude, latitude][] }
-// Les tracés sont calculés via OSRM (API gratuite, suit les routes piétonnes).
+// Les tracés à pied viennent de features/walks/walkRoutes.ts.
 
 import helsinkiArchitecture from '../../../assets/walks/helsinki-architecture.json';
 import helsinkiCentre from '../../../assets/walks/helsinki-centre.json';
@@ -33,7 +33,12 @@ import parisThermopyles from '../../../assets/walks/paris-thermopyles.json';
 import parisPassagesSentier from '../../../assets/walks/paris-passages-sentier.json';
 import parisAlleesMenilmontant from '../../../assets/walks/paris-allees-menilmontant.json';
 import parisAlleesMouzaia from '../../../assets/walks/paris-allees-mouzaia.json';
+import type { SharedWalk, WalkStop } from '@discover/shared';
+
+import type { Db } from '@/db/types';
 import { isInCity, type City } from '@/features/city/cities';
+import { walkRoute } from '@/features/walks/walkRoutes';
+import { distanceMeters } from '@/lib/geo';
 
 interface WalkData {
   name: string;
@@ -83,38 +88,20 @@ export function cityWalks(city: City): { index: number; walk: WalkData }[] {
     .filter(({ walk }) => isInCity(city, walk.waypoints[0]!));
 }
 
-// Appelle OSRM pour obtenir la géométrie piétonne entre les waypoints.
-// OSRM public : https://router.project-osrm.org (gratuit, pas de clé)
-async function fetchRouteGeometry(waypoints: [number, number][]): Promise<[number, number][]> {
-  if (waypoints.length < 2) return waypoints;
-  const coords = waypoints.map(([lon, lat]) => `${lon},${lat}`).join(';');
-  const url = `https://router.project-osrm.org/route/v1/foot/${coords}?geometries=geojson&overview=full`;
-  try {
-    const res = await fetch(url);
-    const data = await res.json();
-    if (data.code === 'Ok' && data.routes?.[0]?.geometry?.coordinates) {
-      return data.routes[0].geometry.coordinates as [number, number][];
-    }
-  } catch (e) {
-    console.warn('OSRM route failed, fallback to waypoints', e);
-  }
-  // Fallback : retourne les waypoints directs
-  return waypoints;
-}
-
-// Charge les géométries OSRM pour les balades de la ville.
+// Charge les tracés à pied des balades de la ville.
 export async function loadWalksWithRoutes(
+  db: Db,
   city: City,
 ): Promise<{ id: string; name: string; coordinates: [number, number][] }[]> {
   return Promise.all(
     cityWalks(city).map(async ({ walk, index: i }) => {
-      const coordinates = await fetchRouteGeometry(walk.waypoints);
+      const coordinates = await walkRoute(db, walk.waypoints);
       return { id: `walk-${i}`, name: walk.name, coordinates };
     }),
   );
 }
 
-// GeoJSON synchrone avec waypoints directs (fallback avant chargement OSRM)
+// GeoJSON synchrone avec waypoints directs (avant le chargement des tracés)
 export function getWalksGeoJSON(): GeoJSON.FeatureCollection {
   return {
     type: 'FeatureCollection',
@@ -127,41 +114,40 @@ export function getWalksGeoJSON(): GeoJSON.FeatureCollection {
 }
 
 // Convertit au format SharedWalk pour l'onglet Balades
-import type { SharedWalk, WalkStop } from '@discover/shared';
+function toSharedWalk(walk: WalkData, index: number, path: [number, number][]): SharedWalk {
+  const stops: WalkStop[] = walk.waypoints.map((wp, j) => ({
+    name: `Étape ${j + 1}`,
+    position: wp,
+  }));
+  const point = ([longitude, latitude]: [number, number]) => ({ longitude, latitude });
+  const meters = path
+    .slice(1)
+    .reduce((sum, next, k) => sum + distanceMeters(point(path[k]!), point(next)), 0);
+  return {
+    id: `walk-${index}`,
+    name: walk.name,
+    pseudo: null,
+    mine: false,
+    path,
+    pieces: [path],
+    stops,
+    distanceMeters: Math.round(meters),
+    durationSeconds: Math.round((meters / 80) * 60),
+    createdAt: new Date().toISOString(),
+  };
+}
 
+// Straight lines between the steps: what the screen shows until the routes are there.
 export function getSharedWalks(city: City): SharedWalk[] {
-  return cityWalks(city).map(({ walk, index: i }) => {
-    const stops: WalkStop[] = walk.waypoints.map((wp, j) => ({
-      name: `Étape ${j + 1}`,
-      position: wp,
-    }));
-    let distanceMeters = 0;
-    for (let k = 1; k < walk.waypoints.length; k++) {
-      const [lon1, lat1] = walk.waypoints[k - 1];
-      const [lon2, lat2] = walk.waypoints[k];
-      const dLat = ((lat2 - lat1) * Math.PI) / 180;
-      const dLon = ((lon2 - lon1) * Math.PI) / 180;
-      const a =
-        Math.sin(dLat / 2) * Math.sin(dLat / 2) +
-        Math.cos((lat1 * Math.PI) / 180) *
-          Math.cos((lat2 * Math.PI) / 180) *
-          Math.sin(dLon / 2) *
-          Math.sin(dLon / 2);
-      distanceMeters += 6371000 * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
-    }
-    return {
-      id: `walk-${i}`,
-      name: walk.name,
-      pseudo: null,
-      mine: false,
-      path: walk.waypoints,
-      pieces: [walk.waypoints],
-      stops,
-      distanceMeters: Math.round(distanceMeters),
-      durationSeconds: Math.round((distanceMeters / 80) * 60),
-      createdAt: new Date().toISOString(),
-    };
-  });
+  return cityWalks(city).map(({ walk, index }) => toSharedWalk(walk, index, walk.waypoints));
+}
+
+export function loadSharedWalks(db: Db, city: City): Promise<SharedWalk[]> {
+  return Promise.all(
+    cityWalks(city).map(async ({ walk, index }) =>
+      toSharedWalk(walk, index, await walkRoute(db, walk.waypoints)),
+    ),
+  );
 }
 
 export const ALL_WALKS = walksData;
