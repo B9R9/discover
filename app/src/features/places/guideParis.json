@@ -1,0 +1,211 @@
+[
+  {
+    "id": "par-0",
+    "kind": 0,
+    "name": "Télescope Café",
+    "address": "5 rue Villedo",
+    "url": "https://www.timeout.fr/paris/restaurants/cafes-et-coffee-shop-paris",
+    "fr": "Un petit café de puristes à deux pas du Palais-Royal, torréfié sur place.",
+    "en": "A purist’s little coffee bar near the Palais-Royal, roasted on site.",
+    "latitude": 48.86615,
+    "longitude": 2.33636
+  },
+  {
+    "id": "par-1",
+    "kind": 0,
+    "name": "Ten Belles",
+    "address": "10 rue de la Grange-aux-Belles",
+    "url": "https://www.timeout.fr/paris/restaurants/cafes-et-coffee-shop-paris",
+    "fr": "Un filtre et un scone avant de longer le canal Saint-Martin.",
+    "en": "Filter coffee and a scone before a stroll along the Canal Saint-Martin.",
+    "latitude": 48.87349,
+    "longitude": 2.36474
+  },
+  {
+    "id": "par-2",
+    "kind": 0,
+    "name": "Maison Fleuret",
+    "address": "30 rue des Saints-Pères",
+    "url": "https://www.timeout.fr/paris/restaurants/cafes-et-coffee-shop-paris",
+    "fr": "Une ancienne librairie toute en bois, sans ordinateurs.",
+    "en": "A former wood-panelled bookshop, no laptops allowed.",
+    "latitude": 48.85549,
+    "longitude": 2.33086
+  },
+  {
+    "id": "par-3",
+    "kind": 1,
+    "name": "Bouillon Pigalle",
+    "address": "22 boulevard de Clichy",
+    "url": "https://www.pariszigzag.fr/bars-et-restos/restaurants-paris-insolite/les-meilleurs-bouillons-de-paris",
+    "fr": "Les classiques français à petit prix, dans une grande salle sans réservation.",
+    "en": "French classics at low prices in a big room, no booking.",
+    "latitude": 48.88262,
+    "longitude": 2.33741
+  },
+  {
+    "id": "par-4",
+    "kind": 1,
+    "name": "Bouillon Julien",
+    "address": "46 rue du Faubourg-Saint-Denis",
+    "url": "https://www.pariszigzag.fr/bars-et-restos/restaurants-paris-insolite/les-meilleurs-bouillons-de-paris",
+    "fr": "Un décor Art nouveau de 1906, classé Monument historique.",
+    "en": "A listed Art Nouveau dining room from 1906.",
+    "latitude": 48.87054,
+    "longitude": 2.35322
+  },
+  {
+    "id": "par-5",
+    "kind": 1,
+    "name": "Bistrot des Tournelles",
+    "address": "6 rue des Tournelles",
+    "url": "https://www.timeout.com/paris/en/restaurants/best-restaurants-in-paris",
+    "fr": "Un bistrot à l’ancienne entre la Bastille et la place des Vosges.",
+    "en": "An old-school bistro between Bastille and Place des Vosges.",
+    "latitude": 48.85413,
+    "longitude": 2.36743
+  },
+  {
+    "id": "par-6",
+    "kind": 1,
+    "name": "Le Baratin",
+    "address": "3 rue Jouye-Rouve",
+    "url": "https://www.timeout.com/paris/en/restaurants/best-restaurants-in-paris",
+    "fr": "Une table de quartier à Belleville, à réserver.",
+    "en": "A Belleville neighbourhood favourite. Book ahead.",
+    "latitude": 48.87308,
+    "longitude": 2.38286
+  },
+  {
+    "id": "par-7",
+    "kind": 2,
+    "name": "Musée du Louvre",
+    "address": "Rue de Rivoli",
+    "url": "https://www.louvre.fr/",
+    "fr": "De la pyramide à la cour Carrée, un ancien palais devenu musée.",
+    "en": "From the pyramid to the Cour Carrée, a palace turned museum.",
+    "latitude": 48.86101,
+    "longitude": 2.33583
+  },
+  {
+    "id": "par-8",
+    "kind": 2,
+    "name": "Musée d'Orsay",
+    "address": "Esplanade Valéry-Giscard-d’Estaing",
+    "url": "https://www.musee-orsay.fr/",
+    "fr": "Les impressionnistes sous la verrière d’une ancienne gare.",
+    "en": "Impressionists beneath the glass roof of a former station.",
+    "latitude": 48.85996,
+    "longitude": 2.32656
+  },
+  {
+    "id": "par-9",
+    "kind": 2,
+    "name": "Musée de l'Orangerie",
+    "address": "Jardin des Tuileries",
+    "url": "https://www.musee-orangerie.fr/",
+    "fr": "Les Nymphéas de Monet, dans deux salles ovales baignées de lumière.",
+    "en": "Monet’s Water Lilies in two oval, light-filled rooms.",
+    "latitude": 48.86378,
+    "longitude": 2.32267
+  },
+  {
+    "id": "par-10",
+    "kind": 2,
+    "name": "Musée Carnavalet",
+    "address": "23 rue de Sévigné",
+    "url": "https://www.carnavalet.paris.fr/",
+    "fr": "L’histoire de Paris racontée dans un hôtel particulier du Marais.",
+    "en": "The story of Paris in a Marais mansion.",
+    "latitude": 48.8575,
+    "longitude": 2.3627
+  },
+  {
+    "id": "par-11",
+    "kind": 3,
+    "name": "Hammam de la Mosquée de Paris",
+    "address": "39 rue Geoffroy-Saint-Hilaire",
+    "url": "https://parisjetaime.com/culture/hammam-de-la-mosquee-de-paris-p1529",
+    "fr": "Mosaïques, marbre et vapeur. Jours séparés femmes et hommes : appeler avant de venir.",
+    "en": "Mosaics, marble and steam. Separate days for women and men: call ahead.",
+    "latitude": 48.84178,
+    "longitude": 2.35564
+  },
+  {
+    "id": "par-12",
+    "kind": 3,
+    "name": "O'Kari Hammam",
+    "address": "22 rue Dussoubs",
+    "url": "https://parisjetaime.com/culture/o-kari-hammam-spa-paris-p1527",
+    "fr": "Un hammam traditionnel et ses gommages, près de Montorgueil. Se renseigner sur l’accès.",
+    "en": "A traditional hammam with scrubs near Montorgueil. Check admission rules.",
+    "latitude": 48.8657,
+    "longitude": 2.34893
+  },
+  {
+    "id": "par-13",
+    "kind": 4,
+    "name": "Marché d'Aligre",
+    "address": "Place d’Aligre",
+    "url": "https://paris.fr/lieux/marche-couvert-beauvau-marche-d-aligre-5480",
+    "fr": "Une halle, des étals dans la rue et des puces, du mardi au dimanche matin.",
+    "en": "A covered hall, street stalls and a flea market, Tuesday to Sunday mornings.",
+    "latitude": 48.84904,
+    "longitude": 2.37775
+  },
+  {
+    "id": "par-14",
+    "kind": 4,
+    "name": "Marché Saint-Quentin",
+    "address": "85 bis boulevard de Magenta",
+    "url": "https://www.timeout.fr/paris/shopping/meilleurs-marches",
+    "fr": "Une grande halle couverte où déjeuner entre les étals, sauf le lundi.",
+    "en": "A large covered hall for lunch among the stalls, closed Mondays.",
+    "latitude": 48.8772,
+    "longitude": 2.3549
+  },
+  {
+    "id": "par-15",
+    "kind": 5,
+    "name": "Jardin du Luxembourg",
+    "address": "Rue de Médicis",
+    "url": "https://parisjetaime.com/a-voir-a-faire-a-paris-i001",
+    "fr": "Une chaise verte, le bassin et l’ombre de la fontaine Médicis.",
+    "en": "A green chair, the pond and the shade of the Medici Fountain.",
+    "latitude": 48.847,
+    "longitude": 2.3366
+  },
+  {
+    "id": "par-16",
+    "kind": 5,
+    "name": "Parc des Buttes-Chaumont",
+    "address": "1 rue Botzaris",
+    "url": "https://parisjetaime.com/a-voir-a-faire-a-paris-i001",
+    "fr": "Falaises, passerelle et belvédère dans le parc le plus escarpé de Paris.",
+    "en": "Cliffs, a footbridge and a lookout in Paris’s steepest park.",
+    "latitude": 48.8799,
+    "longitude": 2.3828
+  },
+  {
+    "id": "par-17",
+    "kind": 5,
+    "name": "Grandes Serres du Jardin des Plantes",
+    "address": "57 rue Cuvier",
+    "url": "https://parisjetaime.com/culture/les-grandes-serres-du-jardin-des-plantes-museum-national-d-histoire-naturelle-p3571",
+    "fr": "La forêt tropicale au chaud, sous le verre du Jardin des Plantes.",
+    "en": "Tropical forest kept warm under glass at the Jardin des Plantes.",
+    "latitude": 48.84299,
+    "longitude": 2.35677
+  },
+  {
+    "id": "par-18",
+    "kind": 5,
+    "name": "Parc de Belleville",
+    "address": "47 rue des Couronnes",
+    "url": "https://parisjetaime.com/article/balade-sur-les-hauteurs-de-belleville-a788",
+    "fr": "Des terrasses de jardin et tout Paris au bout du regard.",
+    "en": "Garden terraces with all of Paris at your feet.",
+    "latitude": 48.8711,
+    "longitude": 2.3847
+  }
+]

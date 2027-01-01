@@ -14,4 +14,16 @@ Champs : `name`, `category` (une des catégories de `shared/src/index.ts`), `lat
 
 Choisis dans des guides récents : Time Out Helsinki (cafés juillet 2026, restaurants mars 2026, cuisine finlandaise mai 2026, bars septembre 2026), Visit Finland (saunas, juillet 2026), MyHelsinki et le site de Sea Horse. Les lieux touristiques sont les incontournables de la ville.
 
-À vérifier : les positions sont placées d'après l'adresse, à environ 100 à 200 m près, sans géocodage. Les bars (pas collectés par OSM chez nous) sont ajoutés à cette position : à recaler si besoin. Baptiste peut remplacer ou compléter la liste par ses propres adresses.
+Ajout du 2027-01-01 : 24 lieux le long des balades longues, avec leurs positions du registre de la Ville (api.hel.fi/servicemap).
+
+Positions recalées le 2027-01-01 : placées à la main au départ, 36 des 50 premières étaient fausses de plus de 50 m (jusqu'à 590 m), trop pour valider une photo sur place. Elles viennent maintenant du registre de la Ville, sauf trois : Nokka et Kaisan pitseria (point de leur adresse) et Kuninkaanportti (Sygic). Pour un nouveau lieu, chercher sa position avec `https://api.hel.fi/servicemap/v2/search/?q=<nom>&type=unit&municipality=helsinki`. Baptiste peut remplacer ou compléter la liste par ses propres adresses.
+
+## Paris (choix du 2026-12-30)
+
+50 lieux choisis dans Time Out Paris (cafés juillet 2026, restaurants avril 2026, bistrots novembre 2026, bars juin 2025), Paris ZigZag (bouillons, 2026), le classement World's 50 Best Bars 2026 et Paris je t'aime (office de tourisme). Les lieux touristiques sont les incontournables de la ville.
+
+Écartés car fermés à cette date : Centre Pompidou (travaux jusqu'en 2030), observatoire de la tour Montparnasse, musée Nissim de Camondo, marché des Enfants-Rouges (incendie d'octobre 2026, à remettre quand la halle rouvre), piscine de la Butte-aux-Cailles (jusqu'en 2028), piscine Joséphine-Baker (définitif).
+
+Positions : une partie des monuments vient des listes de monuments historiques de Wikipédia (à la seconde d'arc, soit 30 m). Les autres étaient placés à la main. Contrôle du 2027-01-01 : cafés, restaurants, bars et hammams recalés sur OpenStreetMap (Nominatim) ou, s'ils n'y sont pas, sur leur adresse dans la Base Adresse Nationale (`data.geopf.fr/geocodage`). 12 lieux sur 50 étaient faux de plus de 50 m (155 m au plus). Les grands monuments et les parcs, déjà justes, gardent leur position ; pour le Louvre et le Père-Lachaise, c'est la pyramide et le côté de l'entrée principale, pas le centre du site.
+
+Avant de semer : la zone `paris` doit exister en base (`npm run collect -- paris`), et l'API ne la sert que si `paris` est dans `OPEN_DEPARTMENTS` (`server/src/api/openAreas.ts`).

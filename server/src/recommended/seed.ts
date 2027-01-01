@@ -53,15 +53,21 @@ export function parseRecommended(value: unknown): RecommendedFile | null {
   return parsed.every((place) => place !== null) ? { areaId, places: parsed } : null;
 }
 
+// Words that say what a place is or link its name, not which one it is: "Musée de l'Orangerie" is
+// not "Musée du Jeu de Paume", nor "Place des Vosges" the "Hôtel des Tournelles".
+const GENERIC_WORDS = new Set(
+  (
+    'cafe coffee ravintola restaurant bistrot bouillon brasserie bar the les des aux chez ' +
+    'musee galerie jardin jardins parc place rue tour marche piscine hammam cimetiere paris'
+  ).split(' '),
+);
+
 // "Café Ekberg" and "Ekberg 1852" share "ekberg": compare the words, not the exact spelling.
 function words(name: string): Set<string> {
   return new Set(
     slugify(name)
       .split('-')
-      .filter(
-        (word) =>
-          word.length > 2 && !['cafe', 'ravintola', 'restaurant', 'bar', 'the'].includes(word),
-      ),
+      .filter((word) => word.length > 2 && !GENERIC_WORDS.has(word)),
   );
 }
 

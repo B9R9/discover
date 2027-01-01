@@ -1,0 +1,72 @@
+import { readdirSync, readFileSync } from 'node:fs';
+import { join } from 'node:path';
+
+import { ALL_WALKS, cityWalks, getSharedWalks } from '@/features/demo/demoWalks';
+import { MOODS, SHORT_STOPS } from '@/features/places/guideMoods';
+import { GUIDES } from '@/features/places/useGuidePlaces';
+import { distanceMeters } from '@/lib/geo';
+
+import { CITIES, CITY_IDS, isCityWalk, isInCity, walkTitle } from './cities';
+
+const root = join(__dirname, '../../../..');
+const point = ([longitude, latitude]: [number, number]) => ({ longitude, latitude });
+
+test('every bundled walk belongs to one city, whole, with steps a walker can link', () => {
+  expect(CITY_IDS.flatMap((id) => cityWalks(CITIES[id]))).toHaveLength(ALL_WALKS.length);
+  for (const id of CITY_IDS) {
+    for (const { walk } of cityWalks(CITIES[id])) {
+      expect(walk.waypoints.length).toBeGreaterThanOrEqual(2);
+      walk.waypoints.forEach((step, i) => {
+        expect(step).toHaveLength(2);
+        expect(isInCity(CITIES[id], step)).toBe(true);
+        if (i > 0) {
+          const gap = distanceMeters(point(walk.waypoints[i - 1]!), point(step));
+          expect(gap).toBeGreaterThan(20);
+          expect(gap).toBeLessThan(2000);
+        }
+      });
+    }
+  }
+});
+
+test('a walk is listed in its own city only', () => {
+  const paris = getSharedWalks(CITIES.paris);
+  expect(paris).toHaveLength(16);
+  expect(paris.every((walk) => isCityWalk(CITIES.paris, walk))).toBe(true);
+  expect(paris.some((walk) => isCityWalk(CITIES.helsinki, walk))).toBe(false);
+  expect(walkTitle('Paris : Montmartre')).toBe('Montmartre');
+});
+
+test.each(CITY_IDS)('the bundled %s walks are the ones of the server', (id) => {
+  const read = (folder: string) =>
+    readdirSync(join(root, folder))
+      .filter((name) => name.startsWith(`${id}-`))
+      .map((name) => [name, JSON.parse(readFileSync(join(root, folder, name), 'utf8'))]);
+  const bundled = read('app/assets/walks');
+  expect(bundled).toEqual(read('server/walks'));
+  expect(cityWalks(CITIES[id])).toHaveLength(bundled.length);
+});
+
+test('guide places have unique ids and sit in their city', () => {
+  const all = CITY_IDS.flatMap((id) => GUIDES[id]);
+  expect(new Set(all.map((place) => place.id)).size).toBe(all.length);
+  for (const id of CITY_IDS) {
+    for (const place of GUIDES[id]) {
+      expect(isInCity(CITIES[id], [place.longitude, place.latitude])).toBe(true);
+    }
+  }
+});
+
+test('each mood of Explore only suggests places of its city', () => {
+  const keys = MOODS.helsinki.map((mood) => mood.key);
+  for (const id of CITY_IDS) {
+    const known = GUIDES[id].map((place) => place.id);
+    expect(MOODS[id].map((mood) => mood.key)).toEqual(keys);
+    for (const mood of MOODS[id]) {
+      expect(mood.ids.length).toBeGreaterThan(0);
+      expect(mood.ids.filter((place) => !known.includes(place))).toEqual([]);
+    }
+  }
+  const all = CITY_IDS.flatMap((id) => GUIDES[id].map((place) => place.id));
+  expect(SHORT_STOPS.filter((place) => !all.includes(place))).toEqual([]);
+});

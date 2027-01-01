@@ -1,4 +1,5 @@
 import { hasScenes } from '@/features/audioWalk/scenes';
+import { walkTitle } from '@/features/city/cities';
 import type { SharedWalk } from '@discover/shared';
 import { useMemo } from 'react';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
@@ -50,7 +51,7 @@ export function WalkCard({
       >
         <View style={styles.texts}>
           <Text style={styles.eyebrow}>{author.toUpperCase()}</Text>
-          <Text style={styles.name}>{walk.name.replace(/^Helsinki : /, '')}</Text>
+          <Text style={styles.name}>{walkTitle(walk.name)}</Text>
           <Text style={styles.meta}>{stats}</Text>
         </View>
         <Text style={styles.arrow}>→</Text>

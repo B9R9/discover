@@ -1,4 +1,5 @@
 // Svenska översättningar (svenska)
+import { svEvents } from './svEvents';
 import { svOutings } from './svOutings';
 import { svTrips } from './svTrips';
 import { svTripShare } from './svTripShare';
@@ -87,7 +88,9 @@ export const sv = {
   'settings.nordicOff': 'Bok-stil aktiv. Aktivera för att prova nordisk stil.',
   'settings.appearanceError': 'Valet tillämpat men inte sparat. Försök igen.',
   'walks.countryLine': 'Finland  /  Promenader',
+  'walks.countryLineFrance': 'Frankrike  /  Promenader',
   'walks.listenCity': 'Helsingfors i örat',
+  'walks.listenParis': 'Paris i örat',
   'walks.audioOnly': 'Ljud',
   'settings.app': 'Appen',
   'sheet.close': 'Stäng',
@@ -252,8 +255,6 @@ export const sv = {
   'friendMap.empty': '{pseudo} delar inte sin karta.',
   'friendMap.close': 'Stäng',
   'map.loading': 'Kartan laddas…',
-  'loading.kicker': 'Resebok',
-  'loading.title': 'détour',
   'loading.tagline': 'att ströva, det är inte att gå vilse.',
   'loading.maps': 'Kartor laddas…',
   'map.loadFailed': 'Kartan laddades inte. Kontrollera din anslutning.',
@@ -339,6 +340,7 @@ export const sv = {
   'category.leisure': 'Sport, fritid',
   'category.culture': 'Kultur',
   ...svOutings,
+  ...svEvents,
   ...svTrips,
   ...svTripShare,
   ...svGalleryImport,

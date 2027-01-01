@@ -7,72 +7,44 @@ import {
   type CameraRef,
   type MapRef,
 } from '@maplibre/maplibre-react-native';
+import { useSQLiteContext } from 'expo-sqlite';
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { Linking, Pressable, StyleSheet, Text, View } from 'react-native';
+import { Linking, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import * as Location from 'expo-location';
+import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { MapLoading } from '@/components/MapLoading';
-import { DEFAULT_CENTER, DEFAULT_ZOOM } from '@/features/map/mapStyle';
+import { CitySwitch } from '@/components/CitySwitch';
+import { EventVenueCard } from '@/components/EventVenueCard';
+import { EVENT_VENUE_LAYER, EventVenueLayers } from '@/components/EventVenueLayers';
+import { PlaceEvents } from '@/components/PlaceEvents';
+import type { City } from '@/features/city/cities';
+import { useCity } from '@/features/city/useCity';
+import { OSM_STYLE, POI_IMAGES } from '@/features/demo/demoMap';
+import { eventVenues, placesWithEvents } from '@/features/events/cityEvents';
+import { useCityEvents } from '@/features/events/useCityEvents';
+import { DEFAULT_ZOOM } from '@/features/map/mapStyle';
 import { loadWalksWithRoutes, getSharedWalks } from '@/features/demo/demoWalks';
-import { GUIDE_CATEGORIES, useGuidePlaces } from '@/features/places/useGuidePlaces';
+import { GUIDE_CATEGORIES, GUIDES, useGuidePlaces } from '@/features/places/useGuidePlaces';
 import { useGPSTracking } from '@/features/location/useGPSTracking';
 import { useHeading } from '@/features/places/useHeading';
-import guide from '@/features/places/guide.json';
+import { fetchFootRoute } from '@/features/walks/footRoute';
+import { t } from '@/lib/i18n/t';
 import { spacing, radius, fonts } from '@/theme/tokens';
 import { useTheme } from '@/theme/useTheme';
 
-// Style OpenStreetMap via MapLibre (tuiles OSM publics).
-const OSM_STYLE = {
-  version: 8,
-  sources: {
-    osm: {
-      type: 'raster',
-      tiles: ['https://tile.openstreetmap.org/{z}/{x}/{y}.png'],
-      tileSize: 256,
-      attribution: '© OpenStreetMap contributors',
-    },
-  },
-  layers: [
-    {
-      id: 'osm',
-      type: 'raster',
-      source: 'osm',
-      minzoom: 0,
-      maxzoom: 19,
-    },
-  ],
-};
-
-// Images PNG des marqueurs POI (emoji Twemoji en couleur)
-const POI_IMAGES = {
-  'poi-café': require('@/assets/poi-markers/poi-café.png'),
-  'poi-restaurant': require('@/assets/poi-markers/poi-restaurant.png'),
-  'poi-musée': require('@/assets/poi-markers/poi-musée.png'),
-  'poi-sauna': require('@/assets/poi-markers/poi-sauna.png'),
-  'poi-marché': require('@/assets/poi-markers/poi-marché.png'),
-  'poi-parc': require('@/assets/poi-markers/poi-parc.png'),
-  'poi-default': require('@/assets/poi-markers/poi-default.png'),
-};
-
-// Calcule un itinéraire piéton via OSRM entre deux points.
-async function fetchRoute(start: [number, number], end: [number, number]): Promise<[number, number][] | null> {
-  const url = `https://router.project-osrm.org/route/v1/foot/${start[0]},${start[1]};${end[0]},${end[1]}?geometries=geojson&overview=full&steps=true`;
-  try {
-    const res = await fetch(url);
-    const data = await res.json();
-    if (data.code === 'Ok' && data.routes?.[0]?.geometry?.coordinates) {
-      return data.routes[0].geometry.coordinates as [number, number][];
-    }
-  } catch (e) {
-    console.warn('OSRM route failed', e);
-  }
-  return null;
-}
-
 // Mode démo : carte OSM avec POIs, balades, mode navigation GPS.
 export function MapScreen() {
+  const city = useCity();
+  // A new city starts from a fresh map: camera, selection and route all belong to the previous one.
+  return <CityMap key={city.id} city={city} />;
+}
+
+function CityMap({ city }: { city: City }) {
   const { colors } = useTheme();
+  const db = useSQLiteContext();
   const guidePlaces = useGuidePlaces();
+  const events = useCityEvents(city.id);
   const mapRef = useRef<MapRef>(null);
 
   // Toggles par catégorie
@@ -80,6 +52,11 @@ export function MapScreen() {
     GUIDE_CATEGORIES.map((c) => c.key),
   );
   const [showWalks, setShowWalks] = useState(true);
+  const [showEvents, setShowEvents] = useState(true);
+  const [selectedVenueId, setSelectedVenueId] = useState<string | null>(null);
+  const venues = useMemo(() => eventVenues(events ?? [], new Date()), [events]);
+  const busyPlaces = useMemo(() => placesWithEvents(events ?? [], new Date()), [events]);
+  const selectedVenue = venues.find((venue) => venue.id === selectedVenueId) ?? null;
 
   const toggleCategory = (key: string) => {
     setActiveCategories((prev) =>
@@ -98,7 +75,7 @@ export function MapScreen() {
   const { position: gpsPosition, permissionGranted, requestPermission } = useGPSTracking(navigationMode);
   const heading = useHeading(navigationMode);
 
-  // Routes OSRM chargées (géométries suivant les rues piétonnes)
+  // Tracés à pied des balades
   const [walksRoutes, setWalksRoutes] = useState<
     { id: string; name: string; coordinates: [number, number][] }[]
   >([]);
@@ -107,19 +84,19 @@ export function MapScreen() {
   const [userRoute, setUserRoute] = useState<[number, number][] | null>(null);
   const [routeLoading, setRouteLoading] = useState(false);
 
-  // Charge les routes OSRM au montage
+  // Charge les tracés au montage
   useEffect(() => {
-    loadWalksWithRoutes().then(setWalksRoutes).catch(console.warn);
-  }, []);
+    loadWalksWithRoutes(db, city).then(setWalksRoutes).catch(console.warn);
+  }, [db, city]);
 
   // Position : GPS réel en mode navigation, simulée sinon
   const position = navigationMode && gpsPosition
     ? { latitude: gpsPosition.latitude, longitude: gpsPosition.longitude }
-    : { latitude: 60.1699, longitude: 24.9384 };
+    : { latitude: city.center[1], longitude: city.center[0] };
   const userPos: [number, number] = [position.longitude, position.latitude];
 
   const selected = guidePlaces.find((p) => p.id === selectedId) ?? null;
-  const sharedWalks = useMemo(() => getSharedWalks(), []);
+  const sharedWalks = useMemo(() => getSharedWalks(city), [city]);
   const selectedWalk = sharedWalks.find((w) => w.id === selectedWalkId) ?? null;
 
   // Active le mode navigation GPS (demande la permission)
@@ -150,17 +127,16 @@ export function MapScreen() {
   // Description courte du POI
   const selectedDescription = useMemo(() => {
     if (!selected) return null;
-    const raw = guide as unknown as Array<{ id: string; fr: string; en: string }>;
-    const found = raw.find((g) => g.id === selected.id);
+    const found = GUIDES[city.id].find((g) => g.id === selected.id);
     if (!found) return null;
     return found.fr || found.en;
-  }, [selected]);
+  }, [selected, city]);
 
   // Calcule l'itinéraire vers le POI
   const showRouteToPoi = async () => {
     if (!selected) return;
     setRouteLoading(true);
-    const route = await fetchRoute(userPos, [selected.longitude, selected.latitude]);
+    const route = await fetchFootRoute([userPos, [selected.longitude, selected.latitude]]);
     setRouteLoading(false);
     if (route) {
       setUserRoute(route);
@@ -177,7 +153,7 @@ export function MapScreen() {
     if (!selectedWalk || selectedWalk.path.length < 2) return;
     setRouteLoading(true);
     const start = selectedWalk.path[0];
-    const route = await fetchRoute(userPos, start);
+    const route = await fetchFootRoute([userPos, start]);
     setRouteLoading(false);
     if (route) {
       setUserRoute(route);
@@ -200,6 +176,7 @@ export function MapScreen() {
           category: p.category,
           icon: `poi-${p.category || 'default'}`,
           selected: p.id === selectedId,
+          hasEvents: showEvents && busyPlaces.includes(p.id),
         },
         geometry: {
           type: 'Point' as const,
@@ -207,7 +184,7 @@ export function MapScreen() {
         },
       })),
     };
-  }, [guidePlaces, activeCategories, selectedId]);
+  }, [guidePlaces, activeCategories, selectedId, showEvents, busyPlaces]);
 
   // GeoJSON des balades
   const walksGeoJSON = useMemo(() => {
@@ -295,12 +272,25 @@ export function MapScreen() {
     if (!point || !mapRef.current) return;
 
     const poiFeatures = await mapRef.current.queryRenderedFeatures(point, {
-      layerIds: ['poi-icons', 'poi-selected', 'poi-halo'],
+      layers: ['poi-icons', 'poi-selected', 'poi-halo'],
     });
     if (poiFeatures && poiFeatures.length > 0) {
       const props = poiFeatures[0].properties as { id?: string } | undefined;
       if (props?.id) {
         setSelectedId(props.id);
+        setSelectedWalkId(null);
+        setSelectedVenueId(null);
+        return;
+      }
+    }
+
+    if (showEvents && venues.length > 0) {
+      const [venue] = await mapRef.current.queryRenderedFeatures(point, {
+        layers: [EVENT_VENUE_LAYER],
+      });
+      if (typeof venue?.properties?.id === 'string') {
+        setSelectedVenueId(venue.properties.id);
+        setSelectedId(null);
         setSelectedWalkId(null);
         return;
       }
@@ -308,7 +298,7 @@ export function MapScreen() {
 
     if (showWalks) {
       const walkFeatures = await mapRef.current.queryRenderedFeatures(point, {
-        layerIds: ['walks-line', 'walks-outline', 'walk-start', 'walk-end'],
+        layers: ['walks-line', 'walks-outline', 'walk-start', 'walk-end'],
       });
       if (walkFeatures && walkFeatures.length > 0) {
         const props = walkFeatures[0].properties as
@@ -318,6 +308,7 @@ export function MapScreen() {
         if (walkId) {
           setSelectedWalkId(walkId);
           setSelectedId(null);
+          setSelectedVenueId(null);
           return;
         }
       }
@@ -325,6 +316,7 @@ export function MapScreen() {
 
     setSelectedId(null);
     setSelectedWalkId(null);
+    setSelectedVenueId(null);
     setUserRoute(null);
   };
 
@@ -341,7 +333,7 @@ export function MapScreen() {
         onDidFailLoadingMap={() => setMapFailed(true)}
         onPress={handleMapPress}
       >
-        <Camera ref={camera} initialViewState={{ center: DEFAULT_CENTER, zoom: DEFAULT_ZOOM }} />
+        <Camera ref={camera} initialViewState={{ center: city.center, zoom: DEFAULT_ZOOM }} />
 
         <Images images={POI_IMAGES} />
 
@@ -471,6 +463,8 @@ export function MapScreen() {
           }}
         />
 
+        {showEvents && <EventVenueLayers venues={venues} selectedId={selectedVenueId} />}
+
         {/* POIs */}
         <GeoJSONSource id="pois" data={placesGeoJSON} />
         <Layer
@@ -497,6 +491,19 @@ export function MapScreen() {
           }}
         />
         <Layer
+          id="poi-events-badge"
+          type="circle"
+          source="pois"
+          filter={['==', ['get', 'hasEvents'], true]}
+          paint={{
+            'circle-radius': 6,
+            'circle-color': colors.lantern,
+            'circle-stroke-width': 1.5,
+            'circle-stroke-color': colors.ink,
+            'circle-translate': [12, -12],
+          }}
+        />
+        <Layer
           id="poi-selected"
           type="circle"
           source="pois"
@@ -509,6 +516,10 @@ export function MapScreen() {
           }}
         />
       </Map>
+
+      <SafeAreaView edges={['top']} style={styles.cities} pointerEvents="box-none">
+        <CitySwitch />
+      </SafeAreaView>
 
       {/* Boussole / indication nord en mode navigation */}
       {navigationMode && heading !== null && (
@@ -554,6 +565,27 @@ export function MapScreen() {
         >
           <Text style={{ fontSize: 20 }}>🛤️</Text>
         </Pressable>
+        {venues.length > 0 && (
+          <Pressable
+            accessibilityRole="button"
+            accessibilityLabel={t('events.onMap')}
+            accessibilityState={{ selected: showEvents }}
+            onPress={() => {
+              setShowEvents(!showEvents);
+              setSelectedVenueId(null);
+            }}
+            style={[
+              styles.roundToggle,
+              {
+                backgroundColor: showEvents ? colors.stamp : colors.paperLight,
+                borderColor: colors.ink,
+                opacity: showEvents ? 1 : 0.5,
+              },
+            ]}
+          >
+            <Text style={{ fontSize: 20 }}>🎭</Text>
+          </Pressable>
+        )}
       </View>
 
       {/* Boutons ronds flottants à droite */}
@@ -607,6 +639,9 @@ export function MapScreen() {
           {selectedDescription && (
             <Text style={[styles.description, { color: colors.ink }]}>{selectedDescription}</Text>
           )}
+          <ScrollView style={styles.events}>
+            <PlaceEvents key={selected.id} placeId={selected.id} events={events} />
+          </ScrollView>
           <View style={styles.actionRow}>
             <Pressable
               onPress={showRouteToPoi}
@@ -632,8 +667,7 @@ export function MapScreen() {
             </Pressable>
             <Pressable
               onPress={() => {
-                const raw = guide as unknown as Array<{ id: string; url: string }>;
-                const found = raw.find((g) => g.id === selected.id);
+                const found = GUIDES[city.id].find((g) => g.id === selected.id);
                 if (found?.url) Linking.openURL(found.url);
               }}
               style={[styles.actionButton, { backgroundColor: colors.paperLight, borderColor: colors.ink, borderWidth: 1.5 }]}
@@ -642,6 +676,14 @@ export function MapScreen() {
             </Pressable>
           </View>
         </View>
+      )}
+
+      {selectedVenue && (
+        <EventVenueCard
+          key={selectedVenue.id}
+          venue={selectedVenue}
+          onClose={() => setSelectedVenueId(null)}
+        />
       )}
 
       {/* Fenêtre d'info balade sélectionnée */}
@@ -680,6 +722,7 @@ export function MapScreen() {
 
 const styles = StyleSheet.create({
   screen: { flex: 1 },
+  cities: { position: 'absolute', top: spacing.sm, left: spacing.md },
   categoryColumn: {
     position: 'absolute',
     left: spacing.md,
@@ -702,7 +745,7 @@ const styles = StyleSheet.create({
   compass: {
     position: 'absolute',
     top: spacing.lg,
-    alignSelf: 'center',
+    right: spacing.md,
     flexDirection: 'row',
     alignItems: 'center',
     gap: spacing.xs,
@@ -767,6 +810,12 @@ const styles = StyleSheet.create({
     fontSize: 14,
     lineHeight: 20,
     marginBottom: spacing.md,
+  },
+  // The card never covers the whole map: a long programme scrolls inside it.
+  events: {
+    maxHeight: 240,
+    flexGrow: 0,
+    marginBottom: spacing.sm,
   },
   closeButton: {
     position: 'absolute',

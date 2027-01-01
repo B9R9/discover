@@ -17,6 +17,9 @@ Format :
 - **Erreur** : la doc et le runbook n'étaient pas prévus dans le workflow ; rien ne forçait à les écrire pendant le développement.
 - **Règle** : chaque changement met à jour `docs/README.md` et `docs/runbook.md` dans le même commit, et `.claude/lessons.md` avant de clore la tâche (règle 7 de `.claude/CLAUDE.md`).
 
+- **Erreur** : avec « réduire les animations », `withDelay` et `withTiming` de Reanimated sautent aussi le délai : l'écran de lancement aurait disparu tout de suite. Vu seulement en rendant l'écran dans ce mode.
+- **Règle** : un fondu qui sert de minuterie passe `ReduceMotion.Never` au délai et à l'animation. Vérifier chaque écran animé aussi avec les animations réduites.
+
 - **Erreur** : après ajout d'`expo-task-manager`, l'app plantait sur le téléphone dès qu'une position arrivait en arrière-plan (permission `RECEIVE_BOOT_COMPLETED` manquante). Les tests Jest ne pouvaient pas le voir.
 - **Règle** : après tout ajout de module natif, vérifier le manifeste généré (`app/android/app/src/main/AndroidManifest.xml`) et lancer l'app sur le téléphone en lisant `adb logcat | grep -E "FATAL|AndroidRuntime"` avant de dire que c'est fini.
 
@@ -89,3 +92,18 @@ Format :
 - **Erreur** : la PR 14 partait de `main` (sans l'anglais de la PR 10) ; fusionnée sur la pile, ses clés n'avaient pas de texte anglais et un test construisait `CachedPlace` sans `recommended`.
 - **Règle** : une branche qui ne part pas de la pile se fusionne dessus avant d'ajouter quoi que ce soit, puis typecheck tout de suite ; chaque nouvelle clé de `fr*.ts` a son texte dans `en*.ts`.
 - Cacher une fonctionnalité, c'est passer son interrupteur à `false` dans `app/src/features/flags/features.ts`, pas supprimer son code ; ses tests forcent l'interrupteur à `true`.
+
+- **Erreur** : livrer à Baptiste des ambiances sonores fabriquées par programme, sans pouvoir les écouter. Il les a trouvées affreuses.
+- **Règle** : pas de son d'ambiance synthétisé ; une voix enregistrée seule, ou un vrai enregistrement libre de droits. Dire clairement ce qui n'a pas été écouté, et livrer une page d'écoute avant de brancher tout le contenu.
+- **Erreur** : une image d'Helsinki masquée pour Paris au lieu d'être remplacée. **Règle** : quand on ajoute une ville, chercher chaque élément propre à l'ancienne (images comprises) et fournir son équivalent.
+- L'écran Explorer (`app/src/app/explore.tsx`) était resté sur Helsinki, jugé « désactivé » à tort : une route absente de `_layout.tsx` garde quand même son onglet. Avant d'écarter un écran, vérifier qu'il n'est vraiment pas accessible.
+- `router.project-osrm.org` ignore le profil `foot` de l'URL et calcule pour la voiture. Pour un tracé à pied : `features/walks/footRoute.ts`.
+
+- **Erreur** : les 50 premières adresses d'Helsinki étaient placées à la main ; 36 étaient fausses de plus de 50 m, donc impossibles à valider par une photo sur place.
+- **Règle** : une position ne se devine pas. À Helsinki, la prendre dans le registre de la Ville (`api.hel.fi/servicemap`) ; ailleurs, dans une source vérifiable. Une balade se contrôle en regardant son tracé sur une carte.
+
+- **Erreur** : le test d'Explorer tournait sans fin après l'ajout d'un hook qui lit la base : le faux `useSQLiteContext` rendait un nouvel objet à chaque rendu, donc l'effet `[db]` repartait toujours.
+- **Règle** : un faux `useSQLiteContext` rend toujours le même objet, comme le vrai.
+
+- **Erreur** : les appels à `queryRenderedFeatures` de la carte passaient `layerIds`, un nom d'option d'une ancienne version de MapLibre : ignorée, elle faisait chercher dans toutes les couches, et un toucher pouvait être pris pour un autre repère. Le typecheck le signalait, mais ses erreurs déjà connues cachaient celle-ci.
+- **Règle** : l'option s'appelle `layers` (v11). Lire les erreurs de typecheck du fichier qu'on modifie, même anciennes.

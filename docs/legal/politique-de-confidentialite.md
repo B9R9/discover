@@ -49,6 +49,7 @@ La base légale est le contrat (le service que tu demandes en créant un compte 
 - **Render** (notre API), hébergé à Francfort (Allemagne). Comme tout serveur, il voit l'adresse IP des requêtes.
 - **Resend** (envoi des e-mails de connexion) reçoit ton adresse e-mail.
 - **openrouteservice** (HeiGIT, Allemagne) calcule les itinéraires à pied. Ton téléphone l'appelle directement, sans passer par nos serveurs, avec le point de départ et d'arrivée, quand tu demandes l'itinéraire vers un lieu découvert ou quand tu dessines une balade.
+- **FOSSGIS** (routing.openstreetmap.de, Allemagne) prend le relais quand openrouteservice ne répond pas, et reçoit les mêmes points.
 - **OpenFreeMap** fournit le fond de carte. Ton téléphone télécharge les tuiles de la carte, ce qui lui donne ton adresse IP et la zone affichée.
 - **Google Play** traite les paiements. Nous ne voyons jamais tes moyens de paiement.
 

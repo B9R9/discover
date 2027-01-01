@@ -1,4 +1,4 @@
-import { colors, colorsDark, nordicLight, nordicDark, type ThemeColors } from './tokens';
+import { brand, colors, colorsDark, nordicLight, nordicDark, type ThemeColors } from './tokens';
 
 function luminance(hex: string): number {
   const [r, g, b] = [1, 3, 5].map((i) => {
@@ -43,4 +43,12 @@ describe.each(themes)('%s theme', (_name, c) => {
 
 it('dark theme defines every light token', () => {
   expect(Object.keys(colorsDark).sort()).toEqual(Object.keys(colors).sort());
+});
+
+it.each([
+  ['light', brand.light],
+  ['dark', brand.dark],
+])('loading scene text is readable (%s)', (_name, scene) => {
+  expect(contrast(scene.text, scene.mist)).toBeGreaterThanOrEqual(4.5);
+  expect(contrast(scene.muted, scene.mist)).toBeGreaterThanOrEqual(4.5);
 });
