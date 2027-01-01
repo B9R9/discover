@@ -3,7 +3,7 @@ import { useState } from 'react';
 import { Pressable, Text, View } from 'react-native';
 
 import { eventsAtPlace } from '@/features/events/cityEvents';
-import { feastsAtPlace } from '@/features/events/feasts';
+import { feastsAtPlace, type Feast } from '@/features/events/feasts';
 import { t } from '@/lib/i18n/t';
 import { fonts, spacing } from '@/theme/tokens';
 import { useTheme } from '@/theme/useTheme';
@@ -12,7 +12,7 @@ import { EventRow, FeastRow } from './EventRow';
 
 const SHORT_LIST = 2;
 
-// What happens at this place now and soon. Nothing at all when there is nothing to say.
+// What happens at a guide place now and soon. Nothing at all when there is nothing to say.
 export function PlaceEvents({
   placeId,
   events,
@@ -20,12 +20,25 @@ export function PlaceEvents({
   placeId: string;
   events: readonly DetourEvent[] | null;
 }) {
-  const { colors } = useTheme();
-  const [open, setOpen] = useState(false);
   const now = new Date();
   const feasts = feastsAtPlace(placeId, now);
   const here = eventsAtPlace(events ?? [], placeId, now);
   if (feasts.length + here.length === 0) return null;
+  return <EventList feasts={feasts} events={here} now={now} />;
+}
+
+// Two events, the others on demand.
+export function EventList({
+  feasts = [],
+  events: here,
+  now,
+}: {
+  feasts?: readonly Feast[];
+  events: readonly DetourEvent[];
+  now: Date;
+}) {
+  const { colors } = useTheme();
+  const [open, setOpen] = useState(false);
   const hidden = here.length - SHORT_LIST;
   return (
     <View style={{ gap: spacing.xs }}>

@@ -48,6 +48,47 @@ export function eventsAtPlace(
   return [...currentEvents(here, 'concert', now), ...currentEvents(here, 'exhibition', now)];
 }
 
+// The guide places with something on: they get a badge on the map.
+export function placesWithEvents(events: readonly DetourEvent[], now: Date): string[] {
+  return Object.keys(PLACE_VENUES).filter((id) => eventsAtPlace(soon(events, now), id, now).length);
+}
+
+export interface EventVenue {
+  id: string;
+  name: string;
+  latitude: number;
+  longitude: number;
+  events: DetourEvent[];
+}
+
+// "Helsinki" as a whole (festivals spread over the city): its point is not a place to go to.
+const WHOLE_CITY = 'matko:732';
+const MAP_DAYS = 30;
+
+const soon = (events: readonly DetourEvent[], now: Date): DetourEvent[] =>
+  events.filter((event) => startOf(event) <= now.getTime() + MAP_DAYS * DAY_MS);
+
+// The venues to add on the map: something on in the coming month, and not already a guide place.
+export function eventVenues(events: readonly DetourEvent[], now: Date): EventVenue[] {
+  const known = new Set([WHOLE_CITY, ...Object.values(PLACE_VENUES).flat()]);
+  const venues = new Map<string, EventVenue>();
+  const list = soon(events, now);
+  for (const event of [
+    ...currentEvents(list, 'concert', now),
+    ...currentEvents(list, 'exhibition', now),
+  ]) {
+    const id = event.venueId;
+    if (!id || known.has(id)) continue;
+    const venue = venues.get(id);
+    if (venue) venue.events.push(event);
+    else {
+      const { placeName: name, latitude, longitude } = event;
+      venues.set(id, { id, name, latitude, longitude, events: [event] });
+    }
+  }
+  return [...venues.values()];
+}
+
 // The source has no French: a French phone reads English, then Finnish.
 export function eventText(event: DetourEvent): { title: string; description: string } {
   const language = currentLanguage();

@@ -2,6 +2,7 @@ import type { DetourEvent } from '@discover/shared';
 import { fireEvent, render, screen } from '@testing-library/react-native';
 
 import { CityEventsSection } from '@/components/CityEventsSection';
+import { EventVenueCard } from '@/components/EventVenueCard';
 import { PlaceEvents } from '@/components/PlaceEvents';
 import { parseEvents } from '@/features/outings/outingsApi';
 import { setLanguage } from '@/lib/i18n/language';
@@ -11,7 +12,9 @@ import {
   eventDateLine,
   eventsAtPlace,
   eventText,
+  eventVenues,
   feastDateLine,
+  placesWithEvents,
 } from './cityEvents';
 import { feastsAtPlace, upcomingFeasts } from './feasts';
 
@@ -124,4 +127,35 @@ test('the city section switches from exhibitions to concerts and shows the next 
   await fireEvent.press(screen.getByText('CONCERTS'));
   expect(screen.getByText(/English concert/)).toBeTruthy();
   expect(screen.queryByText(/English a/)).toBeNull();
+});
+
+test('the map adds one marker per venue that is not a guide place, for the coming month', () => {
+  const again = {
+    ...concert,
+    id: 'again',
+    startsAt: '2027-01-20T17:00:00Z',
+    endsAt: '2027-01-20T19:00:00Z',
+  };
+  const later = event('later', {
+    venueId: 'tprek:1',
+    startsAt: '2027-03-01T17:00:00Z',
+    endsAt: '2027-04-01T19:00:00Z',
+  });
+  const everywhere = event('lux', { venueId: 'matko:732' });
+  const list = [event('kiasma'), again, concert, later, everywhere];
+  const venues = eventVenues(list, NOW);
+  expect(venues.map((venue) => [venue.id, venue.events.map((e) => e.id)])).toEqual([
+    ['tprek:20633', ['concert', 'again']],
+  ]);
+  expect(placesWithEvents(list, NOW)).toEqual(['hel-40']);
+});
+
+test('the card of a venue shows its programme and closes', async () => {
+  const onClose = jest.fn();
+  const [venue] = eventVenues([{ ...concert, placeName: 'Musiikkitalo' }], NOW);
+  await render(<EventVenueCard venue={venue!} onClose={onClose} />);
+  expect(screen.getByText('Musiikkitalo')).toBeTruthy();
+  expect(screen.getByText(/mer. 13 janv., 19:00/)).toBeTruthy();
+  await fireEvent.press(screen.getByLabelText('Fermer'));
+  expect(onClose).toHaveBeenCalled();
 });

@@ -18,6 +18,8 @@ export const svEvents: Record<keyof typeof frEvents, string> = {
   'events.less': 'Visa färre',
   'events.empty': 'Programmet är inte tillgängligt just nu.',
   'events.opensSite': 'Öppnar webbplatsen',
+  'events.close': 'Stäng',
+  'events.onMap': 'Evenemang på kartan',
   'events.source': 'Källa: Helsingfors stad, Linked Events (CC BY 4.0)',
   'feast.newYear.name': 'Nyår',
   'feast.newYear.text': 'Gratis konsert och nedräkning på Medborgartorget framför Ode.',

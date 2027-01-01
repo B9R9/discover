@@ -18,6 +18,8 @@ export const enEvents: Record<keyof typeof frEvents, string> = {
   'events.less': 'Show less',
   'events.empty': 'The programme is not available right now.',
   'events.opensSite': 'Opens the website',
+  'events.close': 'Close',
+  'events.onMap': 'Events on the map',
   'events.source': 'Source: City of Helsinki, Linked Events (CC BY 4.0)',
   'feast.newYear.name': 'New Year',
   'feast.newYear.text': 'Free concert and countdown on Kansalaistori square, in front of Oodi.',

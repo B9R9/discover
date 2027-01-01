@@ -15,10 +15,13 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { MapLoading } from '@/components/MapLoading';
 import { CitySwitch } from '@/components/CitySwitch';
+import { EventVenueCard } from '@/components/EventVenueCard';
+import { EVENT_VENUE_LAYER, EventVenueLayers } from '@/components/EventVenueLayers';
 import { PlaceEvents } from '@/components/PlaceEvents';
 import type { City } from '@/features/city/cities';
 import { useCity } from '@/features/city/useCity';
 import { OSM_STYLE, POI_IMAGES } from '@/features/demo/demoMap';
+import { eventVenues, placesWithEvents } from '@/features/events/cityEvents';
 import { useCityEvents } from '@/features/events/useCityEvents';
 import { DEFAULT_ZOOM } from '@/features/map/mapStyle';
 import { loadWalksWithRoutes, getSharedWalks } from '@/features/demo/demoWalks';
@@ -26,6 +29,7 @@ import { GUIDE_CATEGORIES, GUIDES, useGuidePlaces } from '@/features/places/useG
 import { useGPSTracking } from '@/features/location/useGPSTracking';
 import { useHeading } from '@/features/places/useHeading';
 import { fetchFootRoute } from '@/features/walks/footRoute';
+import { t } from '@/lib/i18n/t';
 import { spacing, radius, fonts } from '@/theme/tokens';
 import { useTheme } from '@/theme/useTheme';
 
@@ -48,6 +52,11 @@ function CityMap({ city }: { city: City }) {
     GUIDE_CATEGORIES.map((c) => c.key),
   );
   const [showWalks, setShowWalks] = useState(true);
+  const [showEvents, setShowEvents] = useState(true);
+  const [selectedVenueId, setSelectedVenueId] = useState<string | null>(null);
+  const venues = useMemo(() => eventVenues(events ?? [], new Date()), [events]);
+  const busyPlaces = useMemo(() => placesWithEvents(events ?? [], new Date()), [events]);
+  const selectedVenue = venues.find((venue) => venue.id === selectedVenueId) ?? null;
 
   const toggleCategory = (key: string) => {
     setActiveCategories((prev) =>
@@ -167,6 +176,7 @@ function CityMap({ city }: { city: City }) {
           category: p.category,
           icon: `poi-${p.category || 'default'}`,
           selected: p.id === selectedId,
+          hasEvents: showEvents && busyPlaces.includes(p.id),
         },
         geometry: {
           type: 'Point' as const,
@@ -174,7 +184,7 @@ function CityMap({ city }: { city: City }) {
         },
       })),
     };
-  }, [guidePlaces, activeCategories, selectedId]);
+  }, [guidePlaces, activeCategories, selectedId, showEvents, busyPlaces]);
 
   // GeoJSON des balades
   const walksGeoJSON = useMemo(() => {
@@ -262,12 +272,25 @@ function CityMap({ city }: { city: City }) {
     if (!point || !mapRef.current) return;
 
     const poiFeatures = await mapRef.current.queryRenderedFeatures(point, {
-      layerIds: ['poi-icons', 'poi-selected', 'poi-halo'],
+      layers: ['poi-icons', 'poi-selected', 'poi-halo'],
     });
     if (poiFeatures && poiFeatures.length > 0) {
       const props = poiFeatures[0].properties as { id?: string } | undefined;
       if (props?.id) {
         setSelectedId(props.id);
+        setSelectedWalkId(null);
+        setSelectedVenueId(null);
+        return;
+      }
+    }
+
+    if (showEvents && venues.length > 0) {
+      const [venue] = await mapRef.current.queryRenderedFeatures(point, {
+        layers: [EVENT_VENUE_LAYER],
+      });
+      if (typeof venue?.properties?.id === 'string') {
+        setSelectedVenueId(venue.properties.id);
+        setSelectedId(null);
         setSelectedWalkId(null);
         return;
       }
@@ -275,7 +298,7 @@ function CityMap({ city }: { city: City }) {
 
     if (showWalks) {
       const walkFeatures = await mapRef.current.queryRenderedFeatures(point, {
-        layerIds: ['walks-line', 'walks-outline', 'walk-start', 'walk-end'],
+        layers: ['walks-line', 'walks-outline', 'walk-start', 'walk-end'],
       });
       if (walkFeatures && walkFeatures.length > 0) {
         const props = walkFeatures[0].properties as
@@ -285,6 +308,7 @@ function CityMap({ city }: { city: City }) {
         if (walkId) {
           setSelectedWalkId(walkId);
           setSelectedId(null);
+          setSelectedVenueId(null);
           return;
         }
       }
@@ -292,6 +316,7 @@ function CityMap({ city }: { city: City }) {
 
     setSelectedId(null);
     setSelectedWalkId(null);
+    setSelectedVenueId(null);
     setUserRoute(null);
   };
 
@@ -438,6 +463,8 @@ function CityMap({ city }: { city: City }) {
           }}
         />
 
+        {showEvents && <EventVenueLayers venues={venues} selectedId={selectedVenueId} />}
+
         {/* POIs */}
         <GeoJSONSource id="pois" data={placesGeoJSON} />
         <Layer
@@ -461,6 +488,19 @@ function CityMap({ city }: { city: City }) {
             'icon-size': 0.3,
             'icon-allow-overlap': true,
             'icon-ignore-placement': true,
+          }}
+        />
+        <Layer
+          id="poi-events-badge"
+          type="circle"
+          source="pois"
+          filter={['==', ['get', 'hasEvents'], true]}
+          paint={{
+            'circle-radius': 6,
+            'circle-color': colors.lantern,
+            'circle-stroke-width': 1.5,
+            'circle-stroke-color': colors.ink,
+            'circle-translate': [12, -12],
           }}
         />
         <Layer
@@ -525,6 +565,27 @@ function CityMap({ city }: { city: City }) {
         >
           <Text style={{ fontSize: 20 }}>🛤️</Text>
         </Pressable>
+        {venues.length > 0 && (
+          <Pressable
+            accessibilityRole="button"
+            accessibilityLabel={t('events.onMap')}
+            accessibilityState={{ selected: showEvents }}
+            onPress={() => {
+              setShowEvents(!showEvents);
+              setSelectedVenueId(null);
+            }}
+            style={[
+              styles.roundToggle,
+              {
+                backgroundColor: showEvents ? colors.stamp : colors.paperLight,
+                borderColor: colors.ink,
+                opacity: showEvents ? 1 : 0.5,
+              },
+            ]}
+          >
+            <Text style={{ fontSize: 20 }}>🎭</Text>
+          </Pressable>
+        )}
       </View>
 
       {/* Boutons ronds flottants à droite */}
@@ -615,6 +676,14 @@ function CityMap({ city }: { city: City }) {
             </Pressable>
           </View>
         </View>
+      )}
+
+      {selectedVenue && (
+        <EventVenueCard
+          key={selectedVenue.id}
+          venue={selectedVenue}
+          onClose={() => setSelectedVenueId(null)}
+        />
       )}
 
       {/* Fenêtre d'info balade sélectionnée */}

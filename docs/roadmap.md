@@ -722,8 +722,9 @@ Référence : `docs/design.md` (charte validée, mode clair et mode sombre) et l
 
 - [x] Serveur : collecte des expos et concerts depuis Linked Events, migration, tâche quotidienne
 - [x] App : « À voir ici » sur la fiche d'un lieu, « En ce moment à Helsinki » dans Explorer, calendrier des fêtes
+- [x] Carte : repère par salle d'événements, pastille sur les lieux du guide, programme au toucher
 - [ ] En ligne : migration `20270101000000_collected_events.sql`, premier passage de `events.yml`
 - [ ] Voir les écrans sur le téléphone
-- [ ] Plus tard : programme de Vappu et des autres fêtes depuis l'API, salles de concert comme repères sur la carte
+- [ ] Plus tard : programme de Vappu et des autres fêtes depuis l'API
 
 Bilan : essayé sur une base Postgres locale avec les vraies données (collecte, deuxième passage, suppression, `GET /events`). `MapScreen.tsx` dépassait déjà 500 lignes : non découpé ici pour ne pas gêner les PR ouvertes qui le modifient.

@@ -16,6 +16,8 @@ export const frEvents = {
   'events.less': 'Réduire',
   'events.empty': 'Programme indisponible pour le moment.',
   'events.opensSite': 'Ouvre le site',
+  'events.close': 'Fermer',
+  'events.onMap': 'Événements sur la carte',
   'events.source': "Source : Ville d'Helsinki, Linked Events (CC BY 4.0)",
   'feast.newYear.name': 'Nouvel An',
   'feast.newYear.text':

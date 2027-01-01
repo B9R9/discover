@@ -18,6 +18,8 @@ export const fiEvents: Record<keyof typeof frEvents, string> = {
   'events.less': 'Näytä vähemmän',
   'events.empty': 'Ohjelma ei ole nyt saatavilla.',
   'events.opensSite': 'Avaa verkkosivun',
+  'events.close': 'Sulje',
+  'events.onMap': 'Tapahtumat kartalla',
   'events.source': 'Lähde: Helsingin kaupunki, Linked Events (CC BY 4.0)',
   'feast.newYear.name': 'Uusivuosi',
   'feast.newYear.text': 'Ilmainen konsertti ja lähtölaskenta Kansalaistorilla Oodin edessä.',
