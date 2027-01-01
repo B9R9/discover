@@ -718,3 +718,14 @@ Référence : `docs/design.md` (charte validée, mode clair et mode sombre) et l
 - [x] Mots doux (7f, 2026-11-07) d'après `MotsDoux.dc.html` : commentaires courts sous un post, serveur (migration, routes, tests) et app (`CommentsModal`). Pas encore testé avec deux comptes. Tampons Ville et % dévoilé de Moi non faits : « ville » ne colle pas à nos cartes (départements) et le % n'a pas de définition.
 - [x] Carte de départ : Helsinki (2026-11-07). Entrée `helsinki` dans `departments.ts` (relation OSM 34914, vérifiée), collecte `npm run collect -- helsinki` faite en local : 4774 lieux. Collectée en ligne aussi (2026-11-07) ; il reste à l'ajouter à `.github/workflows/collect.yml` et à créer le produit `map_helsinki` si on la vend un jour (elle est offerte à qui s'y trouve).
 - [x] France mise de côté (2026-11-07) : la collecte hebdomadaire (`collect.yml`) ne fait plus que Helsinki. La liste des départements, les prix et les produits France restent dans le code, sans être utilisés ni retirés ; gironde et landes se collectent à la main. Les données déjà en ligne ne bougent pas.
+
+## Événements d'Helsinki (2027-01-01)
+
+- [x] Serveur : collecte des expos et concerts depuis Linked Events, migration, tâche quotidienne
+- [x] App : « À voir ici » sur la fiche d'un lieu, « En ce moment à Helsinki » dans Explorer, calendrier des fêtes
+- [x] Carte : repère par salle d'événements, pastille sur les lieux du guide, programme au toucher
+- [ ] En ligne : migration `20270101000000_collected_events.sql`, premier passage de `events.yml`
+- [ ] Voir les écrans sur le téléphone
+- [ ] Plus tard : programme de Vappu et des autres fêtes depuis l'API
+
+Bilan : essayé sur une base Postgres locale avec les vraies données (collecte, deuxième passage, suppression, `GET /events`). `MapScreen.tsx` dépassait déjà 500 lignes : non découpé ici pour ne pas gêner les PR ouvertes qui le modifient.
