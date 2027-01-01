@@ -89,3 +89,21 @@ Ajoutées le 2026-12-31, à la demande de Baptiste :
 Accès vérifiés le 2026-12-31. Père-Lachaise : jusqu'à 17 h 30 en hiver (6 nov. 2026 au 15 mars 2027), dernier accès 15 min avant ; musique, vélos et chiens interdits ; tombe d'Héloïse et Abélard en restauration jusqu'en août 2027 (paris.fr). Passages Choiseul, Grand-Cerf et Bourg-l'Abbé fermés le dimanche ; passage du Caire laissé de côté, annoncé fermé pour travaux (passagesetgaleries.fr). Hameau du Danube laissé de côté : privé. Les allées sont habitées : y marcher sans bruit. Positions : visorando.com (Père-Lachaise), etvoila.paris (Thermopyles, Bourg-l'Abbé), Wikipédia (tombe d'Oscar Wilde, passage Brady) ; les autres à la main, à environ 100 m près.
 
 Récits audio (`app/src/features/audioWalk/catalogParis.json`) pour centre, Montmartre, Marais et passages couverts. Leurs étapes sont des étapes de la balade : déplacer un point ici demande de le déplacer aussi là-bas (un test le vérifie). Sources des faits, vérifiées le 2026-12-30 : Wikipédia (pont des Arts, pyramide du Louvre, Moulin de la Galette, Lapin Agile, Sacré-Cœur, place des Vosges, musée Carnavalet, galeries Véro-Dodat et Vivienne, passages des Panoramas et Verdeau), musée de l'Orangerie (Nymphéas), paris.fr (mur des je t'aime), Paris ZigZag (place de Grève), Sortir à Paris (boulet de l'hôtel de Sens), Brut (dates de Notre-Dame).
+
+Ambiances des récits français : enregistrements réels faits à Paris, collection radio aporee d'archive.org, tous indiqués « domaine public » par leur auteur (vérifié le 2026-12-31). Quand le lieu exact n'existe pas, un endroit proche ou semblable le remplace.
+
+| Étape | Lieu de l'enregistrement | Auteur | Source |
+| --- | --- | --- | --- |
+| Place des Abbesses | place des Abbesses | Carlo Patrão | [aporee_24490_28423](https://archive.org/details/aporee_24490_28423) |
+| Notre-Dame, pyramide du Louvre | square du Vert-Galant | Thijs Geritz | [aporee_44694_50797](https://archive.org/details/aporee_44694_50797) |
+| Pont des Arts, Hôtel de Ville | la Seine, quai Voltaire | Piotrek Zyla | [aporee_52829_60350](https://archive.org/details/aporee_52829_60350) |
+| Orangerie | entrée des Tuileries, place de la Concorde | pauline.detavernier | [aporee_70874_82634](https://archive.org/details/aporee_70874_82634) |
+| Moulin de la Galette | square d'Anvers | Peter Cusack | [aporee_64288_74175](https://archive.org/details/aporee_64288_74175) |
+| Lapin Agile | terrasse de café, rue de La Jonquière | Richard Bentley | [aporee_44371_50460](https://archive.org/details/aporee_44371_50460) |
+| Sacré-Cœur | Montmartre | Claire Sauvaget | [aporee_74139_86743](https://archive.org/details/aporee_74139_86743) |
+| Carnavalet | rue Roger-Verlomme | henry.yohann | [aporee_55704_63669](https://archive.org/details/aporee_55704_63669) |
+| Place des Vosges | arcades de la place | henry.yohann | [aporee_55708_63673](https://archive.org/details/aporee_55708_63673) |
+| Hôtel de Sens | merle dans une cour, rue Sedaine | Laurent Vu The | [aporee_51997_59371](https://archive.org/details/aporee_51997_59371) |
+| Véro-Dodat, passage Verdeau | passage Choiseul | Carlo Patrao | [aporee_32628_37507](https://archive.org/details/aporee_32628_37507) |
+| Galerie Vivienne | coupole de la Bourse de Commerce | Flavien Gillié | [aporee_63981_73775](https://archive.org/details/aporee_63981_73775) |
+| Passage des Panoramas | restaurant, place de la Nation | raphaelr | [aporee_62693_72129](https://archive.org/details/aporee_62693_72129) |

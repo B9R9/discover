@@ -110,19 +110,6 @@ export function cityWalks(city: City): { index: number; walk: WalkData }[] {
     .filter(({ walk }) => isInCity(city, walk.waypoints[0]!));
 }
 
-// Charge les tracés à pied des balades de la ville.
-export async function loadWalksWithRoutes(
-  db: Db,
-  city: City,
-): Promise<{ id: string; name: string; coordinates: [number, number][] }[]> {
-  return Promise.all(
-    cityWalks(city).map(async ({ walk, index: i }) => {
-      const coordinates = await walkRoute(db, walk.waypoints);
-      return { id: `walk-${i}`, name: walk.name, coordinates };
-    }),
-  );
-}
-
 // GeoJSON synchrone avec waypoints directs (avant le chargement des tracés)
 export function getWalksGeoJSON(): GeoJSON.FeatureCollection {
   return {

@@ -5,6 +5,7 @@ import { useMemo, useState } from 'react';
 import { ScrollView, StyleSheet, Text } from 'react-native';
 
 import { useAudioGuide, type GuideStatus } from '@/features/audioWalk/useAudioGuide';
+import { clipTitle, type RoutedClip } from '@/features/audioWalk/useWalkClips';
 import { t } from '@/lib/i18n/t';
 import { fonts, radius, spacing, type ThemeColors } from '@/theme/tokens';
 import { useTheme } from '@/theme/useTheme';
@@ -27,7 +28,15 @@ function statusText(status: GuideStatus, heard: number, count: number, index: nu
 }
 
 // Under the walk's map: listen to its clips as you reach them, or, on your own walk, describe a spot.
-export function AudioGuidePanel({ walk, fix }: { walk: SharedWalk; fix: LocationObject | null }) {
+export function AudioGuidePanel({
+  walk,
+  clips,
+  fix,
+}: {
+  walk: SharedWalk;
+  clips: readonly RoutedClip[];
+  fix: LocationObject | null;
+}) {
   const { colors, nordic } = useTheme();
   const styles = useMemo(() => createStyles(colors, nordic), [colors, nordic]);
   const [listening, setListening] = useState(false);
@@ -35,7 +44,7 @@ export function AudioGuidePanel({ walk, fix }: { walk: SharedWalk; fix: Location
   const [showText, setShowText] = useState(false);
   const [automatic, setAutomatic] = useState(false);
   const immersive = hasScenes(walk);
-  const guide = useAudioGuide(walk, listening, automatic ? fix : null);
+  const guide = useAudioGuide(walk, clips, listening, automatic ? fix : null);
   const count = guide.clips.length;
   const recorded = guide.clips.some((clip) => clip.narrated);
   const immersiveIntro = recorded ? 'audioWalk.introRecorded' : 'audioWalk.intro';
@@ -51,14 +60,16 @@ export function AudioGuidePanel({ walk, fix }: { walk: SharedWalk; fix: Location
       {count > 0 && !listening && (
         <>
           <Text style={styles.hint}>{t(immersive ? immersiveIntro : 'audioWalk.warning')}</Text>
-          <Button onDark={nordic}
+          <Button
+            onDark={nordic}
             label={t('audioWalk.auto')}
             onPress={() => {
               setAutomatic(true);
               setListening(true);
             }}
           />
-          <Button onDark={nordic}
+          <Button
+            onDark={nordic}
             label={t('audioWalk.free')}
             variant="secondary"
             onPress={() => {
@@ -85,33 +96,41 @@ export function AudioGuidePanel({ walk, fix }: { walk: SharedWalk; fix: Location
                     )}
           </Text>
           {current && (
-            <Button onDark={nordic}
-              label={guide.paused && current.story ? 'Relire le récit' : t(guide.paused ? 'audioWalk.resume' : 'audioWalk.pause')}
+            <Button
+              onDark={nordic}
+              label={
+                guide.paused && current.story
+                  ? 'Relire le récit'
+                  : t(guide.paused ? 'audioWalk.resume' : 'audioWalk.pause')
+              }
               onPress={guide.paused ? guide.resume : guide.pause}
             />
           )}
           {guide.last && (
             <>
               {typeof guide.last.audioUrl === 'number' && (
-                <Text style={styles.title}>{guide.last.transcript.split(' · ')[0]}</Text>
+                <Text style={styles.title}>{clipTitle(guide.last)}</Text>
               )}
               {showText && <Text style={styles.transcript}>{guide.last.transcript}</Text>}
-              <Button onDark={nordic}
+              <Button
+                onDark={nordic}
                 label={t('audioWalk.showText')}
                 onPress={() => setShowText(!showText)}
                 variant="secondary"
               />
             </>
           )}
-          <Button onDark={nordic}
+          <Button
+            onDark={nordic}
             label={t('audioWalk.end')}
             onPress={() => setListening(false)}
             variant="secondary"
           />
           {guide.clips.map((clip, index) => (
-            <Button onDark={nordic}
+            <Button
+              onDark={nordic}
               key={clip.id}
-              label={String(index + 1) + ' · ' + clip.transcript.split(' · ')[0]!.slice(0, 21)}
+              label={String(index + 1) + ' · ' + clipTitle(clip).slice(0, 21)}
               variant="secondary"
               onPress={() => {
                 setAutomatic(false);
@@ -122,7 +141,8 @@ export function AudioGuidePanel({ walk, fix }: { walk: SharedWalk; fix: Location
         </>
       )}
       {canDescribe && !listening && (
-        <Button onDark={nordic}
+        <Button
+          onDark={nordic}
           label={t('audioWalk.describe')}
           onPress={() => setRecording(true)}
           variant="secondary"
@@ -136,9 +156,19 @@ export function AudioGuidePanel({ walk, fix }: { walk: SharedWalk; fix: Location
 const createStyles = (colors: ThemeColors, nordic: boolean) => {
   const c = nordic ? { ...colors, ink: colors.onTabBar, muted: colors.onTabBar } : colors;
   return StyleSheet.create({
-    scroll: { flexGrow: 0, flexShrink: 1, maxHeight: '50%', ...(nordic ? { backgroundColor: c.tabBar, borderRadius: radius.md, margin: spacing.sm } : {}) },
+    scroll: {
+      flexGrow: 0,
+      flexShrink: 1,
+      maxHeight: '50%',
+      ...(nordic ? { backgroundColor: c.tabBar, borderRadius: radius.md, margin: spacing.sm } : {}),
+    },
     panel: { gap: spacing.sm, padding: spacing.lg },
-    title: { fontFamily: nordic ? fonts.bodyBold : fonts.stamp, fontSize: 14, lineHeight: 20, color: nordic ? c.lantern : c.ink },
+    title: {
+      fontFamily: nordic ? fonts.bodyBold : fonts.stamp,
+      fontSize: 14,
+      lineHeight: 20,
+      color: nordic ? c.lantern : c.ink,
+    },
     status: { fontFamily: fonts.bodyBold, fontSize: 18, lineHeight: 26, color: c.ink },
     hint: { fontFamily: fonts.body, fontSize: 14, lineHeight: 20, color: c.muted },
     transcript: { fontFamily: fonts.body, fontSize: 18, lineHeight: 28, color: c.ink },

@@ -3,6 +3,7 @@ import { useMemo, useState } from 'react';
 import { Modal, StyleSheet, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
+import { useWalkClips } from '@/features/audioWalk/useWalkClips';
 import { useLivePosition } from '@/features/location/useLivePosition';
 import { formatDistance, formatWalkDuration } from '@/lib/format';
 import { t } from '@/lib/i18n/t';
@@ -29,6 +30,7 @@ export function WalkViewerModal({
     setFollow(false);
     onClose();
   }
+  const clips = useWalkClips(walk);
   const live = useLivePosition(walk !== null);
   const position = live
     ? ([live.coords.longitude, live.coords.latitude] as [number, number])
@@ -54,11 +56,13 @@ export function WalkViewerModal({
             </View>
             <WalkMap
               pieces={walk.pieces}
-              stops={walk.stops.map((stop) => stop.position)}
+              // An audio walk shows where its clips are and nothing else: its other steps only shape the route.
+              stops={clips.length > 0 ? [] : walk.stops.map((stop) => stop.position)}
+              clips={clips}
               position={position}
               follow={follow}
             />
-            <AudioGuidePanel key={walk.id} walk={walk} fix={live} />
+            <AudioGuidePanel key={walk.id} walk={walk} clips={clips} fix={live} />
             {position && (
               <View style={styles.footer}>
                 <FilterChip

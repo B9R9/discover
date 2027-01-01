@@ -2,10 +2,8 @@ import { GeoJSONSource, Layer } from '@maplibre/maplibre-react-native';
 import { useMemo } from 'react';
 
 import type { EventVenue } from '@/features/events/cityEvents';
+import { EVENT_VENUE_LAYER } from '@/features/map/mapPress';
 import { useTheme } from '@/theme/useTheme';
-
-// The layer that answers to a tap, for queryRenderedFeatures.
-export const EVENT_VENUE_LAYER = 'event-venue-halo';
 
 interface EventVenueLayersProps {
   venues: readonly EventVenue[];
@@ -52,5 +50,25 @@ export function EventVenueLayers({ venues, selectedId }: EventVenueLayersProps) 
         }}
       />
     </>
+  );
+}
+
+// A dot on the places of the guide that have something on, drawn over the source "pois".
+export function PlaceEventBadges() {
+  const { colors } = useTheme();
+  return (
+    <Layer
+      id="poi-events-badge"
+      type="circle"
+      source="pois"
+      filter={['==', ['get', 'hasEvents'], true]}
+      paint={{
+        'circle-radius': 6,
+        'circle-color': colors.lantern,
+        'circle-stroke-width': 1.5,
+        'circle-stroke-color': colors.ink,
+        'circle-translate': [12, -12],
+      }}
+    />
   );
 }

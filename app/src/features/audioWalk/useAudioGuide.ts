@@ -8,59 +8,39 @@ import { AccessibilityInfo, Vibration } from 'react-native';
 import { t } from '@/lib/i18n/t';
 
 import { nextClipEvent, type PlacedClip } from './clipTrigger';
-import { fetchClips } from './clipsApi';
 import { isNearby } from './nearby';
-import { localScenes, type GuideClip } from './scenes';
+import { hasScenes, type GuideClip } from './scenes';
 import { routePosition } from './routeOffset';
+import type { RoutedClip } from './useWalkClips';
 
 export type GuideStatus =
-  { kind: 'walking' } | { kind: 'playing'; clip: GuideClip } | { kind: 'manual' } | { kind: 'away' };
+  | { kind: 'walking' }
+  | { kind: 'playing'; clip: GuideClip }
+  | { kind: 'manual' }
+  | { kind: 'away' };
 
 function noticeText(clip: GuideClip, meters: number): string {
   const what = clip.safetyTags.map((tag) => t(`audioWalk.tag.${tag}`).toLowerCase()).join(', ');
   return t('audioWalk.notice', { meters, what: what || t('audioWalk.tag.other').toLowerCase() });
 }
 
-// The clips of a walk, ordered along it (spec balades-audio), and played as the listener reaches them.
+// The clips of a walk (`useWalkClips`), played as the listener reaches them.
 export function useAudioGuide(
   walk: SharedWalk,
+  ordered: readonly RoutedClip[],
   active: boolean,
   fix: Location.LocationObject | null,
 ) {
-  const [clips, setClips] = useState<GuideClip[]>([]);
   const [status, setStatus] = useState<GuideStatus>({ kind: 'walking' });
   const [heard, setHeard] = useState(0);
   const played = useRef(new Set<string>());
   const noticed = useRef(new Set<string>());
   const player = useRef<AudioPlayer | null>(null);
-  const walkId = walk.id;
   const [paused, setPaused] = useState(false);
   const [failed, setFailed] = useState(false);
   const [last, setLast] = useState<GuideClip | null>(null);
   const timeout = useRef<ReturnType<typeof setTimeout> | null>(null);
-  const local = useMemo(() => localScenes(walk), [walk]);
-
-  const ordered = useMemo(() => {
-    const pieces = walk?.pieces ?? [];
-    return [...local, ...clips]
-      .map((clip) => {
-        const [longitude, latitude] = clip.position;
-        return { clip, offset: routePosition(pieces, { latitude, longitude }).offset };
-      })
-      .sort((a, b) => a.offset - b.offset);
-  }, [clips, local, walk]);
-
-  useEffect(() => {
-    let cancelled = false;
-    fetchClips(walkId)
-      .then((result) => {
-        if (!cancelled && result.ok) setClips(result.value);
-      })
-      .catch(console.warn);
-    return () => {
-      cancelled = true;
-    };
-  }, [walkId]);
+  const bundled = useMemo(() => hasScenes(walk), [walk]);
 
   const speaking = useRef(false);
   const silence = useRef(Promise.resolve());
@@ -171,11 +151,13 @@ export function useAudioGuide(
     const { coords } = fix;
     const pieces = walk?.pieces ?? [];
     const at = routePosition(pieces, coords);
-    const placed: PlacedClip[] = ordered.filter(({ clip }) => typeof clip.audioUrl !== 'number').map(({ clip, offset }) => ({
-      id: clip.id,
-      kind: clip.kind,
-      offset,
-    }));
+    const placed: PlacedClip[] = ordered
+      .filter(({ clip }) => typeof clip.audioUrl !== 'number')
+      .map(({ clip, offset }) => ({
+        id: clip.id,
+        kind: clip.kind,
+        offset,
+      }));
     const event = nextClipEvent(
       placed,
       { offset: at.offset, away: at.away, accuracy: coords.accuracy ?? 999 },
@@ -206,13 +188,13 @@ export function useAudioGuide(
         isNearby(coords, clip.position, fix.timestamp, Date.now()),
     );
     if (nearby) return play(nearby.clip);
-    if (local.length) {
+    if (bundled) {
       const precise = (coords.accuracy ?? Infinity) <= 30 && Date.now() - fix.timestamp <= 15000;
       setStatus({ kind: precise ? 'walking' : 'manual' });
       return;
     }
     setStatus({ kind: at.away > 60 ? 'away' : 'walking' });
-  }, [active, paused, failed, fix, ordered, walk, play, heard, last, local]);
+  }, [active, paused, failed, fix, ordered, walk, play, heard, last, bundled]);
 
   return {
     clips: ordered.map(({ clip }) => clip),

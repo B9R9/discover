@@ -477,6 +477,9 @@ Demande de Baptiste : reproduire pour Paris ce qui a été fait pour Helsinki.
 - [x] Tracés calculés pour des piétons, à Paris et à Helsinki (2026-12-31), au lieu du serveur de démonstration d'OSRM prévu pour la voiture ; gardés sur le téléphone
 - [ ] Mettre Paris en ligne : collecte, semis, ouverture de la zone (runbook 10 ter)
 - [x] Récits audio pour Paris : 4 balades, 16 étapes. Première version (ambiances fabriquées par programme, voix du téléphone) rejetée par Baptiste ; refaite avec une voix de synthèse enregistrée, sans ambiance, en français et en anglais (à écouter et à faire relire)
+- [x] Récits français de Paris refaits avec la voix Aurore d'ElevenLabs (compte gratuit, prototype seulement)
+- [x] Vraies ambiances de Paris sous les 16 récits français (enregistrements du domaine public, archive.org), à écouter par Baptiste ; l'anglais reste sans ambiance
+- [ ] Refaire les récits avec un forfait ElevenLabs payant avant de vendre l'app ; voix femme ou homme au choix en français, anglais et finnois
 - [x] Illustration « Paris à l'oreille » dans l'onglet Balades
 
 Bilan : contenu et choix de la ville codés et testés, pas encore vus sur un téléphone.
@@ -510,6 +513,22 @@ Demande de Baptiste : coller à la v1 de `docs/cadrage-v1-agences.md` (brouillar
 - [ ] Vérifier sur le téléphone : barre à 3 onglets, Balades, fiche d'un lieu, réglages
 
 Bilan : rien n'est supprimé, ni code, ni table, ni route. Pour remettre une fonctionnalité, passer son interrupteur à `true`. Les tests des fonctions cachées tournent toujours (les interrupteurs sont forcés à `true` dans `TripsSection.test.tsx`, `loadTrips` prend les rappels en paramètre). Base : la pile des PR 5 à 12, avec la PR 14 fusionnée par-dessus.
+
+## Retour UX : balades et carte principale (2027-01-01)
+
+- [x] Carte d'une balade audio : un point numéroté par récit, plus aucun point sans son
+- [x] Commencer une balade depuis la carte : elle seule et les lieux à 200 m, puis « Terminer »
+- [x] Textes en quatre langues, tests de la carte et du guide
+- [ ] À voir sur le téléphone : disques numérotés, cadrage au départ, fiche sur un petit écran
+
+## Onglets et infobulles de la carte (2026-12-30)
+
+- [x] Barre d'onglets : Explorer avant Profil (la route `explore` n'était pas déclarée, Expo Router l'ajoutait à la fin)
+- [x] Infobulle au toucher du départ d'une balade
+- [x] Infobulles à la charte, textes en quatre langues
+- [ ] Vérifier sur le téléphone : ordre des onglets, toucher d'un départ, d'une arrivée, d'un tracé et d'un lieu
+
+Bilan : la carte demandait les objets touchés avec `layerIds`, que MapLibre 11 ignore (l'option est `layers`). Un départ était donc pris pour un lieu inconnu et rien ne s'ouvrait.
 
 ## Décisions prises
 - Ville de développement : Biscarrosse
@@ -695,6 +714,7 @@ Référence : `docs/design.md` (charte validée, mode clair et mode sombre) et l
 ### R2 — Icône et lancement
 - [x] Icône branchée (2026-11-06) : `icon.png` (1024), icône adaptative Android (avant-plan réduit à 62 % pour tenir dans la zone sûre, fond `#2A2630`, version monochrome), image de lancement sur `#2A2630`. Les PNG sont tirés des SVG de `assets/brand/`.
 - [x] Nouveau logo et écran de chargement (2026-12-31) : « d » d'un seul trait avec un soleil dans la brume, choisi par Baptiste parmi trois pistes ; lancement animé de 2,2 s (`LaunchOverlay`), au lieu de 3,5 s d'image fixe. Reste à voir sur le téléphone.
+- [x] Écran de changement de ville (2026-12-31, demandé par Baptiste) : 3 s avec l'illustration d'Helsinki ou de Paris, en fondu. Reste à voir sur le téléphone.
 - [x] Anciens `logo-detour*.svg`, `chemin-angulaire*.svg` et `android-icon-background.png` retirés (rien ne les utilisait).
 - [ ] Écran de lancement animé (pour l'instant : image fixe) (trajet, mot, croix), coupé dès que l'app est prête, version sans animation si « réduire les animations ».
 - Vérifier : development build sur le téléphone, icône visible sur l'écran d'accueil.

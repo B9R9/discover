@@ -103,6 +103,9 @@ Ces éléments donnent le caractère de l'app. Chacun a une règle.
 - **Champ** : contour 2 px `ink`, fond `paperWhite`, 48 à 52 px. Libellé visible au-dessus, en capitales `stamp`.
 - **Bouton retour** : rond de 44 px, contour 2 px `ink`.
 - **Carte « fiche »** : `paperWhite`, ombre portée, scotch, rotation légère.
+- **Infobulle de la carte** (`MapBubble`) : carte « fiche » droite (elle porte des boutons), `paperWhite`, scotch, ombre chaude, posée 16 px au-dessus de la barre d'onglets. Dans l'ordre : pastille ronde de 44 px à contour `stamp`, kicker `postalText`, titre Fraunces 22, longueur et durée en `muted`, texte court, bouton principal pleine largeur, puis deux boutons secondaires au plus.
+- **Récit d'une balade audio** (`AudioStops`) : disque `stamp` de 28 px à contour `onStamp`, numéro DM Sans gras 14 en `onStamp`. Le numéro est celui du bouton dans le guide.
+- **Balade en cours** (`ActiveWalkCard`) : même matière que l'infobulle, plus basse (titre Fraunces 19 sur une ligne), deux boutons côte à côte au plus. L'attribution OpenStreetMap remonte au-dessus.
 - **Cible tactile** : 44 px minimum, partout.
 
 ## La carte
@@ -124,8 +127,9 @@ Ces éléments donnent le caractère de l'app. Chacun a une règle.
 | Valider un lieu | 450 ms + 140 ms | ease-out | Le polaroïd monte depuis le bouton photo, puis le tampon claque, avec une petite vibration |
 | Brouillard qui se lève | 900 ms | ease-in-out | Le trou s'agrandit autour du lieu, la couleur apparaît dessous |
 | Lancement | 2,2 s | ease-in-out puis fondu 300 ms | Un cercle s'ouvre depuis le logo, la brume s'écarte, le soleil monte derrière la ville, le nom se pose |
+| Changer de ville | 3 s | fondu de 500 ms à l'entrée et à la sortie | L'illustration de la ville sort de la brume avec son nom (`CityChangeOverlay`), l'app change de ville dessous |
 
-- Rien au-delà de 450 ms sauf le lancement et le brouillard.
+- Rien au-delà de 450 ms sauf le lancement, le brouillard et le changement de ville.
 - Pas de rebond de dessin animé.
 - Si « réduire les animations » est activé, tout saute à l'état final.
 - Coupe l'écran de lancement dès que l'app est prête.
@@ -214,6 +218,7 @@ export const colorsDark = {
 
 export const brand = {
   cover: '#103D3B',
+  city: { sky: '#B0CBC2', water: '#347873', text: '#FFF7E6' },
   light: { sky: '#B0CBC1', sun: '#FFC480', mist: '#FFF7E6', text: '#103D3B', muted: '#425B56' },
   dark: { sky: '#17433F', sun: '#FFC480', mist: '#092B2B', text: '#FFF7E6', muted: '#C4D9D2' },
 } as const;
@@ -229,7 +234,7 @@ export const fonts = {
 
 export const spacing = { xs: 4, sm: 8, md: 12, lg: 16, xl: 24, xxl: 32 } as const;
 export const radius = { card: 4, pill: 26, round: 999 } as const;
-export const motion = { tab: 320, polaroid: 450, stamp: 140, fog: 900, splash: 2200 } as const;
+export const motion = { tab: 320, polaroid: 450, stamp: 140, fog: 900, splash: 2200, city: 3000 } as const;
 ```
 
 ## Règles pour les agents
