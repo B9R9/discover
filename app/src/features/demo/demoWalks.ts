@@ -33,6 +33,17 @@ import parisThermopyles from '../../../assets/walks/paris-thermopyles.json';
 import parisPassagesSentier from '../../../assets/walks/paris-passages-sentier.json';
 import parisAlleesMenilmontant from '../../../assets/walks/paris-allees-menilmontant.json';
 import parisAlleesMouzaia from '../../../assets/walks/paris-allees-mouzaia.json';
+import helsinkiParcCentral from '../../../assets/walks/helsinki-parc-central.json';
+import helsinkiHuopalahtiMunkkiniemi from '../../../assets/walks/helsinki-huopalahti-munkkiniemi.json';
+import helsinkiLammassaari from '../../../assets/walks/helsinki-lammassaari.json';
+import helsinkiLauttasaari from '../../../assets/walks/helsinki-lauttasaari.json';
+import helsinkiMustikkamaaPonts from '../../../assets/walks/helsinki-mustikkamaa-ponts.json';
+import helsinkiRoihuvuori from '../../../assets/walks/helsinki-roihuvuori.json';
+import helsinkiTooloLinnanmaki from '../../../assets/walks/helsinki-toolo-linnanmaki.json';
+import helsinkiRivageSud from '../../../assets/walks/helsinki-rivage-sud.json';
+import helsinkiUutela from '../../../assets/walks/helsinki-uutela.json';
+import helsinkiAalto from '../../../assets/walks/helsinki-aalto.json';
+import helsinkiSibeliusVie from '../../../assets/walks/helsinki-sibelius-vie.json';
 import type { SharedWalk, WalkStop } from '@discover/shared';
 
 import type { Db } from '@/db/types';
@@ -79,6 +90,17 @@ const walksData = [
   parisPassagesSentier,
   parisAlleesMenilmontant,
   parisAlleesMouzaia,
+  helsinkiParcCentral,
+  helsinkiHuopalahtiMunkkiniemi,
+  helsinkiLammassaari,
+  helsinkiLauttasaari,
+  helsinkiMustikkamaaPonts,
+  helsinkiRoihuvuori,
+  helsinkiTooloLinnanmaki,
+  helsinkiRivageSud,
+  helsinkiUutela,
+  helsinkiAalto,
+  helsinkiSibeliusVie,
 ] as WalkData[];
 
 // The ids stay the position in the whole list, so a walk keeps its id whatever the city shown.

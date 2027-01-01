@@ -149,7 +149,7 @@ Installation, téléphone Android, JDK et pannes connues : `docs/runbook.md`.
 ## État actuel
 
 - L'app de démo montre deux villes, Helsinki et Paris (contenu embarqué, `app/src/features/city/`). En ligne, une seule carte : Helsinki. La France est mise de côté (code gardé, collecte hebdomadaire arrêtée). Aucune carte vendue dans l'app (`MAP_SALES_OPEN`), l'API ne sert que les zones de `OPEN_DEPARTMENTS`.
-- v1 simplifiée (2026-12-17) : Cercle, partage d'un voyage, import galerie, rappels de voyage, enregistrement audio et sorties sont cachés par `app/src/features/flags/features.ts`. Le code reste : on les rallume là, pas en le supprimant.
+- v1 simplifiée (2026-12-17) : Cercle, partage d'un voyage, import galerie, rappels de voyage, enregistrement audio, sorties et bouton appareil photo (2026-12-30) sont cachés par `app/src/features/flags/features.ts`. Le code reste : on les rallume là, pas en le supprimant.
 - Prototype Helsinki : 50 lieux recommandés (`server/recommended/helsinki.json`), filtre « Recommandés » sur la carte et 10 balades thématiques (`server/walks/`) codés ; migration `20261217000000` et semis à faire.
 
 À mettre à jour au fil du projet : ce qui est fait, ce qui est en cours, ce qui est prévu.
@@ -162,6 +162,7 @@ Installation, téléphone Android, JDK et pannes connues : `docs/runbook.md`.
 - [x] Stockage local des découvertes (SQLite, migrations, requêtes)
 - [x] Backend et collecte des lieux (phase 5 : Supabase en ligne, collecte OSM chaque semaine, API sur Render, comptes par code e-mail et suppression de compte ; reste un domaine pour les e-mails avant la bêta)
 - [ ] Partage et commentaires (phase 7 : 7a profil et amis en ligne et testé ; 7b photos partagées codé, migration et test à deux comptes à faire ; 7c carte d'un ami codée, migration `20261107020000` et test à faire ; 7d-1 spots publics codé, migration `20261107030000` et test à faire ; balades 7d-2 codées, migration `20261107040000`, balade Détour à créer (`npm run walks -- seed`) et test à faire ; 7e lieu envoyé à des amis codé, migration `20261107050000` à appliquer ; 8a Sorties (onglet qui regroupe aussi les balades) codées, migration `20261107060000` et seed `npm run events` à faire)
+- [ ] Événements d'Helsinki (expos et concerts de Linked Events, collecte chaque jour par `events.yml`, calendrier des fêtes dans `app/src/features/events/feasts.ts` ; migration `20270101000000_collected_events.sql` à appliquer, écrans à voir sur le téléphone) ; Paris : collecte unique embarquée, `npm run events -- paris`, pas d'automatisation sans accord de la Ville
 - [ ] Voyages (spec `docs/features/voyage-demarrer-arreter.md` : commencer, bandeau, arrêter, renommer, supprimer, filtres de la carte, piles de repères, rappels à 3 et 7 jours et arrêt automatique à 14 jours faits ; vignettes photo à faire)
 - [ ] Balades audio (enregistrer un extrait sur sa balade avec un texte écrit, écoute à l'approche ; migration `20261216000000_walk_audio.sql` à appliquer ; à tester avec des personnes aveugles)
 - [ ] Partager un voyage avec ses amis (balade en morceaux et ses lieux, zones privées locales ; migration `20261215000000_trip_walks.sql` à appliquer ; photos et Cercle public non faits)
