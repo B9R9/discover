@@ -472,6 +472,7 @@ Demande de Baptiste : reproduire pour Paris ce qui a été fait pour Helsinki.
 - [x] Choix de la ville sur la carte et dans Balades, 19 adresses de Paris sur la carte
 - [x] Semis : les mots français courants (musée, place, des…) ne suffisent plus à faire correspondre deux lieux
 - [x] 5 balades de plus demandées par Baptiste (2026-12-31) : Père-Lachaise, rue des Thermopyles, passages du Sentier, allées de Ménilmontant et de la Mouzaïa
+- [x] Positions des adresses et des balades contrôlées sur OpenStreetMap (2027-01-01) : 12 adresses et 7 balades corrigées
 - [ ] Vérifier les positions et les tracés sur le téléphone
 - [x] Tracés calculés pour des piétons, à Paris et à Helsinki (2026-12-31), au lieu du serveur de démonstration d'OSRM prévu pour la voiture ; gardés sur le téléphone
 - [ ] Mettre Paris en ligne : collecte, semis, ouverture de la zone (runbook 10 ter)

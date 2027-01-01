@@ -24,6 +24,6 @@ Positions recalées le 2027-01-01 : placées à la main au départ, 36 des 50 pr
 
 Écartés car fermés à cette date : Centre Pompidou (travaux jusqu'en 2030), observatoire de la tour Montparnasse, musée Nissim de Camondo, marché des Enfants-Rouges (incendie d'octobre 2026, à remettre quand la halle rouvre), piscine de la Butte-aux-Cailles (jusqu'en 2028), piscine Joséphine-Baker (définitif).
 
-Positions : une partie des monuments vient des listes de monuments historiques de Wikipédia (à la seconde d'arc, soit 30 m). Les autres, dont tous les cafés, restaurants et bars, sont placés d'après l'adresse, à environ 100 à 200 m près, sans géocodage : à relire au semis.
+Positions : une partie des monuments vient des listes de monuments historiques de Wikipédia (à la seconde d'arc, soit 30 m). Les autres étaient placés à la main. Contrôle du 2027-01-01 : cafés, restaurants, bars et hammams recalés sur OpenStreetMap (Nominatim) ou, s'ils n'y sont pas, sur leur adresse dans la Base Adresse Nationale (`data.geopf.fr/geocodage`). 12 lieux sur 50 étaient faux de plus de 50 m (155 m au plus). Les grands monuments et les parcs, déjà justes, gardent leur position ; pour le Louvre et le Père-Lachaise, c'est la pyramide et le côté de l'entrée principale, pas le centre du site.
 
 Avant de semer : la zone `paris` doit exister en base (`npm run collect -- paris`), et l'API ne la sert que si `paris` est dans `OPEN_DEPARTMENTS` (`server/src/api/openAreas.ts`).
