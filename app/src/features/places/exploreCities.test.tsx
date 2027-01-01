@@ -5,12 +5,14 @@ import { setCurrentCity } from '@/features/city/useCity';
 
 import { GUIDES } from './useGuidePlaces';
 
-jest.mock('expo-sqlite', () => ({
-  useSQLiteContext: () => ({
+// One database for the whole app, as in real life: a new one per render would reload for ever.
+jest.mock('expo-sqlite', () => {
+  const db = {
     getFirstAsync: () => Promise.resolve(null),
     runAsync: () => Promise.resolve(),
-  }),
-}));
+  };
+  return { useSQLiteContext: () => db };
+});
 jest.mock('expo-router', () => ({ router: { push: jest.fn() } }));
 
 afterEach(async () => {

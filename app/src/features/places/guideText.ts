@@ -9,6 +9,7 @@ interface GuideText {
 
 // The guide is only written in French and English: the other languages read the English one.
 export function guideText(placeId: string): GuideText | null {
+  // A place id belongs to one city only (cities.test.ts).
   const entry = Object.values(GUIDES)
     .flat()
     .find((place) => place.id === placeId);

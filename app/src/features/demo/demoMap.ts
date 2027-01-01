@@ -30,5 +30,6 @@ export const POI_IMAGES = {
   'poi-sauna': require('@/assets/poi-markers/poi-sauna.png'),
   'poi-marché': require('@/assets/poi-markers/poi-marché.png'),
   'poi-parc': require('@/assets/poi-markers/poi-parc.png'),
+  'poi-event': require('@/assets/poi-markers/poi-event.png'),
   'poi-default': require('@/assets/poi-markers/poi-default.png'),
 };

@@ -39,6 +39,21 @@ jest.mock('expo-location', () => ({
 jest.mock('@/features/location/useGPSTracking', () => ({
   useGPSTracking: () => ({ position: null }),
 }));
+const mockVenue = (venueId: string, longitude: number, latitude: number) => ({
+  id: venueId,
+  venueId,
+  kind: 'concert',
+  title: venueId,
+  description: '',
+  placeName: venueId,
+  longitude,
+  latitude,
+  startsAt: new Date(Date.now() + 86_400_000).toISOString(),
+  endsAt: null,
+});
+// One venue on Senate Square, one on Seurasaari.
+const mockEvents = [mockVenue('near', 24.9522, 60.1695), mockVenue('far', 24.884, 60.18)];
+jest.mock('@/features/events/useCityEvents', () => ({ useCityEvents: () => mockEvents }));
 jest.mock('@/features/places/useHeading', () => ({ useHeading: () => null }));
 jest.mock('@/features/walks/walkRoutes', () => ({
   walkRoute: async (_db: unknown, steps: unknown) => steps,
@@ -76,10 +91,11 @@ test('a walk that is on hides the other walks and the places far from it, until 
   await tapWalk('walk-1');
   await fireEvent.press(screen.getByRole('button', { name: 'COMMENCER LA BALADE' }));
   expect(lines().map((line) => line.properties?.id)).toEqual(['walk-1']);
+  expect(features('event-venues').map((venue) => venue.properties?.id)).toEqual(['near']);
   const near = features('pois').length;
   expect(near).toBeGreaterThan(0);
   expect(near).toBeLessThan(allPlaces);
-  expect(screen.getByText(new RegExp(`${near} lieux autour`))).toBeTruthy();
+  expect(screen.getByText(new RegExp(`${near + 1} lieux autour`))).toBeTruthy();
   expect(screen.getAllByLabelText(/^Récit \d/)).toHaveLength(4);
   expect(screen.getByRole('button', { name: 'ÉCOUTER' })).toBeTruthy();
 

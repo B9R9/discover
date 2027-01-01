@@ -472,6 +472,7 @@ Demande de Baptiste : reproduire pour Paris ce qui a été fait pour Helsinki.
 - [x] Choix de la ville sur la carte et dans Balades, 19 adresses de Paris sur la carte
 - [x] Semis : les mots français courants (musée, place, des…) ne suffisent plus à faire correspondre deux lieux
 - [x] 5 balades de plus demandées par Baptiste (2026-12-31) : Père-Lachaise, rue des Thermopyles, passages du Sentier, allées de Ménilmontant et de la Mouzaïa
+- [x] Positions des adresses et des balades contrôlées sur OpenStreetMap (2027-01-01) : 12 adresses et 7 balades corrigées
 - [ ] Vérifier les positions et les tracés sur le téléphone
 - [x] Tracés calculés pour des piétons, à Paris et à Helsinki (2026-12-31), au lieu du serveur de démonstration d'OSRM prévu pour la voiture ; gardés sur le téléphone
 - [ ] Mettre Paris en ligne : collecte, semis, ouverture de la zone (runbook 10 ter)
@@ -479,6 +480,21 @@ Demande de Baptiste : reproduire pour Paris ce qui a été fait pour Helsinki.
 - [x] Illustration « Paris à l'oreille » dans l'onglet Balades
 
 Bilan : contenu et choix de la ville codés et testés, pas encore vus sur un téléphone.
+
+## Balades longues à Helsinki (2027-01-01)
+
+Demande de Baptiste : des balades plus longues, un peu partout dans la ville.
+
+- [x] 9 balades de 6,4 à 9,9 km (`server/walks/README.md`), embarquées aussi dans l'app
+- [x] 15 lieux le long des parcours, avec texte français et anglais, sur la carte, dans Explorer et dans `server/recommended/helsinki.json`
+- [x] Deux balades à thème demandées par Baptiste : Aalto et le design, et sur les pas de Sibelius, avec 11 lieux
+- [x] Anciennes adresses d'Helsinki et 6 anciennes balades recalées sur le registre de la Ville
+- [ ] Marcher au moins une boucle avec le téléphone
+- [ ] Semer en ligne avec le reste (runbook 10 bis)
+
+Bilan : positions prises dans le registre de la Ville, tracés calculés sur le réseau piéton. Pas encore vus sur un téléphone.
+
+Événements éphémères (idée de Baptiste, rien de codé) : expos et concerts viendraient de Linked Events, l'API ouverte de la Ville (CC BY 4.0, images souvent plus restreintes), rangés dans la table `events` déjà là et reliés aux lieux par leur position. Vappu, Juhannus, la nuit des arts et les autres fêtes demandent un petit calendrier écrit à la main.
 
 ## App simplifiée pour la v1 (2026-12-17)
 
@@ -693,6 +709,7 @@ Référence : `docs/design.md` (charte validée, mode clair et mode sombre) et l
 
 ### R2 — Icône et lancement
 - [x] Icône branchée (2026-11-06) : `icon.png` (1024), icône adaptative Android (avant-plan réduit à 62 % pour tenir dans la zone sûre, fond `#2A2630`, version monochrome), image de lancement sur `#2A2630`. Les PNG sont tirés des SVG de `assets/brand/`.
+- [x] Nouveau logo et écran de chargement (2026-12-31) : « d » d'un seul trait avec un soleil dans la brume, choisi par Baptiste parmi trois pistes ; lancement animé de 2,2 s (`LaunchOverlay`), au lieu de 3,5 s d'image fixe. Reste à voir sur le téléphone.
 - [x] Anciens `logo-detour*.svg`, `chemin-angulaire*.svg` et `android-icon-background.png` retirés (rien ne les utilisait).
 - [ ] Écran de lancement animé (pour l'instant : image fixe) (trajet, mot, croix), coupé dès que l'app est prête, version sans animation si « réduire les animations ».
 - Vérifier : development build sur le téléphone, icône visible sur l'écran d'accueil.
@@ -733,3 +750,16 @@ Référence : `docs/design.md` (charte validée, mode clair et mode sombre) et l
 - [x] Mots doux (7f, 2026-11-07) d'après `MotsDoux.dc.html` : commentaires courts sous un post, serveur (migration, routes, tests) et app (`CommentsModal`). Pas encore testé avec deux comptes. Tampons Ville et % dévoilé de Moi non faits : « ville » ne colle pas à nos cartes (départements) et le % n'a pas de définition.
 - [x] Carte de départ : Helsinki (2026-11-07). Entrée `helsinki` dans `departments.ts` (relation OSM 34914, vérifiée), collecte `npm run collect -- helsinki` faite en local : 4774 lieux. Collectée en ligne aussi (2026-11-07) ; il reste à l'ajouter à `.github/workflows/collect.yml` et à créer le produit `map_helsinki` si on la vend un jour (elle est offerte à qui s'y trouve).
 - [x] France mise de côté (2026-11-07) : la collecte hebdomadaire (`collect.yml`) ne fait plus que Helsinki. La liste des départements, les prix et les produits France restent dans le code, sans être utilisés ni retirés ; gironde et landes se collectent à la main. Les données déjà en ligne ne bougent pas.
+
+## Événements d'Helsinki (2027-01-01)
+
+- [x] Serveur : collecte des expos et concerts depuis Linked Events, migration, tâche quotidienne
+- [x] App : « À voir ici » sur la fiche d'un lieu, « En ce moment à Helsinki » dans Explorer, calendrier des fêtes
+- [x] Carte : repère par salle d'événements, pastille sur les lieux du guide, programme au toucher
+- [ ] En ligne : migration `20270101000000_collected_events.sql`, premier passage de `events.yml`
+- [ ] Voir les écrans sur le téléphone
+- [ ] Plus tard : programme de Vappu et des autres fêtes depuis l'API
+- [x] Paris : collecte unique depuis « Que faire à Paris » (754 événements au 1er janv. 2027), embarquée dans l'app
+- [ ] Paris : demander à la Ville l'accord pour une collecte automatique (robots.txt)
+
+Bilan : essayé sur une base Postgres locale avec les vraies données (collecte, deuxième passage, suppression, `GET /events`). `MapScreen.tsx` dépassait déjà 500 lignes : non découpé ici pour ne pas gêner les PR ouvertes qui le modifient.

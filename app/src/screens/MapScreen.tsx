@@ -11,15 +11,19 @@ import {
 import type { SharedWalk } from '@discover/shared';
 import { useSQLiteContext } from 'expo-sqlite';
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { Pressable, StyleSheet, Text, View, type NativeSyntheticEvent } from 'react-native';
+import { StyleSheet, Text, View, type NativeSyntheticEvent } from 'react-native';
 import * as Location from 'expo-location';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { ActiveWalkCard } from '@/components/ActiveWalkCard';
 import { AudioStops } from '@/components/AudioStops';
+import { MapButtons } from '@/components/MapButtons';
 import { MapLoading } from '@/components/MapLoading';
 import { CitySwitch } from '@/components/CitySwitch';
+import { EventVenueCard } from '@/components/EventVenueCard';
+import { EventVenueLayers } from '@/components/EventVenueLayers';
 import { PlaceBubble, WalkBubble } from '@/components/MapBubbles';
+import { RoundToggle } from '@/components/RoundToggle';
 import { UserPositionLayers } from '@/components/UserPositionLayers';
 import { UserRouteLayers } from '@/components/UserRouteLayers';
 import { WalkLayers } from '@/components/WalkLayers';
@@ -38,6 +42,9 @@ import { fetchFootRoute } from '@/features/walks/footRoute';
 import { placesAlongWalk } from '@/features/walks/placesAlongWalk';
 import { pathBounds } from '@/features/walks/pathBounds';
 import { walkStartingAt } from '@/features/walks/walkStartingAt';
+import { eventVenues, placesWithEvents } from '@/features/events/cityEvents';
+import { useCityEvents } from '@/features/events/useCityEvents';
+import { t } from '@/lib/i18n/t';
 import { spacing, radius, fonts } from '@/theme/tokens';
 import { useTheme } from '@/theme/useTheme';
 
@@ -55,6 +62,7 @@ function CityMap({ city }: { city: City }) {
   const { colors } = useTheme();
   const db = useSQLiteContext();
   const guidePlaces = useGuidePlaces();
+  const events = useCityEvents(city.id);
   const mapRef = useRef<MapRef>(null);
 
   // Toggles par catégorie
@@ -62,6 +70,11 @@ function CityMap({ city }: { city: City }) {
     GUIDE_CATEGORIES.map((c) => c.key),
   );
   const [showWalks, setShowWalks] = useState(true);
+  const [showEvents, setShowEvents] = useState(true);
+  const [selectedVenueId, setSelectedVenueId] = useState<string | null>(null);
+  const venues = useMemo(() => eventVenues(events ?? [], new Date()), [events]);
+  const busyPlaces = useMemo(() => placesWithEvents(events ?? [], new Date()), [events]);
+  const selectedVenue = venues.find((venue) => venue.id === selectedVenueId) ?? null;
 
   const toggleCategory = (key: string) => {
     setActiveCategories((prev) =>
@@ -209,6 +222,11 @@ function CityMap({ city }: { city: City }) {
     return activeWalk ? placesAlongWalk(chosen, activeWalk) : chosen;
   }, [guidePlaces, activeCategories, activeWalk]);
 
+  const shownVenues = useMemo(() => {
+    if (!showEvents) return [];
+    return activeWalk ? placesAlongWalk(venues, activeWalk) : venues;
+  }, [showEvents, venues, activeWalk]);
+
   // GeoJSON des POIs
   const placesGeoJSON = useMemo(() => {
     return {
@@ -221,6 +239,7 @@ function CityMap({ city }: { city: City }) {
           category: p.category,
           icon: `poi-${p.category || 'default'}`,
           selected: p.id === selectedId,
+          hasEvents: showEvents && busyPlaces.includes(p.id),
         },
         geometry: {
           type: 'Point' as const,
@@ -228,14 +247,17 @@ function CityMap({ city }: { city: City }) {
         },
       })),
     };
-  }, [shownPlaces, selectedId]);
+  }, [shownPlaces, selectedId, showEvents, busyPlaces]);
 
   // Gère le clic sur la carte
   const handleMapPress = async (e: NativeSyntheticEvent<PressEvent>) => {
     if (!mapRef.current) return;
-    const press = await readMapPress(mapRef.current, e.nativeEvent.point);
+    const press = await readMapPress(mapRef.current, e.nativeEvent.point, {
+      venues: showEvents && venues.length > 0,
+    });
     setSelectedId(press?.kind === 'place' ? press.placeId : null);
     setSelectedWalkId(press?.kind === 'walk' ? press.walkId : null);
+    setSelectedVenueId(press?.kind === 'venue' ? press.venueId : null);
     if (!press) setUserRoute(null);
   };
 
@@ -262,6 +284,8 @@ function CityMap({ city }: { city: City }) {
         <UserPositionLayers position={userPos} />
         {userRoute && <UserRouteLayers route={userRoute} />}
         <WalkLayers walks={drawnWalks} selectedId={activeWalkId ?? selectedWalkId} />
+        {showEvents && <EventVenueLayers venues={shownVenues} selectedId={selectedVenueId} />}
+
         {/* POIs */}
         <GeoJSONSource id="pois" data={placesGeoJSON} />
         <Layer
@@ -285,6 +309,19 @@ function CityMap({ city }: { city: City }) {
             'icon-size': 0.3,
             'icon-allow-overlap': true,
             'icon-ignore-placement': true,
+          }}
+        />
+        <Layer
+          id="poi-events-badge"
+          type="circle"
+          source="pois"
+          filter={['==', ['get', 'hasEvents'], true]}
+          paint={{
+            'circle-radius': 6,
+            'circle-color': colors.lantern,
+            'circle-stroke-width': 1.5,
+            'circle-stroke-color': colors.ink,
+            'circle-translate': [12, -12],
           }}
         />
         <Layer
@@ -318,86 +355,56 @@ function CityMap({ city }: { city: City }) {
 
       {/* Toggles ronds de catégories sur le côté gauche */}
       <View style={styles.categoryColumn}>
-        {GUIDE_CATEGORIES.map((cat) => {
-          const active = activeCategories.includes(cat.key);
-          return (
-            <Pressable
-              key={cat.key}
-              onPress={() => toggleCategory(cat.key)}
-              style={[
-                styles.roundToggle,
-                {
-                  backgroundColor: active ? colors.stamp : colors.paperLight,
-                  borderColor: colors.ink,
-                  opacity: active ? 1 : 0.5,
-                },
-              ]}
-            >
-              <Text style={{ fontSize: 20 }}>{cat.icon}</Text>
-            </Pressable>
-          );
-        })}
+        {GUIDE_CATEGORIES.map((cat) => (
+          <RoundToggle
+            key={cat.key}
+            icon={cat.icon}
+            active={activeCategories.includes(cat.key)}
+            onPress={() => toggleCategory(cat.key)}
+          />
+        ))}
         {!activeWalk && (
-          <Pressable
-            onPress={() => setShowWalks(!showWalks)}
-            style={[
-              styles.roundToggle,
-              {
-                backgroundColor: showWalks ? colors.stamp : colors.paperLight,
-                borderColor: colors.ink,
-                opacity: showWalks ? 1 : 0.5,
-              },
-            ]}
-          >
-            <Text style={{ fontSize: 20 }}>🛤️</Text>
-          </Pressable>
+          <RoundToggle icon="🛤️" active={showWalks} onPress={() => setShowWalks(!showWalks)} />
+        )}
+        {venues.length > 0 && (
+          <RoundToggle
+            icon="🎭"
+            label={t('events.onMap')}
+            active={showEvents}
+            onPress={() => {
+              setShowEvents(!showEvents);
+              setSelectedVenueId(null);
+            }}
+          />
         )}
       </View>
 
-      {/* Boutons ronds flottants à droite */}
-      <View style={styles.fabColumn}>
-        {/* Bouton mode navigation GPS */}
-        <Pressable
-          onPress={toggleNavigation}
-          style={[
-            styles.fab,
-            {
-              backgroundColor: navigationMode ? '#1E88E5' : colors.paperLight,
-              borderColor: colors.ink,
-            },
-          ]}
-        >
-          <Text style={{ fontSize: 20 }}>{navigationMode ? '📡' : '📍'}</Text>
-        </Pressable>
-        <Pressable
-          onPress={centerOnUser}
-          style={[styles.fab, { backgroundColor: colors.paperLight, borderColor: colors.ink }]}
-        >
-          <Text style={{ fontSize: 20 }}>🎯</Text>
-        </Pressable>
-        <Pressable
-          onPress={zoomIn}
-          style={[styles.fab, { backgroundColor: colors.paperLight, borderColor: colors.ink }]}
-        >
-          <Text style={[styles.fabText, { color: colors.ink }]}>+</Text>
-        </Pressable>
-        <Pressable
-          onPress={zoomOut}
-          style={[styles.fab, { backgroundColor: colors.paperLight, borderColor: colors.ink }]}
-        >
-          <Text style={[styles.fabText, { color: colors.ink }]}>−</Text>
-        </Pressable>
-      </View>
+      <MapButtons
+        navigating={navigationMode}
+        onNavigate={toggleNavigation}
+        onCenter={centerOnUser}
+        onZoomIn={zoomIn}
+        onZoomOut={zoomOut}
+      />
 
       {selected && (
         <PlaceBubble
           place={selected}
           icon={categoryIcon(selected.category)}
           routeLoading={routeLoading}
+          events={events}
           walkFromHere={walkFromHere !== null}
           onRoute={showRouteToPoi}
           onWalks={activeWalk ? null : showWalksFromPoi}
           onClose={() => setSelectedId(null)}
+        />
+      )}
+
+      {selectedVenue && (
+        <EventVenueCard
+          key={selectedVenue.id}
+          venue={selectedVenue}
+          onClose={() => setSelectedVenueId(null)}
         />
       )}
 
@@ -411,10 +418,10 @@ function CityMap({ city }: { city: City }) {
         />
       )}
 
-      {activeWalk && !selected && !selectedWalk && (
+      {activeWalk && !selected && !selectedVenue && !selectedWalk && (
         <ActiveWalkCard
           walk={activeWalk}
-          places={shownPlaces.length}
+          places={shownPlaces.length + shownVenues.length}
           onListen={activeClips.length > 0 ? () => setListening(true) : null}
           onStop={stopWalk}
           onHeight={setCardHeight}
@@ -436,19 +443,6 @@ const styles = StyleSheet.create({
     top: '20%',
     gap: spacing.sm,
   },
-  roundToggle: {
-    width: 44,
-    height: 44,
-    borderRadius: 22,
-    borderWidth: 2,
-    alignItems: 'center',
-    justifyContent: 'center',
-    shadowColor: '#000',
-    shadowOffset: { width: 0, height: 2 },
-    shadowOpacity: 0.15,
-    shadowRadius: 3,
-    elevation: 3,
-  },
   compass: {
     position: 'absolute',
     top: spacing.lg,
@@ -464,28 +458,5 @@ const styles = StyleSheet.create({
   compassText: {
     fontFamily: fonts.bodyBold,
     fontSize: 14,
-  },
-  fabColumn: {
-    position: 'absolute',
-    right: spacing.md,
-    top: '30%',
-    gap: spacing.md,
-  },
-  fab: {
-    width: 48,
-    height: 48,
-    borderRadius: 24,
-    borderWidth: 2,
-    alignItems: 'center',
-    justifyContent: 'center',
-    shadowColor: '#000',
-    shadowOffset: { width: 0, height: 2 },
-    shadowOpacity: 0.2,
-    shadowRadius: 4,
-    elevation: 4,
-  },
-  fabText: {
-    fontSize: 24,
-    fontFamily: fonts.bodyBold,
   },
 });

@@ -2,6 +2,22 @@ import type { DetourEvent, EventAttendance } from '@discover/shared';
 
 import { call, toResult, type SocialResult } from '@/features/social/apiClient';
 
+const isText = (value: unknown): boolean =>
+  typeof value === 'object' &&
+  value !== null &&
+  typeof (value as Record<string, unknown>).title === 'string' &&
+  typeof (value as Record<string, unknown>).description === 'string';
+
+// The fields of a collected event: absent from our own ones.
+function hasValidSource(e: Record<string, unknown>): boolean {
+  return (
+    (e.venueId === undefined || e.venueId === null || typeof e.venueId === 'string') &&
+    (e.url === undefined || typeof e.url === 'string') &&
+    (e.texts === undefined ||
+      (typeof e.texts === 'object' && e.texts !== null && Object.values(e.texts).every(isText)))
+  );
+}
+
 function isEvent(value: unknown): value is DetourEvent {
   if (typeof value !== 'object' || value === null) return false;
   const e = value as Record<string, unknown>;
@@ -21,7 +37,8 @@ function isEvent(value: unknown): value is DetourEvent {
     typeof e.longitude === 'number' &&
     typeof e.free === 'boolean' &&
     (e.endsAt === null || typeof e.endsAt === 'string') &&
-    !Number.isNaN(Date.parse(e.startsAt as string))
+    !Number.isNaN(Date.parse(e.startsAt as string)) &&
+    hasValidSource(e)
   );
 }
 
