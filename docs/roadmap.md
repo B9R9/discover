@@ -506,7 +506,8 @@ Demande de Baptiste : coller à la v1 de `docs/cadrage-v1-agences.md` (brouillar
 - [x] Rappels de voyage (`tripReminders`) : ni notification, ni permission demandée, ni rappel dans le bandeau, ni arrêt automatique à 14 jours
 - [x] Sorties (`outings`) : l'onglet devient « Balades », sans les puces Sorties/Balades
 - [x] Achats : déjà cachés (`MAP_SALES_OPEN = false`)
-- [ ] Vérifier sur le téléphone : barre à 4 onglets, Balades, fiche d'un lieu, réglages
+- [x] Bouton appareil photo (`camera`, 2026-12-30) : retiré de la barre, avec la marge qu'il occupait. Écran et route gardés
+- [ ] Vérifier sur le téléphone : barre à 3 onglets, Balades, fiche d'un lieu, réglages
 
 Bilan : rien n'est supprimé, ni code, ni table, ni route. Pour remettre une fonctionnalité, passer son interrupteur à `true`. Les tests des fonctions cachées tournent toujours (les interrupteurs sont forcés à `true` dans `TripsSection.test.tsx`, `loadTrips` prend les rappels en paramètre). Base : la pile des PR 5 à 12, avec la PR 14 fusionnée par-dessus.
 
