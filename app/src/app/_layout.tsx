@@ -65,9 +65,9 @@ function App() {
         options={{ title: t(FEATURES.outings ? 'tabs.outings' : 'tabs.walks') }}
       />
       <Tabs.Screen name="photo" options={{ title: t('tabs.photo') }} />
-      {/* Explore désactivé pour le mode démo */}
-      {/* <Tabs.Screen name="explore" options={{ title: t('tabs.explore') }} /> */}
       <Tabs.Screen name="circle" options={{ title: t('tabs.circle') }} />
+      {/* A route left out of this list still gets a tab, added last: declare it to choose its place. */}
+      <Tabs.Screen name="explore" options={{ title: t('tabs.explore') }} />
       <Tabs.Screen name="profile" options={{ title: t('tabs.profile') }} />
     </Tabs>
   );

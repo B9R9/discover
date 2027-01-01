@@ -511,6 +511,22 @@ Demande de Baptiste : coller à la v1 de `docs/cadrage-v1-agences.md` (brouillar
 
 Bilan : rien n'est supprimé, ni code, ni table, ni route. Pour remettre une fonctionnalité, passer son interrupteur à `true`. Les tests des fonctions cachées tournent toujours (les interrupteurs sont forcés à `true` dans `TripsSection.test.tsx`, `loadTrips` prend les rappels en paramètre). Base : la pile des PR 5 à 12, avec la PR 14 fusionnée par-dessus.
 
+## Retour UX : balades et carte principale (2027-01-01)
+
+- [x] Carte d'une balade audio : un point numéroté par récit, plus aucun point sans son
+- [x] Commencer une balade depuis la carte : elle seule et les lieux à 200 m, puis « Terminer »
+- [x] Textes en quatre langues, tests de la carte et du guide
+- [ ] À voir sur le téléphone : disques numérotés, cadrage au départ, fiche sur un petit écran
+
+## Onglets et infobulles de la carte (2026-12-30)
+
+- [x] Barre d'onglets : Explorer avant Profil (la route `explore` n'était pas déclarée, Expo Router l'ajoutait à la fin)
+- [x] Infobulle au toucher du départ d'une balade
+- [x] Infobulles à la charte, textes en quatre langues
+- [ ] Vérifier sur le téléphone : ordre des onglets, toucher d'un départ, d'une arrivée, d'un tracé et d'un lieu
+
+Bilan : la carte demandait les objets touchés avec `layerIds`, que MapLibre 11 ignore (l'option est `layers`). Un départ était donc pris pour un lieu inconnu et rien ne s'ouvrait.
+
 ## Décisions prises
 - Ville de développement : Biscarrosse
 - Tuiles de carte : OpenFreeMap (OpenStreetMap, sans clé API)

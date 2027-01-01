@@ -107,3 +107,9 @@ Format :
 
 - **Erreur** : les appels à `queryRenderedFeatures` de la carte passaient `layerIds`, un nom d'option d'une ancienne version de MapLibre : ignorée, elle faisait chercher dans toutes les couches, et un toucher pouvait être pris pour un autre repère. Le typecheck le signalait, mais ses erreurs déjà connues cachaient celle-ci.
 - **Règle** : l'option s'appelle `layers` (v11). Lire les erreurs de typecheck du fichier qu'on modifie, même anciennes.
+
+- **Erreur** : `queryRenderedFeatures(point, { layerIds })` : MapLibre React Native 11 attend `layers` et ignore le reste sans rien dire. Toutes les couches répondaient, un départ de balade passait pour un lieu inconnu et aucune infobulle ne s'ouvrait. TypeScript le signalait, mais `main` avait déjà des dizaines d'erreurs de types.
+- **Règle** : ne pas fusionner avec un typecheck rouge ; une erreur « No overload matches this call » sur une API native est un bug à corriger, pas du bruit.
+
+- **Erreur** : la carte d'une balade audio dessinait tous les points de passage du tracé (6) alors que le guide n'avait que 4 récits : Baptiste cherchait un son à chaque point.
+- **Règle** : un point dessiné sur une carte promet quelque chose à toucher ou à écouter. Les points qui ne servent qu'au calcul du tracé ne se dessinent pas, et la carte et le panneau lisent la même liste.

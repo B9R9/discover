@@ -1,5 +1,6 @@
 // Finnois — Ääniretket
 export const fiAudioWalk = {
+  'audioWalk.point': 'Tarina {index}: {name}',
   'audioWalk.title': 'Äänireitti',
   'audioWalk.kicker': 'Kuuntele reittiä',
   'audioWalk.play': 'Toista',
