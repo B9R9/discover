@@ -1,5 +1,6 @@
 import { enAudioWalk } from './enAudioWalk';
 import { enGalleryImport } from './enGalleryImport';
+import { enEvents } from './enEvents';
 import { enOutings } from './enOutings';
 import { enTrips } from './enTrips';
 import { enTripShare } from './enTripShare';
@@ -252,8 +253,6 @@ export const en: Record<keyof typeof fr, string> = {
   'friendMap.empty': '{pseudo} is not sharing their map.',
   'friendMap.close': 'Close',
   'map.loading': 'Loading the map…',
-  'loading.kicker': 'Travel notebook',
-  'loading.title': 'détour',
   'loading.tagline': 'wandering is not getting lost.',
   'loading.maps': 'Loading the maps…',
   'map.loadFailed': 'The map did not load. Check your connection.',
@@ -339,6 +338,7 @@ export const en: Record<keyof typeof fr, string> = {
   'category.leisure': 'Sport, leisure',
   'category.culture': 'Culture',
   ...enOutings,
+  ...enEvents,
   ...enTrips,
   ...enTripShare,
   ...enGalleryImport,

@@ -37,12 +37,14 @@ test('a walk is listed in its own city only', () => {
   expect(walkTitle('Paris : Montmartre')).toBe('Montmartre');
 });
 
-test('the bundled Paris walks are the ones of the server', () => {
+test.each(CITY_IDS)('the bundled %s walks are the ones of the server', (id) => {
   const read = (folder: string) =>
     readdirSync(join(root, folder))
-      .filter((name) => name.startsWith('paris-'))
+      .filter((name) => name.startsWith(`${id}-`))
       .map((name) => [name, JSON.parse(readFileSync(join(root, folder, name), 'utf8'))]);
-  expect(read('app/assets/walks')).toEqual(read('server/walks'));
+  const bundled = read('app/assets/walks');
+  expect(bundled).toEqual(read('server/walks'));
+  expect(cityWalks(CITIES[id])).toHaveLength(bundled.length);
 });
 
 test('guide places have unique ids and sit in their city', () => {

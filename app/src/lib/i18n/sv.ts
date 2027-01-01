@@ -1,4 +1,5 @@
 // Svenska översättningar (svenska)
+import { svEvents } from './svEvents';
 import { svOutings } from './svOutings';
 import { svTrips } from './svTrips';
 import { svTripShare } from './svTripShare';
@@ -254,8 +255,6 @@ export const sv = {
   'friendMap.empty': '{pseudo} delar inte sin karta.',
   'friendMap.close': 'Stäng',
   'map.loading': 'Kartan laddas…',
-  'loading.kicker': 'Resebok',
-  'loading.title': 'détour',
   'loading.tagline': 'att ströva, det är inte att gå vilse.',
   'loading.maps': 'Kartor laddas…',
   'map.loadFailed': 'Kartan laddades inte. Kontrollera din anslutning.',
@@ -341,6 +340,7 @@ export const sv = {
   'category.leisure': 'Sport, fritid',
   'category.culture': 'Kultur',
   ...svOutings,
+  ...svEvents,
   ...svTrips,
   ...svTripShare,
   ...svGalleryImport,

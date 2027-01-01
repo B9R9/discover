@@ -4,13 +4,16 @@ import { useSQLiteContext } from 'expo-sqlite';
 import { useEffect, useRef, useState } from 'react';
 import { Alert, Linking, Pressable, ScrollView, Text, TextInput, View } from 'react-native';
 
+import { CityEventsSection } from '@/components/CityEventsSection';
 import { CitySwitch } from '@/components/CitySwitch';
 import { FilterChip } from '@/components/FilterChip';
+import { PlaceEvents } from '@/components/PlaceEvents';
 import { Screen } from '@/components/Screen';
 import { getSetting, setSetting } from '@/db/settings';
 import type { GeoPoint } from '@/db/types';
 import type { City } from '@/features/city/cities';
 import { useCity } from '@/features/city/useCity';
+import { useCityEvents } from '@/features/events/useCityEvents';
 import { HOST_PICKS_KEY, MOODS, SHORT_STOPS, type Mood } from '@/features/places/guideMoods';
 import { GUIDES } from '@/features/places/useGuidePlaces';
 import { distanceMeters } from '@/lib/geo';
@@ -38,6 +41,7 @@ function CityGuide({ city }: { city: City }) {
     ? ['Cafés', 'Restaurants', 'Musées', 'Saunas', 'Marchés', 'Parcs et jardins']
     : ['Cafés', 'Restaurants', 'Museums', 'Saunas', 'Markets', 'Parks and gardens'];
   const db = useSQLiteContext();
+  const events = useCityEvents(city.id);
   const [saved, save] = useState<string[] | null>(null);
   const queue = useRef(Promise.resolve());
   const [mood, choose] = useState<Mood | null>(null);
@@ -103,6 +107,7 @@ function CityGuide({ city }: { city: City }) {
           {fr ? 'Bonnes adresses' : 'Local picks'}
         </Text>
         <CitySwitch />
+        <CityEventsSection key={city.id} city={city.id} events={events} />
         <Text style={{ color: c.ink, fontFamily: fonts.bodyBold, fontSize: 18 }}>
           {fr ? 'De quoi avez-vous envie ?' : 'What are you in the mood for?'}
         </Text>
@@ -169,6 +174,7 @@ function CityGuide({ city }: { city: City }) {
             <Text style={{ fontFamily: fonts.title, fontSize: 24, color: c.ink }}>{p.name}</Text>
             <Text style={{ color: c.muted }}>{p.address}</Text>
             <Text style={{ color: c.ink, fontFamily: fonts.body, lineHeight: 22 }}>{p[lang]}</Text>
+            <PlaceEvents placeId={p.id} events={events} />
             <View style={{flexDirection: 'row', flexWrap: 'wrap', gap: spacing.xl}}>
               <Pressable accessibilityRole="link" onPress={() => router.push({ pathname: '/(tabs)', params: { placeId: p.id, lat: p.latitude?.toString(), lng: p.longitude?.toString() } })}>
                 <Text style={link}>{fr ? 'Y aller ↗' : 'Go there ↗'}</Text>

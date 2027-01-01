@@ -12,7 +12,9 @@ export type Feature =
   // Recording a clip on one's own walk. Listening stays.
   | 'audioRecording'
   // Dated outings: the tab only lists walks.
-  | 'outings';
+  | 'outings'
+  // The round camera button of the tab bar (2026-12-30). It is the only way in to the photo that discovers a place.
+  | 'camera';
 
 // Typed as boolean, not as literals, so a check on a hidden feature still type-checks its code.
 export const FEATURES: Readonly<Record<Feature, boolean>> = {
@@ -22,9 +24,10 @@ export const FEATURES: Readonly<Record<Feature, boolean>> = {
   tripReminders: false,
   audioRecording: false,
   outings: false,
+  camera: false,
 };
 
 // The tabs whose whole screen belongs to a hidden feature.
 export function hiddenTabs(features: Readonly<Record<Feature, boolean>> = FEATURES): string[] {
-  return features.circle ? [] : ['circle'];
+  return [...(features.camera ? [] : ['photo']), ...(features.circle ? [] : ['circle'])];
 }

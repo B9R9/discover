@@ -4,183 +4,183 @@
     {
       "name": "Télescope Café",
       "category": "food",
-      "latitude": 48.866,
-      "longitude": 2.3358,
+      "latitude": 48.86615,
+      "longitude": 2.33636,
       "source": "https://www.timeout.fr/paris/restaurants/cafes-et-coffee-shop-paris"
     },
     {
       "name": "Maison Fleuret",
       "category": "food",
-      "latitude": 48.8561,
-      "longitude": 2.3316,
+      "latitude": 48.85549,
+      "longitude": 2.33086,
       "source": "https://www.timeout.fr/paris/restaurants/cafes-et-coffee-shop-paris"
     },
     {
       "name": "Fringe",
       "category": "food",
-      "latitude": 48.8631,
-      "longitude": 2.3648,
+      "latitude": 48.86277,
+      "longitude": 2.36478,
       "source": "https://www.timeout.fr/paris/restaurants/cafes-et-coffee-shop-paris"
     },
     {
       "name": "Fauna",
       "category": "food",
-      "latitude": 48.8642,
-      "longitude": 2.3679,
+      "latitude": 48.86312,
+      "longitude": 2.36872,
       "source": "https://www.timeout.fr/paris/restaurants/cafes-et-coffee-shop-paris"
     },
     {
       "name": "Ten Belles",
       "category": "food",
-      "latitude": 48.8727,
-      "longitude": 2.3652,
+      "latitude": 48.87349,
+      "longitude": 2.36474,
       "source": "https://www.timeout.fr/paris/restaurants/cafes-et-coffee-shop-paris"
     },
     {
       "name": "Café Singuliers",
       "category": "food",
-      "latitude": 48.8509,
-      "longitude": 2.3859,
+      "latitude": 48.85067,
+      "longitude": 2.38661,
       "source": "https://www.timeout.fr/paris/restaurants/cafes-et-coffee-shop-paris"
     },
     {
       "name": "Hexagone Café",
       "category": "food",
-      "latitude": 48.8357,
-      "longitude": 2.32,
+      "latitude": 48.83535,
+      "longitude": 2.32014,
       "source": "https://www.timeout.fr/paris/restaurants/cafes-et-coffee-shop-paris"
     },
     {
       "name": "Simple Coffee",
       "category": "food",
-      "latitude": 48.8831,
-      "longitude": 2.3401,
+      "latitude": 48.88295,
+      "longitude": 2.33978,
       "source": "https://www.timeout.fr/paris/restaurants/cafes-et-coffee-shop-paris"
     },
     {
       "name": "Bouillon Pigalle",
       "category": "food",
-      "latitude": 48.8826,
-      "longitude": 2.3373,
+      "latitude": 48.88262,
+      "longitude": 2.33741,
       "source": "https://www.pariszigzag.fr/bars-et-restos/restaurants-paris-insolite/les-meilleurs-bouillons-de-paris"
     },
     {
       "name": "Bouillon Chartier Grands Boulevards",
       "category": "food",
-      "latitude": 48.8719,
-      "longitude": 2.3431,
+      "latitude": 48.87194,
+      "longitude": 2.34301,
       "source": "https://www.pariszigzag.fr/bars-et-restos/restaurants-paris-insolite/les-meilleurs-bouillons-de-paris"
     },
     {
       "name": "Bouillon Julien",
       "category": "food",
-      "latitude": 48.8714,
-      "longitude": 2.3532,
+      "latitude": 48.87054,
+      "longitude": 2.35322,
       "source": "https://www.pariszigzag.fr/bars-et-restos/restaurants-paris-insolite/les-meilleurs-bouillons-de-paris"
     },
     {
       "name": "Bouillon Racine",
       "category": "food",
-      "latitude": 48.85028,
-      "longitude": 2.34194,
+      "latitude": 48.85016,
+      "longitude": 2.34202,
       "source": "https://www.pariszigzag.fr/bars-et-restos/restaurants-paris-insolite/les-meilleurs-bouillons-de-paris"
     },
     {
       "name": "Bistrot des Tournelles",
       "category": "food",
-      "latitude": 48.854,
-      "longitude": 2.3673,
+      "latitude": 48.85413,
+      "longitude": 2.36743,
       "source": "https://www.timeout.com/paris/en/restaurants/best-restaurants-in-paris"
     },
     {
       "name": "Le Petit Vendôme",
       "category": "food",
-      "latitude": 48.8697,
-      "longitude": 2.3303,
+      "latitude": 48.86879,
+      "longitude": 2.32971,
       "source": "https://www.timeout.com/paris/en/restaurants/best-restaurants-in-paris"
     },
     {
       "name": "Le Baratin",
       "category": "food",
-      "latitude": 48.8722,
-      "longitude": 2.382,
+      "latitude": 48.87308,
+      "longitude": 2.38286,
       "source": "https://www.timeout.com/paris/en/restaurants/best-restaurants-in-paris"
     },
     {
       "name": "Le Servan",
       "category": "food",
-      "latitude": 48.8613,
-      "longitude": 2.381,
+      "latitude": 48.86105,
+      "longitude": 2.38135,
       "source": "https://www.timeout.com/paris/en/restaurants/best-restaurants-in-paris"
     },
     {
       "name": "Les Arlots",
       "category": "food",
-      "latitude": 48.881,
-      "longitude": 2.3497,
+      "latitude": 48.88062,
+      "longitude": 2.35,
       "source": "https://www.timeout.com/paris/en/restaurants/best-restaurants-in-paris"
     },
     {
       "name": "Chez Georges",
       "category": "food",
-      "latitude": 48.8666,
-      "longitude": 2.3415,
+      "latitude": 48.86638,
+      "longitude": 2.34131,
       "source": "https://www.timeout.fr/paris/restaurant/bistrot"
     },
     {
       "name": "Au Moulin à Vent",
       "category": "food",
-      "latitude": 48.8483,
-      "longitude": 2.3545,
+      "latitude": 48.84856,
+      "longitude": 2.35474,
       "source": "https://www.timeout.fr/paris/restaurant/bistrot"
     },
     {
       "name": "Little Red Door",
       "category": "food",
-      "latitude": 48.8637,
-      "longitude": 2.3635,
+      "latitude": 48.86366,
+      "longitude": 2.36359,
       "source": "https://www.sortiraparis.com/en/where-to-eat-in-paris/bars-cafes/guides/281756-the-world-s-50-best-bars-2026-four-paris-bars-ranked-among-the-world-s-best"
     },
     {
       "name": "Bar Nouveau",
       "category": "food",
-      "latitude": 48.862,
-      "longitude": 2.3576,
+      "latitude": 48.8615,
+      "longitude": 2.35756,
       "source": "https://www.sortiraparis.com/en/where-to-eat-in-paris/bars-cafes/guides/281756-the-world-s-50-best-bars-2026-four-paris-bars-ranked-among-the-world-s-best"
     },
     {
       "name": "Bisou Canal",
       "category": "food",
-      "latitude": 48.8725,
-      "longitude": 2.3642,
+      "latitude": 48.87336,
+      "longitude": 2.36422,
       "source": "https://www.timeout.fr/paris/bar/100-meilleurs-bars"
     },
     {
       "name": "Centre Culturel",
       "category": "food",
-      "latitude": 48.8772,
-      "longitude": 2.3705,
+      "latitude": 48.87663,
+      "longitude": 2.37221,
       "source": "https://www.timeout.fr/paris/bar/100-meilleurs-bars"
     },
     {
       "name": "Le Toit de la Bellevilloise",
       "category": "food",
-      "latitude": 48.8685,
+      "latitude": 48.86834,
       "longitude": 2.392,
       "source": "https://www.timeout.fr/paris/bars/le-toit-de-la-bellevilloise"
     },
     {
       "name": "Hammam de la Mosquée de Paris",
       "category": "leisure",
-      "latitude": 48.8419,
-      "longitude": 2.3555,
+      "latitude": 48.84178,
+      "longitude": 2.35564,
       "source": "https://parisjetaime.com/culture/hammam-de-la-mosquee-de-paris-p1529"
     },
     {
       "name": "O'Kari Hammam",
       "category": "leisure",
-      "latitude": 48.8656,
-      "longitude": 2.3492,
+      "latitude": 48.8657,
+      "longitude": 2.34893,
       "source": "https://parisjetaime.com/culture/o-kari-hammam-spa-paris-p1527"
     },
     {
@@ -193,8 +193,8 @@
     {
       "name": "Marché d'Aligre",
       "category": "shop",
-      "latitude": 48.8491,
-      "longitude": 2.3785,
+      "latitude": 48.84904,
+      "longitude": 2.37775,
       "source": "https://paris.fr/lieux/marche-couvert-beauvau-marche-d-aligre-5480"
     },
     {
@@ -312,8 +312,8 @@
     {
       "name": "Castel Béranger",
       "category": "heritage",
-      "latitude": 48.85222,
-      "longitude": 2.27472,
+      "latitude": 48.85248,
+      "longitude": 2.2744,
       "source": "https://parisjetaime.com/article/balade-art-nouveau-art-deco-paris-16e-a1090"
     },
     {
@@ -333,8 +333,8 @@
     {
       "name": "Grandes Serres du Jardin des Plantes",
       "category": "nature",
-      "latitude": 48.8434,
-      "longitude": 2.3588,
+      "latitude": 48.84299,
+      "longitude": 2.35677,
       "source": "https://parisjetaime.com/culture/les-grandes-serres-du-jardin-des-plantes-museum-national-d-histoire-naturelle-p3571"
     },
     {
