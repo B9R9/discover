@@ -3,6 +3,8 @@ import type { frAudioWalk } from './frAudioWalk';
 export const enAudioWalk: Record<keyof typeof frAudioWalk, string> = {
   'audioWalk.sound': 'Sound walk',
   'audioWalk.intro': 'Four original 22-second soundscapes. Keep volume low and listen for traffic. Keep this walk open for GPS playback or choose a stop manually.',
+  'audioWalk.introRecorded':
+    'Four recorded stories, read by a synthetic voice. Keep the volume low and watch the traffic. With GPS, keep this walk open: the story starts within 40 m. Otherwise, choose a stop by hand.',
   'audioWalk.pause': 'Pause',
   'audioWalk.resume': 'Resume',
   'audioWalk.failed': 'Playback failed. Try again or read the text.',

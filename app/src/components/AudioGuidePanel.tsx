@@ -37,6 +37,8 @@ export function AudioGuidePanel({ walk, fix }: { walk: SharedWalk; fix: Location
   const immersive = hasScenes(walk);
   const guide = useAudioGuide(walk, listening, automatic ? fix : null);
   const count = guide.clips.length;
+  const recorded = guide.clips.some((clip) => clip.narrated);
+  const immersiveIntro = recorded ? 'audioWalk.introRecorded' : 'audioWalk.intro';
   const current = guide.status.kind === 'playing' ? guide.status.clip : null;
   const canDescribe =
     FEATURES.audioRecording && walk.mine && walk.pieces.some((piece) => piece.length > 1);
@@ -48,7 +50,7 @@ export function AudioGuidePanel({ walk, fix }: { walk: SharedWalk; fix: Location
       {count > 0 && <Text style={styles.title}>{t('audioWalk.count', { count })}</Text>}
       {count > 0 && !listening && (
         <>
-          <Text style={styles.hint}>{t(immersive ? 'audioWalk.intro' : 'audioWalk.warning')}</Text>
+          <Text style={styles.hint}>{t(immersive ? immersiveIntro : 'audioWalk.warning')}</Text>
           <Button onDark={nordic}
             label={t('audioWalk.auto')}
             onPress={() => {

@@ -15,3 +15,13 @@ Champs : `name`, `category` (une des catégories de `shared/src/index.ts`), `lat
 Choisis dans des guides récents : Time Out Helsinki (cafés juillet 2026, restaurants mars 2026, cuisine finlandaise mai 2026, bars septembre 2026), Visit Finland (saunas, juillet 2026), MyHelsinki et le site de Sea Horse. Les lieux touristiques sont les incontournables de la ville.
 
 À vérifier : les positions sont placées d'après l'adresse, à environ 100 à 200 m près, sans géocodage. Les bars (pas collectés par OSM chez nous) sont ajoutés à cette position : à recaler si besoin. Baptiste peut remplacer ou compléter la liste par ses propres adresses.
+
+## Paris (choix du 2026-12-30)
+
+50 lieux choisis dans Time Out Paris (cafés juillet 2026, restaurants avril 2026, bistrots novembre 2026, bars juin 2025), Paris ZigZag (bouillons, 2026), le classement World's 50 Best Bars 2026 et Paris je t'aime (office de tourisme). Les lieux touristiques sont les incontournables de la ville.
+
+Écartés car fermés à cette date : Centre Pompidou (travaux jusqu'en 2030), observatoire de la tour Montparnasse, musée Nissim de Camondo, marché des Enfants-Rouges (incendie d'octobre 2026, à remettre quand la halle rouvre), piscine de la Butte-aux-Cailles (jusqu'en 2028), piscine Joséphine-Baker (définitif).
+
+Positions : une partie des monuments vient des listes de monuments historiques de Wikipédia (à la seconde d'arc, soit 30 m). Les autres, dont tous les cafés, restaurants et bars, sont placés d'après l'adresse, à environ 100 à 200 m près, sans géocodage : à relire au semis.
+
+Avant de semer : la zone `paris` doit exister en base (`npm run collect -- paris`), et l'API ne la sert que si `paris` est dans `OPEN_DEPARTMENTS` (`server/src/api/openAreas.ts`).

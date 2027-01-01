@@ -463,6 +463,23 @@ Demande de Baptiste : une dizaine de balades dans la ville, des adresses choisie
 
 Bilan : tout est codé et testé (typecheck, lint, tests). Les positions sont placées à la main d'après les adresses (le géocodage n'était pas joignable) : à relire au semis, le script affiche ses correspondances.
 
+## Paris, comme Helsinki (2026-12-30)
+
+Demande de Baptiste : reproduire pour Paris ce qui a été fait pour Helsinki.
+
+- [x] 50 lieux recommandés (`server/recommended/paris.json`), lieux fermés écartés
+- [x] 11 balades thématiques (`server/walks/paris-*.json`), embarquées aussi dans l'app
+- [x] Choix de la ville sur la carte et dans Balades, 19 adresses de Paris sur la carte
+- [x] Semis : les mots français courants (musée, place, des…) ne suffisent plus à faire correspondre deux lieux
+- [x] 5 balades de plus demandées par Baptiste (2026-12-31) : Père-Lachaise, rue des Thermopyles, passages du Sentier, allées de Ménilmontant et de la Mouzaïa
+- [ ] Vérifier les positions et les tracés sur le téléphone
+- [x] Tracés calculés pour des piétons, à Paris et à Helsinki (2026-12-31), au lieu du serveur de démonstration d'OSRM prévu pour la voiture ; gardés sur le téléphone
+- [ ] Mettre Paris en ligne : collecte, semis, ouverture de la zone (runbook 10 ter)
+- [x] Récits audio pour Paris : 4 balades, 16 étapes. Première version (ambiances fabriquées par programme, voix du téléphone) rejetée par Baptiste ; refaite avec une voix de synthèse enregistrée, sans ambiance, en français et en anglais (à écouter et à faire relire)
+- [x] Illustration « Paris à l'oreille » dans l'onglet Balades
+
+Bilan : contenu et choix de la ville codés et testés, pas encore vus sur un téléphone.
+
 ## App simplifiée pour la v1 (2026-12-17)
 
 Demande de Baptiste : coller à la v1 de `docs/cadrage-v1-agences.md` (brouillard, balades thématiques, lieux touristiques, cafés et restaurants, filtre « Recommandés »). On cache sans supprimer : un interrupteur par fonctionnalité dans `app/src/features/flags/features.ts`.

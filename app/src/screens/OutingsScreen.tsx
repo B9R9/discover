@@ -1,11 +1,13 @@
 import { useMemo, useState } from 'react';
 import { StyleSheet, Text, View } from 'react-native';
 
+import { CitySwitch } from '@/components/CitySwitch';
 import { FilterChip } from '@/components/FilterChip';
 import { OutingsPanel } from '@/components/OutingsPanel';
 import { Screen } from '@/components/Screen';
 import { ScreenTitle } from '@/components/ScreenTitle';
 import { WalksPanel } from '@/components/WalksPanel';
+import { useCity } from '@/features/city/useCity';
 import { FEATURES } from '@/features/flags/features';
 import { t } from '@/lib/i18n/t';
 import { fonts, spacing, type ThemeColors } from '@/theme/tokens';
@@ -16,6 +18,7 @@ type Segment = 'outings' | 'walks';
 // One tab for what to do around: dated outings, and walks to take whenever.
 export function OutingsScreen() {
   const { colors, nordic } = useTheme();
+  const city = useCity();
   const styles = useMemo(() => createStyles(colors), [colors]);
   const [chosen, setSegment] = useState<Segment>('outings');
   // Without outings (after the v1), the tab is the walks alone, with no segments.
@@ -25,11 +28,11 @@ export function OutingsScreen() {
   return (
     <Screen edges={['top', 'right', 'left']}>
       <Text style={styles.kicker}>
-        {t(segment === 'outings' ? 'outings.kicker' : nordic ? 'walks.countryLine' : 'walks.kicker').toUpperCase()}
+        {t(segment === 'outings' ? 'outings.kicker' : nordic ? city.countryLine : 'walks.kicker').toUpperCase()}
       </Text>
       <View style={styles.titleRow}>
         {nordic && segment === 'walks' ? (
-          <Text accessibilityRole="header" style={styles.city}>Helsinki</Text>
+          <Text accessibilityRole="header" style={styles.city}>{city.name}</Text>
         ) : (
           <ScreenTitle>{t(segment === 'outings' ? 'tabs.outings' : 'tabs.walks')}</ScreenTitle>
         )}
@@ -51,6 +54,11 @@ export function OutingsScreen() {
       ) : (
         <View style={styles.gap} />
       )}
+      {segment === 'walks' && (
+        <View style={styles.cities}>
+          <CitySwitch />
+        </View>
+      )}
       {segment === 'outings' ? <OutingsPanel onCount={setCount} /> : <WalksPanel />}
     </Screen>
   );
@@ -70,4 +78,5 @@ const createStyles = (c: ThemeColors) =>
     },
     segments: { flexDirection: 'row', gap: spacing.sm, marginVertical: spacing.md },
     gap: { height: spacing.md },
+    cities: { marginBottom: spacing.md },
   });

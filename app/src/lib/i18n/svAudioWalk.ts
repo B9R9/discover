@@ -3,6 +3,8 @@ export const svAudioWalk = {
   'audioWalk.title': 'Ljudrutt',
   'audioWalk.kicker': 'Lyssna på rutten',
   'audioWalk.play': 'Spela',
+  'audioWalk.introRecorded':
+    'Fyra inspelade berättelser på engelska, lästa av en syntetisk röst. Håll volymen låg och se upp för trafiken. Håll promenaden öppen med GPS: berättelsen börjar inom 40 m. Du kan också välja ett stopp själv.',
   'audioWalk.pause': 'Pausa',
   'audioWalk.stop': 'Stoppa',
   'audioWalk.next': 'Nästa',

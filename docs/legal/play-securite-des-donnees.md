@@ -27,6 +27,6 @@ Google ne compte pas comme « collectées » les données qui ne quittent pas l'
 
 ## Points à vérifier
 
-- **Position précise envoyée à openrouteservice** : le téléphone appelle directement ce service avec le départ et l'arrivée d'un itinéraire. Il faut décider avec Google si c'est une collecte : le service agit pour nous, mais la requête ne passe pas par nos serveurs.
+- **Position précise envoyée à openrouteservice** (ou à FOSSGIS s'il ne répond pas) : le téléphone appelle directement ce service avec le départ et l'arrivée d'un itinéraire. Il faut décider avec Google si c'est une collecte : le service agit pour nous, mais la requête ne passe pas par nos serveurs.
 - **Déclaration de la position en arrière-plan** : un formulaire à part, avec une vidéo qui montre l'explication avant la demande et l'usage (la carte se dévoile écran éteint).
 - **Achats** : traités par Google Play, rien n'est gardé par nous tant que `MAP_SALES_OPEN` est à `false`.
