@@ -480,6 +480,7 @@ Demande de Baptiste : reproduire pour Paris ce qui a été fait pour Helsinki.
 - [x] Récits français de Paris refaits avec la voix Aurore d'ElevenLabs (compte gratuit, prototype seulement)
 - [x] Vraies ambiances de Paris sous les 16 récits français (enregistrements du domaine public, archive.org), à écouter par Baptiste ; l'anglais reste sans ambiance
 - [ ] Refaire les récits avec un forfait ElevenLabs payant avant de vendre l'app ; voix femme ou homme au choix en français, anglais et finnois
+- [ ] Comparer Chatterbox (local) et ElevenLabs à l'oreille (Réglages > Essais de voix), puis choisir la voix des récits d'Helsinki et retirer l'interrupteur `voiceTrials`
 - [x] Illustration « Paris à l'oreille » dans l'onglet Balades
 
 Bilan : contenu et choix de la ville codés et testés, pas encore vus sur un téléphone.

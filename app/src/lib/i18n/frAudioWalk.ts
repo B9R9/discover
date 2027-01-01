@@ -57,4 +57,12 @@ export const frAudioWalk = {
   'audioWalk.error.invalid': 'Cet extrait n’est pas valable (3 à 30 secondes, avec un texte).',
   'audioWalk.error.full': 'Cette balade a déjà 40 extraits.',
   'audioWalk.error.unknown': 'Cet extrait n’existe plus.',
+  'voiceTrials.title': 'Essais de voix',
+  'voiceTrials.hint': 'Pour choisir la voix des récits d’Helsinki. Touche une ligne pour écouter, encore une fois pour arrêter.',
+  'voiceTrials.stationFr': 'Gare d’Helsinki, Chatterbox, français',
+  'voiceTrials.stationFi': 'Gare d’Helsinki, Chatterbox, finnois',
+  'voiceTrials.notreDameChatterbox': 'Notre-Dame, Chatterbox',
+  'voiceTrials.notreDameAurore': 'Notre-Dame, Aurore (ElevenLabs)',
+  'voiceTrials.play': 'Écouter',
+  'voiceTrials.stop': 'Arrêter',
 } as const;

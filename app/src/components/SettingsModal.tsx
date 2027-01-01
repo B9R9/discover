@@ -15,6 +15,7 @@ import { LanternRangeSection } from './LanternRangeSection';
 import { MapStyleSection } from './MapStyleSection';
 import { SectionLabel, SwitchRow, ValueRow } from './SettingsRows';
 import { SubpageModal } from './SubpageModal';
+import { VoiceTrialSection } from './VoiceTrialSection';
 
 const LANGUAGES: { code: Language; label: string; flag: string }[] = [
   { code: 'fr', label: 'Français', flag: '🇫🇷' },
@@ -115,6 +116,7 @@ export function SettingsModal({ visible, onClose }: { visible: boolean; onClose:
       <Text style={styles.subtitle}>{t('profile.mapStyle')}</Text>
       <MapStyleSection />
       <LanternRangeSection />
+      <VoiceTrialSection />
       <SectionLabel>{t('settings.notifications')}</SectionLabel>
       <SwitchRow soon label={t('settings.notifyOutings')} />
       <SwitchRow soon label={t('settings.notifyNotes')} />

@@ -57,4 +57,12 @@ export const enAudioWalk: Record<keyof typeof frAudioWalk, string> = {
   'audioWalk.error.invalid': 'This clip is not valid (3 to 30 seconds, with a text).',
   'audioWalk.error.full': 'This walk already has 40 clips.',
   'audioWalk.error.unknown': 'This clip no longer exists.',
+  'voiceTrials.title': 'Voice trials',
+  'voiceTrials.hint': 'To choose the voice of the Helsinki stories. Tap a line to listen, tap again to stop.',
+  'voiceTrials.stationFr': 'Helsinki station, Chatterbox, French',
+  'voiceTrials.stationFi': 'Helsinki station, Chatterbox, Finnish',
+  'voiceTrials.notreDameChatterbox': 'Notre-Dame, Chatterbox',
+  'voiceTrials.notreDameAurore': 'Notre-Dame, Aurore (ElevenLabs)',
+  'voiceTrials.play': 'Listen',
+  'voiceTrials.stop': 'Stop',
 };

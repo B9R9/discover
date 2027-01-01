@@ -14,4 +14,12 @@ export const svAudioWalk = {
   'audioWalk.record': 'Spela in',
   'audioWalk.error.invalid': 'Kontrollera uppgifterna.',
   'audioWalk.error.tooMany': 'För många klipp.',
+  'voiceTrials.title': 'Voice trials',
+  'voiceTrials.hint': 'To choose the voice of the Helsinki stories. Tap a line to listen, tap again to stop.',
+  'voiceTrials.stationFr': 'Helsinki station, Chatterbox, French',
+  'voiceTrials.stationFi': 'Helsinki station, Chatterbox, Finnish',
+  'voiceTrials.notreDameChatterbox': 'Notre-Dame, Chatterbox',
+  'voiceTrials.notreDameAurore': 'Notre-Dame, Aurore (ElevenLabs)',
+  'voiceTrials.play': 'Listen',
+  'voiceTrials.stop': 'Stop',
 };
