@@ -14,7 +14,7 @@ Champs : `name`, `category` (une des catégories de `shared/src/index.ts`), `lat
 
 Choisis dans des guides récents : Time Out Helsinki (cafés juillet 2026, restaurants mars 2026, cuisine finlandaise mai 2026, bars septembre 2026), Visit Finland (saunas, juillet 2026), MyHelsinki et le site de Sea Horse. Les lieux touristiques sont les incontournables de la ville.
 
-Ajout du 2027-01-01 : 15 lieux le long des balades longues, avec leurs positions du registre de la Ville (api.hel.fi/servicemap).
+Ajout du 2027-01-01 : 24 lieux le long des balades longues, avec leurs positions du registre de la Ville (api.hel.fi/servicemap).
 
 À vérifier : les positions des 50 premiers lieux sont placées d'après l'adresse, à environ 100 à 200 m près, sans géocodage. Les bars (pas collectés par OSM chez nous) sont ajoutés à cette position : à recaler si besoin. Baptiste peut remplacer ou compléter la liste par ses propres adresses.
 

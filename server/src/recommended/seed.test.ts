@@ -44,7 +44,7 @@ test('French generic words do not match a neighbour', () => {
 });
 
 for (const [area, [count, west, south, east, north]] of Object.entries({
-  helsinki: [65, 24.8, 60.1, 25.25, 60.3],
+  helsinki: [74, 24.8, 60.1, 25.25, 60.3],
   paris: [50, 2.22, 48.81, 2.47, 48.91],
 } as const)) {
   test(`the ${area} file is valid, in the city and can be matched by name`, async () => {

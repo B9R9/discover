@@ -486,6 +486,7 @@ Demande de Baptiste : des balades plus longues, un peu partout dans la ville.
 
 - [x] 9 balades de 6,4 à 9,9 km (`server/walks/README.md`), embarquées aussi dans l'app
 - [x] 15 lieux le long des parcours, avec texte français et anglais, sur la carte, dans Explorer et dans `server/recommended/helsinki.json`
+- [x] Deux balades à thème demandées par Baptiste : Aalto et le design, et sur les pas de Sibelius, avec 11 lieux
 - [ ] Marcher au moins une boucle avec le téléphone
 - [ ] Semer en ligne avec le reste (runbook 10 bis)
 

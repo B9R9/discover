@@ -455,6 +455,69 @@
       "latitude": 60.17435,
       "longitude": 24.9075,
       "source": "https://palvelukartta.hel.fi/en/unit/40142"
+    },
+    {
+      "name": "Ravintola Savoy",
+      "category": "food",
+      "latitude": 60.16703,
+      "longitude": 24.94728,
+      "source": "https://www.savoyhelsinki.fi/en/"
+    },
+    {
+      "name": "Artek Helsinki",
+      "category": "shop",
+      "latitude": 60.16813,
+      "longitude": 24.94328,
+      "source": "https://artek.fi/en/where-to-buy/artek-helsinki"
+    },
+    {
+      "name": "Akateeminen Kirjakauppa",
+      "category": "shop",
+      "latitude": 60.16788,
+      "longitude": 24.94339,
+      "source": "https://palvelukartta.hel.fi/en/unit/20551"
+    },
+    {
+      "name": "Finlandia-talo",
+      "category": "culture",
+      "latitude": 60.17592,
+      "longitude": 24.9327,
+      "source": "https://www.finlandiatalo.fi/en/"
+    },
+    {
+      "name": "Kulttuuritalo",
+      "category": "culture",
+      "latitude": 60.18818,
+      "longitude": 24.94439,
+      "source": "https://www.kulttuuritalo.fi/en/"
+    },
+    {
+      "name": "Alvar Aallon kotitalo",
+      "category": "culture",
+      "latitude": 60.19669,
+      "longitude": 24.87636,
+      "source": "https://www.alvaraalto.fi/en/location/the-aalto-house/"
+    },
+    {
+      "name": "Kallion kirkko",
+      "category": "heritage",
+      "latitude": 60.1843,
+      "longitude": 24.94936,
+      "source": "https://palvelukartta.hel.fi/en/unit/43114"
+    },
+    {
+      "name": "Ravintola Kappeli",
+      "category": "food",
+      "latitude": 60.16744,
+      "longitude": 24.9503,
+      "source": "https://www.kappeli.fi/en/"
+    },
+    {
+      "name": "Musiikkitalo",
+      "category": "culture",
+      "latitude": 60.1737,
+      "longitude": 24.93507,
+      "source": "https://musiikkitalo.fi/en/"
     }
   ]
 }

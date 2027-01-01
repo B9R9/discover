@@ -372,5 +372,126 @@
     "url": "https://palvelukartta.hel.fi/en/unit/40142",
     "fr": "Hietsu, la grande plage de sable la plus proche du centre.",
     "en": "Hietsu, the big sandy beach closest to the centre."
+  },
+  {
+    "id": "hel-115",
+    "kind": 2,
+    "name": "Arkkitehtuuri- ja designmuseo",
+    "address": "Korkeavuorenkatu 23",
+    "latitude": 60.16312,
+    "longitude": 24.9466,
+    "url": "https://admuseo.fi/en/visit-us/",
+    "fr": "Le musée de l’architecture et du design. Vérifier les horaires avant de venir.",
+    "en": "The museum of architecture and design. Check opening times before you come."
+  },
+  {
+    "id": "hel-116",
+    "kind": 1,
+    "name": "Ravintola Savoy",
+    "address": "Eteläesplanadi 14",
+    "latitude": 60.16703,
+    "longitude": 24.94728,
+    "url": "https://www.savoyhelsinki.fi/en/",
+    "fr": "Un restaurant au dernier étage, dont le décor de 1937 est signé Aino et Alvar Aalto.",
+    "en": "A top-floor restaurant whose 1937 interior is by Aino and Alvar Aalto."
+  },
+  {
+    "id": "hel-117",
+    "kind": 4,
+    "name": "Artek Helsinki",
+    "address": "Keskuskatu 1 B",
+    "latitude": 60.16813,
+    "longitude": 24.94328,
+    "url": "https://artek.fi/en/where-to-buy/artek-helsinki",
+    "fr": "La boutique d’Artek, la maison de meubles des Aalto.",
+    "en": "The shop of Artek, the Aaltos’ furniture company."
+  },
+  {
+    "id": "hel-118",
+    "kind": 4,
+    "name": "Akateeminen Kirjakauppa",
+    "address": "Keskuskatu 1",
+    "latitude": 60.16788,
+    "longitude": 24.94339,
+    "url": "https://palvelukartta.hel.fi/en/unit/20551",
+    "fr": "Une grande librairie dans un immeuble d’Alvar Aalto.",
+    "en": "A large bookshop in a building by Alvar Aalto."
+  },
+  {
+    "id": "hel-119",
+    "kind": 2,
+    "name": "Finlandia-talo",
+    "address": "Mannerheimintie 13 e",
+    "latitude": 60.17592,
+    "longitude": 24.9327,
+    "url": "https://www.finlandiatalo.fi/en/",
+    "fr": "La grande salle d’Alvar Aalto, au bord de la baie de Töölö.",
+    "en": "Alvar Aalto’s great hall on Töölö Bay."
+  },
+  {
+    "id": "hel-120",
+    "kind": 2,
+    "name": "Kulttuuritalo",
+    "address": "Sturenkatu 4",
+    "latitude": 60.18818,
+    "longitude": 24.94439,
+    "url": "https://www.kulttuuritalo.fi/en/",
+    "fr": "Une salle de concert d’Aalto, achevée en 1958.",
+    "en": "A concert hall by Aalto, completed in 1958."
+  },
+  {
+    "id": "hel-121",
+    "kind": 2,
+    "name": "Alvar Aallon kotitalo",
+    "address": "Riihitie 20",
+    "latitude": 60.19669,
+    "longitude": 24.87636,
+    "url": "https://www.alvaraalto.fi/en/location/the-aalto-house/",
+    "fr": "La maison d’Aino et Alvar Aalto. Visite guidée seulement, à réserver.",
+    "en": "Aino and Alvar Aalto’s home. Guided tours only, so book ahead."
+  },
+  {
+    "id": "hel-122",
+    "kind": 2,
+    "name": "Kallion kirkko",
+    "address": "Itäinen Papinkatu 2",
+    "latitude": 60.1843,
+    "longitude": 24.94936,
+    "url": "https://palvelukartta.hel.fi/en/unit/43114",
+    "fr": "À midi et à 18 h, ses cloches jouent un choral écrit par Sibelius.",
+    "en": "At noon and 6 pm, its bells play a chorale written by Sibelius."
+  },
+  {
+    "id": "hel-123",
+    "kind": 1,
+    "name": "Ravintola Kappeli",
+    "address": "Eteläesplanadi 1",
+    "latitude": 60.16744,
+    "longitude": 24.9503,
+    "url": "https://www.kappeli.fi/en/",
+    "fr": "Le café-restaurant de l’Esplanade où Sibelius retrouvait ses amis artistes.",
+    "en": "The Esplanade café-restaurant where Sibelius met his artist friends."
+  },
+  {
+    "id": "hel-124",
+    "kind": 2,
+    "name": "Musiikkitalo",
+    "address": "Mannerheimintie 13 a",
+    "latitude": 60.1737,
+    "longitude": 24.93507,
+    "url": "https://musiikkitalo.fi/en/",
+    "fr": "La maison de la musique, qui abrite aussi l’Académie Sibelius.",
+    "en": "The music centre, also home to the Sibelius Academy."
+  },
+  {
+    "id": "hel-125",
+    "kind": 5,
+    "name": "Sibelius-monumentti",
+    "address": "Sibeliuksen puisto",
+    "latitude": 60.18206,
+    "longitude": 24.91334,
+    "url": "https://palvelukartta.hel.fi/en/unit/23211",
+    "fr": "Une œuvre abstraite d’Eila Hiltunen, inaugurée en 1967.",
+    "en": "An abstract work by Eila Hiltunen, unveiled in 1967."
   }
 ]

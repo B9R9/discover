@@ -42,8 +42,12 @@ Demandées par Baptiste : plus longues, et un peu partout dans la ville. Étapes
 | `helsinki-roihuvuori.json` | 6,6 | Boucle depuis le métro Herttoniemi : manoir, cerisiers, jardin japonais, église, Strömsinlahti |
 | `helsinki-toolo-linnanmaki.json` | 6,5 | Temppeliaukio, Hietaniemi, Café Regatta, Sibelius, Stade olympique, Jardin d'hiver, Linnanmäki, Kulttuuritalo, église de Kallio |
 | `helsinki-mustikkamaa-ponts.json` | 6,4 | Métro Kalasatama, Mustikkamaa, entrée du zoo de Korkeasaari, Kruunuvuorensilta, Stansvik |
+| `helsinki-aalto.json` | 9,3 | Musée du design, Savoy, Artek et librairie Akateeminen, Rautatalo, Finlandia, Kulttuuritalo, Kela, maison puis atelier Aalto |
+| `helsinki-sibelius-vie.json` | 6,4 | Église de Kallio, cathédrale, université, Kappeli, hôtel Kämp, Svenska Teatern, Théâtre national, Musiikkitalo, Académie Sibelius, Sibeliuksenkatu 11, monument |
 
 À savoir, vérifié le 2027-01-01 :
+- Sibelius : lieux et faits tirés du guide « Path of Sibelius » de la Ville (hel.fi, 2015). Partir de Kallio à midi ou à 18 h pour entendre les cloches.
+- Maison Aalto : visite guidée seulement, souvent complète (alvaraalto.fi). Sites d'Aalto : visit.alvaraalto.fi et MyHelsinki.
 - Korkeasaari est ouvert toute l'année et payant ; la balade s'arrête à l'entrée (korkeasaari.fi).
 - Kruunuvuorensilta est ouvert aux piétons depuis le 18 avril 2026 (hel.fi). Trams 11 et 12 sur le pont, annoncés pour le 7 novembre 2026 (Time Out), pour le retour.
 - Linnanmäki demande un billet, même sans manège : la balade passe devant, sans entrer (linnanmaki.fi). Ouvert à la belle saison seulement.
