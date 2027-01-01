@@ -97,7 +97,18 @@ export interface DetourEvent {
   endsAt: string | null;
   free: boolean;
   priceNote: string;
+  // Filled for events collected from Linked Events (`kind` is then a CollectedKind), absent for ours.
+  // `venueId` is the id of the venue in the city's register ("tprek:20861" is Kiasma).
+  venueId?: string | null;
+  url?: string;
+  texts?: EventTexts;
 }
+
+// Languages of the collected events. French is not one of them: the source never has it.
+export const EVENT_LANGUAGES = ['fi', 'sv', 'en'] as const;
+export type EventLanguage = (typeof EVENT_LANGUAGES)[number];
+export type EventTexts = Partial<Record<EventLanguage, { title: string; description: string }>>;
+export type CollectedKind = 'exhibition' | 'concert';
 
 // Who goes to an outing, as seen by one user: themselves, their friends by pseudo, and a count of the others.
 export interface EventAttendance {

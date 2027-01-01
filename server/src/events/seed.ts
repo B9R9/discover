@@ -91,7 +91,7 @@ export async function seedEvent(sql: Sql, e: EventSeed): Promise<void> {
       starts_at, ends_at, free, price_note)
     values (${e.title}, ${e.kind}, ${e.theme}, ${e.description}, ${e.placeName}, ${e.area},
       ${e.latitude}, ${e.longitude}, ${e.startsAt}, ${e.endsAt}, ${e.free}, ${e.priceNote})
-    on conflict (title, starts_at) do update set kind = excluded.kind, theme = excluded.theme,
+    on conflict (title, starts_at) where external_id is null do update set kind = excluded.kind, theme = excluded.theme,
       description = excluded.description, place_name = excluded.place_name, area = excluded.area,
       latitude = excluded.latitude, longitude = excluded.longitude, ends_at = excluded.ends_at,
       free = excluded.free, price_note = excluded.price_note`;

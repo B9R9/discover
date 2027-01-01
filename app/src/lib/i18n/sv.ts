@@ -1,4 +1,5 @@
 // Svenska översättningar (svenska)
+import { svEvents } from './svEvents';
 import { svOutings } from './svOutings';
 import { svTrips } from './svTrips';
 import { svTripShare } from './svTripShare';
@@ -341,6 +342,7 @@ export const sv = {
   'category.leisure': 'Sport, fritid',
   'category.culture': 'Kultur',
   ...svOutings,
+  ...svEvents,
   ...svTrips,
   ...svTripShare,
   ...svGalleryImport,

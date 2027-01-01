@@ -9,15 +9,17 @@ import {
 } from '@maplibre/maplibre-react-native';
 import { useSQLiteContext } from 'expo-sqlite';
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { Linking, Pressable, StyleSheet, Text, View } from 'react-native';
+import { Linking, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import * as Location from 'expo-location';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { MapLoading } from '@/components/MapLoading';
 import { CitySwitch } from '@/components/CitySwitch';
+import { PlaceEvents } from '@/components/PlaceEvents';
 import type { City } from '@/features/city/cities';
 import { useCity } from '@/features/city/useCity';
 import { OSM_STYLE, POI_IMAGES } from '@/features/demo/demoMap';
+import { useCityEvents } from '@/features/events/useCityEvents';
 import { DEFAULT_ZOOM } from '@/features/map/mapStyle';
 import { loadWalksWithRoutes, getSharedWalks } from '@/features/demo/demoWalks';
 import { GUIDE_CATEGORIES, GUIDES, useGuidePlaces } from '@/features/places/useGuidePlaces';
@@ -38,6 +40,7 @@ function CityMap({ city }: { city: City }) {
   const { colors } = useTheme();
   const db = useSQLiteContext();
   const guidePlaces = useGuidePlaces();
+  const events = useCityEvents(city.id);
   const mapRef = useRef<MapRef>(null);
 
   // Toggles par catégorie
@@ -575,6 +578,9 @@ function CityMap({ city }: { city: City }) {
           {selectedDescription && (
             <Text style={[styles.description, { color: colors.ink }]}>{selectedDescription}</Text>
           )}
+          <ScrollView style={styles.events}>
+            <PlaceEvents key={selected.id} placeId={selected.id} events={events} />
+          </ScrollView>
           <View style={styles.actionRow}>
             <Pressable
               onPress={showRouteToPoi}
@@ -735,6 +741,12 @@ const styles = StyleSheet.create({
     fontSize: 14,
     lineHeight: 20,
     marginBottom: spacing.md,
+  },
+  // The card never covers the whole map: a long programme scrolls inside it.
+  events: {
+    maxHeight: 240,
+    flexGrow: 0,
+    marginBottom: spacing.sm,
   },
   closeButton: {
     position: 'absolute',
