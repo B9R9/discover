@@ -1,5 +1,6 @@
 // Svenska — Ljudpromenader
 export const svAudioWalk = {
+  'audioWalk.point': 'Berättelse {index}: {name}',
   'audioWalk.title': 'Ljudrutt',
   'audioWalk.kicker': 'Lyssna på rutten',
   'audioWalk.play': 'Spela',

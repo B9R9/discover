@@ -2,52 +2,23 @@ import { Camera, GeoJSONSource, Layer, Map, type CameraRef } from '@maplibre/map
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { StyleSheet, View } from 'react-native';
 
+import { OSM_STYLE } from '@/features/demo/demoMap';
 import { DEFAULT_CENTER, DEFAULT_ZOOM } from '@/features/map/mapStyle';
+import type { RoutedClip } from '@/features/audioWalk/useWalkClips';
+import { pathBounds } from '@/features/walks/pathBounds';
 import type { Stop } from '@/features/walks/snapWalk';
 
+import { AudioStops } from './AudioStops';
 import { MapLoading } from './MapLoading';
-
-// Style OpenStreetMap (même que la carte principale)
-const OSM_STYLE = {
-  version: 8,
-  sources: {
-    osm: {
-      type: 'raster',
-      tiles: ['https://tile.openstreetmap.org/{z}/{x}/{y}.png'],
-      tileSize: 256,
-      attribution: '© OpenStreetMap contributors',
-    },
-  },
-  layers: [
-    {
-      id: 'osm',
-      type: 'raster',
-      source: 'osm',
-      minzoom: 0,
-      maxzoom: 19,
-    },
-  ],
-};
-
-const EMPTY: GeoJSON.GeoJSON = { type: 'FeatureCollection', features: [] };
-
-function bounds(points: readonly Stop[]): [number, number, number, number] | null {
-  if (points.length === 0) return null;
-  const lons = points.map(([lon]) => lon);
-  const lats = points.map(([, lat]) => lat);
-  return [
-    Math.min(...lons) - 0.003,
-    Math.min(...lats) - 0.003,
-    Math.max(...lons) + 0.003,
-    Math.max(...lats) + 0.003,
-  ];
-}
+import { UserPositionLayers } from './UserPositionLayers';
 
 interface WalkMapProps {
   // The walk, drawn as lines: one for a drawn walk, several pieces for a shared trip (never joined).
   pieces: readonly (readonly Stop[])[];
   // Dots: the points the user puts down while drawing, or the places of a shared trip.
   stops?: readonly Stop[];
+  // The clips of an audio walk, as numbered discs.
+  clips?: readonly RoutedClip[];
   onPress?: (point: Stop) => void;
   // Where to look when there is no walk yet (drawing).
   start?: Stop | null;
@@ -61,6 +32,7 @@ interface WalkMapProps {
 export function WalkMap({
   pieces,
   stops = [],
+  clips = [],
   onPress,
   start = null,
   position = null,
@@ -69,7 +41,7 @@ export function WalkMap({
   const camera = useRef<CameraRef>(null);
   const [loaded, setLoaded] = useState(false);
   const [failed, setFailed] = useState(false);
-  const [initial] = useState(() => bounds([...pieces.flat(), ...stops]));
+  const [initial] = useState(() => pathBounds([...pieces.flat(), ...stops]));
 
   useEffect(() => {
     if (follow && position) camera.current?.jumpTo({ center: position });
@@ -97,8 +69,8 @@ export function WalkMap({
         },
       });
       // Point de départ (vert) et arrivée (rouge) pour chaque piece
-      const start = piece[0];
-      const end = piece[piece.length - 1];
+      const start = piece[0]!;
+      const end = piece.at(-1)!;
       features.push({
         type: 'Feature',
         properties: { kind: 'start' },
@@ -120,21 +92,6 @@ export function WalkMap({
     });
     return { type: 'FeatureCollection', features } as GeoJSON.FeatureCollection;
   }, [pieces, stops]);
-
-  // Position utilisateur
-  const userGeoJSON = useMemo(() => {
-    if (!position) return EMPTY;
-    return {
-      type: 'FeatureCollection',
-      features: [
-        {
-          type: 'Feature',
-          properties: { kind: 'user' },
-          geometry: { type: 'Point', coordinates: [position[0], position[1]] },
-        },
-      ],
-    } as GeoJSON.FeatureCollection;
-  }, [position]);
 
   return (
     <View style={styles.fill}>
@@ -180,7 +137,7 @@ export function WalkMap({
             id="walk-start"
             filter={['==', ['get', 'kind'], 'start']}
             paint={{
-              'circle-radius': 10,
+              'circle-radius': 14,
               'circle-color': '#2E9E4F',
               'circle-stroke-width': 2,
               'circle-stroke-color': '#FFFFFF',
@@ -192,7 +149,7 @@ export function WalkMap({
             id="walk-end"
             filter={['==', ['get', 'kind'], 'end']}
             paint={{
-              'circle-radius': 10,
+              'circle-radius': 14,
               'circle-color': '#D63031',
               'circle-stroke-width': 2,
               'circle-stroke-color': '#FFFFFF',
@@ -211,27 +168,8 @@ export function WalkMap({
             }}
           />
         </GeoJSONSource>
-        {/* Position utilisateur (point bleu) */}
-        <GeoJSONSource id="user" data={userGeoJSON}>
-          <Layer
-            type="circle"
-            id="user-halo"
-            paint={{
-              'circle-radius': 20,
-              'circle-color': 'rgba(30,136,229,0.2)',
-            }}
-          />
-          <Layer
-            type="circle"
-            id="user-dot"
-            paint={{
-              'circle-radius': 8,
-              'circle-color': '#1E88E5',
-              'circle-stroke-width': 3,
-              'circle-stroke-color': '#FFFFFF',
-            }}
-          />
-        </GeoJSONSource>
+        <AudioStops clips={clips} />
+        {position && <UserPositionLayers position={position} />}
       </Map>
       {!loaded && <MapLoading failed={failed} />}
     </View>

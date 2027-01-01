@@ -494,6 +494,13 @@ Demande de Baptiste : coller à la v1 de `docs/cadrage-v1-agences.md` (brouillar
 
 Bilan : rien n'est supprimé, ni code, ni table, ni route. Pour remettre une fonctionnalité, passer son interrupteur à `true`. Les tests des fonctions cachées tournent toujours (les interrupteurs sont forcés à `true` dans `TripsSection.test.tsx`, `loadTrips` prend les rappels en paramètre). Base : la pile des PR 5 à 12, avec la PR 14 fusionnée par-dessus.
 
+## Retour UX : balades et carte principale (2027-01-01)
+
+- [x] Carte d'une balade audio : un point numéroté par récit, plus aucun point sans son
+- [x] Commencer une balade depuis la carte : elle seule et les lieux à 200 m, puis « Terminer »
+- [x] Textes en quatre langues, tests de la carte et du guide
+- [ ] À voir sur le téléphone : disques numérotés, cadrage au départ, fiche sur un petit écran
+
 ## Onglets et infobulles de la carte (2026-12-30)
 
 - [x] Barre d'onglets : Explorer avant Profil (la route `explore` n'était pas déclarée, Expo Router l'ajoutait à la fin)

@@ -1,5 +1,7 @@
+import type { StyleSpecification } from '@maplibre/maplibre-react-native';
+
 // Style OpenStreetMap via MapLibre (tuiles OSM publics).
-export const OSM_STYLE = {
+export const OSM_STYLE: StyleSpecification = {
   version: 8,
   sources: {
     osm: {

@@ -104,6 +104,8 @@ Ces éléments donnent le caractère de l'app. Chacun a une règle.
 - **Bouton retour** : rond de 44 px, contour 2 px `ink`.
 - **Carte « fiche »** : `paperWhite`, ombre portée, scotch, rotation légère.
 - **Infobulle de la carte** (`MapBubble`) : carte « fiche » droite (elle porte des boutons), `paperWhite`, scotch, ombre chaude, posée 16 px au-dessus de la barre d'onglets. Dans l'ordre : pastille ronde de 44 px à contour `stamp`, kicker `postalText`, titre Fraunces 22, longueur et durée en `muted`, texte court, bouton principal pleine largeur, puis deux boutons secondaires au plus.
+- **Récit d'une balade audio** (`AudioStops`) : disque `stamp` de 28 px à contour `onStamp`, numéro DM Sans gras 14 en `onStamp`. Le numéro est celui du bouton dans le guide.
+- **Balade en cours** (`ActiveWalkCard`) : même matière que l'infobulle, plus basse (titre Fraunces 19 sur une ligne), deux boutons côte à côte au plus. L'attribution OpenStreetMap remonte au-dessus.
 - **Cible tactile** : 44 px minimum, partout.
 
 ## La carte

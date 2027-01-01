@@ -17,7 +17,8 @@ interface PlaceBubbleProps {
   // A walk starts at this place: the second button opens it.
   walkFromHere: boolean;
   onRoute: () => void;
-  onWalks: () => void;
+  // Null while a walk is on: the map then only shows that one.
+  onWalks: (() => void) | null;
   onClose: () => void;
 }
 
@@ -41,13 +42,15 @@ export function PlaceBubble({
     >
       <Button label={routeLoading ? '…' : t('bubble.route')} onPress={onRoute} />
       <View style={styles.pair}>
-        <View style={styles.half}>
-          <Button
-            variant="secondary"
-            label={t(walkFromHere ? 'bubble.walkFromHere' : 'bubble.walks')}
-            onPress={onWalks}
-          />
-        </View>
+        {onWalks && (
+          <View style={styles.half}>
+            <Button
+              variant="secondary"
+              label={t(walkFromHere ? 'bubble.walkFromHere' : 'bubble.walks')}
+              onPress={onWalks}
+            />
+          </View>
+        )}
         {guide && (
           <View style={styles.half}>
             <Button
@@ -65,11 +68,13 @@ export function PlaceBubble({
 interface WalkBubbleProps {
   walk: SharedWalk;
   routeLoading: boolean;
+  // Null when this walk is already on.
+  onStart: (() => void) | null;
   onRoute: () => void;
   onClose: () => void;
 }
 
-export function WalkBubble({ walk, routeLoading, onRoute, onClose }: WalkBubbleProps) {
+export function WalkBubble({ walk, routeLoading, onStart, onRoute, onClose }: WalkBubbleProps) {
   return (
     <MapBubble
       icon="🛤️"
@@ -79,7 +84,12 @@ export function WalkBubble({ walk, routeLoading, onRoute, onClose }: WalkBubbleP
       text={t('bubble.walkNote')}
       onClose={onClose}
     >
-      <Button label={routeLoading ? '…' : t('bubble.toStart')} onPress={onRoute} />
+      {onStart && <Button label={t('bubble.startWalk')} onPress={onStart} />}
+      <Button
+        variant={onStart ? 'secondary' : 'primary'}
+        label={routeLoading ? '…' : t('bubble.toStart')}
+        onPress={onRoute}
+      />
     </MapBubble>
   );
 }
