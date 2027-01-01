@@ -350,6 +350,111 @@
       "latitude": 60.144,
       "longitude": 24.984,
       "source": "Incontournable d'Helsinki (lieu touristique)"
+    },
+    {
+      "name": "Lammassaari",
+      "category": "nature",
+      "latitude": 60.20773,
+      "longitude": 24.99803,
+      "source": "https://www.myhelsinki.fi/see-and-do/nature/lammassaari"
+    },
+    {
+      "name": "Vanhankaupunginkoski",
+      "category": "nature",
+      "latitude": 60.21686,
+      "longitude": 24.98242,
+      "source": "https://palvelukartta.hel.fi/en/unit/80739"
+    },
+    {
+      "name": "Tekniikan museo",
+      "category": "culture",
+      "latitude": 60.21594,
+      "longitude": 24.98309,
+      "source": "https://www.tekniikanmuseo.fi/en/"
+    },
+    {
+      "name": "Roihuvuoren kirsikkapuisto",
+      "category": "nature",
+      "latitude": 60.19555,
+      "longitude": 25.04905,
+      "source": "https://www.hel.fi/en/culture-and-leisure/outdoor-activities-parks-and-nature-destinations/parks/roihuvuori-cherry-park-and-japan-inspired-garden"
+    },
+    {
+      "name": "Mustikkamaan uimaranta",
+      "category": "nature",
+      "latitude": 60.17906,
+      "longitude": 24.99305,
+      "source": "https://palvelukartta.hel.fi/en/unit/40559"
+    },
+    {
+      "name": "Korkeasaaren eläintarha",
+      "category": "leisure",
+      "latitude": 60.17681,
+      "longitude": 24.98297,
+      "source": "https://www.korkeasaari.fi/en/"
+    },
+    {
+      "name": "Lauttasaaren uimaranta",
+      "category": "nature",
+      "latitude": 60.15507,
+      "longitude": 24.8719,
+      "source": "https://palvelukartta.hel.fi/en/unit/40098"
+    },
+    {
+      "name": "Haagan alppiruusupuisto",
+      "category": "nature",
+      "latitude": 60.22266,
+      "longitude": 24.89368,
+      "source": "https://palvelukartta.hel.fi/en/unit/24423"
+    },
+    {
+      "name": "Alvar Aallon ateljee",
+      "category": "culture",
+      "latitude": 60.19823,
+      "longitude": 24.86952,
+      "source": "https://www.alvaraalto.fi/en/location/studio-aalto/"
+    },
+    {
+      "name": "Didrichsenin taidemuseo",
+      "category": "culture",
+      "latitude": 60.18537,
+      "longitude": 24.8565,
+      "source": "https://www.didrichsenmuseum.fi/en/"
+    },
+    {
+      "name": "Paloheinän ulkoilumaja",
+      "category": "leisure",
+      "latitude": 60.25545,
+      "longitude": 24.91691,
+      "source": "https://palvelukartta.hel.fi/en/unit/41518"
+    },
+    {
+      "name": "Uutelan ulkoilualue",
+      "category": "nature",
+      "latitude": 60.19967,
+      "longitude": 25.17891,
+      "source": "https://palvelukartta.hel.fi/en/unit/45576"
+    },
+    {
+      "name": "Aurinkolahden uimaranta",
+      "category": "nature",
+      "latitude": 60.20224,
+      "longitude": 25.15838,
+      "source": "https://palvelukartta.hel.fi/en/unit/40258"
+    },
+    {
+      "name": "Linnanmäki",
+      "category": "leisure",
+      "latitude": 60.18835,
+      "longitude": 24.94054,
+      "source": "https://www.linnanmaki.fi/en/"
+    },
+    {
+      "name": "Hietarannan uimaranta",
+      "category": "nature",
+      "latitude": 60.17435,
+      "longitude": 24.9075,
+      "source": "https://palvelukartta.hel.fi/en/unit/40142"
     }
   ]
 }

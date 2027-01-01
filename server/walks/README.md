@@ -27,6 +27,29 @@ Relancer un fichier crée une deuxième balade : ne semer que les nouveaux fichi
 
 Les lieux de ces balades sont aussi dans `server/recommended/helsinki.json`.
 
+## Balades longues d'Helsinki (ajoutées le 2027-01-01)
+
+Demandées par Baptiste : plus longues, et un peu partout dans la ville. Étapes prises dans le registre des lieux de la Ville (api.hel.fi/servicemap et kartta.hel.fi, sauf les points de passage en forêt ou sur les ponts), puis posées sur le chemin piéton le plus proche. Distances mesurées avec le serveur piéton de FOSSGIS. Deux étapes sont toujours à moins de 2 km : des points de passage sont ajoutés au besoin.
+
+| Fichier | Km | Étapes |
+|---|---|---|
+| `helsinki-parc-central.json` | 9,8 | Stade olympique, Laakso, Ruskeasuo, Maunula, Pirkkola, Paloheinä |
+| `helsinki-huopalahti-munkkiniemi.json` | 9,9 | Gare de Huopalahti, rhododendrons de Haaga, Pikku Huopalahti, plage de Munkkiniemi, atelier et maison Aalto, Kalastajatorppa, musée Didrichsen |
+| `helsinki-rivage-sud.json` | 9,5 | Plage de Hietaranta, Lapinlahti, Jätkäsaari, Löyly, Café Ursula, place du Marché |
+| `helsinki-lauttasaari.json` | 8,6 | Boucle depuis le métro : Vaskiniemi, Länsiulapanniemi, plage, Särkiniemi, Veijarivuori, Vattuniemi |
+| `helsinki-uutela.json` | 7,5 | Boucle depuis le métro Vuosaari : plage d'Aurinkolahti, Nuottaniemi, Skatanniemi, Särkkäniemi |
+| `helsinki-lammassaari.json` | 7,1 | Arabianranta, musée technique, cascade, Lammassaari, Kuusiluoto, arboretum de Viikki |
+| `helsinki-roihuvuori.json` | 6,6 | Boucle depuis le métro Herttoniemi : manoir, cerisiers, jardin japonais, église, Strömsinlahti |
+| `helsinki-toolo-linnanmaki.json` | 6,5 | Temppeliaukio, Hietaniemi, Café Regatta, Sibelius, Stade olympique, Jardin d'hiver, Linnanmäki, Kulttuuritalo, église de Kallio |
+| `helsinki-mustikkamaa-ponts.json` | 6,4 | Métro Kalasatama, Mustikkamaa, entrée du zoo de Korkeasaari, Kruunuvuorensilta, Stansvik |
+
+À savoir, vérifié le 2027-01-01 :
+- Korkeasaari est ouvert toute l'année et payant ; la balade s'arrête à l'entrée (korkeasaari.fi).
+- Kruunuvuorensilta est ouvert aux piétons depuis le 18 avril 2026 (hel.fi). Trams 11 et 12 sur le pont, annoncés pour le 7 novembre 2026 (Time Out), pour le retour.
+- Linnanmäki demande un billet, même sans manège : la balade passe devant, sans entrer (linnanmaki.fi). Ouvert à la belle saison seulement.
+- Cerisiers de Roihuvuori en mai, rhododendrons de Haaga début juin (hel.fi, MyHelsinki). Pas d'entretien l'hiver dans le parc de Roihuvuori.
+- Lammassaari : rester sur les passerelles, réserve naturelle et cabanes privées (MyHelsinki).
+
 ## Balades thématiques de Paris (ajoutées le 2026-12-30)
 
 Même méthode que pour Helsinki : étapes placées à la main, à environ 100 m près, recalées sur les chemins au semis. Une copie de chaque fichier est embarquée dans l'app (`app/assets/walks/`) ; un test vérifie que les deux sont identiques.

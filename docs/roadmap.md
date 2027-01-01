@@ -480,6 +480,19 @@ Demande de Baptiste : reproduire pour Paris ce qui a été fait pour Helsinki.
 
 Bilan : contenu et choix de la ville codés et testés, pas encore vus sur un téléphone.
 
+## Balades longues à Helsinki (2027-01-01)
+
+Demande de Baptiste : des balades plus longues, un peu partout dans la ville.
+
+- [x] 9 balades de 6,4 à 9,9 km (`server/walks/README.md`), embarquées aussi dans l'app
+- [x] 15 lieux le long des parcours, avec texte français et anglais, sur la carte, dans Explorer et dans `server/recommended/helsinki.json`
+- [ ] Marcher au moins une boucle avec le téléphone
+- [ ] Semer en ligne avec le reste (runbook 10 bis)
+
+Bilan : positions prises dans le registre de la Ville, tracés calculés sur le réseau piéton. Pas encore vus sur un téléphone.
+
+Événements éphémères (idée de Baptiste, rien de codé) : expos et concerts viendraient de Linked Events, l'API ouverte de la Ville (CC BY 4.0, images souvent plus restreintes), rangés dans la table `events` déjà là et reliés aux lieux par leur position. Vappu, Juhannus, la nuit des arts et les autres fêtes demandent un petit calendrier écrit à la main.
+
 ## App simplifiée pour la v1 (2026-12-17)
 
 Demande de Baptiste : coller à la v1 de `docs/cadrage-v1-agences.md` (brouillard, balades thématiques, lieux touristiques, cafés et restaurants, filtre « Recommandés »). On cache sans supprimer : un interrupteur par fonctionnalité dans `app/src/features/flags/features.ts`.

@@ -207,5 +207,170 @@
     "url": "https://www.helsinki.fi/en/luomus/visit-us/kaisaniemi-botanic-garden",
     "fr": "Dans les serres du jardin botanique, comparez les feuilles et les climats.",
     "en": "Compare leaves and climates inside the botanical garden glasshouses."
+  },
+  {
+    "id": "hel-100",
+    "kind": 5,
+    "name": "Lammassaari",
+    "address": "Pornaistenniemi",
+    "latitude": 60.20773,
+    "longitude": 24.99803,
+    "url": "https://www.myhelsinki.fi/see-and-do/nature/lammassaari",
+    "fr": "Des passerelles de bois au milieu des roseaux, et des oiseaux à écouter.",
+    "en": "Boardwalks through the reeds, and birds to listen to."
+  },
+  {
+    "id": "hel-101",
+    "kind": 5,
+    "name": "Vanhankaupunginkoski",
+    "address": "Jokisuuntie",
+    "latitude": 60.21686,
+    "longitude": 24.98242,
+    "url": "https://palvelukartta.hel.fi/en/unit/80739",
+    "fr": "La cascade de la Vantaa, là où la ville a commencé.",
+    "en": "The rapids of the Vantaa river, where the city began."
+  },
+  {
+    "id": "hel-102",
+    "kind": 2,
+    "name": "Tekniikan museo",
+    "address": "Viikintie 1",
+    "latitude": 60.21594,
+    "longitude": 24.98309,
+    "url": "https://www.tekniikanmuseo.fi/en/",
+    "fr": "Le musée des techniques, au bord de la rivière.",
+    "en": "The museum of technology, by the river."
+  },
+  {
+    "id": "hel-103",
+    "kind": 5,
+    "name": "Roihuvuoren kirsikkapuisto",
+    "address": "Sahaajankatu",
+    "latitude": 60.19555,
+    "longitude": 25.04905,
+    "url": "https://www.hel.fi/en/culture-and-leisure/outdoor-activities-parks-and-nature-destinations/parks/roihuvuori-cherry-park-and-japan-inspired-garden",
+    "fr": "Les cerisiers fleurissent en mai, et le quartier fête Hanami dessous.",
+    "en": "The cherry trees bloom in May, when the neighbourhood celebrates Hanami."
+  },
+  {
+    "id": "hel-104",
+    "kind": 5,
+    "name": "Mustikkamaan uimaranta",
+    "address": "Mustikkamaanpolku 2",
+    "latitude": 60.17906,
+    "longitude": 24.99305,
+    "url": "https://palvelukartta.hel.fi/en/unit/40559",
+    "fr": "Une plage tranquille, à deux kilomètres à pied du métro Kalasatama.",
+    "en": "A quiet beach, two kilometres on foot from Kalasatama metro station."
+  },
+  {
+    "id": "hel-105",
+    "kind": 5,
+    "name": "Korkeasaaren eläintarha",
+    "address": "Mischan ja Maschan aukio 1",
+    "latitude": 60.17681,
+    "longitude": 24.98297,
+    "url": "https://www.korkeasaari.fi/en/",
+    "fr": "Le zoo d’Helsinki occupe toute une île, ouverte toute l’année.",
+    "en": "Helsinki’s zoo has an island to itself and opens all year round."
+  },
+  {
+    "id": "hel-106",
+    "kind": 5,
+    "name": "Lauttasaaren uimaranta",
+    "address": "Kuikkarinne 1",
+    "latitude": 60.15507,
+    "longitude": 24.8719,
+    "url": "https://palvelukartta.hel.fi/en/unit/40098",
+    "fr": "La plage de l’île de Lauttasaari, tournée vers le large.",
+    "en": "Lauttasaari’s own beach, looking out to sea."
+  },
+  {
+    "id": "hel-107",
+    "kind": 5,
+    "name": "Haagan alppiruusupuisto",
+    "address": "Laajasuontie 40",
+    "latitude": 60.22266,
+    "longitude": 24.89368,
+    "url": "https://palvelukartta.hel.fi/en/unit/24423",
+    "fr": "Un bois de rhododendrons à traverser sur des passerelles, en fleur vers juin.",
+    "en": "A rhododendron wood crossed by boardwalks, in flower around June."
+  },
+  {
+    "id": "hel-108",
+    "kind": 2,
+    "name": "Alvar Aallon ateljee",
+    "address": "Tiilimäki 20",
+    "latitude": 60.19823,
+    "longitude": 24.86952,
+    "url": "https://www.alvaraalto.fi/en/location/studio-aalto/",
+    "fr": "L’atelier d’Alvar Aalto. Vérifier les horaires de visite avant de venir.",
+    "en": "Alvar Aalto’s studio. Check visiting times before you come."
+  },
+  {
+    "id": "hel-109",
+    "kind": 2,
+    "name": "Didrichsenin taidemuseo",
+    "address": "Kuusilahdenkuja 1",
+    "latitude": 60.18537,
+    "longitude": 24.8565,
+    "url": "https://www.didrichsenmuseum.fi/en/",
+    "fr": "Un musée d’art au bord de l’eau, avec des sculptures dans le jardin.",
+    "en": "An art museum by the water, with sculptures in the garden."
+  },
+  {
+    "id": "hel-110",
+    "kind": 5,
+    "name": "Paloheinän ulkoilumaja",
+    "address": "Pakilantie 124",
+    "latitude": 60.25545,
+    "longitude": 24.91691,
+    "url": "https://palvelukartta.hel.fi/en/unit/41518",
+    "fr": "Au bout du Parc central, le départ des sentiers et des pistes de ski.",
+    "en": "Where the Central Park’s trails and ski tracks begin."
+  },
+  {
+    "id": "hel-111",
+    "kind": 5,
+    "name": "Uutelan ulkoilualue",
+    "address": "Uutelantie 1",
+    "latitude": 60.19967,
+    "longitude": 25.17891,
+    "url": "https://palvelukartta.hel.fi/en/unit/45576",
+    "fr": "Rochers, forêt et mer, à l’est de la ville.",
+    "en": "Rocks, forest and sea on the city’s eastern edge."
+  },
+  {
+    "id": "hel-112",
+    "kind": 5,
+    "name": "Aurinkolahden uimaranta",
+    "address": "Urheilukalastajankuja 1",
+    "latitude": 60.20224,
+    "longitude": 25.15838,
+    "url": "https://palvelukartta.hel.fi/en/unit/40258",
+    "fr": "Une longue plage de sable au pied des immeubles de Vuosaari.",
+    "en": "A long sandy beach below the apartment blocks of Vuosaari."
+  },
+  {
+    "id": "hel-113",
+    "kind": 5,
+    "name": "Linnanmäki",
+    "address": "Tivolikuja 1",
+    "latitude": 60.18835,
+    "longitude": 24.94054,
+    "url": "https://www.linnanmaki.fi/en/",
+    "fr": "Le parc d’attractions de la ville, ouvert à la belle saison. Entrée payante.",
+    "en": "The city’s amusement park, open in the warm season. Entry is ticketed."
+  },
+  {
+    "id": "hel-114",
+    "kind": 5,
+    "name": "Hietarannan uimaranta",
+    "address": "Hiekkarannantie 11",
+    "latitude": 60.17435,
+    "longitude": 24.9075,
+    "url": "https://palvelukartta.hel.fi/en/unit/40142",
+    "fr": "Hietsu, la grande plage de sable la plus proche du centre.",
+    "en": "Hietsu, the big sandy beach closest to the centre."
   }
 ]
