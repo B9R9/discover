@@ -3,6 +3,8 @@ export const fiAudioWalk = {
   'audioWalk.title': 'Äänireitti',
   'audioWalk.kicker': 'Kuuntele reittiä',
   'audioWalk.play': 'Toista',
+  'audioWalk.introRecorded':
+    'Neljä äänitettyä tarinaa englanniksi, lukijana synteettinen ääni. Pidä äänenvoimakkuus matalana ja tarkkaile liikennettä. Pidä kävely auki GPS-tilassa: tarina alkaa alle 40 metrin päässä. Voit myös valita pysähdyksen itse.',
   'audioWalk.pause': 'Keskeytä',
   'audioWalk.stop': 'Pysäytä',
   'audioWalk.next': 'Seuraava',

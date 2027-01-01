@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import { readFile } from 'node:fs/promises';
 import { test } from 'node:test';
 
 import { matchPlace, parseRecommended, type RecommendedSeed } from './seed.ts';
@@ -33,3 +34,28 @@ test('a file with one bad place is refused as a whole', () => {
   );
   assert.equal(parseRecommended({ places: [ekberg] }), null);
 });
+
+test('French generic words do not match a neighbour', () => {
+  const pick = (name: string) => ({ ...ekberg, name });
+  const near = (name: string) => [{ id: 'x', name, distanceMeters: 30 }];
+  assert.equal(matchPlace(pick('Place des Vosges'), near('Hôtel des Tournelles')), null);
+  assert.equal(matchPlace(pick("Musée de l'Orangerie"), near('Musée du Jeu de Paume')), null);
+  assert.equal(matchPlace(pick('Musée du Louvre'), near('Le Louvre'))?.id, 'x');
+});
+
+for (const [area, [count, west, south, east, north]] of Object.entries({
+  helsinki: [74, 24.8, 60.1, 25.25, 60.3],
+  paris: [50, 2.22, 48.81, 2.47, 48.91],
+} as const)) {
+  test(`the ${area} file is valid, in the city and can be matched by name`, async () => {
+    const url = new URL(`../../recommended/${area}.json`, import.meta.url);
+    const file = parseRecommended(JSON.parse(await readFile(url, 'utf8')));
+    assert.equal(file?.areaId, area);
+    assert.equal(file?.places.length, count);
+    for (const place of file!.places) {
+      assert.ok(place.longitude > west && place.longitude < east, place.name);
+      assert.ok(place.latitude > south && place.latitude < north, place.name);
+      assert.ok(matchPlace(place, [{ id: 'x', name: place.name, distanceMeters: 0 }]), place.name);
+    }
+  });
+}

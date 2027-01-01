@@ -70,7 +70,7 @@ Quatre voix, chacune avec un rôle précis. Ne les mélange pas.
 
 | Rôle | Police | Usage | Taille typique |
 |---|---|---|---|
-| Titres | Fraunces italique 700 | Noms de lieux, titres d'écran, wordmark | 20 à 38 px |
+| Titres | Fraunces italique 700 | Noms de lieux, titres d'écran | 20 à 38 px |
 | Notes à la main | Caveat 700 | Annotations, légendes de photo, mots doux | 20 à 28 px |
 | Tampons et étiquettes | Special Elite 400 | Dates, compteurs, kickers, boutons, onglets | 11 à 17 px |
 | Texte courant | DM Sans 400, 500, 700 | Descriptions, histoires, aide | 14 à 15 px |
@@ -124,7 +124,7 @@ Ces éléments donnent le caractère de l'app. Chacun a une règle.
 | Changer d'onglet | 320 ms | ease-out | La page entrante glisse de 46 px en se redressant de 2°, l'ancienne s'efface de l'autre côté |
 | Valider un lieu | 450 ms + 140 ms | ease-out | Le polaroïd monte depuis le bouton photo, puis le tampon claque, avec une petite vibration |
 | Brouillard qui se lève | 900 ms | ease-in-out | Le trou s'agrandit autour du lieu, la couleur apparaît dessous |
-| Lancement | 3,5 s max | linéaire puis fondu 300 ms | Le trajet se dessine, le mot se pose, la croix se tamponne, le brouillard se retire |
+| Lancement | 2,2 s | ease-in-out puis fondu 300 ms | Un cercle s'ouvre depuis le logo, la brume s'écarte, le soleil monte derrière la ville, le nom se pose |
 
 - Rien au-delà de 450 ms sauf le lancement et le brouillard.
 - Pas de rebond de dessin animé.
@@ -134,16 +134,19 @@ Ces éléments donnent le caractère de l'app. Chacun a une règle.
 ## Identité
 
 - **Nom** : détour, en minuscules.
-- **Logotype** : « détour » en Fraunces italique 700, suivi d'une petite croix de fin de trajet (`stamp` sur papier clair, `lantern` sur fond sombre). Le trajet pointillé complet est réservé à l'écran de lancement et à l'icône.
-- **Icône d'app** : couverture sombre `ink`, couture ocre sur le bord gauche, « d » italique `paper`, trajet pointillé `lantern` qui finit par une croix. À petite taille (40 px), le pointillé disparaît et il reste la lettre et la croix.
-- Export final, dans `app/assets/brand/` : `detour-icon-1024.svg` et `.png` (lettre en tracés, 1024 px, sans coins arrondis, le téléphone les applique), `detour-icon-foreground.svg` (sans fond, pour l'icône adaptative Android, à placer sur un fond `#2A2630`), `detour-logotype-ink.svg` (sur papier clair, croix `stamp`) et `detour-logotype-paper.svg` (sur fond sombre, croix `lantern`). Ne retape jamais le nom avec une police : utilise ces fichiers.
-- Dans `app.json` : `icon` = le PNG 1024, `android.adaptiveIcon.foregroundImage` = le foreground, `backgroundColor` = `#2A2630`. Retire les anciens `app/assets/logo-detour*.svg`.
+- **Logo** (choisi par Baptiste le 31 déc. 2026) : un « d » fait d'un seul trait rond. Le trait descend tout droit puis fait le tour : c'est le détour. Au milieu, un soleil sort de la brume.
+- **Logotype** : « détour » dessiné avec le même trait rond, le soleil reste dans la boucle du « d ». Les titres de l'app restent en Fraunces.
+- **Couleurs** : token `brand` dans `tokens.ts`, les mêmes pour les deux apparences (carnet et nordique). Fond `#103D3B`, trait `#FFF7E6`, soleil `#FFC480` (`#E3A33B` dans le logotype sur fond clair).
+- **Fichiers sources**, dans `app/assets/brand/` : `detour-icon-1024.svg` et `.png` (sans coins arrondis, le téléphone les applique), `detour-icon-foreground.svg` (sans fond, dessin réduit pour tenir dans la zone sûre d'Android), `detour-logotype-light.svg` (pour fond clair) et `detour-logotype-dark.svg` (pour fond sombre), `detour-city-light.svg` et `detour-city-dark.svg` (ville du chargement). Ne retape jamais le nom avec une police : utilise ces fichiers.
+- **Images de l'app**, tirées de ces SVG, dans `app/assets/images/` : `icon`, `android-icon-foreground`, `android-icon-monochrome`, `splash-icon`, `logotype-*`, `city-*`.
+- Dans `app.json` : fond `#103D3B` pour l'icône adaptative et l'écran de lancement, `imageWidth` 200. `LaunchOverlay` affiche le logo à la même taille : change les deux ensemble.
+- **Écran de chargement** (`LoadingScene`) : une ville sans monument précis, valable pour toutes les villes de l'app. En mode sombre, la même ville la nuit. Dans une petite carte, seulement la ville et le texte « Chargement des cartes… ».
 
 ## Écrans
 
 | Écran | Rôle |
 |---|---|
-| Chargement | Lancement animé |
+| Chargement | Lancement animé (`LaunchOverlay`), puis la même scène tant qu'une carte charge |
 | Carte | Plan du quartier, brouillard, prochain détour proposé |
 | Valider un lieu | Après la photo : polaroïd, tampon, « Coller dans le carnet » |
 | Fiche d'un lieu | Photo, histoire, mots-clés, sorties associées |
@@ -210,6 +213,12 @@ export const colorsDark = {
   onStamp: '#1C1A21',
 } as const;
 
+export const brand = {
+  cover: '#103D3B',
+  light: { sky: '#B0CBC1', sun: '#FFC480', mist: '#FFF7E6', text: '#103D3B', muted: '#425B56' },
+  dark: { sky: '#17433F', sun: '#FFC480', mist: '#092B2B', text: '#FFF7E6', muted: '#C4D9D2' },
+} as const;
+
 export const fonts = {
   title: 'Fraunces_700Bold_Italic',
   hand: 'Caveat_700Bold',
@@ -221,7 +230,7 @@ export const fonts = {
 
 export const spacing = { xs: 4, sm: 8, md: 12, lg: 16, xl: 24, xxl: 32 } as const;
 export const radius = { card: 4, pill: 26, round: 999 } as const;
-export const motion = { tab: 320, polaroid: 450, stamp: 140, fog: 900, splash: 3500 } as const;
+export const motion = { tab: 320, polaroid: 450, stamp: 140, fog: 900, splash: 2200 } as const;
 ```
 
 ## Règles pour les agents

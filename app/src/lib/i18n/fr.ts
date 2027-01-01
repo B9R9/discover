@@ -1,5 +1,6 @@
 import { frAudioWalk } from './frAudioWalk';
 import { frGalleryImport } from './frGalleryImport';
+import { frEvents } from './frEvents';
 import { frOutings } from './frOutings';
 import { frTrips } from './frTrips';
 import { frTripShare } from './frTripShare';
@@ -86,7 +87,9 @@ export const fr = {
   'settings.nordicOff': 'Style Carnet actif. Active pour essayer le style nordique.',
   'settings.appearanceError': 'Choix appliqué mais non enregistré. Réessaie.',
   'walks.countryLine': 'Finlande  /  Balades',
+  'walks.countryLineFrance': 'France  /  Balades',
   'walks.listenCity': 'Helsinki à l’oreille',
+  'walks.listenParis': 'Paris à l’oreille',
   'walks.audioOnly': 'Audio',
   'settings.app': "L'app",
   'sheet.close': 'Fermer',
@@ -251,8 +254,6 @@ export const fr = {
   'friendMap.empty': '{pseudo} ne partage pas sa carte.',
   'friendMap.close': 'Fermer',
   'map.loading': 'Chargement de la carte…',
-  'loading.kicker': 'Carnet de route',
-  'loading.title': 'détour',
   'loading.tagline': 'flâner, ce n’est pas se perdre.',
   'loading.maps': 'Chargement des cartes…',
   'map.loadFailed': 'La carte ne s’est pas chargée. Vérifie ta connexion.',
@@ -338,6 +339,7 @@ export const fr = {
   'category.leisure': 'Sport, loisir',
   'category.culture': 'Culture',
   'bubble.walk': 'Balade',
+  'bubble.venue': 'Programme',
   'bubble.walkNote': 'Le départ est au rond vert, l’arrivée au rond rouge.',
   'bubble.route': 'Itinéraire',
   'bubble.toStart': 'Aller au départ',
@@ -351,6 +353,7 @@ export const fr = {
   'bubble.category.marché': 'Marché',
   'bubble.category.parc': 'Parc',
   ...frOutings,
+  ...frEvents,
   ...frTrips,
   ...frTripShare,
   ...frGalleryImport,

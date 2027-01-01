@@ -38,6 +38,27 @@ export const colorsDark: ThemeColors = {
   onStamp: '#1C1A21',
 };
 
+// The logo and the loading scene keep their own colors, whatever the chosen appearance.
+export const brand = {
+  cover: '#103D3B',
+  light: {
+    sky: '#B0CBC1',
+    sun: '#FFC480',
+    mist: '#FFF7E6',
+    text: '#103D3B',
+    muted: '#425B56',
+  },
+  dark: {
+    sky: '#17433F',
+    sun: '#FFC480',
+    mist: '#092B2B',
+    text: '#FFF7E6',
+    muted: '#C4D9D2',
+  },
+} as const;
+
+export type BrandScene = { [K in keyof typeof brand.light]: string };
+
 export const fonts = {
   title: 'Fraunces_700Bold_Italic',
   hand: 'Caveat_700Bold',
@@ -63,7 +84,7 @@ export const radius = {
   lg: 24,
 } as const;
 
-export const motion = { tab: 320, polaroid: 450, stamp: 140, fog: 900, splash: 3500 } as const;
+export const motion = { tab: 320, polaroid: 450, stamp: 140, fog: 900, splash: 2200 } as const;
 
 /**
  * @deprecated Old light/dark palette, kept so the screens not yet redone still compile and

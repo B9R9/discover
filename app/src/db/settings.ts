@@ -1,5 +1,8 @@
+import type { DetourEvent } from '@discover/shared';
+
 import { NO_FILTER, type MapFilter } from '@/features/filters/mapFilter';
 import { DEFAULT_LANTERN_RANGE, type LanternRange } from '@/features/fog/lanternRange';
+import type { CityId } from '@/features/city/cities';
 import type { MapStyleKind } from '@/features/map/mapStyle';
 import type { Language } from '@/lib/i18n/language';
 
@@ -7,8 +10,12 @@ import type { Db } from './types';
 
 export interface Settings {
   nordic: boolean;
+  city: CityId;
   savedPlaces: string[];
   hostDemo: string[] | null;
+  hostDemoParis: string[] | null;
+  // Last programme read from our API, for the days without data. null before the first one.
+  cityEvents: DetourEvent[] | null;
   onboardingDone: boolean;
   backgroundTracking: boolean;
   mapStyle: MapStyleKind;
@@ -23,8 +30,11 @@ type SettingKey = keyof Settings;
 
 const DEFAULTS: Settings = {
   nordic: true,
+  city: 'helsinki',
   savedPlaces: [],
   hostDemo: null,
+  hostDemoParis: null,
+  cityEvents: null,
   onboardingDone: false,
   backgroundTracking: true,
   mapStyle: 'carnet',

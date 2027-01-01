@@ -3,6 +3,8 @@ import * as Location from 'expo-location';
 import { useEffect, useMemo, useState } from 'react';
 import { Image, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 
+import type { CityId } from '@/features/city/cities';
+import { useCity } from '@/features/city/useCity';
 import { hasScenes } from '@/features/audioWalk/scenes';
 import { useSession } from '@/features/account/useSession';
 import { deleteWalk, reportWalk } from '@/features/social/walksApi';
@@ -18,6 +20,11 @@ import { FilterChip } from './FilterChip';
 import { WalkCard } from './WalkCard';
 import { WalkViewerModal } from './WalkViewerModal';
 
+const SKYLINES: Record<CityId, number> = {
+  helsinki: require('../../assets/images/helsinki.png'),
+  paris: require('../../assets/images/paris.png'),
+};
+
 const FILTERS: { key: WalkFilter; label: TranslationKey }[] = [
   { key: 'all', label: 'walks.filter.all' },
   { key: 'short', label: 'walks.filter.short' },
@@ -31,6 +38,7 @@ export function WalksPanel() {
   const session = useSession();
   // Without the Cercle there is no account: the walks are read only.
   const signedIn = FEATURES.circle && Boolean(session);
+  const city = useCity();
   const [walks, reload] = useWalks();
   const [filter, setFilter] = useState<WalkFilter>('all');
   const [here, setHere] = useState<[number, number] | null>(null);
@@ -48,7 +56,10 @@ export function WalksPanel() {
       .catch(console.warn);
   }, [filter]);
 
-  const [onlyAudio, setOnlyAudio] = useState(false);
+  const [audioChosen, setOnlyAudio] = useState(false);
+  // A city without audio walks yet has neither the filter nor the "listen to the city" banner.
+  const hasAudio = walks.some(hasScenes);
+  const onlyAudio = audioChosen && hasAudio;
   const shown = useMemo(() => {
     const list = filterWalks(walks, filter, here);
     if (onlyAudio) return list.filter(hasScenes);
@@ -67,14 +78,10 @@ export function WalksPanel() {
   return (
     <View style={styles.panel}>
       <ScrollView contentContainerStyle={styles.content}>
-        {nordic && (
+        {nordic && hasAudio && (
           <View style={styles.hero}>
-            <Image
-              source={require('../../assets/images/helsinki.png')}
-              style={styles.skyline}
-              accessible={false}
-            />
-            <Text style={styles.headline}>{t('walks.listenCity')}</Text>
+            <Image source={SKYLINES[city.id]} style={styles.skyline} accessible={false} />
+            <Text style={styles.headline}>{t(city.listenLine)}</Text>
           </View>
         )}
         <ScrollView
@@ -82,11 +89,13 @@ export function WalksPanel() {
           showsHorizontalScrollIndicator={false}
           contentContainerStyle={styles.chips}
         >
-          <FilterChip
-            label={t('walks.audioOnly')}
-            selected={onlyAudio}
-            onPress={() => setOnlyAudio(!onlyAudio)}
-          />
+          {hasAudio && (
+            <FilterChip
+              label={t('walks.audioOnly')}
+              selected={onlyAudio}
+              onPress={() => setOnlyAudio(!onlyAudio)}
+            />
+          )}
           {FILTERS.map(({ key, label }) => (
             <FilterChip
               key={key}

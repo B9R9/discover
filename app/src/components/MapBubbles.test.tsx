@@ -34,6 +34,7 @@ test('the place bubble offers the walk that starts there', async () => {
     <PlaceBubble
       place={place}
       icon="☕"
+      events={[]}
       routeLoading={false}
       walkFromHere
       onRoute={jest.fn()}

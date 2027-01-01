@@ -1,0 +1,355 @@
+{
+  "areaId": "paris",
+  "places": [
+    {
+      "name": "Télescope Café",
+      "category": "food",
+      "latitude": 48.86615,
+      "longitude": 2.33636,
+      "source": "https://www.timeout.fr/paris/restaurants/cafes-et-coffee-shop-paris"
+    },
+    {
+      "name": "Maison Fleuret",
+      "category": "food",
+      "latitude": 48.85549,
+      "longitude": 2.33086,
+      "source": "https://www.timeout.fr/paris/restaurants/cafes-et-coffee-shop-paris"
+    },
+    {
+      "name": "Fringe",
+      "category": "food",
+      "latitude": 48.86277,
+      "longitude": 2.36478,
+      "source": "https://www.timeout.fr/paris/restaurants/cafes-et-coffee-shop-paris"
+    },
+    {
+      "name": "Fauna",
+      "category": "food",
+      "latitude": 48.86312,
+      "longitude": 2.36872,
+      "source": "https://www.timeout.fr/paris/restaurants/cafes-et-coffee-shop-paris"
+    },
+    {
+      "name": "Ten Belles",
+      "category": "food",
+      "latitude": 48.87349,
+      "longitude": 2.36474,
+      "source": "https://www.timeout.fr/paris/restaurants/cafes-et-coffee-shop-paris"
+    },
+    {
+      "name": "Café Singuliers",
+      "category": "food",
+      "latitude": 48.85067,
+      "longitude": 2.38661,
+      "source": "https://www.timeout.fr/paris/restaurants/cafes-et-coffee-shop-paris"
+    },
+    {
+      "name": "Hexagone Café",
+      "category": "food",
+      "latitude": 48.83535,
+      "longitude": 2.32014,
+      "source": "https://www.timeout.fr/paris/restaurants/cafes-et-coffee-shop-paris"
+    },
+    {
+      "name": "Simple Coffee",
+      "category": "food",
+      "latitude": 48.88295,
+      "longitude": 2.33978,
+      "source": "https://www.timeout.fr/paris/restaurants/cafes-et-coffee-shop-paris"
+    },
+    {
+      "name": "Bouillon Pigalle",
+      "category": "food",
+      "latitude": 48.88262,
+      "longitude": 2.33741,
+      "source": "https://www.pariszigzag.fr/bars-et-restos/restaurants-paris-insolite/les-meilleurs-bouillons-de-paris"
+    },
+    {
+      "name": "Bouillon Chartier Grands Boulevards",
+      "category": "food",
+      "latitude": 48.87194,
+      "longitude": 2.34301,
+      "source": "https://www.pariszigzag.fr/bars-et-restos/restaurants-paris-insolite/les-meilleurs-bouillons-de-paris"
+    },
+    {
+      "name": "Bouillon Julien",
+      "category": "food",
+      "latitude": 48.87054,
+      "longitude": 2.35322,
+      "source": "https://www.pariszigzag.fr/bars-et-restos/restaurants-paris-insolite/les-meilleurs-bouillons-de-paris"
+    },
+    {
+      "name": "Bouillon Racine",
+      "category": "food",
+      "latitude": 48.85016,
+      "longitude": 2.34202,
+      "source": "https://www.pariszigzag.fr/bars-et-restos/restaurants-paris-insolite/les-meilleurs-bouillons-de-paris"
+    },
+    {
+      "name": "Bistrot des Tournelles",
+      "category": "food",
+      "latitude": 48.85413,
+      "longitude": 2.36743,
+      "source": "https://www.timeout.com/paris/en/restaurants/best-restaurants-in-paris"
+    },
+    {
+      "name": "Le Petit Vendôme",
+      "category": "food",
+      "latitude": 48.86879,
+      "longitude": 2.32971,
+      "source": "https://www.timeout.com/paris/en/restaurants/best-restaurants-in-paris"
+    },
+    {
+      "name": "Le Baratin",
+      "category": "food",
+      "latitude": 48.87308,
+      "longitude": 2.38286,
+      "source": "https://www.timeout.com/paris/en/restaurants/best-restaurants-in-paris"
+    },
+    {
+      "name": "Le Servan",
+      "category": "food",
+      "latitude": 48.86105,
+      "longitude": 2.38135,
+      "source": "https://www.timeout.com/paris/en/restaurants/best-restaurants-in-paris"
+    },
+    {
+      "name": "Les Arlots",
+      "category": "food",
+      "latitude": 48.88062,
+      "longitude": 2.35,
+      "source": "https://www.timeout.com/paris/en/restaurants/best-restaurants-in-paris"
+    },
+    {
+      "name": "Chez Georges",
+      "category": "food",
+      "latitude": 48.86638,
+      "longitude": 2.34131,
+      "source": "https://www.timeout.fr/paris/restaurant/bistrot"
+    },
+    {
+      "name": "Au Moulin à Vent",
+      "category": "food",
+      "latitude": 48.84856,
+      "longitude": 2.35474,
+      "source": "https://www.timeout.fr/paris/restaurant/bistrot"
+    },
+    {
+      "name": "Little Red Door",
+      "category": "food",
+      "latitude": 48.86366,
+      "longitude": 2.36359,
+      "source": "https://www.sortiraparis.com/en/where-to-eat-in-paris/bars-cafes/guides/281756-the-world-s-50-best-bars-2026-four-paris-bars-ranked-among-the-world-s-best"
+    },
+    {
+      "name": "Bar Nouveau",
+      "category": "food",
+      "latitude": 48.8615,
+      "longitude": 2.35756,
+      "source": "https://www.sortiraparis.com/en/where-to-eat-in-paris/bars-cafes/guides/281756-the-world-s-50-best-bars-2026-four-paris-bars-ranked-among-the-world-s-best"
+    },
+    {
+      "name": "Bisou Canal",
+      "category": "food",
+      "latitude": 48.87336,
+      "longitude": 2.36422,
+      "source": "https://www.timeout.fr/paris/bar/100-meilleurs-bars"
+    },
+    {
+      "name": "Centre Culturel",
+      "category": "food",
+      "latitude": 48.87663,
+      "longitude": 2.37221,
+      "source": "https://www.timeout.fr/paris/bar/100-meilleurs-bars"
+    },
+    {
+      "name": "Le Toit de la Bellevilloise",
+      "category": "food",
+      "latitude": 48.86834,
+      "longitude": 2.392,
+      "source": "https://www.timeout.fr/paris/bars/le-toit-de-la-bellevilloise"
+    },
+    {
+      "name": "Hammam de la Mosquée de Paris",
+      "category": "leisure",
+      "latitude": 48.84178,
+      "longitude": 2.35564,
+      "source": "https://parisjetaime.com/culture/hammam-de-la-mosquee-de-paris-p1529"
+    },
+    {
+      "name": "O'Kari Hammam",
+      "category": "leisure",
+      "latitude": 48.8657,
+      "longitude": 2.34893,
+      "source": "https://parisjetaime.com/culture/o-kari-hammam-spa-paris-p1527"
+    },
+    {
+      "name": "Piscine Molitor",
+      "category": "leisure",
+      "latitude": 48.84528,
+      "longitude": 2.25417,
+      "source": "https://parisjetaime.com/hebergement/molitor-mgallery-hotel-collection-p3219"
+    },
+    {
+      "name": "Marché d'Aligre",
+      "category": "shop",
+      "latitude": 48.84904,
+      "longitude": 2.37775,
+      "source": "https://paris.fr/lieux/marche-couvert-beauvau-marche-d-aligre-5480"
+    },
+    {
+      "name": "Marché Saint-Quentin",
+      "category": "shop",
+      "latitude": 48.8772,
+      "longitude": 2.3549,
+      "source": "https://www.timeout.fr/paris/shopping/meilleurs-marches"
+    },
+    {
+      "name": "Musée du Louvre",
+      "category": "culture",
+      "latitude": 48.86101,
+      "longitude": 2.33583,
+      "source": "https://parisjetaime.com/a-voir-a-faire-a-paris-i001"
+    },
+    {
+      "name": "Musée d'Orsay",
+      "category": "culture",
+      "latitude": 48.85996,
+      "longitude": 2.32656,
+      "source": "https://parisjetaime.com/a-voir-a-faire-a-paris-i001"
+    },
+    {
+      "name": "Musée de l'Orangerie",
+      "category": "culture",
+      "latitude": 48.86378,
+      "longitude": 2.32267,
+      "source": "https://parisjetaime.com/a-voir-a-faire-a-paris-i001"
+    },
+    {
+      "name": "Petit Palais",
+      "category": "culture",
+      "latitude": 48.86604,
+      "longitude": 2.31457,
+      "source": "https://parisjetaime.com/a-voir-a-faire-a-paris-i001"
+    },
+    {
+      "name": "Musée Carnavalet",
+      "category": "culture",
+      "latitude": 48.8575,
+      "longitude": 2.3627,
+      "source": "https://parisjetaime.com/article/balade-dans-le-marais-a838"
+    },
+    {
+      "name": "Musée Rodin",
+      "category": "culture",
+      "latitude": 48.85531,
+      "longitude": 2.31584,
+      "source": "https://parisjetaime.com/article/exposition-musee-rodin-paris-a866"
+    },
+    {
+      "name": "Tour Eiffel",
+      "category": "heritage",
+      "latitude": 48.85837,
+      "longitude": 2.29448,
+      "source": "https://parisjetaime.com/a-voir-a-faire-a-paris-i001"
+    },
+    {
+      "name": "Notre-Dame de Paris",
+      "category": "heritage",
+      "latitude": 48.85306,
+      "longitude": 2.35,
+      "source": "https://fr.wikipedia.org/wiki/Liste_des_monuments_historiques_du_4e_arrondissement_de_Paris"
+    },
+    {
+      "name": "Sainte-Chapelle",
+      "category": "heritage",
+      "latitude": 48.85528,
+      "longitude": 2.345,
+      "source": "https://fr.wikipedia.org/wiki/Liste_des_monuments_historiques_du_1er_arrondissement_de_Paris"
+    },
+    {
+      "name": "Sacré-Cœur",
+      "category": "heritage",
+      "latitude": 48.88671,
+      "longitude": 2.34312,
+      "source": "https://parisjetaime.com/a-voir-a-faire-a-paris-i001"
+    },
+    {
+      "name": "Arc de Triomphe",
+      "category": "heritage",
+      "latitude": 48.87379,
+      "longitude": 2.29504,
+      "source": "https://parisjetaime.com/article/les-monuments-parisiens-un-patrimoine-exceptionnel-a024"
+    },
+    {
+      "name": "Panthéon",
+      "category": "heritage",
+      "latitude": 48.84611,
+      "longitude": 2.34611,
+      "source": "https://fr.wikipedia.org/wiki/Liste_des_monuments_historiques_du_5e_arrondissement_de_Paris"
+    },
+    {
+      "name": "Place des Vosges",
+      "category": "heritage",
+      "latitude": 48.85556,
+      "longitude": 2.36556,
+      "source": "https://parisjetaime.com/article/balade-dans-le-marais-a838"
+    },
+    {
+      "name": "Galerie Vivienne",
+      "category": "heritage",
+      "latitude": 48.8667,
+      "longitude": 2.3398,
+      "source": "https://www.paris.fr/pages/decouvrez-la-magie-des-galeries-et-des-passages-18889"
+    },
+    {
+      "name": "Cimetière du Père-Lachaise",
+      "category": "heritage",
+      "latitude": 48.85972,
+      "longitude": 2.38917,
+      "source": "https://fr.wikipedia.org/wiki/Liste_des_monuments_historiques_du_20e_arrondissement_de_Paris"
+    },
+    {
+      "name": "Castel Béranger",
+      "category": "heritage",
+      "latitude": 48.85248,
+      "longitude": 2.2744,
+      "source": "https://parisjetaime.com/article/balade-art-nouveau-art-deco-paris-16e-a1090"
+    },
+    {
+      "name": "Jardin du Luxembourg",
+      "category": "nature",
+      "latitude": 48.847,
+      "longitude": 2.3366,
+      "source": "https://parisjetaime.com/a-voir-a-faire-a-paris-i001"
+    },
+    {
+      "name": "Parc des Buttes-Chaumont",
+      "category": "nature",
+      "latitude": 48.8799,
+      "longitude": 2.3828,
+      "source": "https://parisjetaime.com/a-voir-a-faire-a-paris-i001"
+    },
+    {
+      "name": "Grandes Serres du Jardin des Plantes",
+      "category": "nature",
+      "latitude": 48.84299,
+      "longitude": 2.35677,
+      "source": "https://parisjetaime.com/culture/les-grandes-serres-du-jardin-des-plantes-museum-national-d-histoire-naturelle-p3571"
+    },
+    {
+      "name": "Coulée verte René-Dumont",
+      "category": "nature",
+      "latitude": 48.8497,
+      "longitude": 2.3716,
+      "source": "https://parisjetaime.com/culture/coulee-verte-rene-dumont-p977"
+    },
+    {
+      "name": "Parc de Belleville",
+      "category": "nature",
+      "latitude": 48.8711,
+      "longitude": 2.3847,
+      "source": "https://parisjetaime.com/article/balade-sur-les-hauteurs-de-belleville-a788"
+    }
+  ]
+}

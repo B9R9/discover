@@ -1,7 +1,8 @@
-import type { SharedWalk } from '@discover/shared';
-import { Linking, StyleSheet, View } from 'react-native';
+import type { DetourEvent, SharedWalk } from '@discover/shared';
+import { Linking, ScrollView, StyleSheet, View } from 'react-native';
 
 import type { CachedPlace } from '@/db/placesCache';
+import { walkTitle } from '@/features/city/cities';
 import { guideText } from '@/features/places/guideText';
 import { formatDistance, formatWalkDuration } from '@/lib/format';
 import { isTranslationKey, t } from '@/lib/i18n/t';
@@ -9,10 +10,13 @@ import { spacing } from '@/theme/tokens';
 
 import { Button } from './Button';
 import { MapBubble } from './MapBubble';
+import { PlaceEvents } from './PlaceEvents';
 
 interface PlaceBubbleProps {
   place: CachedPlace;
   icon: string;
+  // null while the programme of the city is loading.
+  events: readonly DetourEvent[] | null;
   routeLoading: boolean;
   // A walk starts at this place: the second button opens it.
   walkFromHere: boolean;
@@ -24,6 +28,7 @@ interface PlaceBubbleProps {
 export function PlaceBubble({
   place,
   icon,
+  events,
   routeLoading,
   walkFromHere,
   onRoute,
@@ -39,6 +44,9 @@ export function PlaceBubble({
       text={guide?.description}
       onClose={onClose}
     >
+      <ScrollView style={styles.events}>
+        <PlaceEvents key={place.id} placeId={place.id} events={events} />
+      </ScrollView>
       <Button label={routeLoading ? '…' : t('bubble.route')} onPress={onRoute} />
       <View style={styles.pair}>
         <View style={styles.half}>
@@ -74,7 +82,7 @@ export function WalkBubble({ walk, routeLoading, onRoute, onClose }: WalkBubbleP
     <MapBubble
       icon="🛤️"
       kicker={t('bubble.walk')}
-      title={withoutCity(walk.name)}
+      title={capitalized(walkTitle(walk.name))}
       stats={`${formatDistance(walk.distanceMeters)} · ${formatWalkDuration(walk.durationSeconds)}`}
       text={t('bubble.walkNote')}
       onClose={onClose}
@@ -84,10 +92,8 @@ export function WalkBubble({ walk, routeLoading, onRoute, onClose }: WalkBubbleP
   );
 }
 
-// "Helsinki : jardins et serres" reads "Jardins et serres": the map already says which city it is.
-function withoutCity(name: string): string {
-  const short = name.replace(/^\S+ : /, '');
-  return short.charAt(0).toUpperCase() + short.slice(1);
+function capitalized(text: string): string {
+  return text.charAt(0).toUpperCase() + text.slice(1);
 }
 
 function categoryName(category: string | null): string {
@@ -96,6 +102,8 @@ function categoryName(category: string | null): string {
 }
 
 const styles = StyleSheet.create({
+  // The bubble never covers the whole map: a long programme scrolls inside it.
+  events: { maxHeight: 200, flexGrow: 0 },
   pair: { flexDirection: 'row', gap: spacing.sm },
   half: { flex: 1 },
 });
