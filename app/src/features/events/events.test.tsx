@@ -17,6 +17,7 @@ import {
   placesWithEvents,
 } from './cityEvents';
 import { feastsAtPlace, upcomingFeasts } from './feasts';
+import parisEvents from './parisEvents.json';
 
 const NOW = new Date(2027, 0, 10, 12);
 
@@ -121,7 +122,7 @@ test('the card of a place lists two events, then the others on demand', async ()
 });
 
 test('the city section switches from exhibitions to concerts and shows the next feasts', async () => {
-  await render(<CityEventsSection events={[event('a'), concert]} />);
+  await render(<CityEventsSection city="helsinki" events={[event('a'), concert]} />);
   expect(screen.getByText(/English a/)).toBeTruthy();
   expect(screen.getByText('Vappu')).toBeTruthy();
   await fireEvent.press(screen.getByText('CONCERTS'));
@@ -158,4 +159,30 @@ test('the card of a venue shows its programme and closes', async () => {
   expect(screen.getByText(/mer. 13 janv., 19:00/)).toBeTruthy();
   await fireEvent.press(screen.getByLabelText('Fermer'));
   expect(onClose).toHaveBeenCalled();
+});
+
+test('the shipped events of Paris are valid and reach the museums of the guide', () => {
+  expect(parseEvents({ events: parisEvents })).toHaveLength(parisEvents.length);
+  expect(new Set(parisEvents.map((e) => e.id)).size).toBe(parisEvents.length);
+  for (const place of ['par-7', 'par-8', 'par-9', 'par-10', 'par-17']) {
+    expect([place, eventsAtPlace(parisEvents, place, NOW).length > 0]).toEqual([place, true]);
+  }
+});
+
+test('a Paris concert reads in Paris time, and the section has no Helsinki feast', async () => {
+  const many = Array.from({ length: 30 }, (_, i) =>
+    event(`jazz${i}`, {
+      ...concert,
+      id: `jazz${i}`,
+      title: `Jazz ${i}.`,
+      venueId: 'paris:trianon',
+    }),
+  );
+  expect(eventDateLine(many[0]!, NOW)).toBe('mer. 13 janv., 18:00');
+  await render(<CityEventsSection city="paris" events={many} />);
+  expect(screen.getByText('En ce moment à Paris')).toBeTruthy();
+  expect(screen.queryByText('Vappu')).toBeNull();
+  await fireEvent.press(screen.getByText('CONCERTS'));
+  await fireEvent.press(screen.getByText('Voir 20 de plus'));
+  expect(screen.getByText('Voir 7 de plus')).toBeTruthy();
 });

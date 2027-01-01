@@ -1,6 +1,7 @@
 // Exhibitions, concerts and the yearly feasts of Helsinki.
 export const frEvents = {
   'events.title': 'En ce moment à Helsinki',
+  'events.titleParis': 'En ce moment à Paris',
   'events.here': 'À voir ici',
   'events.nextFeasts': 'Prochaines fêtes',
   'events.exhibitions': 'Expos',
@@ -19,6 +20,7 @@ export const frEvents = {
   'events.close': 'Fermer',
   'events.onMap': 'Événements sur la carte',
   'events.source': "Source : Ville d'Helsinki, Linked Events (CC BY 4.0)",
+  'events.sourceParis': 'Source : Ville de Paris, Que faire à Paris (ODbL)',
   'feast.newYear.name': 'Nouvel An',
   'feast.newYear.text':
     'Concert gratuit et compte à rebours sur la place Kansalaistori, devant Oodi.',

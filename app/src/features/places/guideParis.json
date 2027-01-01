@@ -7,8 +7,8 @@
     "url": "https://www.timeout.fr/paris/restaurants/cafes-et-coffee-shop-paris",
     "fr": "Un petit café de puristes à deux pas du Palais-Royal, torréfié sur place.",
     "en": "A purist’s little coffee bar near the Palais-Royal, roasted on site.",
-    "latitude": 48.866,
-    "longitude": 2.3358
+    "latitude": 48.86615,
+    "longitude": 2.33636
   },
   {
     "id": "par-1",
@@ -18,8 +18,8 @@
     "url": "https://www.timeout.fr/paris/restaurants/cafes-et-coffee-shop-paris",
     "fr": "Un filtre et un scone avant de longer le canal Saint-Martin.",
     "en": "Filter coffee and a scone before a stroll along the Canal Saint-Martin.",
-    "latitude": 48.8727,
-    "longitude": 2.3652
+    "latitude": 48.87349,
+    "longitude": 2.36474
   },
   {
     "id": "par-2",
@@ -29,8 +29,8 @@
     "url": "https://www.timeout.fr/paris/restaurants/cafes-et-coffee-shop-paris",
     "fr": "Une ancienne librairie toute en bois, sans ordinateurs.",
     "en": "A former wood-panelled bookshop, no laptops allowed.",
-    "latitude": 48.8561,
-    "longitude": 2.3316
+    "latitude": 48.85549,
+    "longitude": 2.33086
   },
   {
     "id": "par-3",
@@ -40,8 +40,8 @@
     "url": "https://www.pariszigzag.fr/bars-et-restos/restaurants-paris-insolite/les-meilleurs-bouillons-de-paris",
     "fr": "Les classiques français à petit prix, dans une grande salle sans réservation.",
     "en": "French classics at low prices in a big room, no booking.",
-    "latitude": 48.8826,
-    "longitude": 2.3373
+    "latitude": 48.88262,
+    "longitude": 2.33741
   },
   {
     "id": "par-4",
@@ -51,8 +51,8 @@
     "url": "https://www.pariszigzag.fr/bars-et-restos/restaurants-paris-insolite/les-meilleurs-bouillons-de-paris",
     "fr": "Un décor Art nouveau de 1906, classé Monument historique.",
     "en": "A listed Art Nouveau dining room from 1906.",
-    "latitude": 48.8714,
-    "longitude": 2.3532
+    "latitude": 48.87054,
+    "longitude": 2.35322
   },
   {
     "id": "par-5",
@@ -62,8 +62,8 @@
     "url": "https://www.timeout.com/paris/en/restaurants/best-restaurants-in-paris",
     "fr": "Un bistrot à l’ancienne entre la Bastille et la place des Vosges.",
     "en": "An old-school bistro between Bastille and Place des Vosges.",
-    "latitude": 48.854,
-    "longitude": 2.3673
+    "latitude": 48.85413,
+    "longitude": 2.36743
   },
   {
     "id": "par-6",
@@ -73,8 +73,8 @@
     "url": "https://www.timeout.com/paris/en/restaurants/best-restaurants-in-paris",
     "fr": "Une table de quartier à Belleville, à réserver.",
     "en": "A Belleville neighbourhood favourite. Book ahead.",
-    "latitude": 48.8722,
-    "longitude": 2.382
+    "latitude": 48.87308,
+    "longitude": 2.38286
   },
   {
     "id": "par-7",
@@ -128,8 +128,8 @@
     "url": "https://parisjetaime.com/culture/hammam-de-la-mosquee-de-paris-p1529",
     "fr": "Mosaïques, marbre et vapeur. Jours séparés femmes et hommes : appeler avant de venir.",
     "en": "Mosaics, marble and steam. Separate days for women and men: call ahead.",
-    "latitude": 48.8419,
-    "longitude": 2.3555
+    "latitude": 48.84178,
+    "longitude": 2.35564
   },
   {
     "id": "par-12",
@@ -139,8 +139,8 @@
     "url": "https://parisjetaime.com/culture/o-kari-hammam-spa-paris-p1527",
     "fr": "Un hammam traditionnel et ses gommages, près de Montorgueil. Se renseigner sur l’accès.",
     "en": "A traditional hammam with scrubs near Montorgueil. Check admission rules.",
-    "latitude": 48.8656,
-    "longitude": 2.3492
+    "latitude": 48.8657,
+    "longitude": 2.34893
   },
   {
     "id": "par-13",
@@ -150,8 +150,8 @@
     "url": "https://paris.fr/lieux/marche-couvert-beauvau-marche-d-aligre-5480",
     "fr": "Une halle, des étals dans la rue et des puces, du mardi au dimanche matin.",
     "en": "A covered hall, street stalls and a flea market, Tuesday to Sunday mornings.",
-    "latitude": 48.8491,
-    "longitude": 2.3785
+    "latitude": 48.84904,
+    "longitude": 2.37775
   },
   {
     "id": "par-14",
@@ -194,8 +194,8 @@
     "url": "https://parisjetaime.com/culture/les-grandes-serres-du-jardin-des-plantes-museum-national-d-histoire-naturelle-p3571",
     "fr": "La forêt tropicale au chaud, sous le verre du Jardin des Plantes.",
     "en": "Tropical forest kept warm under glass at the Jardin des Plantes.",
-    "latitude": 48.8434,
-    "longitude": 2.3588
+    "latitude": 48.84299,
+    "longitude": 2.35677
   },
   {
     "id": "par-18",

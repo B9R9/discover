@@ -6,9 +6,14 @@ import { getSetting, setSetting } from '@/db/settings';
 import type { CityId } from '@/features/city/cities';
 import { fetchEvents } from '@/features/outings/outingsApi';
 
+import parisEvents from './parisEvents.json';
+
+const PARIS_EVENTS: readonly DetourEvent[] = parisEvents;
+
 // The events of the city, read from our API and kept on the phone: a traveller without data still
-// sees the last programme. null while nothing is known yet. Only Helsinki has a source for now.
-export function useCityEvents(city: CityId): DetourEvent[] | null {
+// sees the last programme. null while nothing is known yet.
+// Paris is a list collected once and shipped with the app (npm run events -- paris).
+export function useCityEvents(city: CityId): readonly DetourEvent[] | null {
   const db = useSQLiteContext();
   const [events, setEvents] = useState<DetourEvent[] | null>(null);
   useEffect(() => {
@@ -26,5 +31,5 @@ export function useCityEvents(city: CityId): DetourEvent[] | null {
       active = false;
     };
   }, [db, city]);
-  return events;
+  return city === 'paris' ? PARIS_EVENTS : events;
 }

@@ -107,7 +107,7 @@ function CityGuide({ city }: { city: City }) {
           {fr ? 'Bonnes adresses' : 'Local picks'}
         </Text>
         <CitySwitch />
-        {city.id === 'helsinki' && <CityEventsSection events={events} />}
+        <CityEventsSection key={city.id} city={city.id} events={events} />
         <Text style={{ color: c.ink, fontFamily: fonts.bodyBold, fontSize: 18 }}>
           {fr ? 'De quoi avez-vous envie ?' : 'What are you in the mood for?'}
         </Text>

@@ -3,6 +3,7 @@ import type { frEvents } from './frEvents';
 // Swedish texts for the events and feasts.
 export const svEvents: Record<keyof typeof frEvents, string> = {
   'events.title': 'Just nu i Helsingfors',
+  'events.titleParis': 'Just nu i Paris',
   'events.here': 'Just nu här',
   'events.nextFeasts': 'Nästa högtider',
   'events.exhibitions': 'Utställningar',
@@ -21,6 +22,7 @@ export const svEvents: Record<keyof typeof frEvents, string> = {
   'events.close': 'Stäng',
   'events.onMap': 'Evenemang på kartan',
   'events.source': 'Källa: Helsingfors stad, Linked Events (CC BY 4.0)',
+  'events.sourceParis': 'Källa: Paris stad, Que faire à Paris (ODbL)',
   'feast.newYear.name': 'Nyår',
   'feast.newYear.text': 'Gratis konsert och nedräkning på Medborgartorget framför Ode.',
   'feast.vappu.name': 'Vappen',

@@ -14,9 +14,15 @@ const PLACE_VENUES: Readonly<Record<string, readonly string[]>> = {
   'hel-46': ['tprek:7418'],
   'hel-47': ['tprek:21006'],
   'hel-50': ['tprek:8663'],
+  'par-7': ['paris:musee-du-louvre'],
+  'par-8': ['paris:musee-d-orsay'],
+  'par-9': ['paris:musee-de-l-orangerie'],
+  'par-10': ['paris:musee-carnavalet'],
+  'par-17': ['paris:grandes-serres-du-jardin-des-plantes'],
 };
 
-const TIME_ZONE = 'Europe/Helsinki';
+const timeZoneOf = (event: DetourEvent): string =>
+  event.venueId?.startsWith('paris:') ? 'Europe/Paris' : 'Europe/Helsinki';
 const DAY_MS = 86_400_000;
 // Ends further away than this: a permanent collection, its end date means nothing to a visitor.
 const LONG_RUN_MS = 300 * DAY_MS;
@@ -89,7 +95,7 @@ export function eventVenues(events: readonly DetourEvent[], now: Date): EventVen
   return [...venues.values()];
 }
 
-// The source has no French: a French phone reads English, then Finnish.
+// Helsinki has no French: a French phone reads English, then Finnish. Paris only has French.
 export function eventText(event: DetourEvent): { title: string; description: string } {
   const language = currentLanguage();
   const own = language === 'fr' ? undefined : event.texts?.[language];
@@ -104,22 +110,23 @@ const day = (time: number, withYear: boolean, timeZone?: string): string =>
     ...(timeZone ? { timeZone } : {}),
   });
 
-// Always in Helsinki time, also for someone preparing the trip from another country.
+// Always in the time of the city, also for someone preparing the trip from another country.
 export function eventDateLine(event: DetourEvent, now: Date): string {
   const start = startOf(event);
   const end = endOf(event);
+  const timeZone = timeZoneOf(event);
   const shortDay = (time: number) =>
-    day(time, new Date(time).getFullYear() !== now.getFullYear(), TIME_ZONE);
+    day(time, new Date(time).getFullYear() !== now.getFullYear(), timeZone);
   if (end - start < DAY_MS) {
     const date = new Date(start);
     const weekday = date.toLocaleDateString(dateLocale(), {
       weekday: 'short',
-      timeZone: TIME_ZONE,
+      timeZone,
     });
     const time = date.toLocaleTimeString(dateLocale(), {
       hour: '2-digit',
       minute: '2-digit',
-      timeZone: TIME_ZONE,
+      timeZone,
     });
     return `${weekday} ${shortDay(start)}, ${time}`;
   }

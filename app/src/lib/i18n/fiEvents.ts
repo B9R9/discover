@@ -3,6 +3,7 @@ import type { frEvents } from './frEvents';
 // Finnish texts for the events and feasts.
 export const fiEvents: Record<keyof typeof frEvents, string> = {
   'events.title': 'Nyt Helsingissä',
+  'events.titleParis': 'Nyt Pariisissa',
   'events.here': 'Nyt täällä',
   'events.nextFeasts': 'Seuraavat juhlat',
   'events.exhibitions': 'Näyttelyt',
@@ -21,6 +22,7 @@ export const fiEvents: Record<keyof typeof frEvents, string> = {
   'events.close': 'Sulje',
   'events.onMap': 'Tapahtumat kartalla',
   'events.source': 'Lähde: Helsingin kaupunki, Linked Events (CC BY 4.0)',
+  'events.sourceParis': 'Lähde: Pariisin kaupunki, Que faire à Paris (ODbL)',
   'feast.newYear.name': 'Uusivuosi',
   'feast.newYear.text': 'Ilmainen konsertti ja lähtölaskenta Kansalaistorilla Oodin edessä.',
   'feast.vappu.name': 'Vappu',
