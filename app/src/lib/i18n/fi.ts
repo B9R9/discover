@@ -1,4 +1,5 @@
 // Traductions finnoises (suomi)
+import { fiEvents } from './fiEvents';
 import { fiOutings } from './fiOutings';
 import { fiTrips } from './fiTrips';
 import { fiTripShare } from './fiTripShare';
@@ -254,8 +255,6 @@ export const fi = {
   'friendMap.empty': '{pseudo} ei jaa karttaansa.',
   'friendMap.close': 'Sulje',
   'map.loading': 'Karttaa ladataan…',
-  'loading.kicker': 'Matkaviho',
-  'loading.title': 'détour',
   'loading.tagline': 'kuljeskelu, se ei ole eksymistä.',
   'loading.maps': 'Karttoja ladataan…',
   'map.loadFailed': 'Kartta ei latautunut. Tarkista yhteytesi.',
@@ -341,6 +340,7 @@ export const fi = {
   'category.leisure': 'Urheilu, vapaa-aika',
   'category.culture': 'Kulttuuri',
   ...fiOutings,
+  ...fiEvents,
   ...fiTrips,
   ...fiTripShare,
   ...fiGalleryImport,

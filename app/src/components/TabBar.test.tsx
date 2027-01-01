@@ -83,4 +83,10 @@ describe('TabBar', () => {
     expect(screen.queryByRole('button', { name: 'Profil' })).toBeNull();
     expect(screen.getByRole('button', { name: 'Carte' })).toBeTruthy();
   });
+
+  it('leaves out the camera button when it is hidden', async () => {
+    await setup(0, false, ['photo']);
+    expect(screen.queryByRole('button', { name: 'Photo' })).toBeNull();
+    expect(screen.getByRole('button', { name: 'Profil' })).toBeTruthy();
+  });
 });

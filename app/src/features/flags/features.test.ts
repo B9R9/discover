@@ -1,6 +1,6 @@
 import { FEATURES, hiddenTabs } from './features';
 
-test('the v1 hides the Cercle and keeps the walks, the map and the photo', () => {
+test('the v1 hides the Cercle and the camera, and keeps the walks and the map', () => {
   expect(FEATURES).toEqual({
     circle: false,
     tripShare: false,
@@ -8,10 +8,15 @@ test('the v1 hides the Cercle and keeps the walks, the map and the photo', () =>
     tripReminders: false,
     audioRecording: false,
     outings: false,
+    camera: false,
   });
-  expect(hiddenTabs()).toEqual(['circle']);
+  expect(hiddenTabs()).toEqual(['photo', 'circle']);
 });
 
 test('the Cercle tab comes back with its feature', () => {
-  expect(hiddenTabs({ ...FEATURES, circle: true })).toEqual([]);
+  expect(hiddenTabs({ ...FEATURES, circle: true })).toEqual(['photo']);
+});
+
+test('the camera button comes back with its feature', () => {
+  expect(hiddenTabs({ ...FEATURES, camera: true })).toEqual(['circle']);
 });
