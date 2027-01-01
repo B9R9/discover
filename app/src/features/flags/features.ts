@@ -14,7 +14,9 @@ export type Feature =
   // Dated outings: the tab only lists walks.
   | 'outings'
   // The round camera button of the tab bar (2026-12-30). It is the only way in to the photo that discovers a place.
-  | 'camera';
+  | 'camera'
+  // Settings rows to hear the voice trials for Helsinki (2027-01-01). Remove once a voice is chosen.
+  | 'voiceTrials';
 
 // Typed as boolean, not as literals, so a check on a hidden feature still type-checks its code.
 export const FEATURES: Readonly<Record<Feature, boolean>> = {
@@ -25,6 +27,7 @@ export const FEATURES: Readonly<Record<Feature, boolean>> = {
   audioRecording: false,
   outings: false,
   camera: false,
+  voiceTrials: true,
 };
 
 // The tabs whose whole screen belongs to a hidden feature.

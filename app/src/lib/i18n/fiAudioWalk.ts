@@ -14,4 +14,12 @@ export const fiAudioWalk = {
   'audioWalk.record': 'Tallenna',
   'audioWalk.error.invalid': 'Tarkista tiedot.',
   'audioWalk.error.tooMany': 'Liian monta leikkettä.',
+  'voiceTrials.title': 'Ääninäytteet',
+  'voiceTrials.hint': 'Helsingin tarinoiden äänen valintaan. Kuuntele napauttamalla riviä, lopeta napauttamalla uudelleen.',
+  'voiceTrials.stationFr': 'Helsingin asema, Chatterbox, ranska',
+  'voiceTrials.stationFi': 'Helsingin asema, Chatterbox, suomi',
+  'voiceTrials.notreDameChatterbox': 'Notre-Dame, Chatterbox',
+  'voiceTrials.notreDameAurore': 'Notre-Dame, Aurore (ElevenLabs)',
+  'voiceTrials.play': 'Kuuntele',
+  'voiceTrials.stop': 'Lopeta',
 };
