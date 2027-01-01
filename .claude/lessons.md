@@ -113,3 +113,6 @@ Format :
 
 - **Erreur** : la carte d'une balade audio dessinait tous les points de passage du tracé (6) alors que le guide n'avait que 4 récits : Baptiste cherchait un son à chaque point.
 - **Règle** : un point dessiné sur une carte promet quelque chose à toucher ou à écouter. Les points qui ne servent qu'au calcul du tracé ne se dessinent pas, et la carte et le panneau lisent la même liste.
+
+- **Erreur** : recherche de sons par script sur Freesound avant d'avoir lu son `robots.txt`, qui interdit les robots de Claude.
+- **Règle** : lire le `robots.txt` d'un site avant la première requête par script, y compris pour des fichiers sous licence libre.
