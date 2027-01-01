@@ -9,6 +9,7 @@ export interface City {
   id: CityId;
   areaId: AreaId;
   name: string;
+  country: TranslationKey;
   countryLine: TranslationKey;
   listenLine: TranslationKey;
   // [longitude, latitude]. Also the position shown while GPS navigation is off.
@@ -22,6 +23,7 @@ export const CITIES: Record<CityId, City> = {
     id: 'helsinki',
     areaId: 'helsinki',
     name: 'Helsinki',
+    country: 'city.finland',
     countryLine: 'walks.countryLine',
     listenLine: 'walks.listenCity',
     center: [24.9384, 60.1699],
@@ -31,6 +33,7 @@ export const CITIES: Record<CityId, City> = {
     id: 'paris',
     areaId: 'paris',
     name: 'Paris',
+    country: 'city.france',
     countryLine: 'walks.countryLineFrance',
     listenLine: 'walks.listenParis',
     center: [2.3488, 48.8606],

@@ -45,6 +45,10 @@ it('dark theme defines every light token', () => {
   expect(Object.keys(colorsDark).sort()).toEqual(Object.keys(colors).sort());
 });
 
+it('city screen text is readable', () => {
+  expect(contrast(brand.city.text, brand.city.water)).toBeGreaterThanOrEqual(4.5);
+});
+
 it.each([
   ['light', brand.light],
   ['dark', brand.dark],

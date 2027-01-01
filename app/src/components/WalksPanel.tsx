@@ -3,7 +3,7 @@ import * as Location from 'expo-location';
 import { useEffect, useMemo, useState } from 'react';
 import { Image, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 
-import type { CityId } from '@/features/city/cities';
+import { SKYLINES } from '@/features/city/skylines';
 import { useCity } from '@/features/city/useCity';
 import { hasScenes } from '@/features/audioWalk/scenes';
 import { useSession } from '@/features/account/useSession';
@@ -19,11 +19,6 @@ import { DrawWalkModal } from './DrawWalkModal';
 import { FilterChip } from './FilterChip';
 import { WalkCard } from './WalkCard';
 import { WalkViewerModal } from './WalkViewerModal';
-
-const SKYLINES: Record<CityId, number> = {
-  helsinki: require('../../assets/images/helsinki.png'),
-  paris: require('../../assets/images/paris.png'),
-};
 
 const FILTERS: { key: WalkFilter; label: TranslationKey }[] = [
   { key: 'all', label: 'walks.filter.all' },

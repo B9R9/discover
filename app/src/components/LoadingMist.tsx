@@ -6,18 +6,26 @@ const LEAVE = 420;
 
 // In the 390 px wide design. `y` is measured from the horizon, `side` is the way the bar drifts.
 // A bar that `stays` remains at the foot of the city, the others leave when the city appears.
-export const MIST_BARS = [
+export interface MistBar {
+  x: number;
+  y: number;
+  width: number;
+  side: 1 | -1;
+  stays: boolean;
+}
+
+export const MIST_BARS: readonly MistBar[] = [
   { x: -80, y: -94, width: 240, side: -1, stays: false },
   { x: 200, y: -72, width: 260, side: 1, stays: false },
   { x: 90, y: -132, width: 240, side: 1, stays: false },
   { x: -60, y: -34, width: 210, side: -1, stays: true },
   { x: 190, y: -17, width: 260, side: 1, stays: true },
-] as const;
+];
 
 const BAR_HEIGHT = 36;
 
 type Props = {
-  bar: (typeof MIST_BARS)[number];
+  bar: MistBar;
   clear: SharedValue<number>;
   drift: SharedValue<number>;
   scale: number;

@@ -695,6 +695,7 @@ Référence : `docs/design.md` (charte validée, mode clair et mode sombre) et l
 ### R2 — Icône et lancement
 - [x] Icône branchée (2026-11-06) : `icon.png` (1024), icône adaptative Android (avant-plan réduit à 62 % pour tenir dans la zone sûre, fond `#2A2630`, version monochrome), image de lancement sur `#2A2630`. Les PNG sont tirés des SVG de `assets/brand/`.
 - [x] Nouveau logo et écran de chargement (2026-12-31) : « d » d'un seul trait avec un soleil dans la brume, choisi par Baptiste parmi trois pistes ; lancement animé de 2,2 s (`LaunchOverlay`), au lieu de 3,5 s d'image fixe. Reste à voir sur le téléphone.
+- [x] Écran de changement de ville (2026-12-31, demandé par Baptiste) : 3 s avec l'illustration d'Helsinki ou de Paris, en fondu. Reste à voir sur le téléphone.
 - [x] Anciens `logo-detour*.svg`, `chemin-angulaire*.svg` et `android-icon-background.png` retirés (rien ne les utilisait).
 - [ ] Écran de lancement animé (pour l'instant : image fixe) (trajet, mot, croix), coupé dès que l'app est prête, version sans animation si « réduire les animations ».
 - Vérifier : development build sur le téléphone, icône visible sur l'écran d'accueil.
