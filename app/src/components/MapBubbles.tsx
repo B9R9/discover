@@ -1,0 +1,101 @@
+import type { SharedWalk } from '@discover/shared';
+import { Linking, StyleSheet, View } from 'react-native';
+
+import type { CachedPlace } from '@/db/placesCache';
+import { guideText } from '@/features/places/guideText';
+import { formatDistance, formatWalkDuration } from '@/lib/format';
+import { isTranslationKey, t } from '@/lib/i18n/t';
+import { spacing } from '@/theme/tokens';
+
+import { Button } from './Button';
+import { MapBubble } from './MapBubble';
+
+interface PlaceBubbleProps {
+  place: CachedPlace;
+  icon: string;
+  routeLoading: boolean;
+  // A walk starts at this place: the second button opens it.
+  walkFromHere: boolean;
+  onRoute: () => void;
+  onWalks: () => void;
+  onClose: () => void;
+}
+
+export function PlaceBubble({
+  place,
+  icon,
+  routeLoading,
+  walkFromHere,
+  onRoute,
+  onWalks,
+  onClose,
+}: PlaceBubbleProps) {
+  const guide = guideText(place.id);
+  return (
+    <MapBubble
+      icon={icon}
+      kicker={categoryName(place.category)}
+      title={place.name}
+      text={guide?.description}
+      onClose={onClose}
+    >
+      <Button label={routeLoading ? '…' : t('bubble.route')} onPress={onRoute} />
+      <View style={styles.pair}>
+        <View style={styles.half}>
+          <Button
+            variant="secondary"
+            label={t(walkFromHere ? 'bubble.walkFromHere' : 'bubble.walks')}
+            onPress={onWalks}
+          />
+        </View>
+        {guide && (
+          <View style={styles.half}>
+            <Button
+              variant="secondary"
+              label={t('bubble.info')}
+              onPress={() => Linking.openURL(guide.url).catch(console.warn)}
+            />
+          </View>
+        )}
+      </View>
+    </MapBubble>
+  );
+}
+
+interface WalkBubbleProps {
+  walk: SharedWalk;
+  routeLoading: boolean;
+  onRoute: () => void;
+  onClose: () => void;
+}
+
+export function WalkBubble({ walk, routeLoading, onRoute, onClose }: WalkBubbleProps) {
+  return (
+    <MapBubble
+      icon="🛤️"
+      kicker={t('bubble.walk')}
+      title={withoutCity(walk.name)}
+      stats={`${formatDistance(walk.distanceMeters)} · ${formatWalkDuration(walk.durationSeconds)}`}
+      text={t('bubble.walkNote')}
+      onClose={onClose}
+    >
+      <Button label={routeLoading ? '…' : t('bubble.toStart')} onPress={onRoute} />
+    </MapBubble>
+  );
+}
+
+// "Helsinki : jardins et serres" reads "Jardins et serres": the map already says which city it is.
+function withoutCity(name: string): string {
+  const short = name.replace(/^\S+ : /, '');
+  return short.charAt(0).toUpperCase() + short.slice(1);
+}
+
+function categoryName(category: string | null): string {
+  const key = `bubble.category.${category}`;
+  return isTranslationKey(key) ? t(key) : t('category.other');
+}
+
+const styles = StyleSheet.create({
+  pair: { flexDirection: 'row', gap: spacing.sm },
+  half: { flex: 1 },
+});

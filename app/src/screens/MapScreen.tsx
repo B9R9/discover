@@ -6,24 +6,28 @@ import {
   Images,
   type CameraRef,
   type MapRef,
+  type PressEvent,
 } from '@maplibre/maplibre-react-native';
 import { useSQLiteContext } from 'expo-sqlite';
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { Linking, Pressable, StyleSheet, Text, View } from 'react-native';
+import { Pressable, StyleSheet, Text, View, type NativeSyntheticEvent } from 'react-native';
 import * as Location from 'expo-location';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { MapLoading } from '@/components/MapLoading';
 import { CitySwitch } from '@/components/CitySwitch';
+import { PlaceBubble, WalkBubble } from '@/components/MapBubbles';
 import type { City } from '@/features/city/cities';
 import { useCity } from '@/features/city/useCity';
 import { OSM_STYLE, POI_IMAGES } from '@/features/demo/demoMap';
+import { readMapPress } from '@/features/map/mapPress';
 import { DEFAULT_ZOOM } from '@/features/map/mapStyle';
 import { loadWalksWithRoutes, getSharedWalks } from '@/features/demo/demoWalks';
-import { GUIDE_CATEGORIES, GUIDES, useGuidePlaces } from '@/features/places/useGuidePlaces';
+import { GUIDE_CATEGORIES, useGuidePlaces } from '@/features/places/useGuidePlaces';
 import { useGPSTracking } from '@/features/location/useGPSTracking';
 import { useHeading } from '@/features/places/useHeading';
 import { fetchFootRoute } from '@/features/walks/footRoute';
+import { walkStartingAt } from '@/features/walks/walkStartingAt';
 import { spacing, radius, fonts } from '@/theme/tokens';
 import { useTheme } from '@/theme/useTheme';
 
@@ -112,13 +116,21 @@ function CityMap({ city }: { city: City }) {
     return found?.icon || '📍';
   };
 
-  // Description courte du POI
-  const selectedDescription = useMemo(() => {
-    if (!selected) return null;
-    const found = GUIDES[city.id].find((g) => g.id === selected.id);
-    if (!found) return null;
-    return found.fr || found.en;
-  }, [selected, city]);
+  // Un départ de balade peut être caché sous le repère d'un lieu : la bulle du lieu y mène.
+  const walkFromHere = selected ? walkStartingAt(sharedWalks, selected) : null;
+  const showWalksFromPoi = () => {
+    if (!selected) return;
+    setShowWalks(true);
+    if (walkFromHere) {
+      setSelectedId(null);
+      setSelectedWalkId(walkFromHere.id);
+    }
+    camera.current?.flyTo({
+      center: [selected.longitude, selected.latitude],
+      zoom: 14,
+      duration: 500,
+    });
+  };
 
   // Calcule l'itinéraire vers le POI
   const showRouteToPoi = async () => {
@@ -254,42 +266,12 @@ function CityMap({ city }: { city: City }) {
   }, [position]);
 
   // Gère le clic sur la carte
-  const handleMapPress = async (e: any) => {
-    const point = e.nativeEvent.point as [number, number];
-    if (!point || !mapRef.current) return;
-
-    const poiFeatures = await mapRef.current.queryRenderedFeatures(point, {
-      layerIds: ['poi-icons', 'poi-selected', 'poi-halo'],
-    });
-    if (poiFeatures && poiFeatures.length > 0) {
-      const props = poiFeatures[0].properties as { id?: string } | undefined;
-      if (props?.id) {
-        setSelectedId(props.id);
-        setSelectedWalkId(null);
-        return;
-      }
-    }
-
-    if (showWalks) {
-      const walkFeatures = await mapRef.current.queryRenderedFeatures(point, {
-        layerIds: ['walks-line', 'walks-outline', 'walk-start', 'walk-end'],
-      });
-      if (walkFeatures && walkFeatures.length > 0) {
-        const props = walkFeatures[0].properties as
-          | { id?: string; walkId?: string; kind?: string }
-          | undefined;
-        const walkId = props?.walkId || (props?.kind === 'line' ? props?.id : undefined);
-        if (walkId) {
-          setSelectedWalkId(walkId);
-          setSelectedId(null);
-          return;
-        }
-      }
-    }
-
-    setSelectedId(null);
-    setSelectedWalkId(null);
-    setUserRoute(null);
+  const handleMapPress = async (e: NativeSyntheticEvent<PressEvent>) => {
+    if (!mapRef.current) return;
+    const press = await readMapPress(mapRef.current, e.nativeEvent.point);
+    setSelectedId(press?.kind === 'place' ? press.placeId : null);
+    setSelectedWalkId(press?.kind === 'walk' ? press.walkId : null);
+    if (!press) setUserRoute(null);
   };
 
   return (
@@ -559,85 +541,25 @@ function CityMap({ city }: { city: City }) {
         </Pressable>
       </View>
 
-      {/* Fenêtre d'info POI sélectionné */}
       {selected && (
-        <View style={[styles.placeCard, { backgroundColor: colors.paperLight, borderColor: colors.ink }]}>
-          <Pressable onPress={() => setSelectedId(null)} style={styles.closeButton}>
-            <Text style={{ color: colors.ink, fontSize: 20 }}>✕</Text>
-          </Pressable>
-          <View style={styles.placeHeader}>
-            <Text style={{ fontSize: 28 }}>{categoryIcon(selected.category)}</Text>
-            <View style={{ flex: 1 }}>
-              <Text style={[styles.placeName, { color: colors.ink }]}>{selected.name}</Text>
-              <Text style={[styles.placeCategory, { color: colors.muted }]}>{selected.category}</Text>
-            </View>
-          </View>
-          {selectedDescription && (
-            <Text style={[styles.description, { color: colors.ink }]}>{selectedDescription}</Text>
-          )}
-          <View style={styles.actionRow}>
-            <Pressable
-              onPress={showRouteToPoi}
-              disabled={routeLoading}
-              style={[styles.actionButton, { backgroundColor: colors.stamp }]}
-            >
-              <Text style={[styles.actionText, { color: colors.paperLight }]}>
-                {routeLoading ? '…' : '🧭 Itinéraire'}
-              </Text>
-            </Pressable>
-            <Pressable
-              onPress={() => {
-                setShowWalks(true);
-                camera.current?.flyTo({
-                  center: [selected.longitude, selected.latitude],
-                  zoom: 14,
-                  duration: 500,
-                });
-              }}
-              style={[styles.actionButton, { backgroundColor: colors.paperLight, borderColor: colors.ink, borderWidth: 1.5 }]}
-            >
-              <Text style={[styles.actionText, { color: colors.ink }]}>🛤️ Balades</Text>
-            </Pressable>
-            <Pressable
-              onPress={() => {
-                const found = GUIDES[city.id].find((g) => g.id === selected.id);
-                if (found?.url) Linking.openURL(found.url);
-              }}
-              style={[styles.actionButton, { backgroundColor: colors.paperLight, borderColor: colors.ink, borderWidth: 1.5 }]}
-            >
-              <Text style={[styles.actionText, { color: colors.ink }]}>ℹ️ Infos</Text>
-            </Pressable>
-          </View>
-        </View>
+        <PlaceBubble
+          place={selected}
+          icon={categoryIcon(selected.category)}
+          routeLoading={routeLoading}
+          walkFromHere={walkFromHere !== null}
+          onRoute={showRouteToPoi}
+          onWalks={showWalksFromPoi}
+          onClose={() => setSelectedId(null)}
+        />
       )}
 
-      {/* Fenêtre d'info balade sélectionnée */}
       {selectedWalk && (
-        <View style={[styles.placeCard, { backgroundColor: colors.paperLight, borderColor: colors.ink }]}>
-          <Pressable onPress={() => setSelectedWalkId(null)} style={styles.closeButton}>
-            <Text style={{ color: colors.ink, fontSize: 20 }}>✕</Text>
-          </Pressable>
-          <View style={styles.placeHeader}>
-            <Text style={{ fontSize: 28 }}>🛤️</Text>
-            <View style={{ flex: 1 }}>
-              <Text style={[styles.placeName, { color: colors.ink }]}>{selectedWalk.name}</Text>
-              <Text style={[styles.placeCategory, { color: colors.muted }]}>
-                {Math.round(selectedWalk.distanceMeters)} m · ~{Math.round(selectedWalk.durationSeconds / 60)} min
-              </Text>
-            </View>
-          </View>
-          <View style={styles.actionRow}>
-            <Pressable
-              onPress={showRouteToWalk}
-              disabled={routeLoading}
-              style={[styles.actionButton, { backgroundColor: colors.stamp }]}
-            >
-              <Text style={[styles.actionText, { color: colors.paperLight }]}>
-                {routeLoading ? '…' : '🧭 Vers le départ'}
-              </Text>
-            </Pressable>
-          </View>
-        </View>
+        <WalkBubble
+          walk={selectedWalk}
+          routeLoading={routeLoading}
+          onRoute={showRouteToWalk}
+          onClose={() => setSelectedWalkId(null)}
+        />
       )}
 
       {!mapLoaded && <MapLoading failed={mapFailed} />}
@@ -705,56 +627,5 @@ const styles = StyleSheet.create({
   fabText: {
     fontSize: 24,
     fontFamily: fonts.bodyBold,
-  },
-  placeCard: {
-    position: 'absolute',
-    bottom: spacing.lg,
-    left: spacing.md,
-    right: spacing.md,
-    borderWidth: 2,
-    borderRadius: radius.card,
-    padding: spacing.md,
-  },
-  placeHeader: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: spacing.sm,
-    marginBottom: spacing.md,
-    paddingRight: spacing.xl,
-  },
-  placeName: {
-    fontFamily: fonts.title,
-    fontSize: 20,
-  },
-  placeCategory: {
-    fontFamily: fonts.body,
-    fontSize: 14,
-  },
-  description: {
-    fontFamily: fonts.body,
-    fontSize: 14,
-    lineHeight: 20,
-    marginBottom: spacing.md,
-  },
-  closeButton: {
-    position: 'absolute',
-    top: spacing.sm,
-    right: spacing.sm,
-    padding: spacing.xs,
-  },
-  actionRow: {
-    flexDirection: 'row',
-    gap: spacing.sm,
-  },
-  actionButton: {
-    flex: 1,
-    paddingVertical: spacing.sm,
-    paddingHorizontal: spacing.md,
-    borderRadius: radius.md,
-    alignItems: 'center',
-  },
-  actionText: {
-    fontFamily: fonts.bodyBold,
-    fontSize: 14,
   },
 });
