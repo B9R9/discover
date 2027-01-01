@@ -7,8 +7,8 @@
     "url": "https://www.cafeengel.fi/koti",
     "fr": "Une table près de la fenêtre pour regarder la place du Sénat s’animer.",
     "en": "A window seat overlooking Senate Square.",
-    "latitude": 60.1697,
-    "longitude": 24.9523
+    "latitude": 60.16891,
+    "longitude": 24.95134
   },
   {
     "id": "hel-2",
@@ -18,8 +18,8 @@
     "url": "https://www.myhelsinki.fi/places/ekberg/",
     "fr": "Une pâtisserie et un café sur le boulevard, dans une maison fondée en 1852.",
     "en": "Cake and coffee on the boulevard at a bakery founded in 1852.",
-    "latitude": 60.1645,
-    "longitude": 24.9383
+    "latitude": 60.16475,
+    "longitude": 24.9378
   },
   {
     "id": "hel-8",
@@ -29,8 +29,8 @@
     "url": "https://www.caferegatta.fi/",
     "fr": "Une petite cabane rouge au bord de l’eau pour une brioche à la cannelle.",
     "en": "A little red waterfront cabin for a cinnamon bun.",
-    "latitude": 60.1839,
-    "longitude": 24.9137
+    "latitude": 60.18012,
+    "longitude": 24.91177
   },
   {
     "id": "hel-12",
@@ -40,8 +40,8 @@
     "url": "https://www.seahorse.fi/en/contact/",
     "fr": "Une adresse de quartier pour goûter aux classiques finlandais, du hareng aux boulettes.",
     "en": "A neighbourhood favourite for Finnish classics, from herring to meatballs.",
-    "latitude": 60.159,
-    "longitude": 24.948
+    "latitude": 60.15875,
+    "longitude": 24.94652
   },
   {
     "id": "hel-14",
@@ -51,8 +51,8 @@
     "url": "https://nokkahelsinki.fi/yhteystiedot/",
     "fr": "Au bord du canal, une cuisine qui suit les saisons et les produits sauvages finlandais.",
     "en": "Seasonal Finnish cooking with wild ingredients beside the canal.",
-    "latitude": 60.1678,
-    "longitude": 24.959
+    "latitude": 60.16897,
+    "longitude": 24.95997
   },
   {
     "id": "hel-11",
@@ -62,8 +62,8 @@
     "url": "https://elite.fi/",
     "fr": "Une salle chargée de souvenirs du milieu artistique de Töölö.",
     "en": "A dining room steeped in the history of the Töölö art scene.",
-    "latitude": 60.1782,
-    "longitude": 24.9255
+    "latitude": 60.17656,
+    "longitude": 24.92307
   },
   {
     "id": "hel-39",
@@ -73,8 +73,8 @@
     "url": "https://amosrex.fi/",
     "fr": "Sous les dômes de la place, des galeries souterraines à explorer.",
     "en": "Explore the underground galleries beneath the domes.",
-    "latitude": 60.1704,
-    "longitude": 24.9367
+    "latitude": 60.17033,
+    "longitude": 24.93619
   },
   {
     "id": "hel-40",
@@ -84,8 +84,8 @@
     "url": "https://kiasma.fi/",
     "fr": "Art contemporain et perspectives inattendues au fil des rampes du musée.",
     "en": "Contemporary art and unexpected views along the museum ramps.",
-    "latitude": 60.1717,
-    "longitude": 24.937
+    "latitude": 60.17206,
+    "longitude": 24.93662
   },
   {
     "id": "hel-41",
@@ -95,8 +95,8 @@
     "url": "https://ateneum.fi/en/",
     "fr": "Une introduction à la peinture finlandaise juste en face de la gare.",
     "en": "Discover Finnish painting across from the central station.",
-    "latitude": 60.17,
-    "longitude": 24.9444
+    "latitude": 60.17009,
+    "longitude": 24.9441
   },
   {
     "id": "hel-28",
@@ -106,8 +106,8 @@
     "url": "https://www.loylyhelsinki.fi/info",
     "fr": "Pour alterner chaleur du sauna et vue sur la Baltique depuis la terrasse.",
     "en": "Sauna heat and a terrace facing the Baltic.",
-    "latitude": 60.1522,
-    "longitude": 24.9265
+    "latitude": 60.1521,
+    "longitude": 24.93072
   },
   {
     "id": "hel-29",
@@ -117,8 +117,8 @@
     "url": "https://www.allaspool.fi/en/",
     "fr": "Des bassins au cœur du port, à deux pas de la place du Marché.",
     "en": "Harbour pools just steps from Market Square.",
-    "latitude": 60.1665,
-    "longitude": 24.9568
+    "latitude": 60.16707,
+    "longitude": 24.95815
   },
   {
     "id": "hel-30",
@@ -128,8 +128,8 @@
     "url": "https://www.kotiharjunsauna.fi/",
     "fr": "Un sauna public chauffé au bois dans le quartier de Kallio.",
     "en": "A traditional wood-fired public sauna in Kallio.",
-    "latitude": 60.184,
-    "longitude": 24.953
+    "latitude": 60.18651,
+    "longitude": 24.95743
   },
   {
     "id": "hel-32",
@@ -139,8 +139,8 @@
     "url": "https://vanhakauppahalli.fi/yhteystiedot/",
     "fr": "Une halte gourmande sous les halles historiques du port sud.",
     "en": "Food stalls inside the historic South Harbour market hall.",
-    "latitude": 60.167,
-    "longitude": 24.9535
+    "latitude": 60.16607,
+    "longitude": 24.95277
   },
   {
     "id": "hel-33",
@@ -150,8 +150,8 @@
     "url": "https://hakaniemenkauppahalli.fi/yhteystiedot/",
     "fr": "Prenez le temps de parcourir les étals de cette halle de quartier.",
     "en": "Browse the stalls of a local market hall.",
-    "latitude": 60.1795,
-    "longitude": 24.951
+    "latitude": 60.18007,
+    "longitude": 24.95121
   },
   {
     "id": "hel-34",
@@ -161,16 +161,16 @@
     "url": "https://www.myhelsinki.fi/fi/places/kauppatori/",
     "fr": "Un tour entre les stands en plein air et les ferries du port.",
     "en": "Wander between outdoor stalls and harbour ferries.",
-    "latitude": 60.1675,
-    "longitude": 24.953
+    "latitude": 60.16751,
+    "longitude": 24.9547
   },
   {
     "id": "hel-50",
     "kind": 2,
     "name": "Children’s Town",
     "address": "Aleksanterinkatu 16",
-    "latitude": 60.1692,
-    "longitude": 24.9547,
+    "latitude": 60.169,
+    "longitude": 24.9537,
     "url": "https://www.helsinginkaupunginmuseo.fi/en/exhibition/childrens-town/",
     "fr": "Au musée de la ville, découvrez le quotidien des enfants d’autrefois en jouant.",
     "en": "Explore childhood in Helsinki through play at the City Museum."
@@ -180,8 +180,8 @@
     "kind": 5,
     "name": "Kaivopuisto",
     "address": "Kaivopuisto",
-    "latitude": 60.1555,
-    "longitude": 24.957,
+    "latitude": 60.15685,
+    "longitude": 24.95669,
     "url": "https://www.myhelsinki.fi/places/kaivopuisto-park/",
     "fr": "Une promenade entre les rochers et la mer. Cherchez les îles au large.",
     "en": "Walk between rocks and sea and spot the islands offshore."
@@ -191,8 +191,8 @@
     "kind": 5,
     "name": "Talvipuutarha",
     "address": "Hammarskjöldintie 1 A",
-    "latitude": 60.1858,
-    "longitude": 24.929,
+    "latitude": 60.18612,
+    "longitude": 24.93162,
     "url": "https://www.hel.fi/en/culture-and-leisure/outdoor-activities-parks-and-nature-destinations/parks/the-winter-garden",
     "fr": "Un jardin d’hiver où retrouver les palmiers même sous la neige.",
     "en": "The Winter Garden brings palm trees to a snowy city."
@@ -202,8 +202,8 @@
     "kind": 5,
     "name": "Kaisaniemi",
     "address": "Kaisaniemenranta 2",
-    "latitude": 60.1755,
-    "longitude": 24.947,
+    "latitude": 60.17548,
+    "longitude": 24.94571,
     "url": "https://www.helsinki.fi/en/luomus/visit-us/kaisaniemi-botanic-garden",
     "fr": "Dans les serres du jardin botanique, comparez les feuilles et les climats.",
     "en": "Compare leaves and climates inside the botanical garden glasshouses."

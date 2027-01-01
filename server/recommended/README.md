@@ -16,7 +16,7 @@ Choisis dans des guides récents : Time Out Helsinki (cafés juillet 2026, resta
 
 Ajout du 2027-01-01 : 24 lieux le long des balades longues, avec leurs positions du registre de la Ville (api.hel.fi/servicemap).
 
-À vérifier : les positions des 50 premiers lieux sont placées d'après l'adresse, à environ 100 à 200 m près, sans géocodage. Les bars (pas collectés par OSM chez nous) sont ajoutés à cette position : à recaler si besoin. Baptiste peut remplacer ou compléter la liste par ses propres adresses.
+Positions recalées le 2027-01-01 : placées à la main au départ, 36 des 50 premières étaient fausses de plus de 50 m (jusqu'à 590 m), trop pour valider une photo sur place. Elles viennent maintenant du registre de la Ville, sauf trois : Nokka et Kaisan pitseria (point de leur adresse) et Kuninkaanportti (Sygic). Pour un nouveau lieu, chercher sa position avec `https://api.hel.fi/servicemap/v2/search/?q=<nom>&type=unit&municipality=helsinki`. Baptiste peut remplacer ou compléter la liste par ses propres adresses.
 
 ## Paris (choix du 2026-12-30)
 

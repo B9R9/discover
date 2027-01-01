@@ -4,351 +4,351 @@
     {
       "name": "Café Engel",
       "category": "food",
-      "latitude": 60.1697,
-      "longitude": 24.9523,
+      "latitude": 60.16891,
+      "longitude": 24.95134,
       "source": "https://www.timeout.com/helsinki/restaurants/best-cafes-helsinki"
     },
     {
       "name": "Café Succès",
       "category": "food",
-      "latitude": 60.1636,
-      "longitude": 24.9508,
+      "latitude": 60.15989,
+      "longitude": 24.94646,
       "source": "https://www.timeout.com/helsinki/restaurants/best-cafes-helsinki"
     },
     {
       "name": "Ekberg 1852",
       "category": "food",
-      "latitude": 60.1645,
-      "longitude": 24.9383,
+      "latitude": 60.16475,
+      "longitude": 24.9378,
       "source": "https://www.timeout.com/helsinki/restaurants/best-cafes-helsinki"
     },
     {
       "name": "Andante Coffee",
       "category": "food",
-      "latitude": 60.161,
-      "longitude": 24.9393,
+      "latitude": 60.16279,
+      "longitude": 24.93893,
       "source": "https://www.timeout.com/helsinki/restaurants/best-cafes-helsinki"
     },
     {
       "name": "Layers Bakery",
       "category": "food",
-      "latitude": 60.178,
-      "longitude": 24.926,
+      "latitude": 60.17501,
+      "longitude": 24.92845,
       "source": "https://www.timeout.com/helsinki/restaurants/best-cafes-helsinki"
     },
     {
       "name": "Rams Roasters",
       "category": "food",
-      "latitude": 60.1572,
-      "longitude": 24.9472,
+      "latitude": 60.1581,
+      "longitude": 24.94877,
       "source": "https://www.timeout.com/helsinki/restaurants/best-cafes-helsinki"
     },
     {
       "name": "Café Lasipalatsi",
       "category": "food",
-      "latitude": 60.1702,
-      "longitude": 24.937,
+      "latitude": 60.17034,
+      "longitude": 24.93703,
       "source": "https://www.timeout.com/helsinki/restaurants/best-cafes-helsinki"
     },
     {
       "name": "Chjoko",
       "category": "food",
-      "latitude": 60.1735,
-      "longitude": 24.9545,
+      "latitude": 60.17435,
+      "longitude": 24.95784,
       "source": "https://www.timeout.com/helsinki/restaurants/best-cafes-helsinki"
     },
     {
       "name": "Café Regatta",
       "category": "food",
-      "latitude": 60.1839,
-      "longitude": 24.9137,
+      "latitude": 60.18012,
+      "longitude": 24.91177,
       "source": "https://www.myhelsinki.fi/en/see-and-do/eat-drink/cafe-regatta"
     },
     {
       "name": "Café Ursula",
       "category": "food",
-      "latitude": 60.1575,
-      "longitude": 24.9555,
+      "latitude": 60.15513,
+      "longitude": 24.96053,
       "source": "https://myhelsinki.fi/en/eat-and-drink/cafés/cafe-restaurant-ursula"
     },
     {
       "name": "Skörd",
       "category": "food",
       "latitude": 60.164,
-      "longitude": 24.937,
+      "longitude": 24.93768,
       "source": "https://www.timeout.com/helsinki/restaurants/best-restaurants-helsinki"
     },
     {
       "name": "Elite",
       "category": "food",
-      "latitude": 60.1782,
-      "longitude": 24.9255,
+      "latitude": 60.17656,
+      "longitude": 24.92307,
       "source": "https://www.timeout.com/helsinki/restaurants/finnish-restaurants"
     },
     {
       "name": "Sea Horse",
       "category": "food",
-      "latitude": 60.159,
-      "longitude": 24.948,
+      "latitude": 60.15875,
+      "longitude": 24.94652,
       "source": "https://www.seahorse.fi/en/restaurant-sea-horse"
     },
     {
       "name": "Kolme Kruunua",
       "category": "food",
-      "latitude": 60.1732,
-      "longitude": 24.9565,
+      "latitude": 60.17433,
+      "longitude": 24.9591,
       "source": "https://www.timeout.com/helsinki/restaurants/finnish-restaurants"
     },
     {
       "name": "Nokka",
       "category": "food",
-      "latitude": 60.1678,
-      "longitude": 24.959,
+      "latitude": 60.16897,
+      "longitude": 24.95997,
       "source": "https://www.timeout.com/helsinki/restaurants/finnish-restaurants"
     },
     {
       "name": "Natura",
       "category": "food",
-      "latitude": 60.1621,
-      "longitude": 24.9418,
+      "latitude": 60.16364,
+      "longitude": 24.94228,
       "source": "https://www.timeout.com/helsinki/restaurants/best-restaurants-helsinki"
     },
     {
       "name": "Bona Fide",
       "category": "food",
-      "latitude": 60.1726,
-      "longitude": 24.954,
+      "latitude": 60.17215,
+      "longitude": 24.95594,
       "source": "https://www.timeout.com/helsinki/restaurants/best-restaurants-helsinki"
     },
     {
       "name": "Wellamo",
       "category": "food",
-      "latitude": 60.168,
-      "longitude": 24.969,
+      "latitude": 60.16838,
+      "longitude": 24.9685,
       "source": "https://www.timeout.com/helsinki/restaurants/best-restaurants-helsinki"
     },
     {
       "name": "Palema",
       "category": "food",
-      "latitude": 60.19,
-      "longitude": 24.9705,
+      "latitude": 60.1899,
+      "longitude": 24.97139,
       "source": "https://www.timeout.com/helsinki/restaurants/finnish-restaurants"
     },
     {
       "name": "Kaisan pitseria",
       "category": "food",
-      "latitude": 60.1607,
-      "longitude": 24.95,
+      "latitude": 60.16197,
+      "longitude": 24.94689,
       "source": "https://www.timeout.com/helsinki/restaurants/best-restaurants-helsinki"
     },
     {
       "name": "Elm",
       "category": "food",
-      "latitude": 60.1585,
-      "longitude": 24.953,
+      "latitude": 60.15706,
+      "longitude": 24.95264,
       "source": "https://www.timeout.com/helsinki/restaurants/best-restaurants-helsinki"
     },
     {
       "name": "The Alley",
       "category": "food",
-      "latitude": 60.1885,
-      "longitude": 24.9505,
+      "latitude": 60.18531,
+      "longitude": 24.95256,
       "source": "https://www.timeout.com/helsinki/restaurants/best-restaurants-helsinki"
     },
     {
       "name": "Liberty or Death",
       "category": "food",
-      "latitude": 60.166,
-      "longitude": 24.9435,
+      "latitude": 60.16472,
+      "longitude": 24.94423,
       "source": "https://www.timeout.com/helsinki/bars-and-pubs/best-bars-helsinki"
     },
     {
       "name": "Trillby & Chadwick",
       "category": "food",
-      "latitude": 60.169,
-      "longitude": 24.953,
+      "latitude": 60.16821,
+      "longitude": 24.95377,
       "source": "https://www.timeout.com/helsinki/bars-and-pubs/best-bars-helsinki"
     },
     {
       "name": "Siltanen",
       "category": "food",
-      "latitude": 60.181,
-      "longitude": 24.956,
+      "latitude": 60.18383,
+      "longitude": 24.95974,
       "source": "https://www.timeout.com/helsinki/bars-and-pubs/best-bars-helsinki"
     },
     {
       "name": "HogoHuone",
       "category": "food",
-      "latitude": 60.1838,
-      "longitude": 24.9498,
+      "latitude": 60.18316,
+      "longitude": 24.95444,
       "source": "https://www.timeout.com/helsinki/bars-and-pubs/best-bars-helsinki"
     },
     {
       "name": "Tislaamo",
       "category": "food",
-      "latitude": 60.1898,
-      "longitude": 24.971,
+      "latitude": 60.19008,
+      "longitude": 24.97003,
       "source": "https://www.timeout.com/helsinki/bars-and-pubs/best-bars-helsinki"
     },
     {
       "name": "Bob's Laundry",
       "category": "food",
-      "latitude": 60.1597,
-      "longitude": 24.9352,
+      "latitude": 60.15908,
+      "longitude": 24.93296,
       "source": "https://www.timeout.com/helsinki/bars-and-pubs/best-bars-helsinki"
     },
     {
       "name": "Löyly",
       "category": "leisure",
-      "latitude": 60.1522,
-      "longitude": 24.9265,
+      "latitude": 60.1521,
+      "longitude": 24.93072,
       "source": "https://www.visitfinland.com/en/articles/must-experience-saunas-in-helsinki-region/"
     },
     {
       "name": "Allas Sea Pool",
       "category": "leisure",
-      "latitude": 60.1665,
-      "longitude": 24.9568,
+      "latitude": 60.16707,
+      "longitude": 24.95815,
       "source": "https://www.visitfinland.com/en/articles/must-experience-saunas-in-helsinki-region/"
     },
     {
       "name": "Kotiharjun sauna",
       "category": "leisure",
-      "latitude": 60.184,
-      "longitude": 24.953,
+      "latitude": 60.18651,
+      "longitude": 24.95743,
       "source": "https://www.visitfinland.com/en/articles/must-experience-saunas-in-helsinki-region/"
     },
     {
       "name": "Kulttuurisauna",
       "category": "leisure",
-      "latitude": 60.1787,
-      "longitude": 24.958,
+      "latitude": 60.17802,
+      "longitude": 24.96306,
       "source": "https://www.visitfinland.com/en/articles/must-experience-saunas-in-helsinki-region/"
     },
     {
       "name": "Vanha kauppahalli",
       "category": "shop",
-      "latitude": 60.167,
-      "longitude": 24.9535,
+      "latitude": 60.16607,
+      "longitude": 24.95277,
       "source": "Incontournable d'Helsinki (lieu touristique)"
     },
     {
       "name": "Hakaniemen kauppahalli",
       "category": "shop",
-      "latitude": 60.1795,
-      "longitude": 24.951,
+      "latitude": 60.18007,
+      "longitude": 24.95121,
       "source": "Incontournable d'Helsinki (lieu touristique)"
     },
     {
       "name": "Kauppatori",
       "category": "shop",
-      "latitude": 60.1675,
-      "longitude": 24.953,
+      "latitude": 60.16751,
+      "longitude": 24.9547,
       "source": "Incontournable d'Helsinki (lieu touristique)"
     },
     {
       "name": "Oodi",
       "category": "culture",
-      "latitude": 60.1737,
-      "longitude": 24.9381,
+      "latitude": 60.17397,
+      "longitude": 24.93816,
       "source": "Incontournable d'Helsinki (lieu touristique)"
     },
     {
       "name": "Temppeliaukion kirkko",
       "category": "heritage",
-      "latitude": 60.1729,
-      "longitude": 24.9252,
+      "latitude": 60.17305,
+      "longitude": 24.92502,
       "source": "Incontournable d'Helsinki (lieu touristique)"
     },
     {
       "name": "Uspenskin katedraali",
       "category": "heritage",
-      "latitude": 60.1685,
-      "longitude": 24.96,
+      "latitude": 60.16853,
+      "longitude": 24.95991,
       "source": "Incontournable d'Helsinki (lieu touristique)"
     },
     {
       "name": "Helsingin tuomiokirkko",
       "category": "heritage",
-      "latitude": 60.1704,
-      "longitude": 24.9522,
+      "latitude": 60.17034,
+      "longitude": 24.95223,
       "source": "Incontournable d'Helsinki (lieu touristique)"
     },
     {
       "name": "Amos Rex",
       "category": "culture",
-      "latitude": 60.1704,
-      "longitude": 24.9367,
+      "latitude": 60.17033,
+      "longitude": 24.93619,
       "source": "Incontournable d'Helsinki (lieu touristique)"
     },
     {
       "name": "Kiasma",
       "category": "culture",
-      "latitude": 60.1717,
-      "longitude": 24.937,
+      "latitude": 60.17206,
+      "longitude": 24.93662,
       "source": "Incontournable d'Helsinki (lieu touristique)"
     },
     {
       "name": "Ateneum",
       "category": "culture",
-      "latitude": 60.17,
-      "longitude": 24.9444,
+      "latitude": 60.17009,
+      "longitude": 24.9441,
       "source": "Incontournable d'Helsinki (lieu touristique)"
     },
     {
       "name": "Designmuseo",
       "category": "culture",
-      "latitude": 60.163,
-      "longitude": 24.9467,
+      "latitude": 60.16312,
+      "longitude": 24.9466,
       "source": "Incontournable d'Helsinki (lieu touristique)"
     },
     {
       "name": "Kampin kappeli",
       "category": "heritage",
-      "latitude": 60.1694,
-      "longitude": 24.9363,
+      "latitude": 60.16936,
+      "longitude": 24.93594,
       "source": "Incontournable d'Helsinki (lieu touristique)"
     },
     {
       "name": "Sibelius-monumentti",
       "category": "heritage",
-      "latitude": 60.1822,
-      "longitude": 24.9132,
+      "latitude": 60.18206,
+      "longitude": 24.91334,
       "source": "Incontournable d'Helsinki (lieu touristique)"
     },
     {
       "name": "Seurasaaren ulkomuseo",
       "category": "culture",
-      "latitude": 60.1855,
-      "longitude": 24.8845,
+      "latitude": 60.18303,
+      "longitude": 24.88547,
       "source": "Incontournable d'Helsinki (lieu touristique)"
     },
     {
       "name": "Talvipuutarha",
       "category": "nature",
-      "latitude": 60.183,
-      "longitude": 24.9285,
+      "latitude": 60.18612,
+      "longitude": 24.93162,
       "source": "Incontournable d'Helsinki (lieu touristique)"
     },
     {
       "name": "Kaisaniemen kasvitieteellinen puutarha",
       "category": "nature",
-      "latitude": 60.1755,
-      "longitude": 24.947,
+      "latitude": 60.17548,
+      "longitude": 24.94571,
       "source": "Incontournable d'Helsinki (lieu touristique)"
     },
     {
       "name": "Suomenlinnan kirkko",
       "category": "heritage",
-      "latitude": 60.1473,
-      "longitude": 24.9867,
+      "latitude": 60.14777,
+      "longitude": 24.98629,
       "source": "Incontournable d'Helsinki (lieu touristique)"
     },
     {
       "name": "Kuninkaanportti",
       "category": "heritage",
-      "latitude": 60.144,
-      "longitude": 24.984,
+      "latitude": 60.13961,
+      "longitude": 24.98997,
       "source": "Incontournable d'Helsinki (lieu touristique)"
     },
     {

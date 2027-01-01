@@ -12,6 +12,8 @@ Relancer un fichier crée une deuxième balade : ne semer que les nouveaux fichi
 
 Étapes placées à la main d'après les adresses des lieux, à environ 100 m près : le tracé est recalé sur les chemins par OpenRouteService. À vérifier sur la carte après le semis.
 
+Recalées le 2027-01-01 sur le registre de la Ville, car elles passaient par des points faux : `sibelius` (s'arrêtait à 1 km du monument), `seurasaari`, `saunas-mer`, `jardins`, `halles` et `kallio-bars`.
+
 | Fichier | Thème | Étapes |
 |---|---|---|
 | `helsinki-design.json` | Design | Design Museum, Iso Roobertinkatu, Fredrikinkatu, Bulevardi (Ekberg), Amos Rex |
@@ -19,11 +21,11 @@ Relancer un fichier crée une deuxième balade : ne semer que les nouveaux fichi
 | `helsinki-street-art.json` | Street art | Métro Sörnäinen, Suvilahti, Kalasatama, Teurastamo |
 | `helsinki-saunas-mer.json` | Sauna et mer | Löyly, rivage d'Eira, Café Ursula, port de Kaivopuisto, Allas Sea Pool |
 | `helsinki-suomenlinna.json` | Forteresse | Quai principal, église de Suomenlinna, musée, Porte du Roi (bac depuis la place du Marché) |
-| `helsinki-kallio-bars.json` | Quartier, sortie | Kulttuurisauna, halle de Hakaniemi, Siltanen, sauna Kotiharju, Vaasankatu, église de Kallio |
+| `helsinki-kallio-bars.json` | Quartier, sortie | Kulttuurisauna, halle de Hakaniemi, Siltanen, Vaasankatu, sauna Kotiharju, église de Kallio |
 | `helsinki-architecture.json` | Architecture | Chapelle de Kamppi, Amos Rex, Kiasma, Oodi, Musiikkitalo, Finlandia |
 | `helsinki-halles.json` | Marchés | Vieille halle, place du Marché, Kruununhaka, Pitkäsilta, halle de Hakaniemi |
-| `helsinki-seurasaari.json` | Nature, patrimoine | Café Regatta, monument Sibelius, pont de Seurasaari, musée en plein air |
-| `helsinki-jardins.json` | Jardins | Jardin botanique de Kaisaniemi, Linnunlaulu, baie de Töölö, Jardin d'hiver |
+| `helsinki-seurasaari.json` | Nature, patrimoine | Café Regatta, monument Sibelius, musée en plein air de Seurasaari |
+| `helsinki-jardins.json` | Jardins | Jardin botanique de Kaisaniemi, Linnunlaulu, Jardin d'hiver |
 
 Les lieux de ces balades sont aussi dans `server/recommended/helsinki.json`.
 

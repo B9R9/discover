@@ -95,3 +95,6 @@ Format :
 - **Erreur** : une image d'Helsinki masquée pour Paris au lieu d'être remplacée. **Règle** : quand on ajoute une ville, chercher chaque élément propre à l'ancienne (images comprises) et fournir son équivalent.
 - L'écran Explorer (`app/src/app/explore.tsx`) était resté sur Helsinki, jugé « désactivé » à tort : une route absente de `_layout.tsx` garde quand même son onglet. Avant d'écarter un écran, vérifier qu'il n'est vraiment pas accessible.
 - `router.project-osrm.org` ignore le profil `foot` de l'URL et calcule pour la voiture. Pour un tracé à pied : `features/walks/footRoute.ts`.
+
+- **Erreur** : les 50 premières adresses d'Helsinki étaient placées à la main ; 36 étaient fausses de plus de 50 m, donc impossibles à valider par une photo sur place.
+- **Règle** : une position ne se devine pas. À Helsinki, la prendre dans le registre de la Ville (`api.hel.fi/servicemap`) ; ailleurs, dans une source vérifiable. Une balade se contrôle en regardant son tracé sur une carte.
