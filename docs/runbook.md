@@ -390,6 +390,8 @@ Tableau de bord : https://dashboard.render.com/web/srv-db55qr4s728c73bv7g50 (jou
 
 Événements d'Helsinki (expos, concerts) : GitHub Actions, chaque jour à 02:00 UTC (`.github/workflows/events.yml`, même secret `DATABASE_URL`). Première mise en ligne, dans cet ordre : appliquer `server/supabase/migrations/20270101000000_collected_events.sql` (elle suppose `20261107060000_events.sql` déjà passée), fusionner (Render redéploie l'API), puis lancer la collecte une première fois. Sans la migration, la collecte échoue et `GET /events` répond 500 ; l'app garde alors le dernier programme connu.
 
+Événements de Paris : pas de tâche planifiée. Avant un build, `cd server && npm run events -- paris` réécrit `app/src/features/events/parisEvents.json` (pas de base, pas de clé). Si la commande échoue avec « records read out of », l'API a changé de pages pendant la lecture : relancer.
+
 ```
 cd server && npm run events -- collect --dry-run     # voir ce qui serait enregistré, sans base
 gh workflow run events.yml -R B9R9/discover

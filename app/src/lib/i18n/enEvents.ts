@@ -3,6 +3,7 @@ import type { frEvents } from './frEvents';
 // English texts for the events and feasts.
 export const enEvents: Record<keyof typeof frEvents, string> = {
   'events.title': 'On now in Helsinki',
+  'events.titleParis': 'On now in Paris',
   'events.here': 'On here',
   'events.nextFeasts': 'Next celebrations',
   'events.exhibitions': 'Exhibitions',
@@ -21,6 +22,7 @@ export const enEvents: Record<keyof typeof frEvents, string> = {
   'events.close': 'Close',
   'events.onMap': 'Events on the map',
   'events.source': 'Source: City of Helsinki, Linked Events (CC BY 4.0)',
+  'events.sourceParis': 'Source: City of Paris, Que faire à Paris (ODbL)',
   'feast.newYear.name': 'New Year',
   'feast.newYear.text': 'Free concert and countdown on Kansalaistori square, in front of Oodi.',
   'feast.vappu.name': 'Vappu',

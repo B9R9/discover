@@ -2,6 +2,7 @@ import type { CollectedKind, DetourEvent } from '@discover/shared';
 import { useMemo, useState } from 'react';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 
+import type { CityId } from '@/features/city/cities';
 import { currentEvents } from '@/features/events/cityEvents';
 import { upcomingFeasts } from '@/features/events/feasts';
 import { t } from '@/lib/i18n/t';
@@ -12,26 +13,34 @@ import { EventRow, FeastRow } from './EventRow';
 import { FilterChip } from './FilterChip';
 
 const SHORT_LIST = 3;
+// Paris has hundreds of concerts: unfolding them all at once would freeze the screen.
+const STEP = 20;
 const FEASTS = 2;
 
 // The programme of the whole city, for the venues that are not in the guide (most concerts).
 // Closed by default on the long list: the guide below stays the heart of the screen.
-export function CityEventsSection({ events }: { events: readonly DetourEvent[] | null }) {
+export function CityEventsSection({
+  city,
+  events,
+}: {
+  city: CityId;
+  events: readonly DetourEvent[] | null;
+}) {
   const { colors } = useTheme();
   const styles = useMemo(() => createStyles(colors), [colors]);
   const [kind, setKind] = useState<CollectedKind>('exhibition');
-  const [open, setOpen] = useState(false);
+  const [shown, setShown] = useState(SHORT_LIST);
   const now = new Date();
   const list = currentEvents(events ?? [], kind, now);
-  const hidden = list.length - SHORT_LIST;
+  const hidden = list.length - shown;
   const choose = (next: CollectedKind) => {
     setKind(next);
-    setOpen(false);
+    setShown(SHORT_LIST);
   };
   return (
     <View style={styles.card}>
       <Text accessibilityRole="header" style={styles.title}>
-        {t('events.title')}
+        {t(city === 'paris' ? 'events.titleParis' : 'events.title')}
       </Text>
       <View style={styles.chips}>
         <FilterChip
@@ -46,28 +55,34 @@ export function CityEventsSection({ events }: { events: readonly DetourEvent[] |
         />
       </View>
       {events && list.length === 0 && <Text style={styles.note}>{t('events.empty')}</Text>}
-      {list.slice(0, open ? undefined : SHORT_LIST).map((event) => (
+      {list.slice(0, shown).map((event) => (
         <EventRow key={event.id} event={event} now={now} showVenue />
       ))}
-      {hidden > 0 && (
+      {list.length > SHORT_LIST && (
         <Pressable
           accessibilityRole="button"
-          accessibilityState={{ expanded: open }}
-          onPress={() => setOpen(!open)}
+          accessibilityState={{ expanded: shown > SHORT_LIST }}
+          onPress={() => setShown(hidden > 0 ? shown + STEP : SHORT_LIST)}
           style={styles.more}
         >
           <Text style={styles.moreLabel}>
-            {open ? t('events.less') : t('events.more', { count: hidden })}
+            {hidden > 0 ? t('events.more', { count: Math.min(hidden, STEP) }) : t('events.less')}
           </Text>
         </Pressable>
       )}
-      <Text style={styles.subtitle}>{t('events.nextFeasts')}</Text>
-      {upcomingFeasts(now)
-        .slice(0, FEASTS)
-        .map((feast) => (
-          <FeastRow key={`${feast.id}-${feast.from.getFullYear()}`} feast={feast} now={now} />
-        ))}
-      <Text style={styles.note}>{t('events.source')}</Text>
+      {city === 'helsinki' && (
+        <>
+          <Text style={styles.subtitle}>{t('events.nextFeasts')}</Text>
+          {upcomingFeasts(now)
+            .slice(0, FEASTS)
+            .map((feast) => (
+              <FeastRow key={`${feast.id}-${feast.from.getFullYear()}`} feast={feast} now={now} />
+            ))}
+        </>
+      )}
+      <Text style={styles.note}>
+        {t(city === 'paris' ? 'events.sourceParis' : 'events.source')}
+      </Text>
     </View>
   );
 }

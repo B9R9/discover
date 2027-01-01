@@ -742,5 +742,7 @@ Référence : `docs/design.md` (charte validée, mode clair et mode sombre) et l
 - [ ] En ligne : migration `20270101000000_collected_events.sql`, premier passage de `events.yml`
 - [ ] Voir les écrans sur le téléphone
 - [ ] Plus tard : programme de Vappu et des autres fêtes depuis l'API
+- [x] Paris : collecte unique depuis « Que faire à Paris » (754 événements au 1er janv. 2027), embarquée dans l'app
+- [ ] Paris : demander à la Ville l'accord pour une collecte automatique (robots.txt)
 
 Bilan : essayé sur une base Postgres locale avec les vraies données (collecte, deuxième passage, suppression, `GET /events`). `MapScreen.tsx` dépassait déjà 500 lignes : non découpé ici pour ne pas gêner les PR ouvertes qui le modifient.
