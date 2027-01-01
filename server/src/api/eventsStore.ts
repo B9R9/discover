@@ -11,7 +11,8 @@ export interface EventsStore {
   attendance(userId: string): Promise<EventAttendance[]>;
 }
 
-const LIMIT = 200;
+// Ours plus about 150 collected ones for the next three months.
+const LIMIT = 500;
 // An event without an end time counts as over three hours after it starts.
 const DEFAULT_HOURS = 3;
 
@@ -21,7 +22,7 @@ export function postgresEventsStore(sql: Sql): EventsStore {
       return sql<DetourEvent[]>`
         select id, title, kind, theme, description, place_name as "placeName", area,
           latitude, longitude, starts_at as "startsAt", ends_at as "endsAt", free,
-          price_note as "priceNote"
+          price_note as "priceNote", venue_id as "venueId", url, texts
         from events
         where coalesce(ends_at, starts_at + make_interval(hours => ${DEFAULT_HOURS})) >= now()
         order by starts_at

@@ -98,3 +98,9 @@ Format :
 
 - **Erreur** : les 50 premières adresses d'Helsinki étaient placées à la main ; 36 étaient fausses de plus de 50 m, donc impossibles à valider par une photo sur place.
 - **Règle** : une position ne se devine pas. À Helsinki, la prendre dans le registre de la Ville (`api.hel.fi/servicemap`) ; ailleurs, dans une source vérifiable. Une balade se contrôle en regardant son tracé sur une carte.
+
+- **Erreur** : le test d'Explorer tournait sans fin après l'ajout d'un hook qui lit la base : le faux `useSQLiteContext` rendait un nouvel objet à chaque rendu, donc l'effet `[db]` repartait toujours.
+- **Règle** : un faux `useSQLiteContext` rend toujours le même objet, comme le vrai.
+
+- **Erreur** : les appels à `queryRenderedFeatures` de la carte passaient `layerIds`, un nom d'option d'une ancienne version de MapLibre : ignorée, elle faisait chercher dans toutes les couches, et un toucher pouvait être pris pour un autre repère. Le typecheck le signalait, mais ses erreurs déjà connues cachaient celle-ci.
+- **Règle** : l'option s'appelle `layers` (v11). Lire les erreurs de typecheck du fichier qu'on modifie, même anciennes.

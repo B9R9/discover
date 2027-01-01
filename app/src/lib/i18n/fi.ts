@@ -1,4 +1,5 @@
 // Traductions finnoises (suomi)
+import { fiEvents } from './fiEvents';
 import { fiOutings } from './fiOutings';
 import { fiTrips } from './fiTrips';
 import { fiTripShare } from './fiTripShare';
@@ -341,6 +342,7 @@ export const fi = {
   'category.leisure': 'Urheilu, vapaa-aika',
   'category.culture': 'Kulttuuri',
   ...fiOutings,
+  ...fiEvents,
   ...fiTrips,
   ...fiTripShare,
   ...fiGalleryImport,

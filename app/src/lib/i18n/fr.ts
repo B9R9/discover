@@ -1,5 +1,6 @@
 import { frAudioWalk } from './frAudioWalk';
 import { frGalleryImport } from './frGalleryImport';
+import { frEvents } from './frEvents';
 import { frOutings } from './frOutings';
 import { frTrips } from './frTrips';
 import { frTripShare } from './frTripShare';
@@ -340,6 +341,7 @@ export const fr = {
   'category.leisure': 'Sport, loisir',
   'category.culture': 'Culture',
   ...frOutings,
+  ...frEvents,
   ...frTrips,
   ...frTripShare,
   ...frGalleryImport,

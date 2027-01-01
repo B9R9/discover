@@ -388,6 +388,16 @@ curl -s https://detour-api-30ul.onrender.com/health
 
 Tableau de bord : https://dashboard.render.com/web/srv-db55qr4s728c73bv7g50 (journaux, variables, déploiements). Après 15 min sans requête, l'offre gratuite s'endort : le premier appel prend environ 30 s, l'app garde son cache pendant ce temps (délai de 10 s puis repli).
 
+Événements d'Helsinki (expos, concerts) : GitHub Actions, chaque jour à 02:00 UTC (`.github/workflows/events.yml`, même secret `DATABASE_URL`). Première mise en ligne, dans cet ordre : appliquer `server/supabase/migrations/20270101000000_collected_events.sql` (elle suppose `20261107060000_events.sql` déjà passée), fusionner (Render redéploie l'API), puis lancer la collecte une première fois. Sans la migration, la collecte échoue et `GET /events` répond 500 ; l'app garde alors le dernier programme connu.
+
+```
+cd server && npm run events -- collect --dry-run     # voir ce qui serait enregistré, sans base
+gh workflow run events.yml -R B9R9/discover
+curl -s https://detour-api-30ul.onrender.com/events | head -c 500
+```
+
+Programme vide ou figé dans l'app : regarder le dernier passage de `events.yml`. Une collecte vide ou interrompue est refusée, donc l'ancien programme reste en ligne.
+
 Collecte planifiée : GitHub Actions, chaque lundi à 03:00 UTC (`.github/workflows/collect.yml`). Lancer à la main et suivre :
 
 ```

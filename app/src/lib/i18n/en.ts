@@ -1,5 +1,6 @@
 import { enAudioWalk } from './enAudioWalk';
 import { enGalleryImport } from './enGalleryImport';
+import { enEvents } from './enEvents';
 import { enOutings } from './enOutings';
 import { enTrips } from './enTrips';
 import { enTripShare } from './enTripShare';
@@ -339,6 +340,7 @@ export const en: Record<keyof typeof fr, string> = {
   'category.leisure': 'Sport, leisure',
   'category.culture': 'Culture',
   ...enOutings,
+  ...enEvents,
   ...enTrips,
   ...enTripShare,
   ...enGalleryImport,
