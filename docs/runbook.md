@@ -139,6 +139,24 @@ Téléphone branché en USB : il joint l'API du Mac par `localhost` grâce à `a
 adb reverse tcp:3000 tcp:3000
 ```
 
+Pour une démo Android sur le même Wi-Fi, sans USB :
+
+1. Démarrer Docker Desktop, puis créer `server/.env` à partir de `server/.env.example` sans écraser un `.env` existant. Laisser `DATABASE_URL` sur `127.0.0.1:54422` et mettre `HOST=0.0.0.0`.
+2. Si la base locale est vide, initialiser Helsinki (la collecte Overpass peut prendre quelques minutes) :
+
+   ```
+   cd server && supabase start -x realtime,storage-api,imgproxy,edge-runtime,logflare,vector,supavisor
+   cd server && npm run collect -- helsinki
+   cd server && npm run recommended -- seed recommended/helsinki.json
+   ```
+
+3. Lancer `cd server && npm run dev`.
+4. Récupérer l'IP Wi-Fi du Mac avec `ipconfig getifaddr en0` (adapter `en0` si nécessaire).
+5. Dans `app/.env`, mettre `EXPO_PUBLIC_API_URL=http://IP_DU_MAC:3000`, puis relancer Metro. Ne pas utiliser `localhost` sur le téléphone.
+6. Connecter le téléphone au même Wi-Fi et ouvrir l'app. Vérifier dans le journal Node les requêtes `GET /areas 200` puis `GET /areas/helsinki/places 200`.
+
+`HOST=0.0.0.0` expose l'API à toutes les interfaces du Mac : l'utiliser uniquement pour la démo, puis revenir à `127.0.0.1`. Ne pas utiliser la base de production pour cette démo.
+
 Vérifier : le journal de `npm run dev` montre `GET /areas 200` puis `GET /areas/landes/places 200` au lancement de l'app. Chaque ligne du journal contient seulement la méthode, le chemin et le statut : aucune position.
 
 Ajouter un département : une ligne dans `server/src/collect/departments.ts` (id, nom, relation OSM du département, `admin_level=6`), puis `npm run collect -- <id>`, puis une étape dans `.github/workflows/collect.yml`. Ses grandes villes (plus de 100 000 habitants) sont trouvées par la collecte. Trouver la relation :
@@ -466,3 +484,18 @@ Repartir d'une base vide : `adb shell pm clear com.b9r9.dtour` (efface toutes le
 ## Restaurer
 
 Offre gratuite Supabase : aucune sauvegarde. Si la base en ligne est perdue, recréer le projet, puis `supabase db push`, `supabase config push` et la collecte (voir Déployer le serveur). Lieux et zones reviennent par la collecte ; les comptes sont perdus (les utilisateurs se reconnectent avec leur e-mail, rien d'autre n'est lié au compte). Les découvertes ne sont jamais sur le serveur. Achats : gardés par les stores, jamais dans notre base ; « Restaurer mes achats » (Profil) les retrouve sur un nouveau téléphone, avec le même compte de store.
+
+## Contrôler les destinations et transitions
+
+Le catalogue `CITY_IDS` contient les 12 destinations. Les tests audio sont volontairement limités à `AUDIO_CITY_IDS` (Helsinki et Paris), qui sont les seuls packs audio locaux complets pour l'instant. Les autres destinations ont leurs guides, balades et illustrations, mais leurs packs audio/événements restent à finaliser.
+
+Commandes de vérification locale :
+
+```
+npm run typecheck
+npm run lint
+cd app && npm test -- --runInBand
+cd ../server && npm test
+```
+
+Dernière passe : 91 suites et 404 tests app, 120 tests serveur, typecheck et lint verts. Le contrôle manuel de la transition sur téléphone reste à faire. `prettier --check .` peut signaler des fichiers hors de cette tâche, notamment des JSON générés dans `scripts/lupin/` ; ne pas les reformater pour rendre cette vérification globale verte.

@@ -823,3 +823,11 @@ Référence : `docs/design.md` (charte validée, mode clair et mode sombre) et l
 - [ ] Paris : demander à la Ville l'accord pour une collecte automatique (robots.txt)
 
 Bilan : essayé sur une base Postgres locale avec les vraies données (collecte, deuxième passage, suppression, `GET /events`). `MapScreen.tsx` dépassait déjà 500 lignes : non découpé ici pour ne pas gêner les PR ouvertes qui le modifient.
+
+## Destinations et transitions (état courant)
+
+- [x] Les 12 destinations sont sélectionnables, avec guides, ambiances, balades, illustrations et écran de changement de ville.
+- [x] Les tests audio sont isolés sur `AUDIO_CITY_IDS` (Helsinki et Paris) ; le changement de ville ne montre plus l'ancien pack pendant son chargement.
+- [ ] Finaliser les packs audio/événements des nouvelles destinations.
+- [ ] Vérifier la transition et les contenus sur téléphone.
+- [x] Tests app (91 suites, 404 tests), serveur (120 tests), typecheck et lint verts ; le formatage global reste bloqué par des fichiers hors tâche.

@@ -14,10 +14,11 @@ import { route, type Reply, type Services } from './api/routes.ts';
 import { postgresSocialStore } from './api/socialStore.ts';
 import { AUDIO_BUCKET, supabaseStorageAdmin } from './api/storageAdmin.ts';
 import { postgresWalkClipsStore } from './api/walkClipsStore.ts';
-import { readPort } from './config.ts';
+import { readHost, readPort } from './config.ts';
 import { connect } from './db.ts';
 
 const port = readPort(process.env.PORT);
+const host = readHost(process.env.HOST);
 const { SUPABASE_URL, SUPABASE_SECRET_KEY } = process.env;
 const sql = connect(process.env.DATABASE_URL);
 const services: Services = {
@@ -94,6 +95,6 @@ createServer(async (req, res) => {
   res.end(reply.body === null ? undefined : JSON.stringify(reply.body));
   // Method, path and status only: never the query string, a token or the client address.
   console.log(`${method} ${pathname} ${reply.status}`);
-}).listen(port, () => {
-  console.log(`Server listening on http://localhost:${port}`);
+}).listen(port, host, () => {
+  console.log(`Server listening on http://${host}:${port}`);
 });
