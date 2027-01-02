@@ -10,6 +10,7 @@ import { GUIDES } from './useGuidePlaces';
 jest.mock('expo-sqlite', () => {
   const db = {
     getFirstAsync: () => Promise.resolve(null),
+    getAllAsync: () => Promise.resolve([]),
     runAsync: () => Promise.resolve(),
   };
   return { useSQLiteContext: () => db };

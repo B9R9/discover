@@ -166,6 +166,14 @@ export const MIGRATIONS: readonly string[] = [
     updated_at INTEGER NOT NULL
   );
   `,
+  // On-device taste preferences (feat/personalized-events): never sent to any server.
+  `
+  CREATE TABLE taste_preferences (
+    key TEXT PRIMARY KEY,
+    weight INTEGER NOT NULL CHECK (weight IN (-1, 1)),
+    updated_at INTEGER NOT NULL
+  );
+  `,
 ];
 
 export async function migrate(db: Db, migrations: readonly string[] = MIGRATIONS): Promise<void> {

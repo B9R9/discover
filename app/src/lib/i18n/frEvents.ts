@@ -75,4 +75,20 @@ export const frEvents = {
   'feast.lucia.step1.name': 'Cathédrale & Place du Sénat',
   'feast.lucia.step1.note':
     'Couronnement à 17 h puis descente des marches à 18 h et départ du cortège.',
+  'events.forYouKicker': 'Pour toi aujourd’hui',
+  'events.forYouTitle': 'Choisis selon tes détours',
+  'events.coldStartHint':
+    'Coche 2 ou 3 envies pour affiner la sélection (100 % sur ton téléphone).',
+  'events.chip.exhibition': 'Expos d’art',
+  'events.chip.concert': 'Concerts',
+  'events.chip.free': 'Gratuit',
+  'events.chip.unusual': 'Insolite',
+  'events.chip.outdoor': 'Plein air',
+  'events.reason.favoriteVenue': 'Dans un lieu de tes favoris',
+  'events.reason.culture': 'Lié à tes visites culturelles',
+  'events.reason.music': 'D’après tes affinités concerts',
+  'events.reason.free': 'Bon plan gratuit sélectionné',
+  'events.reason.today': 'Actif aujourd’hui près de toi',
+  'events.notMyStyle': 'Pas mon style',
+  'events.lockedPreview': '+ {count} autre recommandation à débloquer',
 } as const;

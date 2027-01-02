@@ -20,7 +20,9 @@ export type Feature =
   // Freemium unlock offers (city pack, country pack, multi-audio, extra walks) on feat/monetization.
   | 'monetization'
   // Privacy-safe local sponsored editorial cards shown only when monetization is active and user has no purchase.
-  | 'nativeAds';
+  | 'nativeAds'
+  // On-device personalized event recommendations (feat/personalized-events).
+  | 'personalizedEvents';
 
 // Typed as boolean, not as literals, so a check on a hidden feature still type-checks its code.
 export const FEATURES: Readonly<Record<Feature, boolean>> = {
@@ -34,6 +36,7 @@ export const FEATURES: Readonly<Record<Feature, boolean>> = {
   voiceTrials: true,
   monetization: false,
   nativeAds: false,
+  personalizedEvents: true,
 };
 
 // The tabs whose whole screen belongs to a hidden feature.
