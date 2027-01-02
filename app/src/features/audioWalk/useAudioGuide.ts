@@ -39,8 +39,20 @@ export function useAudioGuide(
   const [paused, setPaused] = useState(false);
   const [failed, setFailed] = useState(false);
   const [last, setLast] = useState<GuideClip | null>(null);
+  const [prevActive, setPrevActive] = useState(active);
   const timeout = useRef<ReturnType<typeof setTimeout> | null>(null);
   const bundled = useMemo(() => hasScenes(walk), [walk]);
+
+  if (active !== prevActive) {
+    setPrevActive(active);
+    if (!active) {
+      setHeard(0);
+      setLast(null);
+      setPaused(false);
+      setFailed(false);
+      setStatus({ kind: 'walking' });
+    }
+  }
 
   const speaking = useRef(false);
   const silence = useRef(Promise.resolve());
@@ -131,11 +143,6 @@ export function useAudioGuide(
     if (!active) {
       played.current.clear();
       noticed.current.clear();
-      setHeard(0);
-      setLast(null);
-      setPaused(false);
-      setFailed(false);
-      setStatus({ kind: 'walking' });
       return;
     }
     setAudioModeAsync({ playsInSilentMode: true }).catch(console.warn);

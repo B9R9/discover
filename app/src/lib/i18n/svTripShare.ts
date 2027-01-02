@@ -1,6 +1,6 @@
 // Svenska — Dela resa
 export const svTripShare = {
-  'tripShare.title': 'Dela resa',
+  'tripShare.title': 'Dela « {name} »',
   'tripShare.kicker': 'Dela din rutt',
   'tripShare.hint': 'Dina vänner ser din rutt och dina stopp.',
   'tripShare.confirm': 'Dela',

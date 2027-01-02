@@ -1,15 +1,17 @@
 import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 
-import type { EventVenue } from '@/features/events/cityEvents';
+import { feastDateLine, type EventVenue } from '@/features/events/cityEvents';
 import { t } from '@/lib/i18n/t';
 import { fonts, radius, spacing } from '@/theme/tokens';
 import { useTheme } from '@/theme/useTheme';
 
 import { EventList } from './PlaceEvents';
 
-// The programme of a venue touched on the map. No itinerary: the venue is not a discovered place.
+// The programme of a venue or active feast stop touched on the map.
 export function EventVenueCard({ venue, onClose }: { venue: EventVenue; onClose: () => void }) {
   const { colors } = useTheme();
+  const now = new Date();
+  const stop = venue.feastStop;
   return (
     <View style={[styles.card, { backgroundColor: colors.paperLight, borderColor: colors.ink }]}>
       <View style={styles.header}>
@@ -26,7 +28,19 @@ export function EventVenueCard({ venue, onClose }: { venue: EventVenue; onClose:
         </Pressable>
       </View>
       <ScrollView style={styles.list}>
-        <EventList events={venue.events} now={new Date()} />
+        {stop ? (
+          <View style={styles.feastBox}>
+            <Text style={[styles.feastTag, { color: colors.stamp }]}>
+              {`${t('events.feast').toUpperCase()} · ${t(stop.feast.name).toUpperCase()}`}
+            </Text>
+            <Text style={[styles.feastDate, { color: colors.ink }]}>
+              {feastDateLine(stop.feast, now)}
+            </Text>
+            <Text style={[styles.feastNote, { color: colors.ink }]}>{t(stop.step.note)}</Text>
+            <Text style={[styles.feastSummary, { color: colors.muted }]}>{t(stop.feast.text)}</Text>
+          </View>
+        ) : null}
+        {venue.events.length > 0 && <EventList events={venue.events} now={now} />}
       </ScrollView>
     </View>
   );
@@ -46,4 +60,9 @@ const styles = StyleSheet.create({
   name: { flex: 1, fontFamily: fonts.title, fontSize: 20 },
   close: { width: 44, height: 44, alignItems: 'center', justifyContent: 'center' },
   list: { maxHeight: 280, flexGrow: 0 },
+  feastBox: { gap: 4, paddingVertical: spacing.xs },
+  feastTag: { fontFamily: fonts.stamp, fontSize: 11, letterSpacing: 1.5 },
+  feastDate: { fontFamily: fonts.bodyBold, fontSize: 14 },
+  feastNote: { fontFamily: fonts.body, fontSize: 15, lineHeight: 21 },
+  feastSummary: { fontFamily: fonts.body, fontSize: 13, lineHeight: 19 },
 });

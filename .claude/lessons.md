@@ -116,3 +116,6 @@ Format :
 
 - **Erreur** : recherche de sons par script sur Freesound avant d'avoir lu son `robots.txt`, qui interdit les robots de Claude.
 - **Règle** : lire le `robots.txt` d'un site avant la première requête par script, y compris pour des fichiers sous licence libre.
+
+- **Erreur** : interpréter dans un retour UX brut « voix générée via Chatterbox fort accent québécois » comme une demande d'accent québécois (alors que c'était le défaut observé), et proposer un rayon de 85 km pour « Aux alentours » qui englobait d'autres villes autonomes comme Porvoo.
+- **Règle** : dans un retour UX télégraphique, distinguer le défaut constaté de la cible voulue. Pour les audios français : **français de France métropolitaine sans accent québécois, en alternant voix d'homme et voix de femme** (idem alternance homme/femme en `en` et `fi`). Pour le filtre « Aux alentours » : rayon périurbain court (~12–15 km hors limites de la ville) ; chaque ville du catalogue (Helsinki, Porvoo, Turku…) reste autonome et ne déborde jamais dans une autre.

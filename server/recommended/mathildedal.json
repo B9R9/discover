@@ -1,0 +1,33 @@
+{
+  "areaId": "mathildedal",
+  "places": [
+    {
+      "name": "Mathildedalin Ruukkitehtaat",
+      "category": "heritage",
+      "latitude": 60.2194,
+      "longitude": 22.9056,
+      "source": "https://www.mathildedal.fi/"
+    },
+    {
+      "name": "Kyläpanimo (Village Brewery)",
+      "category": "food",
+      "latitude": 60.2189,
+      "longitude": 22.9062,
+      "source": "https://www.mathildedal.fi/"
+    },
+    {
+      "name": "Kyläleipuri Bakery",
+      "category": "food",
+      "latitude": 60.2192,
+      "longitude": 22.9051,
+      "source": "https://www.mathildedal.fi/"
+    },
+    {
+      "name": "Teijo National Park Gateway",
+      "category": "nature",
+      "latitude": 60.2238,
+      "longitude": 22.9182,
+      "source": "https://www.nationalparks.fi/teijonp"
+    }
+  ]
+}

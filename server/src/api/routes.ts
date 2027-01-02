@@ -1,3 +1,5 @@
+import type { IceStatusResponse } from '@discover/shared';
+
 import type { AuthAdmin } from './authAdmin.ts';
 import { eventsRoute } from './events.ts';
 import type { EventsStore } from './eventsStore.ts';
@@ -19,6 +21,7 @@ import { walksRoute } from './walks.ts';
 import type { WalksStore } from './walksStore.ts';
 import { socialRoute } from './social.ts';
 import type { SocialStore } from './socialStore.ts';
+import { sponsorsRoute, type SponsorsProvider } from './sponsors.ts';
 import type { StorageAdmin } from './storageAdmin.ts';
 
 export interface Reply {
@@ -53,6 +56,10 @@ export interface Services {
   clips?: WalkClipsStore;
   // null when the server runs without Supabase Auth settings (local places-only setup).
   auth: AuthAdmin | null;
+  // Optional Helsinki official ice track status provider.
+  iceStatus?: () => Promise<IceStatusResponse>;
+  // Optional local editorial sponsors provider (no GPS, no user id).
+  sponsors?: SponsorsProvider;
 }
 
 const AREA_PLACES = /^\/areas\/([a-z0-9-]+)\/places$/;
@@ -70,8 +77,18 @@ async function deleteMe(
   return { status: 204, body: null };
 }
 
-async function getRoute(pathname: string, store: PlacesStore): Promise<Reply> {
+async function getRoute(
+  pathname: string,
+  store: PlacesStore,
+  iceStatus?: () => Promise<IceStatusResponse>,
+): Promise<Reply> {
   if (pathname === '/health') return { status: 200, body: { status: 'ok' } };
+  if (pathname === '/cities/helsinki/ice-status') {
+    const body = iceStatus
+      ? await iceStatus()
+      : { cityId: 'helsinki', checkedAt: new Date().toISOString(), tracks: [] };
+    return { status: 200, body };
+  }
   if (pathname === '/areas') return { status: 200, body: await store.listAreas() };
 
   const areaId = AREA_PLACES.exec(pathname)?.[1];
@@ -85,6 +102,8 @@ async function getRoute(pathname: string, store: PlacesStore): Promise<Reply> {
 }
 
 export async function route(request: Request, services: Services): Promise<Reply> {
+  const sponsors = await sponsorsRoute(request.method, request.pathname, services.sponsors);
+  if (sponsors) return sponsors;
   const open = await eventsRoute(request, services);
   if (open) return open;
   const signedIn =
@@ -111,5 +130,5 @@ function placesRoute(
   }
   if (method !== 'GET')
     return Promise.resolve({ status: 405, body: { error: 'method_not_allowed' } });
-  return getRoute(pathname, services.store);
+  return getRoute(pathname, services.store, services.iceStatus);
 }

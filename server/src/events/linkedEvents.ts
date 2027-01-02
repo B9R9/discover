@@ -1,12 +1,13 @@
 import {
   EVENT_LANGUAGES,
   type CollectedKind,
+  type DetourEvent,
   type EventLanguage,
   type EventTexts,
 } from '@discover/shared';
 
-// Open API of the City of Helsinki, data under CC BY 4.0. Images have their own, stricter licences:
-// we never collect them.
+// Open API of the City of Helsinki, data under CC BY 4.0. Images are kept only when their licence
+// explicitly allows presenting the event (`cc_by` or `event_only`), with photographer credit.
 const API = 'https://api.hel.fi/linkedevents/v1/event/';
 const USER_AGENT = 'Detour/0.1 (+https://github.com/B9R9/discover)';
 const EXHIBITIONS = 'yso:p5121';
@@ -36,6 +37,8 @@ export interface CollectedEvent {
   free: boolean;
   priceNote: string;
   url: string;
+  imageUrl: string;
+  imageCredit: string;
 }
 
 type Json = Record<string, unknown>;
@@ -94,6 +97,19 @@ function readPrice(raw: Json): { free: boolean; priceNote: string } {
   return { free, priceNote: price.includes('://') ? '' : price };
 }
 
+const PERMITTED_IMAGE_LICENSES = new Set(['cc_by', 'event_only']);
+
+function readImage(raw: Json): { imageUrl: string; imageCredit: string } {
+  for (const image of list(raw.images)) {
+    const url = typeof image.url === 'string' ? image.url.trim() : '';
+    const license = typeof image.license === 'string' ? image.license : '';
+    if (isWebLink(url) && PERMITTED_IMAGE_LICENSES.has(license)) {
+      return { imageUrl: url, imageCredit: clean(image.photographer_name, 160) };
+    }
+  }
+  return { imageUrl: '', imageCredit: '' };
+}
+
 // One event of the API, or null when it is not an exhibition or a concert worth showing.
 export function parseLinkedEvent(raw: Json): CollectedEvent | null {
   const { id, start_time: start, end_time: end, location } = raw;
@@ -128,6 +144,30 @@ export function parseLinkedEvent(raw: Json): CollectedEvent | null {
     endsAt,
     ...readPrice(raw),
     url: isWebLink(link) ? link : '',
+    ...readImage(raw),
+  };
+}
+
+export function toDetourEvent(event: CollectedEvent): DetourEvent {
+  return {
+    id: event.externalId,
+    title: event.title,
+    kind: event.kind,
+    theme: '',
+    description: event.description,
+    placeName: event.placeName,
+    area: event.area,
+    latitude: event.latitude,
+    longitude: event.longitude,
+    startsAt: event.startsAt,
+    endsAt: event.endsAt,
+    free: event.free,
+    priceNote: event.priceNote,
+    venueId: event.venueId,
+    url: event.url,
+    ...(event.imageUrl ? { imageUrl: event.imageUrl } : {}),
+    ...(event.imageCredit ? { imageCredit: event.imageCredit } : {}),
+    texts: event.texts,
   };
 }
 

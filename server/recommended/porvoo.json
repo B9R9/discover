@@ -1,0 +1,54 @@
+{
+  "areaId": "porvoo",
+  "places": [
+    {
+      "name": "Porvoon tuomiokirkko",
+      "category": "heritage",
+      "latitude": 60.39716,
+      "longitude": 25.65798,
+      "source": "https://www.porvoonseurakunta.fi/"
+    },
+    {
+      "name": "Vanha Porvoo (Old Town)",
+      "category": "heritage",
+      "latitude": 60.3958,
+      "longitude": 25.6572,
+      "source": "https://www.porvoo.fi/"
+    },
+    {
+      "name": "Ranta-aitat (Red Warehouses)",
+      "category": "viewpoint",
+      "latitude": 60.39535,
+      "longitude": 25.65445,
+      "source": "https://www.porvoo.fi/"
+    },
+    {
+      "name": "Brunberg Chocolate Factory",
+      "category": "shop",
+      "latitude": 60.39612,
+      "longitude": 25.65621,
+      "source": "https://www.brunberg.fi/"
+    },
+    {
+      "name": "J.L. Runebergin koti",
+      "category": "culture",
+      "latitude": 60.39242,
+      "longitude": 25.66151,
+      "source": "https://www.runeberg.net/"
+    },
+    {
+      "name": "Porvoon Paahtimo",
+      "category": "food",
+      "latitude": 60.39511,
+      "longitude": 25.65522,
+      "source": "https://porvoonpaahtimo.fi/"
+    },
+    {
+      "name": "Porvoon pääkirjasto",
+      "category": "culture",
+      "latitude": 60.39365,
+      "longitude": 25.66418,
+      "source": "https://www.porvoo.fi/"
+    }
+  ]
+}

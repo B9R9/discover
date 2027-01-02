@@ -10,6 +10,8 @@ test('the v1 hides the Cercle and the camera, and keeps the walks and the map', 
     outings: false,
     camera: false,
     voiceTrials: true,
+    monetization: false,
+    nativeAds: false,
   });
   expect(hiddenTabs()).toEqual(['photo', 'circle']);
 });

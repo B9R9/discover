@@ -1,9 +1,10 @@
 import type { CollectedKind, DetourEvent } from '@discover/shared';
 
+import type { CityId } from '@/features/city/cities';
 import { currentLanguage, dateLocale } from '@/lib/i18n/language';
 import { t } from '@/lib/i18n/t';
 
-import type { Feast } from './feasts';
+import { activeFeasts, type Feast, type FeastStep } from './feasts';
 
 // The guide places that are venues of the city's register. Ids rather than names or distances:
 // Amos Rex and Kiasma are 200 m apart, and the City Museum hosts Children's Town.
@@ -24,24 +25,41 @@ const PLACE_VENUES: Readonly<Record<string, readonly string[]>> = {
 const timeZoneOf = (event: DetourEvent): string =>
   event.venueId?.startsWith('paris:') ? 'Europe/Paris' : 'Europe/Helsinki';
 const DAY_MS = 86_400_000;
+const DEFAULT_DURATION_MS = 3 * 3_600_000;
 // Ends further away than this: a permanent collection, its end date means nothing to a visitor.
 const LONG_RUN_MS = 300 * DAY_MS;
 
-const endOf = (event: DetourEvent): number => Date.parse(event.endsAt ?? event.startsAt);
 const startOf = (event: DetourEvent): number => Date.parse(event.startsAt);
+const endOf = (event: DetourEvent): number =>
+  event.endsAt ? Date.parse(event.endsAt) : startOf(event) + DEFAULT_DURATION_MS;
 
-// Concerts by date. Exhibitions: the open ones first, the soonest to close on top, then the next ones.
+function localDayString(timestamp: number, timeZone: string): string {
+  return new Intl.DateTimeFormat('sv-SE', {
+    timeZone,
+    year: 'numeric',
+    month: '2-digit',
+    day: '2-digit',
+  }).format(timestamp);
+}
+
+// True only when the event concerns the current calendar day in the city's timezone and is not over yet.
+export function isEventActiveToday(event: DetourEvent, now: Date): boolean {
+  const time = now.getTime();
+  if (endOf(event) < time) return false;
+  const tz = timeZoneOf(event);
+  return localDayString(startOf(event), tz) <= localDayString(time, tz);
+}
+
+// Active today only: open exhibitions soonest to close first, concerts of the day by start hour.
 export function currentEvents(
   events: readonly DetourEvent[],
   kind: CollectedKind,
   now: Date,
 ): DetourEvent[] {
-  const time = now.getTime();
-  const rank = (event: DetourEvent) => (startOf(event) <= time ? endOf(event) : startOf(event));
-  const open = (event: DetourEvent) => kind === 'exhibition' && startOf(event) <= time;
+  const rank = (event: DetourEvent) => (kind === 'exhibition' ? endOf(event) : startOf(event));
   return events
-    .filter((event) => event.venueId && event.kind === kind && endOf(event) >= time)
-    .sort((a, b) => Number(open(b)) - Number(open(a)) || rank(a) - rank(b));
+    .filter((event) => event.venueId && event.kind === kind && isEventActiveToday(event, now))
+    .sort((a, b) => rank(a) - rank(b));
 }
 
 export function eventsAtPlace(
@@ -54,9 +72,29 @@ export function eventsAtPlace(
   return [...currentEvents(here, 'concert', now), ...currentEvents(here, 'exhibition', now)];
 }
 
-// The guide places with something on: they get a badge on the map.
-export function placesWithEvents(events: readonly DetourEvent[], now: Date): string[] {
-  return Object.keys(PLACE_VENUES).filter((id) => eventsAtPlace(soon(events, now), id, now).length);
+// The guide places with an active event or an active feast today: they get a badge on the map.
+export function placesWithEvents(
+  events: readonly DetourEvent[],
+  now: Date,
+  city: CityId = 'helsinki',
+): string[] {
+  const activePlaceIds = new Set<string>();
+  for (const id of Object.keys(PLACE_VENUES)) {
+    if (eventsAtPlace(events, id, now).length > 0) activePlaceIds.add(id);
+  }
+  for (const feast of activeFeasts(now, city)) {
+    for (const id of feast.placeIds) activePlaceIds.add(id);
+    for (const step of feast.steps) {
+      if (step.placeId) activePlaceIds.add(step.placeId);
+    }
+  }
+  return [...activePlaceIds];
+}
+
+export interface FeastVenueStop {
+  feast: Feast;
+  step: FeastStep;
+  totalSteps: number;
 }
 
 export interface EventVenue {
@@ -65,23 +103,23 @@ export interface EventVenue {
   latitude: number;
   longitude: number;
   events: DetourEvent[];
+  feastStop?: FeastVenueStop;
 }
 
 // "Helsinki" as a whole (festivals spread over the city): its point is not a place to go to.
 const WHOLE_CITY = 'matko:732';
-const MAP_DAYS = 30;
 
-const soon = (events: readonly DetourEvent[], now: Date): DetourEvent[] =>
-  events.filter((event) => startOf(event) <= now.getTime() + MAP_DAYS * DAY_MS);
-
-// The venues to add on the map: something on in the coming month, and not already a guide place.
-export function eventVenues(events: readonly DetourEvent[], now: Date): EventVenue[] {
+// The venues and active feast step POIs to add on the map today.
+export function eventVenues(
+  events: readonly DetourEvent[],
+  now: Date,
+  city: CityId = 'helsinki',
+): EventVenue[] {
   const known = new Set([WHOLE_CITY, ...Object.values(PLACE_VENUES).flat()]);
   const venues = new Map<string, EventVenue>();
-  const list = soon(events, now);
   for (const event of [
-    ...currentEvents(list, 'concert', now),
-    ...currentEvents(list, 'exhibition', now),
+    ...currentEvents(events, 'concert', now),
+    ...currentEvents(events, 'exhibition', now),
   ]) {
     const id = event.venueId;
     if (!id || known.has(id)) continue;
@@ -90,6 +128,20 @@ export function eventVenues(events: readonly DetourEvent[], now: Date): EventVen
     else {
       const { placeName: name, latitude, longitude } = event;
       venues.set(id, { id, name, latitude, longitude, events: [event] });
+    }
+  }
+  for (const feast of activeFeasts(now, city)) {
+    const totalSteps = feast.steps.length;
+    for (const step of feast.steps) {
+      const label = totalSteps > 1 ? `${step.order}/${totalSteps} · ${t(step.name)}` : t(step.name);
+      venues.set(step.id, {
+        id: step.id,
+        name: label,
+        latitude: step.latitude,
+        longitude: step.longitude,
+        events: [],
+        feastStop: { feast, step, totalSteps },
+      });
     }
   }
   return [...venues.values()];

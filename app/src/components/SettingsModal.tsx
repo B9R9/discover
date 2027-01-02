@@ -4,6 +4,7 @@ import { DevSettings, Pressable, StyleSheet, Text, View } from 'react-native';
 
 import { getSetting, setSetting } from '@/db/settings';
 import { setBackgroundTracking } from '@/features/location/backgroundSetting';
+import { appVersionLabel } from '@/lib/appVersion';
 import { currentLanguage, setLanguage, type Language } from '@/lib/i18n/language';
 import { t } from '@/lib/i18n/t';
 import { fonts, spacing, type ThemeColors } from '@/theme/tokens';
@@ -11,8 +12,10 @@ import { useTheme } from '@/theme/useTheme';
 import { FEATURES } from '@/features/flags/features';
 
 import { AccountSection } from './AccountSection';
+import { CitySwitch } from './CitySwitch';
 import { LanternRangeSection } from './LanternRangeSection';
 import { MapStyleSection } from './MapStyleSection';
+import { OfflineStorageSection } from './OfflineStorageSection';
 import { SectionLabel, SwitchRow, ValueRow } from './SettingsRows';
 import { SubpageModal } from './SubpageModal';
 import { VoiceTrialSection } from './VoiceTrialSection';
@@ -101,10 +104,7 @@ export function SettingsModal({ visible, onClose }: { visible: boolean; onClose:
             >
               <Text style={{ fontSize: 20 }}>{lang.flag}</Text>
               <Text
-                style={[
-                  styles.languageLabel,
-                  { color: active ? colors.paperLight : colors.ink },
-                ]}
+                style={[styles.languageLabel, { color: active ? colors.paperLight : colors.ink }]}
               >
                 {lang.label}
               </Text>
@@ -117,12 +117,16 @@ export function SettingsModal({ visible, onClose }: { visible: boolean; onClose:
       <MapStyleSection />
       <LanternRangeSection />
       <VoiceTrialSection />
+      <SectionLabel>{t('destinations.title')}</SectionLabel>
+      <CitySwitch />
+      <SectionLabel>{t('offline.title')}</SectionLabel>
+      <OfflineStorageSection />
       <SectionLabel>{t('settings.notifications')}</SectionLabel>
       <SwitchRow soon label={t('settings.notifyOutings')} />
       <SwitchRow soon label={t('settings.notifyNotes')} />
       <SectionLabel>{t('settings.help')}</SectionLabel>
       <ValueRow soon label={t('settings.helpContact')} />
-      <ValueRow soon label={t('settings.about')} />
+      <ValueRow label={t('settings.version')} value={appVersionLabel()} />
       <Text style={styles.footer}>{t('settings.footer')}</Text>
     </SubpageModal>
   );

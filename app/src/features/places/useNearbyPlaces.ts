@@ -56,7 +56,7 @@ export function useNearbyPlaces(
   }, [db, position, reload, purchased, syncKey]);
 
   const nearby = useMemo(
-    () => (position ? nearbyPlaces(places, position) : places),
+    () => (position ? nearbyPlaces(places, position) : []),
     [places, position],
   );
   return { places: nearby, lockedArea };

@@ -6,6 +6,17 @@ import { useCity } from '@/features/city/useCity';
 import guideHelsinki from '@/features/places/guide.json';
 import guideParis from '@/features/places/guideParis.json';
 
+export interface LocalizedPlaceText {
+  fr: string;
+  en: string;
+  fi?: string;
+}
+
+export interface PlaceHistory {
+  classic: LocalizedPlaceText;
+  unusual: LocalizedPlaceText;
+}
+
 export interface GuidePlace {
   id: string;
   kind: number;
@@ -14,14 +25,35 @@ export interface GuidePlace {
   url: string;
   fr: string;
   en: string;
+  fi?: string;
   latitude: number;
   longitude: number;
+  photoUrl?: string;
+  photoCredit?: string;
+  longDescription?: LocalizedPlaceText;
+  tips?: LocalizedPlaceText;
+  history?: PlaceHistory;
 }
 
 export const GUIDES: Record<CityId, GuidePlace[]> = {
   helsinki: guideHelsinki,
   paris: guideParis,
 };
+
+// `kind: 2` merges museums and libraries under `culture`.
+// `kind: 4` is strictly markets & food courts (separate from cafes/restaurants).
+export const CATEGORY_BY_KIND = [
+  'café',
+  'restaurant',
+  'culture',
+  'sauna',
+  'marché',
+  'parc',
+  'plage',
+  'shopping',
+] as const;
+
+export type GuideCategoryKey = (typeof CATEGORY_BY_KIND)[number];
 
 // Convertit les POIs de guide.json (explore) au format CachedPlace pour la carte.
 export function useGuidePlaces(): CachedPlace[] {
@@ -33,7 +65,7 @@ export function useGuidePlaces(): CachedPlace[] {
       name: p.name,
       latitude: p.latitude,
       longitude: p.longitude,
-      category: ['café', 'restaurant', 'musée', 'sauna', 'marché', 'parc'][p.kind] || 'lieu',
+      category: CATEGORY_BY_KIND[p.kind] || 'lieu',
       discovered: false,
       recommended: true,
     }));
@@ -44,8 +76,10 @@ export function useGuidePlaces(): CachedPlace[] {
 export const GUIDE_CATEGORIES = [
   { key: 'café', label: 'Cafés', icon: '☕' },
   { key: 'restaurant', label: 'Restaurants', icon: '🍽️' },
-  { key: 'musée', label: 'Musées', icon: '🏛️' },
+  { key: 'marché', label: 'Marchés & food courts', icon: '🧺' },
+  { key: 'culture', label: 'Culture', icon: '🏛️' },
   { key: 'sauna', label: 'Saunas', icon: '🧖' },
-  { key: 'marché', label: 'Marchés', icon: '🛒' },
   { key: 'parc', label: 'Parcs', icon: '🌳' },
+  { key: 'plage', label: 'Plages', icon: '🏖️' },
+  { key: 'shopping', label: 'Shopping', icon: '🛍️' },
 ] as const;

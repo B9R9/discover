@@ -5,21 +5,69 @@
     "name": "Café Engel",
     "address": "Aleksanterinkatu 26",
     "url": "https://www.cafeengel.fi/koti",
-    "fr": "Une table près de la fenêtre pour regarder la place du Sénat s’animer.",
-    "en": "A window seat overlooking Senate Square.",
+    "fr": "Le premier rang face à la cathédrale blanche, là où Helsinki boit son café depuis l'époque des tsars.",
+    "en": "Front-row seats facing the white cathedral, where Helsinki has sipped coffee since tsarist days.",
     "latitude": 60.16891,
-    "longitude": 24.95134
+    "longitude": 24.95134,
+    "fi": "Eturivin paikka valkoista tuomiokirkkoa vastapäätä, jossa kahvia on juotu tsaarinajoista saakka.",
+    "longDescription": {
+      "fr": "Collé contre les pavés de la place du Sénat dans le plus vieil immeuble en pierre du centre, le Café Engel ressemble à un salon viennois égaré au bord de la Baltique. Dehors, le vent glacé balaye les marches de la cathédrale ; dedans, la porcelaine tinte autour d'une brioche à la cardamome ou d'une soupe au saumon fumante.",
+      "en": "Facing the cobblestones of Senate Square inside downtown’s oldest stone house, Café Engel feels like a Viennese parlour marooned on the Baltic. Outside, sea wind sweeps the cathedral steps; inside, porcelain clinks over cardamom buns and creamy salmon soup.",
+      "fi": "Senaatintorin laidalla keskustan vanhimmassa kivitalossa Café Engel henkii vanhan ajan salonkitunnelmaa. Ulkona merituuli pyyhkii tuomiokirkon portaita, sisällä tuoksuu kardemummapulla ja kermainen lohikeitto."
+    },
+    "tips": {
+      "fr": "Guettez l'une des trois petites tables collées à la vitre sur Aleksanterinkatu, et repérez l'horloge dorée dans la cour : à 17 h 49, la bande-son de la ville (« Kruununhaka ») résonne juste dehors !",
+      "en": "Snag one of the three window tables on Aleksanterinkatu—and listen out at 5:49 pm when the Sound of Senate Square carillon rings out across the cobbles!",
+      "fi": "Nappaa ikkunapöytä Aleksanterinkadun puolelta ja kuuntele klo 17.49 Senaatintorin ääniteos suoraan ulkopuolelta!"
+    },
+    "history": {
+      "classic": {
+        "fr": "L'immeuble Sunn date de 1763–1770 et fut remodelé par l'architecte Carl Ludvig Engel lorsqu'Helsinki devint capitale du Grand-Duché en 1812.",
+        "en": "Housed in the 1763–1770 Sunn House, the facade was reshaped by architect Carl Ludvig Engel after Helsinki became capital in 1812.",
+        "fi": "Vuosina 1763–1770 rakennettu Sunnin talo sai nykyisen asunsa Carl Ludvig Engelin kynästä Helsingin tultua pääkaupungiksi vuonna 1812."
+      },
+      "unusual": {
+        "fr": "Dans les années 1980, en plein guerre froide, Hollywood venait tourner juste devant les fenêtres du café : la place du Sénat doublait Moscou et Leningrad dans « Reds » et « Gorky Park » parce qu'on ne pouvait pas filmer en URSS !",
+        "en": "During the 1980s Cold War, Hollywood crews regularly took over the square outside these windows—Senate Square stood in for Moscow and Leningrad in 'Reds' and 'Gorky Park'!",
+        "fi": "Kylmän sodan aikana 1980-luvulla Hollywood kuvasi kahvilan ikkunoiden edessä Neuvostoliittoon sijoittuvia elokuvia, kun Senaatintori esitti Moskovaa ja Leningradia!"
+      }
+    },
+    "photoUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/92/Helsinki_Senate_Square%2C_2019_%2801%29.jpg/960px-Helsinki_Senate_Square%2C_2019_%2801%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "photoCredit": "Wikimedia Commons"
   },
   {
     "id": "hel-2",
     "kind": 0,
     "name": "Ekberg 1852",
     "address": "Bulevardi 9",
-    "url": "https://www.myhelsinki.fi/places/ekberg/",
-    "fr": "Une pâtisserie et un café sur le boulevard, dans une maison fondée en 1852.",
-    "en": "Cake and coffee on the boulevard at a bakery founded in 1852.",
+    "url": "https://www.ekberg.fi/",
+    "fr": "La plus ancienne pâtisserie de Finlande (1852), où le bouchon au champagne est pris très au sérieux.",
+    "en": "Finland’s oldest bakery-café (1852), where champagne-soaked rum babas are treated as national heritage.",
     "latitude": 60.16475,
-    "longitude": 24.9378
+    "longitude": 24.9378,
+    "fi": "Suomen vanhin konditoria (1852), jossa samppanjakorkki-leivos on melkein kansallisaarre.",
+    "longDescription": {
+      "fr": "Chez Ekberg, le marbre des guéridons, les boiseries sombres et les vitrines croulant sous les mille-feuilles n'ont pas cédé d'un pouce aux modes éphémères. Depuis plus de 170 ans, artistes, acteurs du théâtre voisin et grands-mères élégantes y débattent devant un « Champagne Korkki » imbibé de sirop.",
+      "en": "Marble tables, dark wood panelling and pastry cases stacked with Napoleons haven't budged for passing trends. For over 170 years, actors, writers and impeccably dressed regulars have gathered here over syrup-soaked 'Champagne Cork' cakes.",
+      "fi": "Marmoripöydät, tummat puupaneelit ja leivosvitriinit ovat säilyttäneet arvokkuutensa yli 170 vuotta. Täällä nautitaan klassinen Samppanjakorkki tai Napoleon-leivos kiireettömästi."
+    },
+    "tips": {
+      "fr": "Deux portes côte à côte : à gauche la boulangerie-comptoir pour emporter sans attendre, à droite le salon de thé historique avec service ou buffet petit-déjeuner.",
+      "en": "Notice the twin doors: left for quick bakery counter takeaway, right for the historic sit-down café and morning breakfast buffet.",
+      "fi": "Huomaa kaksi ovea: vasemmalla nopea myymälä mukaan ostettaville herkuille, oikealla historiallinen kahvilasali."
+    },
+    "history": {
+      "classic": {
+        "fr": "Fondée le 3 février 1852 par le maître boulanger Fredrik Ekberg, la maison s'est installée dans son propre immeuble de Bulevardi 9 en 1915.",
+        "en": "Founded on 3 February 1852 by master baker Fredrik Ekberg, the business moved into its custom-built home at Bulevardi 9 in 1915.",
+        "fi": "Leipurimestari Fredrik Ekbergin 3. helmikuuta 1852 perustama liike muutti omaan taloonsa Bulevardi 9:ään vuonna 1915."
+      },
+      "unusual": {
+        "fr": "Avant d'ouvrir sa boutique, le jeune Fredrik Ekberg avait appris le métier comme apprenti à Saint-Pétersbourg et à Riga — et son café fut l'un des tout premiers endroits d'Helsinki où une femme pouvait s'attabler seule en public sans faire scandale !",
+        "en": "Young Fredrik Ekberg honed his craft in St Petersburg and Riga—and his café became one of the very first places in 19th-century Helsinki where women could dine out without a male escort!",
+        "fi": "Fredrik Ekberg opiskeli alaa Pietarissa ja Riiassa, ja hänen kahvilastaan tuli 1800-luvulla yksi ensimmäisistä paikoista Helsingissä, jonne naiset saattoivat tulla kahville ilman miesseuralaista!"
+      }
+    }
   },
   {
     "id": "hel-8",
@@ -27,10 +75,33 @@
     "name": "Café Regatta",
     "address": "Merikannontie 8",
     "url": "https://www.caferegatta.fi/",
-    "fr": "Une petite cabane rouge au bord de l’eau pour une brioche à la cannelle.",
-    "en": "A little red waterfront cabin for a cinnamon bun.",
+    "fr": "Une minuscule cabane rouge de pêcheur où l'on vous rembourse 5 centimes si vous acceptez une deuxième tasse de café !",
+    "en": "A tiny red fisherman’s shack that literally pays you 5 cents back whenever you ask for a coffee refill!",
     "latitude": 60.18012,
-    "longitude": 24.91177
+    "longitude": 24.91177,
+    "fi": "Pieni punainen rantatupa, joka maksaa sinulle viisi senttiä takaisin jokaisesta santsikupista!",
+    "longDescription": {
+      "fr": "Plantée au bord de la mer à Töölö face aux barques et aux bouleaux, Café Regatta ressemble à une cabane de conte suédois oubliée au milieu de la capitale. L'odeur des korvapuusti (brioches à la cannelle) sortis du four flotte à cent mètres, et un brasero crépite dehors même par -10 °C pour griller des saucisses face à la baie gelée.",
+      "en": "Perched right on Töölö’s rocky shore, Café Regatta looks like a storybook fisherman’s cottage dropped into the capital. Follow the scent of warm cinnamon buns from a hundred metres away and warm your mittens by the outdoor firepit even at -10 °C.",
+      "fi": "Töölön rannassa nököttävä punainen Café Regatta tuoksuu korvapuusteille sadan metrin päähän, ja pihan nuotiolla paistetaan makkaraa kovallakin pakkasella."
+    },
+    "tips": {
+      "fr": "Gardez une pièce ou demandez un « santsikuppi » (deuxième tasse) : le patron perpétue la blague maison en vous tendant 5 centimes avec le sourire ! Attention aux moineaux chapardeurs sur les tables dehors.",
+      "en": "Ask for a coffee refill ('santsikuppi')—true to house tradition, the staff hands you a 5-cent coin back! Guard your cinnamon bun outdoors: the local sparrows are fearless.",
+      "fi": "Pyydä santsikuppi: talon humoristisen perinteen mukaan saat viisi senttiä takaisin! Varo pihalla kesyjä pikkulintuja, jotka himoitsevat pullanmuruja."
+    },
+    "history": {
+      "classic": {
+        "fr": "Construite en 1887 comme cabane à filets de pêche du domaine de la famille Paulig (la célèbre dynastie finlandaise du café), elle est devenue café public en 2002.",
+        "en": "Built in 1887 as a fishing-net shed for the Paulig coffee dynasty’s seaside villa, the cottage opened as a public café in 2002.",
+        "fi": "Vuonna 1887 Pauligin kahvisuvun huvilan kalaverkkovajaksi rakennettu mökki avautui kahvilana vuonna 2002."
+      },
+      "unusual": {
+        "fr": "À l'intérieur, levez le nez : les murs et le plafond sont tapissés d'un bric-à-brac délirant de vieilles cafetières, panneaux insolites, skis en bois et portraits chinés par le propriétaire.",
+        "en": "Step inside the cramped kitchen room and look up: every inch is covered with vintage coffee pots, wooden skis and delightfully eccentric signs.",
+        "fi": "Kurkista sisälle pieneen tupaan: katot ja seinät ovat täynnä vanhoja kahvipannuja, puusuksia ja humoristisia kylttejä."
+      }
+    }
   },
   {
     "id": "hel-12",
@@ -38,10 +109,35 @@
     "name": "Sea Horse",
     "address": "Kapteeninkatu 11",
     "url": "https://www.seahorse.fi/en/contact/",
-    "fr": "Une adresse de quartier pour goûter aux classiques finlandais, du hareng aux boulettes.",
-    "en": "A neighbourhood favourite for Finnish classics, from herring to meatballs.",
+    "fr": "Harengs frits, boulettes maison et deux chevaux marins peints sur le mur qui veillent sur Helsinki depuis 1934.",
+    "en": "Crispy Baltic herring, meatballs and twin painted seahorses watching over Helsinki diners since 1934.",
     "latitude": 60.15875,
-    "longitude": 24.94652
+    "longitude": 24.94652,
+    "fi": "Paistetut silakat, lihapullat ja seinän kuuluisat merihevoset ovat vaalineet ruokailijoita vuodesta 1934.",
+    "longDescription": {
+      "fr": "À Ullanlinna, « Sikala » — le surnom affectueux que lui donnent tous les Helsinkois — garde intact son décor années 1930 : banquettes grenat, boiseries patinées, nappes blanches et serveurs au flegme légendaire. Marins, étudiants en philosophie, ministres et rockstars comme Joe Strummer s'y sont succédé devant la même purée au beurre.",
+      "en": "Affectionately nicknamed 'Sikala' by locals, this Ullanlinna institution preserves its 1930s burgundy booths, wood panelling and unflappable service—welcoming sailors, poets, ministers and rockstars like Joe Strummer over buttered mash and fried herring.",
+      "fi": "Kaupunkilaisten rakkaudella 'Sikalaksi' kutsuma Ullanlinnan klassikko on säilyttänyt 1930-luvun salinsa, valkoiset liinansa ja legendaariset paistetut silakkansa."
+    },
+    "tips": {
+      "fr": "Commandez les « paistetut silakat » (harengs de la Baltique poêlés à la purée) ou le steak aux oignons croustillants, et regardez la fresque des hippocampes au fond de la salle.",
+      "en": "Order the 'paistetut silakat' (pan-fried Baltic herring with mash) or crispy onion steak, and admire the famous seahorse mural on the back wall.",
+      "fi": "Tilaa talon paistetut silakat muusilla tai sipulipihvi ja ihaile peräseinän kuuluisaa merihevosmaalausta."
+    },
+    "history": {
+      "classic": {
+        "fr": "Ouvert en 1934 juste après la fin de la prohibition finlandaise, Sea Horse est l'un des plus anciens restaurants de cuisine traditionnelle encore en activité continue à Helsinki.",
+        "en": "Opened in 1934 shortly after Finnish Prohibition ended, Sea Horse is one of Helsinki’s oldest continuously operating traditional restaurants.",
+        "fi": "Kieltolain päättymisen jälkeen vuonna 1934 avattu Sea Horse on Helsingin vanhimpia yhtäjaksoisesti toimineita ruokaravintoloita."
+      },
+      "unusual": {
+        "fr": "La célèbre peinture des deux chevaux marins au fond de la salle aurait été peinte dans les années 1940 par un étudiant en art fauché… uniquement pour éponger son ardoise au restaurant !",
+        "en": "Local lore says the iconic twin-seahorse mural on the back wall was painted in the 1940s by a broke art student to settle his unpaid bar tab!",
+        "fi": "Tarinan mukaan salin kuuluisa merihevosmaalaus syntyi 1940-luvulla, kun rahaton taideopiskelija kuittasi sillä ravintolalaskunsa!"
+      }
+    },
+    "photoUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/48/Ravintola_Sea_Horse_Helsinki.JPG/960px-Ravintola_Sea_Horse_Helsinki.JPG?utm_source=fi.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "photoCredit": "Wikimedia Commons"
   },
   {
     "id": "hel-14",
@@ -49,10 +145,23 @@
     "name": "Nokka",
     "address": "Kanavaranta 7 F",
     "url": "https://nokkahelsinki.fi/yhteystiedot/",
-    "fr": "Au bord du canal, une cuisine qui suit les saisons et les produits sauvages finlandais.",
-    "en": "Seasonal Finnish cooking with wild ingredients beside the canal.",
+    "fr": "Un ancien entrepôt douanier en briques rouges de Katajanokka devenu haute table des forêts et des lacs finlandais.",
+    "en": "A red-brick Katajanokka customs warehouse reborn as a temple to wild Finnish forests and lakes.",
     "latitude": 60.16897,
-    "longitude": 24.95997
+    "longitude": 24.95997,
+    "fi": "Katajanokan vanha punatiilinen makasiini, jossa Suomen metsien ja järvien raaka-aineet nousevat huipputasolle.",
+    "photoUrl": "https://upload.wikimedia.org/wikipedia/commons/7/71/Katajanokka_aerial_photo.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "photoCredit": "Wikimedia Commons",
+    "longDescription": {
+      "fr": "Au bout des quais de Katajanokka où accostent les brise-glaces, Nokka célèbre exclusivement des petits producteurs, chasseurs et pêcheurs finlandais qu'il nomme par leur prénom sur la carte : renne de Laponie, sandre de l'archipel, champignons sauvages et baies arctiques.",
+      "en": "Out on Katajanokka’s brick wharves near the icebreaker fleet, Nokka sources exclusively from small Finnish farms, foragers and fishermen named right on the menu—from Lapland reindeer to archipelago pike-perch.",
+      "fi": "Katajanokan kanavarannan punatiilimakasiinissa Nokka nostaa esiin nimeltä mainittujen suomalaisten pientuottajien, kalastajien ja metsästäjien parhaat raaka-aineet."
+    },
+    "tips": {
+      "fr": "Arrivez quinze minutes en avance pour longer les quais de Katajanokka et saluer l'imposante flotte des brise-glaces amarrée un peu plus loin à Merikasarmi.",
+      "en": "Arrive 15 minutes early to stroll the brick quayside—and walk further down Katajanokka to spot Finland’s mighty polar icebreakers moored in port.",
+      "fi": "Saavu varttia aiemmin kävelemään Kanavarantaa ja jatka matkaa katsomaan Merikasarmin laiturissa lepääviä jäänmurtajia."
+    }
   },
   {
     "id": "hel-11",
@@ -60,10 +169,35 @@
     "name": "Elite",
     "address": "Eteläinen Hesperiankatu 22",
     "url": "https://elite.fi/",
-    "fr": "Une salle chargée de souvenirs du milieu artistique de Töölö.",
-    "en": "A dining room steeped in the history of the Töölö art scene.",
+    "fr": "La brasserie fétiche des acteurs et écrivains de Töölö depuis 1932, où chaque habitué célèbre a sa plaque en laiton.",
+    "en": "Töölö’s beloved actors' and writers' brasserie since 1932, complete with brass nameplates for legendary regulars.",
     "latitude": 60.17656,
-    "longitude": 24.92307
+    "longitude": 24.92307,
+    "fi": "Töölön taiteilijoiden ja näyttelijöiden kantapaikka vuodesta 1932, jossa legendoilla on omat messinkilaattansa.",
+    "longDescription": {
+      "fr": "Dans ce bijou fonctionnaliste aux lignes pures de 1932, Elite cultive l'art de vivre bohème de Töölö : grandes baies claires, terrasse d'été sous les tilleuls et tartare de bœuf ou Vorschmack préparés dans les règles de l'art.",
+      "en": "Inside a crisp 1932 Functionalist building, Elite keeps Töölö’s bohemian dining tradition alive with tall bright windows, a leafy summer terrace and classic Steak Tartare or Vorschmack.",
+      "fi": "Vuoden 1932 funkistalossa toimiva Elite vaalii Töölön taiteilijaperinteitä valoisine saleineen, lehmusvarjoisine kesäterasseineen ja klassikkoannoksineen."
+    },
+    "tips": {
+      "fr": "Cherchez sur le dossier des banquettes les petites plaques gravées aux noms de Mika Waltari ou Tauno Palo, les géants du roman et du cinéma finlandais.",
+      "en": "Check the booth backs for engraved brass plaques marking the favourite seats of writer Mika Waltari and screen legend Tauno Palo.",
+      "fi": "Etsi penkkien selkänojista messinkilaatat, jotka kertovat Mika Waltarin ja Tauno Palon kantapöydät."
+    },
+    "history": {
+      "classic": {
+        "fr": "Ouvert en 1932 dans un immeuble fonctionnaliste dessiné par l'architecte Ole Gripenberg, Elite est resté le foyer culturel du quartier de Töölö.",
+        "en": "Opened in 1932 inside a Functionalist landmark, Elite quickly became the living room of Töölö’s novelists, painters and theatre stars.",
+        "fi": "Vuonna 1932 avattu Elite nousi nopeasti Töölön kirjailijoiden, kuvataiteilijoiden ja näyttelijöiden toiseksi olohuoneeksi."
+      },
+      "unusual": {
+        "fr": "L'acteur Tauno Palo y habitait si près et y dînait si souvent qu'on racontait à Helsinki qu'on pouvait régler sa montre sur l'heure où il commandait son plat favori !",
+        "en": "Matinee idol Tauno Palo lived nearby and dined here with such clockwork devotion that locals joked you could set your watch by his order!",
+        "fi": "Näyttelijälegenda Tauno Palo asui aivan kulman takana ja istui kantapöydässään niin täsmällisesti, että töölöläiset vitsailivat tarkistavansa hänestä kellonajan!"
+      }
+    },
+    "photoUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5a/Ravintolaelite.JPG/960px-Ravintolaelite.JPG?utm_source=fi.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "photoCredit": "Wikimedia Commons"
   },
   {
     "id": "hel-39",
@@ -71,10 +205,35 @@
     "name": "Amos Rex",
     "address": "Mannerheimintie 22–24",
     "url": "https://amosrex.fi/",
-    "fr": "Sous les dômes de la place, des galeries souterraines à explorer.",
-    "en": "Explore the underground galleries beneath the domes.",
+    "fr": "Un musée futuriste caché sous terre dont les hublots géants servent de collines lunaires aux passants !",
+    "en": "A subterranean museum whose giant skylights double as lunar hills you can climb right in the city centre!",
     "latitude": 60.17033,
-    "longitude": 24.93619
+    "longitude": 24.93619,
+    "fi": "Maan alle kaivettu taidemuseo, jonka kattokummut ja pyöreät ikkunat muodostavat keskustaan kuumaiseman!",
+    "longDescription": {
+      "fr": "Sur la place Lasipalatsi, des dômes carrelés surgissent du pavé comme le dos d'une créature marine. Grimpez dessus et regardez par l'œil-de-bœuf : vingt mètres plus bas, des visiteurs déambulent dans d'immenses salles souterraines d'art contemporain et d'installations numériques immersives.",
+      "en": "Across Lasipalatsi Square, tiled domes bulge out of the pavement like space capsules. Climb up and peer down through the portholes: right beneath your shoes lie cavernous underground contemporary art galleries.",
+      "fi": "Lasipalatsin aukiolla kaarevat kummut kohoavat kivetyksestä: kurkista pyöreästä ikkunasta suoraan jalkojesi alla avautuviin maanalaisiin näyttelysaleihin."
+    },
+    "tips": {
+      "fr": "Même sans billet, la cour aux dômes est accessible gratuitement 24 h/24 — et jetez un œil à l'enseigne néon vintage du cinéma Bio Rex (1936) restaurée juste au-dessus.",
+      "en": "Walking over the lunar courtyard domes is free 24/7 even without a ticket—and look up at the restored 1936 Bio Rex neon sign glowing overhead.",
+      "fi": "Kumpupihalla kävely on ilmaista ympäri vuorokauden – nosta katse myös vuoden 1936 Bio Rex -elokuvateatterin neonvalokylttiin."
+    },
+    "history": {
+      "classic": {
+        "fr": "Inauguré en août 2018 par le cabinet JKMM Architects, Amos Rex associe le bâtiment fonctionnaliste Lasipalatsi (1936) à 2 200 m² de galeries creusées sous la place.",
+        "en": "Opened in August 2018 by JKMM Architects, Amos Rex pairs the 1936 Functionalist Lasipalatsi building with 2,200 m² of galleries excavated beneath the square.",
+        "fi": "Elokuussa 2018 avattu JKMM Arkkitehtien suunnittelema Amos Rex yhdistää vuoden 1936 Lasipalatsin ja aukion alle louhitut näyttelysalit."
+      },
+      "unusual": {
+        "fr": "Le Lasipalatsi (« Palais de verre ») de 1936 avait été construit comme bâtiment *provisoire* pour les Jeux olympiques de 1940, censé être démoli juste après… mais les Helsinkois l'ont tellement aimé qu'il est toujours debout 90 ans plus tard !",
+        "en": "The 1936 Lasipalatsi ('Glass Palace') above the museum was built as a *temporary* pavilion meant to be torn down after the 1940 Olympics—locals refused to let it go, and 90 years later it's a protected icon!",
+        "fi": "Vuoden 1936 Lasipalatsi rakennettiin alun perin *väliaikaiseksi* rakennukseksi vuoden 1940 olympialaisia varten ja se piti purkaa heti kisojen jälkeen – mutta helsinkiläiset pelastivat sen!"
+      }
+    },
+    "photoUrl": "https://thumb.wikimedia.org/wikipedia/en/thumb/d/df/Amos_Rex_logo.svg/960px-Amos_Rex_logo.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "photoCredit": "Wikimedia Commons"
   },
   {
     "id": "hel-40",
@@ -82,10 +241,35 @@
     "name": "Kiasma",
     "address": "Mannerheiminaukio 2",
     "url": "https://kiasma.fi/",
-    "fr": "Art contemporain et perspectives inattendues au fil des rampes du musée.",
-    "en": "Contemporary art and unexpected views along the museum ramps.",
+    "fr": "Une vague de zinc signée Steven Holl où l'on grimpe cinq étages d'art contemporain sans presque prendre d'escalier.",
+    "en": "Steven Holl’s curved zinc wave where sweeping ramps carry you through five floors of bold contemporary art.",
     "latitude": 60.17206,
-    "longitude": 24.93662
+    "longitude": 24.93662,
+    "fi": "Steven Hollin kaareva sinkkiaalto, jonka pitkät rampit johdattavat viiteen kerrokseen nykytaidetta.",
+    "longDescription": {
+      "fr": "À Kiasma, le bâtiment lui-même est la première œuvre : une grande rampe blanche baignée par la lumière rasante du nord vous entraîne d'étage en étage à travers la scène artistique nordique et internationale, volontiers insolente, drôle ou poétique.",
+      "en": "At Kiasma, the architecture is the opening act: a soaring curved atrium catches Helsinki’s low northern sunlight while gently sloping ramps guide you through provocative, playful Nordic and global art.",
+      "fi": "Kiasmassa itse rakennus on elämys: korkea kaareva aula pyydystää pohjoisen matalan valon ja johdattaa kävijän kerroksesta toiseen."
+    },
+    "tips": {
+      "fr": "Entrée gratuite le premier vendredi de chaque mois ! Arrêtez-vous à la fenêtre courbe du dernier palier pour un cadrage saisissant sur Oodi et le Parlement.",
+      "en": "Free admission on the first Friday of every month! Pause at the top-floor curved window for a postcard view framing Oodi and Parliament House.",
+      "fi": "Ilmainen sisäänpääsy kuukauden ensimmäisenä perjantaina! Pysähdy ylimmän tasanteen ikkunalle ihailemaan näkymää kohti Oodia ja Eduskuntataloa."
+    },
+    "history": {
+      "classic": {
+        "fr": "Dessiné par l'architecte américain Steven Holl et ouvert en 1998, Kiasma tire son nom du « chiasma » optique, le croisement des nerfs de la vision.",
+        "en": "Designed by American architect Steven Holl and opened in 1998, Kiasma takes its name from the optic 'chiasm' where nerves of sight intersect.",
+        "fi": "Amerikkalaisen arkkitehti Steven Hollin suunnittelema, vuonna 1998 avattu Kiasma sai nimensä näköhermojen risteyskohdasta."
+      },
+      "unusual": {
+        "fr": "Avant son ouverture en 1998, des milliers de pétitionnaires protestaient parce que ce musée ultra-moderne osait s'installer à vingt mètres de la statue équestre du maréchal Mannerheim — aujourd'hui, les deux silhouettes forment le duo photo préféré de la ville !",
+        "en": "Before opening in 1998, thousands signed petitions protesting an avant-garde museum placed right beside Marshal Mannerheim’s horse statue—today the contrast is one of Helsinki’s favourite photo spots!",
+        "fi": "Ennen avajaisia tuhannet allekirjoittivat adressin vastustaakseen modernia museota Mannerheimin ratsastajapatsaan vieressä – nyt kaksikko on yksi kaupungin kuvatuimmista näkymistä!"
+      }
+    },
+    "photoUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0b/Kiasmamodernartmuseum.JPG/960px-Kiasmamodernartmuseum.JPG?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "photoCredit": "Wikimedia Commons"
   },
   {
     "id": "hel-41",
@@ -93,10 +277,35 @@
     "name": "Ateneum",
     "address": "Kaivokatu 2",
     "url": "https://ateneum.fi/en/",
-    "fr": "Une introduction à la peinture finlandaise juste en face de la gare.",
-    "en": "Discover Finnish painting across from the central station.",
+    "fr": "Le grand coffre aux trésors de l'âme finlandaise : trolls du Kalevala, forêts sous la neige et un Van Gogh inattendu.",
+    "en": "The treasure chest of Finnish imagination: Kalevala myths, snowy birch forests and a surprise late Van Gogh.",
     "latitude": 60.17009,
-    "longitude": 24.9441
+    "longitude": 24.9441,
+    "fi": "Suomen taiteen aarreaitta: Kalevalan myytit, lumiset metsät ja yllättävä Van Goghin viimeisten viikkojen teos.",
+    "longDescription": {
+      "fr": "Juste en face de la gare centrale, le grand escalier de pierre de l'Ateneum mène aux tableaux que tous les Finlandais connaissent par cœur : l'Ange blessé d'Hugo Simberg, les héros épiques de Gallen-Kallela, les femmes puissantes d'Helene Schjerfbeck… et une toile d'Auvers-sur-Oise de Vincent van Gogh arrivée en Finlande dès 1903 !",
+      "en": "Right across from Central Station, Ateneum’s grand staircase leads to the paintings every Finn grows up with: Hugo Simberg’s Wounded Angel, Gallen-Kallela’s Kalevala epics, Helene Schjerfbeck’s piercing portraits—plus an 1890 Van Gogh bought way back in 1903!",
+      "fi": "Rautatieasemaa vastapäätä Ateneumin juhlavat portaat vievät teoksiin, jotka jokainen suomalainen tuntee: Haavoittunut enkeli, Schjerfbeck, Gallen-Kallela sekä jo vuonna 1903 Suomeen hankittu Van Gogh!"
+    },
+    "tips": {
+      "fr": "Avant même d'entrer, lisez la devise latine gravée au fronton : « Concordia res parvae crescunt » (Par la concorde les petites choses grandissent) — tout l'esprit d'un petit pays devenu géant culturel.",
+      "en": "Before stepping inside, read the Latin motto carved high on the facade: 'Concordia res parvae crescunt' (Through harmony small things grow).",
+      "fi": "Ennen sisäänmenoa vilkaise julkisivun latinankielistä lausetta: 'Concordia res parvae crescunt' (Sovussa pienet asiat kasvavat)."
+    },
+    "history": {
+      "classic": {
+        "fr": "Conçu par Theodor Höijer et inauguré en 1887, l'Ateneum abrite la plus riche collection d'art classique de la Galerie nationale de Finlande.",
+        "en": "Designed by Theodor Höijer and opened in 1887, Ateneum houses the flagship classical collection of the Finnish National Gallery.",
+        "fi": "Theodor Höijerin suunnittelema ja vuonna 1887 valmistunut Ateneum on Kansallisgallerian klassisen taiteen koti."
+      },
+      "unusual": {
+        "fr": "La Finlande a été l'un des tout premiers pays au monde à acheter un Van Gogh pour un musée public en 1903 (« Rue à Auvers-sur-Oise »), à une époque où les grands musées européens le boudaient encore !",
+        "en": "In 1903 Ateneum became one of the very first public museums anywhere in the world to acquire a Vincent van Gogh ('Street in Auvers-sur-Oise'), long before Paris or London caught on!",
+        "fi": "Ateneum hankki Van Goghin 'Katu, Auvers-sur-Oise' -maalauksen kokoelmiinsa jo vuonna 1903 – yhtenä maailman aivan ensimmäisistä julkisista museoista!"
+      }
+    },
+    "photoUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/62/Helsinki_July_2013-26a.jpg/960px-Helsinki_July_2013-26a.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "photoCredit": "Wikimedia Commons"
   },
   {
     "id": "hel-28",
@@ -104,10 +313,23 @@
     "name": "Löyly",
     "address": "Hernesaarenranta 4",
     "url": "https://www.loylyhelsinki.fi/info",
-    "fr": "Pour alterner chaleur du sauna et vue sur la Baltique depuis la terrasse.",
-    "en": "Sauna heat and a terrace facing the Baltic.",
+    "fr": "Une sculpture géante en pin grisé où l'on passe d'un sauna au feu de bois à la mer Baltique par une échelle.",
+    "en": "A sculptural pinewood cliff where you step straight from a wood-smoke sauna down a ladder into the Baltic Sea.",
     "latitude": 60.1521,
-    "longitude": 24.93072
+    "longitude": 24.93072,
+    "fi": "Veistoksellinen puurakennus meren äärellä, jossa savusaunan löylyistä laskeudutaan tikkaita suoraan Itämereen.",
+    "longDescription": {
+      "fr": "À Hernesaari, Löyly ressemble à un rocher facetté posé sur le rivage. À l'intérieur se cache une rareté absolue en pleine capitale : un véritable « savusauna » (sauna à fumée sans cheminée) à la pénombre parfumée de bouleau, suivi d'un plongeon vivifiant dans la Baltique — par un trou découpé dans la glace l'hiver !",
+      "en": "Out on the Hernesaari waterfront, Löyly looks like a faceted wooden boulder resting against the waves. Inside awaits a capital-city rarity: a genuine dark, fragrant smoke sauna ('savusauna') paired with a ladder plunging straight into the Baltic—through an ice hole in winter!",
+      "fi": "Hernesaaren rannassa kohoava puinen Löyly tarjoaa harvinaisen elämyksen keskellä pääkaupunkia: aidon hämärän savusaunan ja pulahduksen suoraan mereen – talvella avantoon!"
+    },
+    "tips": {
+      "fr": "Réservez votre créneau de 2 heures plusieurs jours à l'avance (maillot de bain obligatoire ici, serviette fournie) ; l'accès à l'immense terrasse sur le toit pour boire un verre, lui, est libre et gratuit !",
+      "en": "Book your 2-hour sauna slot days ahead (swimsuit required, towel included)—or climb onto the sweeping wooden rooftop terrace for free just to watch the sea!",
+      "fi": "Varaa kahden tunnin saunavuoro päiviä etukäteen (uimapuku pakollinen, pyyhe kuuluu hintaan) – kattoterassille pääsee ihailemaan merta vapaasti!"
+    },
+    "photoUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/91/L%C3%B6yly_May_2020.jpg/960px-L%C3%B6yly_May_2020.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "photoCredit": "Wikimedia Commons"
   },
   {
     "id": "hel-29",
@@ -115,10 +337,23 @@
     "name": "Allas Pool",
     "address": "Katajanokanlaituri 2 A",
     "url": "https://www.allaspool.fi/en/",
-    "fr": "Des bassins au cœur du port, à deux pas de la place du Marché.",
-    "en": "Harbour pools just steps from Market Square.",
+    "fr": "Nager dans une eau à 27 °C en plein port pendant que les brise-glaces et les ferries passent à dix mètres.",
+    "en": "Swim in a steaming 27 °C pool right in the harbour while ferries glide ten metres past your lane.",
     "latitude": 60.16707,
-    "longitude": 24.95815
+    "longitude": 24.95815,
+    "fi": "Ui höyryävässä 27-asteisessa altaassa keskellä satamaa samalla kun lautat lipuvat kymmenen metrin päästä ohi.",
+    "longDescription": {
+      "fr": "Posé sur une plateforme flottante juste à côté de la place du Marché, Allas réunit saunas panoramiques face à Suomenlinna, grand bassin chauffé toute l'année et bassin d'eau de mer filtrée à la température exacte de la Baltique (oui, jusqu'à 1 °C en janvier, sensations garanties !).",
+      "en": "Floating on a timber deck right beside Market Square, Allas combines harbour-view saunas with a year-round 27 °C heated pool and a filtered Baltic seawater pool kept at ambient temperature—down to a brisk 1 °C in January!",
+      "fi": "Kauppatorin kupeessa kelluva Allas yhdistää merinäköalasaunat, ympäri vuoden lämpimän altaan sekä suodatetun merivesialtaan, joka viilenee talvella asteeseen!"
+    },
+    "tips": {
+      "fr": "Y aller à la tombée de la nuit en hiver : nager dans la brume chaude au-dessus de l'eau face aux lumières de la cathédrale Uspenski est irréel.",
+      "en": "Go right after dusk in winter: swimming through rising steam with Uspenski Cathedral glowing above the harbour feels surreal.",
+      "fi": "Mene talvi-iltana hämärän laskeuduttua: uiminen höyrypilven keskellä valaistun Uspenskin katedraalin alla on taianomaista."
+    },
+    "photoUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f3/Allas_Sea_Pool_2.jpg/960px-Allas_Sea_Pool_2.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "photoCredit": "Wikimedia Commons"
   },
   {
     "id": "hel-30",
@@ -126,10 +361,35 @@
     "name": "Kotiharjun sauna",
     "address": "Harjutorinkatu 1",
     "url": "https://www.kotiharjunsauna.fi/",
-    "fr": "Un sauna public chauffé au bois dans le quartier de Kallio.",
-    "en": "A traditional wood-fired public sauna in Kallio.",
+    "fr": "Le dernier vrai sauna de quartier chauffé au bois d'Helsinki (1928), où les habitués refroidissent sur le trottoir en serviette !",
+    "en": "Helsinki’s last traditional wood-fired public sauna (1928), where regulars cool off right on the Kallio pavement in towels!",
     "latitude": 60.18651,
-    "longitude": 24.95743
+    "longitude": 24.95743,
+    "fi": "Helsingin viimeinen perinteinen puulämmitteinen korttelisauna (1928), jonka edessä vilvoitellaan pyyhe päällä jalkakäytävällä!",
+    "longDescription": {
+      "fr": "Sous son enseigne néon rouge iconique à Kallio, Kotiharjun sauna brûle une tonne de bûches par jour dans un poêle colossal pour offrir le « löyly » (coup de vapeur) le plus doux et authentique de la ville. Pas de design léché : ici on se lave au seau, à la finlandaise, comme il y a cent ans.",
+      "en": "Beneath its famous red neon sign in working-class Kallio, Kotiharjun burns massive logs inside a towering stove to deliver the city’s softest, most authentic steam. No spa fluff here—buckets, benches and pure 1928 neighbourhood soul.",
+      "fi": "Kuuluisan punaisen neonkyltin alla Kalliossa Kotiharjun saunan valtava kivikiuas antaa kaupungin pehmeimmät perinnelöylyt vuodesta 1928."
+    },
+    "tips": {
+      "fr": "Ici c'est sauna traditionnel nu avec sections hommes et femmes séparées ; louez une serviette à la caisse pour aller prendre le frais sur le banc dehors rue Harjutorinkatu comme un vrai local !",
+      "en": "Traditional nude sauna with separate men’s and women’s wings—rent a towel at the desk so you can sit out on the street bench to cool down like a true Kallio local!",
+      "fi": "Perinteinen sauna (erilliset miesten ja naisten puolet) – ota tiskiltä pyyhe mukaan, jotta voit istua ulkona kadunvarren penkillä vilvoittelemassa!"
+    },
+    "history": {
+      "classic": {
+        "fr": "En service continu depuis 1928, Kotiharjun est l'unique survivant des quelque 120 saunas publics de quartier que comptait Helsinki avant l'arrivée des salles de bain dans les appartements.",
+        "en": "Operating non-stop since 1928, Kotiharjun is the lone survivor of roughly 120 public neighbourhood saunas that served Helsinki before indoor plumbing.",
+        "fi": "Vuodesta 1928 toiminut Kotiharju on ainoa jäljellä oleva niistä yli sadasta yleisestä korttelisaunasta, joissa helsinkiläiset peseytyivät ennen kylpyhuoneiden yleistymistä."
+      },
+      "unusual": {
+        "fr": "Son poêle en briques géant contient près de deux mètres cubes de pierres qu'on chauffe au feu de bois dès l'aube pendant cinq heures avant l'ouverture des portes !",
+        "en": "Its colossal masonry stove holds nearly two cubic metres of stones, fired with metre-long birch logs for five hours straight every morning before the doors open!",
+        "fi": "Valtava kertalämmitteinen kiuas nielee metrisiä halkoja viiden tunnin ajan joka aamu ennen kuin ensimmäiset saunojat pääsevät lauteille!"
+      }
+    },
+    "photoUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bb/Kotiharjun_yleinen_sauna_%28Kotiharju_public_sauna_in_Helsinki%29_Helsingin_Torkkelinm%C3%A4ell%C3%A4_Kalliossa_03.jpg/960px-Kotiharjun_yleinen_sauna_%28Kotiharju_public_sauna_in_Helsinki%29_Helsingin_Torkkelinm%C3%A4ell%C3%A4_Kalliossa_03.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "photoCredit": "Wikimedia Commons"
   },
   {
     "id": "hel-32",
@@ -137,10 +397,35 @@
     "name": "Vanha kauppahalli",
     "address": "Eteläranta 1",
     "url": "https://vanhakauppahalli.fi/yhteystiedot/",
-    "fr": "Une halte gourmande sous les halles historiques du port sud.",
-    "en": "Food stalls inside the historic South Harbour market hall.",
+    "fr": "Briques rouges et jaune d'or sur le quai depuis 1889 : le temple du saumon fumé, du pain de seigle et du renne.",
+    "en": "Red-and-gold brick arches on the harbour since 1889: Helsinki’s temple of smoked salmon, rye bread and reindeer.",
     "latitude": 60.16607,
-    "longitude": 24.95277
+    "longitude": 24.95277,
+    "fi": "Punakeltainen tiilihelmi Etelärannassa vuodesta 1889: savukalan, ruisleivän ja lohikeiton pyhättö.",
+    "longDescription": {
+      "fr": "À l'abri des mouettes du port sud, les comptoirs en bois verni de Vanha kauppahalli alignent œufs de corégone, saumon gravlax coupé minute, fromages lapons et minuscules cafés où l'on engloutit la meilleure soupe de poisson de la ville.",
+      "en": "Safe from the harbour gulls, the varnished wooden stalls of the Old Market Hall gleam with vendace roe, freshly sliced gravlax, Lapland cheeses and tiny soup counters ladling steaming fish chowder.",
+      "fi": "Lokkien ulottumattomissa Vanhan kauppahallin puukojuissa kimaltelevat muikunmäti, tuore graavilohi, juustot ja höyryävät kalakeittolautaset."
+    },
+    "tips": {
+      "fr": "Fermé le dimanche ! Vers 11 h 30, glissez-vous sur un tabouret chez Story ou Soppakeittiö au centre de l'allée pour une soupe au saumon brûlante avec pain noir beurré.",
+      "en": "Closed Sundays! Grab a stool around 11:30 am at one of the central soup stalls for rich salmon chowder and buttered dark archipelago bread.",
+      "fi": "Suljettu sunnuntaisin! Istahda klo 11.30 maissa keskikäytävän keittotiskille nauttimaan lohikeittoa ja saaristolaisleipää."
+    },
+    "history": {
+      "classic": {
+        "fr": "Dessinée par Gustaf Nyström et inaugurée en 1889 pour offrir une hygiène moderne aux marchands du port, c'est la plus ancienne halle couverte de Finlande.",
+        "en": "Designed by Gustaf Nyström and opened in 1889 to bring hygienic indoor food trading to the harbour, it is Finland’s oldest market hall.",
+        "fi": "Gustaf Nyströmin suunnittelema ja vuonna 1889 avattu Vanha kauppahalli on Suomen vanhin kauppahalli."
+      },
+      "unusual": {
+        "fr": "Longtemps, la vente d'alcool y était strictement interdite par un vieux règlement du XIXe siècle — et pendant les Jeux olympiques de 1952, les délégations étrangères venaient y découvrir pour la première fois la viande d'ours et de renne séchée !",
+        "en": "For generations strict 19th-century bylaws banned alcohol inside—and during the 1952 Helsinki Olympics, wide-eyed foreign athletes flocked here for their first taste of reindeer and bear!",
+        "fi": "Vuoden 1952 Helsingin olympialaisten aikaan ulkomaiset urheilijat ja toimittajat jonottivat halliin maistamaan ensimmäistä kertaa poroa!"
+      }
+    },
+    "photoUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/95/Vanha_kauppahalli_%2814092%29.jpg/960px-Vanha_kauppahalli_%2814092%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "photoCredit": "Wikimedia Commons"
   },
   {
     "id": "hel-33",
@@ -148,21 +433,71 @@
     "name": "Hakaniemen kauppahalli",
     "address": "Hämeentie 1",
     "url": "https://hakaniemenkauppahalli.fi/yhteystiedot/",
-    "fr": "Prenez le temps de parcourir les étals de cette halle de quartier.",
-    "en": "Browse the stalls of a local market hall.",
+    "fr": "La halle populaire et chaleureuse de Hakaniemi (1914) : pain noir, poissons fumés au rez-de-chaussée, trésors rétro à l'étage.",
+    "en": "Hakaniemi’s beloved 1914 brick market hall: smoked fish downstairs, quirky crafts and textiles upstairs.",
     "latitude": 60.18007,
-    "longitude": 24.95121
+    "longitude": 24.95121,
+    "fi": "Hakaniemen rakastettu vuoden 1914 tiilihalli: alakerrassa herkkuja, yläkerrassa käsitöitä ja tunnelmaa.",
+    "longDescription": {
+      "fr": "Fraîchement restaurée du sous-sol à la charpente, la grande halle de Hakaniemi bat au rythme vrai des habitants de l'est du centre : bouchers historiques, boulangers caréliens, marchands d'épices au rez-de-chaussée, et boutiques d'artisanat, de laine et de souvenirs malins à l'étage.",
+      "en": "Fresh from a meticulous top-to-bottom restoration, Hakaniemi Market Hall hums with everyday neighbourhood life: Karelian pies, fishmongers and coffee stalls downstairs, woollens and Finnish crafts upstairs.",
+      "fi": "Peruskorjauksesta vastikään kuoriutunut Hakaniemen kauppahalli sykkii aitoa arkea: alakerrassa karjalanpiirakoita ja kalatiskejä, yläkerrassa käsitöitä."
+    },
+    "tips": {
+      "fr": "Goûtez une « karjalanpiirakka » (pirogue de seigle au riz) tiède coiffée de beurre aux œufs (« munavoi ») avant de monter flâner au deuxième niveau.",
+      "en": "Order a warm 'karjalanpiirakka' (Karelian rye-crust rice pie) topped with egg butter ('munavoi') before browsing the upstairs balcony.",
+      "fi": "Nappaa lämmin karjalanpiirakka munavoilla alakerran kahviosta ennen kierrosta yläkerran parvelle."
+    },
+    "history": {
+      "classic": {
+        "fr": "Construite en 1914 par l'architecte municipal Karl Hård af Segerstad, la halle a rouvert en 2023 après cinq ans de restauration patrimoniale.",
+        "en": "Built in 1914 by city architect Karl Hård af Segerstad, the hall reopened in 2023 following a five-year heritage restoration.",
+        "fi": "Kaupunginarkkitehti Karl Hård af Segerstadin suunnittelema vuoden 1914 halli avautui uudelleen vuonna 2023 viiden vuoden restauroinnin jälkeen."
+      },
+      "unusual": {
+        "fr": "En 1958, c'est ici qu'ont été installés les tout premiers escaliers mécaniques d'une halle publique du quartier : les habitants faisaient la queue juste pour monter et descendre sans rien acheter !",
+        "en": "When escalators were first fitted inside in the late 1950s, curious locals queued up simply to ride them up and down without buying a thing!",
+        "fi": "Kun halliin asennettiin liukuportaat 1950-luvun lopulla, kaupunkilaiset tulivat jonottamaan pelkästään ajellakseen niillä ylös ja alas!"
+      }
+    },
+    "photoUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6e/Hakaniemen_kauppahalli2008b.jpg/960px-Hakaniemen_kauppahalli2008b.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "photoCredit": "Wikimedia Commons"
   },
   {
     "id": "hel-34",
     "kind": 4,
     "name": "Kauppatori",
     "address": "Kauppatori",
-    "url": "https://www.myhelsinki.fi/fi/places/kauppatori/",
-    "fr": "Un tour entre les stands en plein air et les ferries du port.",
-    "en": "Wander between outdoor stalls and harbour ferries.",
+    "url": "https://palvelukartta.hel.fi/en/unit/45815",
+    "fr": "Tentes orange au café brûlant, bateaux vers les îles et mouettes qui ont un doctorat en vol de beignets !",
+    "en": "Steaming orange coffee tents, island ferries and seagulls holding a PhD in mid-air pastry theft!",
     "latitude": 60.16751,
-    "longitude": 24.9547
+    "longitude": 24.9547,
+    "fi": "Höyryävät oranssit kahviteltat, saaristolautat ja lokit, joilla on tohtorintutkinto munkkien nappaamisessa!",
+    "longDescription": {
+      "fr": "Kauppatori est la porte maritime d'Helsinki : dès le matin, les pêcheurs accostent pour vendre petits poissons frits (« muikut »), baies des bois et petits pois frais vendus au litre, pendant que les bacs municipaux HSL partent toutes les vingt minutes vers la forteresse de Suomenlinna.",
+      "en": "Kauppatori is Helsinki’s salt-breeze front porch: fishermen moor stern-first to sell fried vendace ('muikut') and forest berries measured by the litre, while municipal HSL ferries cast off for Suomenlinna.",
+      "fi": "Kauppatori on Helsingin merellinen eteinen: paistetut muikut, litramitalla myytävät herneet ja Suomenlinnan lauttojen sumutorvet kuuluvat päivään."
+    },
+    "tips": {
+      "fr": "Tenez votre assiette ou votre beignet des deux mains (les goélands attaquent en piqué silencieux par-derrière !), et utilisez un simple ticket de bus HSL pour prendre le ferry municipal vers Suomenlinna à droite du port.",
+      "en": "Shield your pastry from behind (the gulls dive-bomb with ninja stealth!), and remember the regular HSL transit ticket covers the municipal ferry to Suomenlinna from the eastern pier.",
+      "fi": "Pidä munkista kiinni molemmin käsin (lokit iskevät äänettömästi takaa!), ja muista että tavallinen HSL-lippu käy Suomenlinnan lautalle."
+    },
+    "history": {
+      "classic": {
+        "fr": "Aménagée au début du XIXe siècle sur d'anciens quais vaseux lors de la reconstruction impériale d'Helsinki, la place accueille chaque octobre le Marché au hareng depuis 1743.",
+        "en": "Laid out in the early 1800s during imperial Helsinki’s grand redesign, the harbour hosts the annual Baltic Herring Market founded back in 1743.",
+        "fi": "1800-luvun alussa rakennettu tori isännöi joka lokakuu Silakkamarkkinoita, joiden perinne ulottuu vuoteen 1743."
+      },
+      "unusual": {
+        "fr": "Chaque 30 avril à 18 h pour Vappu, sa voisine la statue Havis Amanda (« Manta ») est coiffée d'une casquette géante d'étudiant : en 1908, cette sirène nue avait pourtant déclenché un tollé moral monumental lors de son inauguration !",
+        "en": "Every 30 April at 6 pm for Vappu, the neighbouring Havis Amanda mermaid statue receives a giant student cap—ironic given her nude bronze figure caused a massive moral uproar when unveiled in 1908!",
+        "fi": "Viereinen Havis Amanda saa joka vappuaatto ylioppilaslakin päähänsä – vaikka vuonna 1908 alaston pronssineito nostatti kaupungissa valtavan siveysmyrskyn!"
+      }
+    },
+    "photoUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2a/Kauppatori_Helsinki1.jpg/960px-Kauppatori_Helsinki1.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "photoCredit": "Wikimedia Commons"
   },
   {
     "id": "hel-50",
@@ -172,8 +507,33 @@
     "latitude": 60.169,
     "longitude": 24.9537,
     "url": "https://www.helsinginkaupunginmuseo.fi/en/exhibition/childrens-town/",
-    "fr": "Au musée de la ville, découvrez le quotidien des enfants d’autrefois en jouant.",
-    "en": "Explore childhood in Helsinki through play at the City Museum."
+    "fr": "Un musée gratuit où il est officiellement encouragé de toucher à tout, de s'asseoir dans une classe de 1930 et de jouer à la marchande !",
+    "en": "A free museum where touching everything—from a 1930s school desk to a vintage corner shop—is officially encouraged!",
+    "fi": "Ilmainen museo, jossa kaikkeen saa koskea 1930-luvun pulpeteista mummolan keittiöön ja vanhaan sekatavarakauppaan!",
+    "longDescription": {
+      "fr": "À l'angle de la place du Sénat, Children's Town (Lasten kaupunki) occupe la plus vieille maison bourgeoise d'Helsinki au sein du Musée de la Ville. Pas de cordons rouges : petits et grands testent le théâtre d'ombres, la cuisine de grand-mère années 1970 et le comptoir d'apothicaire du XVIIIe siècle.",
+      "en": "Right off Senate Square inside Helsinki’s oldest burgher house, Children’s Town is the City Museum’s hands-on time machine: try a 1970s grandma’s flat, shadow puppets and an 18th-century merchant’s counter with zero velvet ropes.",
+      "fi": "Senaatintorin kulmassa Helsingin vanhimmassa porvaristalossa Lasten kaupunki kutsuu kokeilemaan entisajan elämää käsillä tehden ja leikkien."
+    },
+    "tips": {
+      "fr": "L'entrée de tout le Musée de la Ville d'Helsinki est 100 % gratuite tous les jours — une aubaine parfaite les après-midi de pluie ou de neige.",
+      "en": "Admission to the entire Helsinki City Museum is 100% free every day—the ultimate lifesaver on a snowy or rainy afternoon.",
+      "fi": "Koko Helsingin kaupunginmuseoon on aina vapaa pääsy – täydellinen pelastus sateisena tai tuulisena päivänä."
+    },
+    "history": {
+      "classic": {
+        "fr": "Le parcours commence dans la maison Sederholm, achevée en 1757 par le riche marchand Johan Sederholm — le plus ancien édifice civil conservé dans le centre d'Helsinki.",
+        "en": "The museum anchors on the Sederholm House, built in 1757 by wealthy merchant Johan Sederholm—downtown Helsinki’s oldest surviving building.",
+        "fi": "Museo toimii vuonna 1757 valmistuneessa Sederholmin talossa, joka on Helsingin kantakaupungin vanhin säilynyt rakennus."
+      },
+      "unusual": {
+        "fr": "Quand Johan Sederholm a fait bâtir ces murs en pierre en 1757 au milieu d'une bourgade toute en bois, ses voisins trouvaient ça d'une folie ruineuse… jusqu'au grand incendie de 1808 où sa maison fut l'une des rares à ne pas partir en fumée !",
+        "en": "When Sederholm built with stone in 1757 amid wooden cottages, neighbours called it an extravagant folly—until the Great Fire of 1808, when his house stood almost alone unburned!",
+        "fi": "Kun Sederholm rakensi kivitalon puutalokaupunkiin vuonna 1757, naapurit pitivät sitä tuhlauksena – kunnes vuoden 1808 suurpalossa hänen talonsa jäi pystyyn!"
+      }
+    },
+    "photoUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8f/Kaupunginmuseo2.jpg/960px-Kaupunginmuseo2.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "photoCredit": "Wikimedia Commons"
   },
   {
     "id": "hel-51",
@@ -182,9 +542,34 @@
     "address": "Kaivopuisto",
     "latitude": 60.15685,
     "longitude": 24.95669,
-    "url": "https://www.myhelsinki.fi/places/kaivopuisto-park/",
-    "fr": "Une promenade entre les rochers et la mer. Cherchez les îles au large.",
-    "en": "Walk between rocks and sea and spot the islands offshore."
+    "url": "https://www.hel.fi/en/culture-and-leisure/outdoor-activities-parks-and-nature-destinations/parks/kaivopuisto",
+    "fr": "Rochers de granit face au large, villas d'ambassades et la colline où tout Helsinki sabre le mousseux le 1er mai.",
+    "en": "Granite cliffs facing the open Baltic, embassy villas and the hill where all Helsinki pops sparkling wine on May Day.",
+    "fi": "Merituuliset kalliot, suurlähetystöhuvilat ja Tähtitorninmäen naapuri, jonne koko kaupunki kokoontuu vappupiknikille.",
+    "longDescription": {
+      "fr": "À la pointe sud de la péninsule, Kaivopuisto mêle grandes pelouses vallonnées, falaises polies par les glaciers et vues grand angle sur Suomenlinna. L'hiver, les enfants y dévalent la colline en luge ; le 1er mai pour Vappu, 50 000 personnes à casquette blanche y déplient nappes et harengs marinés dès l'aube.",
+      "en": "At the southern tip of the peninsula, Kaivopuisto rolls out glacier-smoothed cliffs, ambassadorial wooden villas and wide-open views toward Suomenlinna—turning into a 50,000-strong white-capped picnic every May Day.",
+      "fi": "Niemen eteläkärjessä Kaivopuisto yhdistää sileät rantakalliot, vanhat huvilat ja aavan merinäköalan – ja vappuna kymmenientuhansien valkolakkien piknikin."
+    },
+    "tips": {
+      "fr": "Grimpez sur la butte d'Ullanlinnanmäki jusqu'à l'observatoire Ursa pour le plus beau point de vue à 360° sur la mer et les îles.",
+      "en": "Walk up to the rocky crest of Ullanlinnanmäki beside the tiny Ursa observatory dome for the park’s best 360-degree sea panorama.",
+      "fi": "Kiipeä Ullanlinnanmäen huipulle Ursan pienen tähtitornin viereen puiston parasta merinäköalaa varten."
+    },
+    "history": {
+      "classic": {
+        "fr": "Créé dans les années 1830 comme station thermale chic (« Brunnsparken »), Kaivopuisto attirait l'aristocratie russe venue Saint-Pétersbourg à qui le tsar interdisait de voyager en Europe de l'Ouest.",
+        "en": "Founded in the 1830s as a fashionable spa resort ('Brunnsparken'), it drew St Petersburg aristocrats barred by the Tsar from holidaying elsewhere in Western Europe.",
+        "fi": "1830-luvulla kylpyläpuistoksi perustettu Kaivopuisto houkutteli Pietarin aatelistoa kesänviettoon meren äärelle."
+      },
+      "unusual": {
+        "fr": "L'eau de source locale qu'on servait aux curistes aristocrates n'avait aucune vertu miraculeuse suffisante : l'établissement fabriquait donc en douce des eaux minérales artificielles « de Karlsbad et de Vichy » en laboratoire pour soigner ses illustres clients !",
+        "en": "Because the local spring water proved too ordinary, the 1830s spa quietly brewed *artificial* 'Carlsbad and Vichy mineral waters' in a lab to keep Russian nobles happy!",
+        "fi": "Koska puiston oma lähdevesi ei riittänyt kylpylävieraille, yhtiö valmisti laboratoriossa keinotekoisia 'Karlsbadin ja Vichyn terveysvesiä' aateliston juotavaksi!"
+      }
+    },
+    "photoUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/36/Kaivopuisto_in_September_3_-_Marit_Henriksson.jpg/960px-Kaivopuisto_in_September_3_-_Marit_Henriksson.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "photoCredit": "Wikimedia Commons"
   },
   {
     "id": "hel-46",
@@ -194,8 +579,31 @@
     "latitude": 60.18612,
     "longitude": 24.93162,
     "url": "https://www.hel.fi/en/culture-and-leisure/outdoor-activities-parks-and-nature-destinations/parks/the-winter-garden",
-    "fr": "Un jardin d’hiver où retrouver les palmiers même sous la neige.",
-    "en": "The Winter Garden brings palm trees to a snowy city."
+    "fr": "Palmiers centenaires, camélias en fleurs en février et salon gratuit sous la neige depuis 1893 !",
+    "en": "Century-old palms, winter-blooming camellias and a free glass conservatory glowing in the snow since 1893!",
+    "fi": "Satavuotiaita palmuja, helmikuussa kukkivia kamelioita ja ilmainen lasikeidas keskellä talvea vuodesta 1893!",
+    "longDescription": {
+      "fr": "Au nord de la baie de Töölö, la serre en fer forgé de Talvipuutarha est un cadeau pur fait aux habitants : l'entrée y est gratuite depuis plus de 130 ans. Les gens du quartier y viennent carrément avec un roman ou un thermos s'asseoir à une petite table blanche sous les palmiers pendant qu'il neige dehors.",
+      "en": "North of Töölö Bay, the wrought-iron Winter Garden has been a free civic sanctuary for over 130 years. Locals bring a paperback or a thermos to sit at white garden tables under towering palms while blizzards swirl outside.",
+      "fi": "Töölönlahden pohjoispuolella Talvipuutarha on tarjonnut ilmaisen vihreän olohuoneen jo yli 130 vuotta: ota kirja mukaan ja istahda palmujen alle lumisateen keskellä."
+    },
+    "tips": {
+      "fr": "Fermé le lundi ! Venez fin janvier ou en février pour voir l'arbre à camélias crouler sous les fleurs en plein cœur de l'hiver nordique.",
+      "en": "Closed Mondays! Visit in late January or February to catch the famous camellia trees bursting into bloom in the dead of winter.",
+      "fi": "Suljettu maanantaisin! Tule tammi–helmikuussa, kun kuuluisat kameliapuut puhkeavat täyteen kukkaan keskellä talvea."
+    },
+    "history": {
+      "classic": {
+        "fr": "Offerte en 1893 par le général Jakob Julius af Lindfors à la Société d'horticulture avec une condition formelle : que le public puisse toujours y entrer gratuitement.",
+        "en": "Donated in 1893 by General Jakob Julius af Lindfors on one strict condition: that admission remain free to every citizen forever.",
+        "fi": "Kenraalimajuri Jakob Julius af Lindfors lahjoitti kasvihuoneen vuonna 1893 yhdellä ehdolla: sisäänpääsyn oli pysyttävä aina maksuttomana kaikille."
+      },
+      "unusual": {
+        "fr": "Certains palmiers et cycas de la serre ont survécu aux bombardements de la Seconde Guerre mondiale de février 1944, lorsque plus de cent vitres ont volé en éclats par une nuit glaciale et que des bâches ont été clouées en urgence !",
+        "en": "Several plants survived the February 1944 air raids when bombs shattered over a hundred glass panes on a freezing night and staff nailed tarpaulins up in the dark!",
+        "fi": "Osa kasveista selvisi helmikuun 1944 suurpommituksista, kun yli sata lasiruutua särkyi pakkasyössä ja puutarhurit peittivät katon hätäpressuilla!"
+      }
+    }
   },
   {
     "id": "hel-47",
@@ -205,8 +613,31 @@
     "latitude": 60.17548,
     "longitude": 24.94571,
     "url": "https://www.helsinki.fi/en/luomus/visit-us/kaisaniemi-botanic-garden",
-    "fr": "Dans les serres du jardin botanique, comparez les feuilles et les climats.",
-    "en": "Compare leaves and climates inside the botanical garden glasshouses."
+    "fr": "Dix climats du globe sous dix coupoles de verre, avec des nénuphars géants capables de porter un enfant !",
+    "en": "Ten world climates under ten glass domes, featuring giant Amazon waterlilies strong enough to hold a child!",
+    "fi": "Kymmenen ilmastovyöhykettä lasikupolien alla ja jättilumpeita, joiden lehti kantaa pienen lapsen!",
+    "longDescription": {
+      "fr": "À cinq minutes de la gare centrale, le jardin botanique de Kaisaniemi aligne des allées gratuites en plein air et un chapelet féerique de serres du XIXe siècle où l'on traverse en vingt minutes la savane africaine, les forêts humides et le bassin aux nénuphars géants Victoria.",
+      "en": "Five minutes from Central Station, Kaisaniemi pairs free outdoor garden paths with a string of 19th-century glasshouses leading from African savannahs to steaming rainforests and giant Victoria waterlily pools.",
+      "fi": "Viiden minuutin päässä rautatieasemalta Kaisaniemen kasvitieteellinen puutarha vie maksuttomasta ulkopuistosta lasihuoneiden sademetsiin ja jättilumpeiden altaalle."
+    },
+    "tips": {
+      "fr": "Le parc extérieur est gratuit tous les jours ; les serres sont payantes (fermées le lundi) — en été, passez absolument voir le nénuphar géant déployer ses plateaux de près de deux mètres.",
+      "en": "The outdoor arboretum is free daily (glasshouses are ticketed and closed Mondays)—in summer, check the Waterlily Room when the giant pads span nearly two metres!",
+      "fi": "Ulkopuutarha on ilmainen joka päivä (kasvihuoneet maksullisia ja maanantaisin kiinni) – kesällä jättilumme kasvattaa lähes kaksimetriset lehdet!"
+    },
+    "history": {
+      "classic": {
+        "fr": "Fondé à Turku en 1678 puis déménagé à Helsinki en 1829 avec l'Université après le grand incendie de Turku, sa grande serre aux palmiers actuelle a été dessinée par Gustaf Nyström en 1889.",
+        "en": "Tracing its roots to 1678 in Turku and relocated to Helsinki in 1829, its brick-and-glass Palm House was designed by Gustaf Nyström in 1889.",
+        "fi": "Juurensa vuoden 1678 Turkuun ulottava puutarha siirrettiin Helsinkiin vuonna 1829, ja Gustaf Nyströmin suunnittelema Palmuhuone valmistui vuonna 1889."
+      },
+      "unusual": {
+        "fr": "Parmi les plantes ramenées en déménagement depuis Turku en 1829, certaines souches et graines historiques voyagèrent en charrette et par bateau pour survivre à l'incendie qui avait rasé l'ancienne capitale !",
+        "en": "When the university fled burned-out Turku in 1829, prized botanical specimens and seeds were hauled across southern Finland by cart and boat to restart the collection here!",
+        "fi": "Turun palon jälkeen vuonna 1829 yliopiston pelastuneita kasveja ja siemeniä kuljetettiin vankkureilla ja laivalla uuteen pääkaupunkiin!"
+      }
+    }
   },
   {
     "id": "hel-100",
@@ -215,9 +646,20 @@
     "address": "Pornaistenniemi",
     "latitude": 60.20773,
     "longitude": 24.99803,
-    "url": "https://www.myhelsinki.fi/see-and-do/nature/lammassaari",
-    "fr": "Des passerelles de bois au milieu des roseaux, et des oiseaux à écouter.",
-    "en": "Boardwalks through the reeds, and birds to listen to."
+    "url": "https://www.hel.fi/en/culture-and-leisure/outdoor-activities-parks-and-nature-destinations/recreational-areas/viikki-vanhankaupunginlahti",
+    "fr": "Un kilomètre de planches flottant sur une mer de roseaux où les oiseaux sont plus nombreux que les promeneurs.",
+    "en": "A kilometre of wooden boardwalks floating through rustling reed beds teeming with migratory birds.",
+    "fi": "Kilometrin verran pitkospuita kahisevan ruovikon halki keskellä Helsingin parasta lintukeidasta.",
+    "longDescription": {
+      "fr": "On a du mal à croire qu'on est encore à Helsinki : entre Pornaistenniemi et l'île de Lammassaari (« l'île aux moutons »), un ruban de bois serpente à hauteur d'aigrette au milieu de la baie protégée de Vanhankaupunginlahti, ponctué de cabanes d'été centenaires et d'une tour d'observation.",
+      "en": "It barely feels like a capital city: winding wooden walkways thread chest-high reed marshes out to 'Sheep Island', dotted with tiny century-old summer huts and a timber birdwatching tower.",
+      "fi": "Täällä unohtaa olevansa pääkaupungissa: leveät pitkospuut vievät ruovikon halki Lammassaaren kesämajoille ja lintutornille."
+    },
+    "tips": {
+      "fr": "Les nouvelles passerelles larges sont accessibles même aux poussettes ; montez tout en haut de la tour en bois côté sud-ouest au lever ou au coucher du soleil.",
+      "en": "The widened boardwalks are stroller-friendly—climb the southwest wooden bird tower near sunset for golden light across the bay.",
+      "fi": "Leveät pitkospuut sopivat myös lastenvaunuille – kiipeä saaren lintutorniin ilta-auringon aikaan."
+    }
   },
   {
     "id": "hel-101",
@@ -227,8 +669,33 @@
     "latitude": 60.21686,
     "longitude": 24.98242,
     "url": "https://palvelukartta.hel.fi/en/unit/80739",
-    "fr": "La cascade de la Vantaa, là où la ville a commencé.",
-    "en": "The rapids of the Vantaa river, where the city began."
+    "fr": "Des rapides rugissants en pleine ville, exactement à l'endroit où le roi Gustave Vasa a fondé Helsinki en 1550 !",
+    "en": "Foaming river rapids right where King Gustav Vasa founded the original Helsinki back in 1550!",
+    "fi": "Kuohuva koski täsmälleen sillä paikalla, johon kuningas Kustaa Vaasa perusti Helsingin vuonna 1550!",
+    "longDescription": {
+      "fr": "Avant de déménager vers la péninsule actuelle au XVIIe siècle, Helsinki est née ici, à l'embouchure tumultueuse de la rivière Vantaa. Une passerelle suspendue enjambe l'écume à côté d'une centrale hydroélectrique en briques rouges et d'une échelle à saumons.",
+      "en": "Before moving south to the open sea in 1640, Helsinki began right here beside the roaring Vantaa River mouth. Cross the footbridge above the white water beside an old red-brick power plant and salmon ladder.",
+      "fi": "Ennen siirtoa Vironniemelle vuonna 1640 Helsinki syntyi tähän Vantaanjoen suulle. Kävelysilta kulkee kuohujen yli vanhan voimalan vierestä."
+    },
+    "tips": {
+      "fr": "Regardez sous le pont à l'automne : on aperçoit parfois des truites de mer et des saumons remonter le courant à la force de la nageoire.",
+      "en": "Peer down from the bridge in autumn and you may spot sea trout and salmon leaping upstream.",
+      "fi": "Tähytä sillalta veteen syksyllä: saatat nähdä meritaimenten ja lohien nousevan vastavirtaan."
+    },
+    "history": {
+      "classic": {
+        "fr": "Fondée ici le 12 juin 1550 sur ordre du roi de Suède Gustave Vasa pour concurrencer Tallinn, la ville fut déplacée plus au sud en 1640 car la baie était trop peu profonde pour les grands navires.",
+        "en": "Founded here on 12 June 1550 by Swedish King Gustav Vasa to rival Tallinn’s trade, the town moved south in 1640 because this bay proved too shallow for tall ships.",
+        "fi": "Kustaa Vaasa perusti Helsingin tähän 12. kesäkuuta 1550 kilpailemaan Tallinnan kaupan kanssa, ennen kuin kaupunki siirrettiin etelämmäs vuonna 1640."
+      },
+      "unusual": {
+        "fr": "Les premiers habitants ne voulaient absolument pas venir vivre ici : le roi Gustave Vasa a forcé par décret royal les bourgeois de Rauma, Porvoo, Tammisaari et Ulvila à plier bagage — et dès qu'il a eu le dos tourné, beaucoup se sont enfuis chez eux !",
+        "en": "Nobody wanted to move here in 1550: King Gustav Vasa forcibly relocated townsfolk from four other Finnish towns by royal decree—and half of them bolted back home the first chance they got!",
+        "fi": "Kukaan ei halunnut muuttaa tänne vapaaehtoisesti vuonna 1550: Kustaa Vaasa pakkosiirsi porvareita neljästä muusta kaupungista, ja moni karkasi heti tilaisuuden tullen takaisin kotiin!"
+      }
+    },
+    "photoUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/76/Vanhankaupunginkosken_pato_%28Gammelstadsforsen%29.jpg/960px-Vanhankaupunginkosken_pato_%28Gammelstadsforsen%29.jpg?utm_source=fi.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "photoCredit": "Wikimedia Commons"
   },
   {
     "id": "hel-102",
@@ -238,8 +705,33 @@
     "latitude": 60.21594,
     "longitude": 24.98309,
     "url": "https://www.tekniikanmuseo.fi/en/",
-    "fr": "Le musée des techniques, au bord de la rivière.",
-    "en": "The museum of technology, by the river."
+    "fr": "Une île d'anciennes usines rondes de 1876 remplie d'inventions, de premiers téléphones géants et de machines folles.",
+    "en": "An island of circular 1876 brick waterworks packed with eccentric inventions, giant early computers and Finnish ingenuity.",
+    "fi": "Vuoden 1876 pyöreisiin tiilirakennuksiin kätketty keksintöjen saari varhaisista tietokoneista arjen oivalluksiin.",
+    "longDescription": {
+      "fr": "Sur sa propre petite île au milieu des rapides de la Vantaa, Tekniikan museo occupe les anciens bassins filtrants en briques de la première station d'eau potable d'Helsinki. Comment la Finlande est-elle passée du goudron de pin aux brise-glaces et à Nokia ? La réponse clignote et tourne sous vos yeux.",
+      "en": "Occupying its own river island inside Helsinki’s 1876 circular brick waterworks, the Museum of Technology traces how a forest nation leaped from pine tar to icebreakers, gaming and mobile pioneers.",
+      "fi": "Omalla jokisaarellaan Helsingin ensimmäisen vesilaitoksen tiilihalleissa Tekniikan museo kertoo, miten tervasta ja puusta ponnistettiin jäänmurtajiin ja kännyköihin."
+    },
+    "tips": {
+      "fr": "Combinez la visite avec la traversée des passerelles de Lammassaari juste en face : le duo nature + machines fonctionne à merveille.",
+      "en": "Pair it directly with the Lammassaari reed boardwalks right next door—wild birds outside, vintage turbines inside.",
+      "fi": "Yhdistä vierailu viereisiin Lammassaaren pitkospuihin: luontoa ulkona ja keksintöjä sisällä samalla retkellä."
+    },
+    "history": {
+      "classic": {
+        "fr": "Les halles de briques datent de 1876 (première usine municipale d'eau d'Helsinki), transformées en Musée des Techniques en 1969.",
+        "en": "Built in 1876 as Helsinki’s first municipal waterworks, the industrial brick complex opened as the Museum of Technology in 1969.",
+        "fi": "Vuonna 1876 Helsingin ensimmäiseksi vesilaitokseksi rakennetut tiilihallit muuttuivat Tekniikan museoksi vuonna 1969."
+      },
+      "unusual": {
+        "fr": "La grande salle ronde en briques servait autrefois de filtre à sable géant pour purifier l'eau de la rivière Vantaa avant de l'envoyer dans les tout premiers robinets de la capitale !",
+        "en": "The striking circular brick hall originally housed a giant slow-sand filter that purified river water for Helsinki’s very first indoor taps!",
+        "fi": "Museon erikoinen pyöreä tiilihalli toimi alun perin valtavana hiekkasuodattimena, joka puhdisti jokivettä kaupungin ensimmäisiin vesihanoihin!"
+      }
+    },
+    "photoUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8b/Vanhakaupunki_vesiputous_2009.jpg/960px-Vanhakaupunki_vesiputous_2009.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "photoCredit": "Wikimedia Commons"
   },
   {
     "id": "hel-103",
@@ -249,19 +741,43 @@
     "latitude": 60.19555,
     "longitude": 25.04905,
     "url": "https://www.hel.fi/en/culture-and-leisure/outdoor-activities-parks-and-nature-destinations/parks/roihuvuori-cherry-park-and-japan-inspired-garden",
-    "fr": "Les cerisiers fleurissent en mai, et le quartier fête Hanami dessous.",
-    "en": "The cherry trees bloom in May, when the neighbourhood celebrates Hanami."
+    "fr": "Deux cent cinquante cerisiers offerts par la communauté japonaise qui transforment l'est d'Helsinki en nuage rose en mai.",
+    "en": "Over 250 cherry trees gifted by Japanese residents, turning eastern Helsinki into a pink blossom cloud every May.",
+    "fi": "Yli 250 kirsikkapuuta, jotka muuttavat Itä-Helsingin vaaleanpunaiseksi kukkapilveksi joka toukokuu.",
+    "longDescription": {
+      "fr": "À Roihuvuori, le printemps nordique explose d'un seul coup : pendant dix jours précieux en mai, les pelouses sous les cerisiers se couvrent de couvertures de pique-nique, de cosplayers et de familles venues fêter Hanami juste à côté d'un jardin d'inspiration japonaise taillé dans le granit.",
+      "en": "Spring arrives late and explodes all at once in Helsinki: for ten precious days in May, picnic blankets fill the lawns beneath Roihuvuori’s cherry trees right beside a tranquil Japanese-style rock garden.",
+      "fi": "Toukokuussa Roihuvuoren nurmikot täyttyvät piknikvilteistä kukkivien kirsikkapuiden alla aivan japanilaistyylisen kivipuutarhan naapurissa."
+    },
+    "tips": {
+      "fr": "Même hors floraison de mai, faites le détour de 300 mètres jusqu'au Jardin japonais voisin (Roihuvuoren japanilaistyylinen puutarha), caché dans une ancienne carrière de pierre.",
+      "en": "Even outside May blossom week, walk 300 metres over to the adjacent Japanese-style Garden tucked inside a mossy old stone quarry.",
+      "fi": "Poikkea myös kirsikankukinnan ulkopuolella 300 metrin päähän vanhaan kivilouhokseen rakennettuun Japanilaistyyliseen puutarhaan."
+    }
   },
   {
     "id": "hel-104",
-    "kind": 5,
+    "kind": 6,
     "name": "Mustikkamaan uimaranta",
     "address": "Mustikkamaanpolku 2",
     "latitude": 60.17906,
     "longitude": 24.99305,
     "url": "https://palvelukartta.hel.fi/en/unit/40559",
-    "fr": "Une plage tranquille, à deux kilomètres à pied du métro Kalasatama.",
-    "en": "A quiet beach, two kilometres on foot from Kalasatama metro station."
+    "fr": "L'île aux myrtilles reliée au quartier ultramoderne de Kalasatama par une passerelle piétonne au-dessus de l'eau.",
+    "en": "'Blueberry Island'—linked to sleek modern Kalasatama by a sweeping pedestrian bridge over the bay.",
+    "fi": "Mustikkamaan mäntymetsäinen ulkoilusaari ja hiekkaranta kävelysillan päässä Kalasatamasta.",
+    "longDescription": {
+      "fr": "On sort du métro aérien de Kalasatama, on traverse le pont Isoisänsilta (« le pont du Grand-Père ») et, en cinq minutes, les tours laissent place aux pins maritimes, aux rochers chauds et à une anse de sable calme prisée des familles du quartier.",
+      "en": "Hop off the metro at Kalasatama, cross the 'Grandfather’s Bridge' footbridge, and within five minutes glass towers give way to pine woods, sun-warmed rocks and a sheltered sandy cove.",
+      "fi": "Kävele Kalasatamasta Isoisänsiltaa pitkin, ja viidessä minuutissa kaupungin tornit vaihtuvat mäntykallioihin ja suojaisaan uimarantaan."
+    },
+    "tips": {
+      "fr": "Traversez par le pont piéton Isoisänsilta depuis Kalasatama : la vue sur la centrale électrique et la mer au coucher du soleil est superbe.",
+      "en": "Arrive on foot across Isoisänsilta ('Grandfather’s Bridge') from Kalasatama waterfront for sweeping sunset views across the water.",
+      "fi": "Saavu kävellen Isoisänsiltaa pitkin Kalasataman rannasta – ilta-aurinko värjää salmen upeasti."
+    },
+    "photoUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f8/Syotavapuisto.jpg/960px-Syotavapuisto.jpg?utm_source=fi.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "photoCredit": "Wikimedia Commons"
   },
   {
     "id": "hel-105",
@@ -271,19 +787,57 @@
     "latitude": 60.17681,
     "longitude": 24.98297,
     "url": "https://www.korkeasaari.fi/en/",
-    "fr": "Le zoo d’Helsinki occupe toute une île, ouverte toute l’année.",
-    "en": "Helsinki’s zoo has an island to itself and opens all year round."
+    "fr": "L'un des plus vieux zoos du monde (1889), perché sur son île rocheuse avec léopards des neiges et vue sur la ville.",
+    "en": "One of the world’s oldest zoos (1889), occupying a breezy Baltic island home to snow leopards and northern wildlife.",
+    "fi": "Yksi maailman vanhimmista eläintarhoista (1889) omalla kalliosaarellaan lumileopardeineen ja merimaisemineen.",
+    "longDescription": {
+      "fr": "Spécialisé dans la faune boréale et de montagne qui adore le climat finlandais, Korkeasaari se parcourt toute l'année entre falaises de granit, pins et passerelles menant de Mustikkamaa jusqu'à l'île.",
+      "en": "Specialising in Arctic and mountain species that thrive in Finland’s climate, Korkeasaari spans an entire rocky island accessible all year via Mustikkamaa’s footbridge—or by summer ferry from Market Square.",
+      "fi": "Pohjoisen ja vuoristojen lajeihin erikoistunut Korkeasaari on avoinna vuoden jokaisena päivänä Mustikkamaan sillan kautta – ja kesällä vesibussilla Kauppatorilta."
+    },
+    "tips": {
+      "fr": "En hiver, les félins des neiges et la faune nordique sont bien plus actifs qu'en pleine chaleur d'août, et l'île est paisible !",
+      "en": "Winter visits are a hidden gem: snow leopards and Arctic animals are far livelier in crisp cold weather than on hot August afternoons!",
+      "fi": "Talvipäivä on täällä salainen valtti: lumileopardit ja pohjoiset eläimet ovat pakkasella paljon virkeämpiä kuin kesähelteellä!"
+    },
+    "history": {
+      "classic": {
+        "fr": "Fondé en 1889 sur une île de loisirs populaire auprès des Helsinkois, Korkeasaari œuvre aujourd'hui à la conservation d'espèces menacées comme le léopard de l'Amour.",
+        "en": "Founded in 1889 on a popular recreational island, Korkeasaari is a major conservation breeding centre for endangered snow and Amur leopards.",
+        "fi": "Vuonna 1889 perustettu Korkeasaari tekee merkittävää suojelutyötä muun muassa äärimmäisen uhanalaisen amurinleopardin pelastamiseksi."
+      },
+      "unusual": {
+        "fr": "Ses tout premiers pensionnaires en 1889 comprenaient des faucons… et deux oursons bruns offerts par un lieutenant général russe, alors qu'une partie de l'île servait encore de lieu de pique-nique avec orchestre de cuivres !",
+        "en": "Among its very first residents in 1889 were two brown bear cubs gifted by a Russian general, sharing the island with Sunday brass-band picnickers!",
+        "fi": "Eläintarhan ensimmäisiin asukkaisiin vuonna 1889 kuului kaksi venäläisen kenraalin lahjoittamaa karhunpentua keskellä kaupunkilaisten huviretkeilysaarta!"
+      }
+    },
+    "photoUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4d/Korkeasaari_island_in_Helsinki%2C_Finland.jpg/960px-Korkeasaari_island_in_Helsinki%2C_Finland.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "photoCredit": "Wikimedia Commons"
   },
   {
     "id": "hel-106",
-    "kind": 5,
+    "kind": 6,
     "name": "Lauttasaaren uimaranta",
     "address": "Kuikkarinne 1",
     "latitude": 60.15507,
     "longitude": 24.8719,
     "url": "https://palvelukartta.hel.fi/en/unit/40098",
-    "fr": "La plage de l’île de Lauttasaari, tournée vers le large.",
-    "en": "Lauttasaari’s own beach, looking out to sea."
+    "fr": "Sable fin, pins tordus par le vent du large et parfum de vacances sur « l'île des gens heureux ».",
+    "en": "Soft sand, wind-bent pines and seaside calm on Lauttasaari, nicknamed 'the Island of Happy People'.",
+    "fi": "Hiekkarantaa, käkkärämäntyjä ja saaristotunnelmaa Lauttasaaren 'onnellisten saarella'.",
+    "longDescription": {
+      "fr": "À deux stations de métro du centre, Kasinonranta ouvre grand l'horizon vers le golfe de Finlande. Volley-ball pieds nus l'été, marcheurs face aux vagues d'automne et café de plage donnent l'impression d'être parti à cent kilomètres de la capitale.",
+      "en": "Just two metro stops west of downtown, Kasinonranta beach opens straight onto the Gulf of Finland—barefoot volleyball in summer, brisk wave-watching walks in autumn.",
+      "fi": "Kahden metropysäkin päässä keskustasta Kasinonranta avautuu suoraan avomerelle – rantakahvila ja merituuli vievät hetkessä lomalle."
+    },
+    "tips": {
+      "fr": "Prolongez la balade vers la pointe rocheuse sud de Myllykallio et Vattuniemi pour marcher sur d'immenses dalles de granit plongeant dans la mer.",
+      "en": "Continue along the coastal trail toward Lauttasaari’s southern rocks for smooth granite slabs dropping straight into the open sea.",
+      "fi": "Jatka rantapolkua eteläkärjen sileille rantakallioille, joilta avautuu esteetön horisontti Suomenlahdelle."
+    },
+    "photoUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/19/Lauttasaari.jpg/960px-Lauttasaari.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "photoCredit": "Wikimedia Commons"
   },
   {
     "id": "hel-107",
@@ -293,8 +847,31 @@
     "latitude": 60.22266,
     "longitude": 24.89368,
     "url": "https://palvelukartta.hel.fi/en/unit/24423",
-    "fr": "Un bois de rhododendrons à traverser sur des passerelles, en fleur vers juin.",
-    "en": "A rhododendron wood crossed by boardwalks, in flower around June."
+    "fr": "Un labyrinthe féerique de passerelles au milieu de 3 000 rhododendrons géants nés d'une expérience scientifique !",
+    "en": "A boardwalk maze threading through 3,000 towering rhododendrons planted as a university cold-weather experiment!",
+    "fi": "Pitkospuiden labyrintti keskellä 3 000 jättimäistä alppiruusua, jotka istutettiin tieteelliseksi kokeeksi!",
+    "longDescription": {
+      "fr": "Début juin, ce sous-bois tourbeux de Haaga se métamorphose en jungle violette, rose et jaune de trois mètres de haut. On déambule à hauteur de fleurs sur des passerelles en bois surélevées, entouré du parfum sucré des azalées en fleurs.",
+      "en": "Every early June, this boggy Haaga woodland erupts into a three-metre-high canopy of purple, pink and yellow blooms, explored via raised wooden catwalks.",
+      "fi": "Kesäkuun alussa Haagan suometsä puhkeaa kolmemetriseksi violetiksi, vaaleanpunaiseksi ja keltaiseksi kukkameriksi pitkospuiden ympärillä."
+    },
+    "tips": {
+      "fr": "Pic absolu de floraison entre la 1re et la 3e semaine de juin : venez tôt le matin avant 9 h pour avoir les passerelles et la brume parfumée pour vous seul.",
+      "en": "Peak bloom hits during the first three weeks of June—come before 9 am on a weekday to have the fragrant wooden walkways almost to yourself.",
+      "fi": "Paras kukinta osuu kesäkuun alkupuolelle – saavu arkiaamuna ennen yhdeksää, jolloin saat kulkea kukkakatoksen alla rauhassa."
+    },
+    "history": {
+      "classic": {
+        "fr": "Planté en 1975 par l'Université d'Helsinki et la Ville pour créer des variétés de rhododendrons capables de résister aux hivers finlandais rigoureux.",
+        "en": "Planted in 1975 as a joint breeding research ground by the University of Helsinki and the City to develop frost-hardy Nordic rhododendrons.",
+        "fi": "Puisto istutettiin vuonna 1975 Helsingin yliopiston ja kaupungin yhteiseksi jalostuskoealueeksi kestävien suomalaisten lajikkeiden luomiseksi."
+      },
+      "unusual": {
+        "fr": "Ce parc enchanteur est en réalité un laboratoire génétique à ciel ouvert : c'est d'ici que viennent les variétés baptisées « Haaga », « Helsinki University » ou « Mikkeli » qui fleurissent aujourd'hui dans les jardins glacés jusqu'au Canada !",
+        "en": "This fairytale park is actually a living genetics lab—cultivars bred right here ('Haaga' and 'Helsinki University') now survive -35 °C winters across Scandinavia and Canada!",
+        "fi": "Satumainen puisto on oikeasti elävä jalostuslaboratorio: täällä syntyneet 'Haaga'- ja 'Helsinki University' -lajikkeet kestävät nyt -35 asteen pakkasia Kanadassa asti!"
+      }
+    }
   },
   {
     "id": "hel-108",
@@ -304,8 +881,33 @@
     "latitude": 60.19823,
     "longitude": 24.86952,
     "url": "https://www.alvaraalto.fi/en/location/studio-aalto/",
-    "fr": "L’atelier d’Alvar Aalto. Vérifier les horaires de visite avant de venir.",
-    "en": "Alvar Aalto’s studio. Check visiting times before you come."
+    "fr": "L'atelier blanc en demi-lune d'Alvar Aalto, dont le jardin en amphithéâtre servait de cinéma en plein air pour ses architectes !",
+    "en": "Alvar Aalto’s curved white studio, whose amphitheatre garden doubled as an outdoor cinema for his staff!",
+    "fi": "Alvar Aallon kaareva valkoinen ateljee, jonka amfiteatteripihalla katsottiin elokuvia valkoista seinää vasten!",
+    "longDescription": {
+      "fr": "Dans une rue résidentielle paisible de Munkkiniemi, un mur blanc aveugle cache une cour secrète en forme de théâtre grec. À l'étage, dans l'immense atelier lumineux aux maquettes suspendues, Aalto testait ses prototypes de luminaires et dessinait les monuments de la Finlande moderne.",
+      "en": "Behind a quiet white brick wall in leafy Munkkiniemi, Studio Aalto curves around a secret Greek-style garden amphitheatre where Aalto and his team tested lamp prototypes and drafted Finland’s modernist icons.",
+      "fi": "Rauhallisella Munkkiniemen kadulla valkoinen muuri kätkee taakseen amfiteatteripihan ja korkean valoisan piirustussalin, jossa Aalto tiimeineen testasi valaisimiaan."
+    },
+    "tips": {
+      "fr": "Visite uniquement sur visite guidée réservée à l'avance sur alvaraalto.fi — couplez-la avec la Maison Aalto située à 7 minutes à pied rue Riihitie !",
+      "en": "Entry is by pre-booked guided tour only (alvaraalto.fi)—book it back-to-back with The Aalto House just a 7-minute walk away on Riihitie!",
+      "fi": "Sisäänpääsy vain ennakkoon varatulla opastuksella (alvaraalto.fi) – yhdistä käyntiin 7 minuutin kävelyn päässä oleva Riihitien kotitalo!"
+    },
+    "history": {
+      "classic": {
+        "fr": "Conçu par Alvar Aalto en 1955 pour accueillir l'afflux de grands chantiers d'après-guerre, l'édifice fut agrandi en 1963 avec sa célèbre « Taverna » pour les déjeuners de l'agence.",
+        "en": "Built by Alvar Aalto in 1955 as commissions boomed, and expanded in 1963 with a cosy staff dining room nicknamed the 'Taverna'.",
+        "fi": "Vuonna 1955 valmistunut ja 1963 henkilökunnan 'Taverna'-ruokasalilla laajennettu toimisto toimi Aallon arkkitehtitoimiston sydämenä."
+      },
+      "unusual": {
+        "fr": "Les marches d'ardoise du jardin n'étaient pas là que pour faire joli : les soirs d'été, Aalto y asseyait ses collaborateurs et projetait des diapositives et des films directement sur le grand mur extérieur peint en blanc !",
+        "en": "Those slate garden steps weren't just decorative: on mild evenings Aalto seated his architects outdoors and projected slides and films straight onto the studio’s curved white wall!",
+        "fi": "Pihan liuskekiviportaat eivät olleet pelkkä koriste: kesäisin Aalto istutti arkkitehtinsa niille ja heijasti dioja ja elokuvia suoraan ateljeen valkoiseen ulkoseinään!"
+      }
+    },
+    "photoUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/69/Aalto_studio.JPG/960px-Aalto_studio.JPG?utm_source=fi.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "photoCredit": "Wikimedia Commons"
   },
   {
     "id": "hel-109",
@@ -315,8 +917,21 @@
     "latitude": 60.18537,
     "longitude": 24.8565,
     "url": "https://www.didrichsenmuseum.fi/en/",
-    "fr": "Un musée d’art au bord de l’eau, avec des sculptures dans le jardin.",
-    "en": "An art museum by the water, with sculptures in the garden."
+    "fr": "Une villa moderniste au bord de la mer où Picasso, Henry Moore et les pins de l'archipel partagent le même salon.",
+    "en": "A seaside modernist villa where Picasso, Henry Moore sculptures and archipelago pines share the same view.",
+    "fi": "Merenrantahuvila Kuusisaaressa, jossa Picasso, Henry Mooren veistokset ja saaristomännyt kohtaavat.",
+    "longDescription": {
+      "fr": "Sur l'île verdoyante de Kuusisaari, Marie-Louise et Gunnar Didrichsen ont fait dessiner par Viljo Revell une maison-musée intimiste ouverte sur l'eau. On passe du salon privé aux toiles modernistes et collections précolombiennes, pendant que les sculptures d'Henry Moore se reflètent face à la baie.",
+      "en": "On leafy Kuusisaari island, collectors Marie-Louise and Gunnar Didrichsen commissioned architect Viljo Revell to build a home-turned-museum where modernist art meets waterside Henry Moore sculptures.",
+      "fi": "Kuusisaaren rannalla Viljo Revellin suunnittelema kotimuseo yhdistää modernin taiteen ja meren äärellä seisovat Henry Mooren pronssiveistokset."
+    },
+    "tips": {
+      "fr": "Le parc de sculptures au bord de l'eau est accessible librement tout autour de la villa même pour une simple halte promenade.",
+      "en": "The seaside sculpture garden wrapping around the villa is free to stroll even if you're just passing through Kuusisaari.",
+      "fi": "Huvilaa ympäröivään merelliseen veistospuistoon voi poiketa kävelylle maksutta."
+    },
+    "photoUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/03/Didrichsenin_taidemuseo.jpg/960px-Didrichsenin_taidemuseo.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "photoCredit": "Wikimedia Commons"
   },
   {
     "id": "hel-110",
@@ -326,8 +941,21 @@
     "latitude": 60.25545,
     "longitude": 24.91691,
     "url": "https://palvelukartta.hel.fi/en/unit/41518",
-    "fr": "Au bout du Parc central, le départ des sentiers et des pistes de ski.",
-    "en": "Where the Central Park’s trails and ski tracks begin."
+    "fr": "Le camp de base de la grande forêt urbaine d'Helsinki : dix kilomètres de sapins sans quitter la ville, gaufres et café chaud à l'arrivée.",
+    "en": "Trailhead of Helsinki’s 10-kilometre urban forest: deep spruce woods inside city limits, with hot coffee and buns waiting.",
+    "fi": "Keskuspuiston pohjoinen tukikohta: kymmenen kilometriä kuusimetsää kaupungin sisällä ja kuumaa mehua ulkoilumajalla.",
+    "longDescription": {
+      "fr": "Paloheinä marque la couronne nord de Keskuspuisto, le Parc central forestier qui descend presque jusqu'à la gare. L'hiver, tout Helsinki y chausse ses skis de fond sur pistes éclairées ; le reste de l'année, coureurs et cueilleurs de myrtilles s'y perdent sous les épicéas.",
+      "en": "Paloheinä anchors the northern crown of Keskuspuisto—the wild forest corridor stretching nearly ten kilometres south toward downtown. Lit cross-country ski tracks rule winter; mossy spruce trails take over all summer.",
+      "fi": "Paloheinä on Keskuspuiston ulkoilun sydän: talvella valaistut hiihtoladut täyttyvät suksijoista, kesällä sammaleiset metsäpolut kuljettajista."
+    },
+    "tips": {
+      "fr": "En hiver, on peut y louer des skis de fond sur place pour tester le sport national finlandais avant un beignet sucré au chalet.",
+      "en": "In snowy months you can rent cross-country skis right on site to try Finland’s national pastime, followed by a sugar doughnut inside the lodge.",
+      "fi": "Talvella paikan päältä voi vuokrata sukset kokeiltavaksi ja palkita itsensä ulkoilumajan tuoreella munkilla."
+    },
+    "photoUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/62/Keskuspuisto.jpg/960px-Keskuspuisto.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "photoCredit": "Wikimedia Commons"
   },
   {
     "id": "hel-111",
@@ -337,19 +965,45 @@
     "latitude": 60.19967,
     "longitude": 25.17891,
     "url": "https://palvelukartta.hel.fi/en/unit/45576",
-    "fr": "Rochers, forêt et mer, à l’est de la ville.",
-    "en": "Rocks, forest and sea on the city’s eastern edge."
+    "fr": "La presqu'île sauvage du bout du métro : tourbières, rochers roses au ras des vagues et cabanes à feu de bois gratuites.",
+    "en": "Wild nature at the eastern end of the metro line: coastal granite, mossy bogs and free seaside campfire huts.",
+    "fi": "Metrolinjan päässä odottava luonnonniemi: sileitä rantakallioita, suopursun tuoksua ja maksuttomia grillikota-tulipaikkoja.",
+    "photoUrl": "https://upload.wikimedia.org/wikipedia/commons/9/94/Uutelan_rantakallioita.jpg?utm_source=fi.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "photoCredit": "Wikimedia Commons",
+    "longDescription": {
+      "fr": "Tout à l'est à Vuosaari, la boucle forestière d'Uutela fait oublier en dix minutes qu'on est dans une capitale européenne. Les pins s'accrochent à des dalles de granit plongeant dans les îlots de l'archipel, et la Ville fournit même le bois sec dans les abris de bivouac au bord de l'eau !",
+      "en": "Out on Vuosaari’s eastern peninsula, Uutela’s coastal loop winds across glacier-carved rock shelves and mossy woods—complete with public seaside huts stocked with free firewood by the City!",
+      "fi": "Vuosaaren Uutelan luontopolku kiertää merenrantakallioiden ja kuusikon halki – ja kaupungin huoltamilla tulipaikoilla odottavat valmiit polttopuut!"
+    },
+    "tips": {
+      "fr": "Emportez de quoi griller au feu de bois à la cabane Niemenapaja, et passez prendre un gâteau maison à la ferme historique Kahvila Kampela à l'entrée.",
+      "en": "Pack snacks to roast at the public seaside fire hut, and stop at rustic red-wooden Kahvila Kampela by the entrance for salmon soup or pancakes.",
+      "fi": "Ota eväät mukaan rantakodan tulille ja poikkea paluumatkalla punaisessa Kahvila Kampelassa pannukakulla."
+    }
   },
   {
     "id": "hel-112",
-    "kind": 5,
+    "kind": 6,
     "name": "Aurinkolahden uimaranta",
     "address": "Urheilukalastajankuja 1",
     "latitude": 60.20224,
     "longitude": 25.15838,
     "url": "https://palvelukartta.hel.fi/en/unit/40258",
-    "fr": "Une longue plage de sable au pied des immeubles de Vuosaari.",
-    "en": "A long sandy beach below the apartment blocks of Vuosaari."
+    "fr": "Sept cents mètres de sable blond et une promenade bordée de cafés qu'on surnomme en souriant la « Riviera d'Helsinki ».",
+    "en": "Seven hundred metres of golden sand and a seaside promenade affectionately dubbed the 'Helsinki Riviera'.",
+    "fi": "Seitsemänsataa metriä hiekkarantaa ja rantabulevardi, jota kutsutaan hymyssä suin Helsingin Rivieraksi.",
+    "longDescription": {
+      "fr": "À deux pas du métro Vuosaari et juste avant l'entrée sauvage d'Uutela, Aurinkolahti (« la Baie du Soleil ») déroule la plus longue plage urbaine rectiligne de la ville, tournée plein sud face aux îles boisées.",
+      "en": "Steps from Vuosaari metro and right next to wild Uutela, Aurinkolahti ('Sun Bay') stretches out a sun-drenched, south-facing sandy boulevard facing wooded islands.",
+      "fi": "Vuosaaren metron lähellä Aurinkolahti levittää etelään avautuvan pitkän hiekkarannan aivan Uutelan luonnonpuiston kyljessä."
+    },
+    "tips": {
+      "fr": "Enchaînez la marche pieds nus sur la plage d'Aurinkolahti avec la boucle sauvage en forêt d'Uutela qui démarre juste au bout est du sable.",
+      "en": "Walk the full length of the sandy promenade straight into the Uutela forest nature trail starting right at the eastern end of the beach.",
+      "fi": "Kävele rantabulevardi päästä päähän suoraan Uutelan luontopolulle, joka alkaa hiekkarannan itäpäästä."
+    },
+    "photoUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/37/Vuosaari_Aurinkolahti_Helsinki_Finland_locator_map.svg/960px-Vuosaari_Aurinkolahti_Helsinki_Finland_locator_map.svg.png?utm_source=fi.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "photoCredit": "Wikimedia Commons"
   },
   {
     "id": "hel-113",
@@ -359,19 +1013,69 @@
     "latitude": 60.18835,
     "longitude": 24.94054,
     "url": "https://www.linnanmaki.fi/en/",
-    "fr": "Le parc d’attractions de la ville, ouvert à la belle saison. Entrée payante.",
-    "en": "The city’s amusement park, open in the warm season. Entry is ticketed."
+    "fr": "Des montagnes russes en bois de 1951 conduites à la main par un « freineur » debout à l'arrière du train !",
+    "en": "A 1951 wooden roller coaster still piloted by a live human brakeman riding standing up in the back car!",
+    "fi": "Vuoden 1951 puinen Vuoristorata, jota ohjaa yhä vaunun perässä seisova elävä jarrumies!",
+    "longDescription": {
+      "fr": "Perché sur une colline dominant tout Helsinki, Linnanmäki sent la barbe à papa et le bois verni depuis l'époque olympique. Son joyau absolu est Vuoristorata, l'une des dernières montagnes russes en bois d'Europe où un véritable pilote actionne le frein mécanique à chaque virage.",
+      "en": "Crowning a rocky hill above Töölö and Kallio, Linnanmäki has smelled of cotton candy since pre-Olympic days. Its star attraction, Vuoristorata (1951), is one of the last wooden coasters on earth controlled live by an onboard brakeman.",
+      "fi": "Kallion laella kohoava Linnanmäki hurmaa nostalgisella tunnelmallaan ja vuoden 1951 puisella Vuoristoradallaan, jonka kyydissä jarrumies huolehtii vauhdista."
+    },
+    "tips": {
+      "fr": "Bon plan méconnu : l'entrée dans l'enceinte du parc est 100 % gratuite ! On ne paie que si l'on monte dans les manèges, et la tour panoramique Panoraama est souvent gratuite pour admirer toute la ville.",
+      "en": "Little-known perk: walking into the park grounds is completely free (you only pay per ride)—and every ticket funds Finnish child welfare charities!",
+      "fi": "Hyvä muistaa: huvipuiston alueelle on ilmainen sisäänpääsy (maksat vain laitteista), ja tuotto menee suoraan lastensuojelutyöhön!"
+    },
+    "history": {
+      "classic": {
+        "fr": "Fondé en 1950 par six organisations finlandaises de protection de l'enfance autour d'anciens châteaux d'eau du XIXe siècle, Linnanmäki reverse toujours ses bénéfices à l'enfance.",
+        "en": "Founded in 1950 by six children’s welfare charities around two 19th-century hilltop water reservoirs, the park still donates profits to children’s causes.",
+        "fi": "Kuuden lastensuojelujärjestön vuonna 1950 vanhojen vesisäiliöiden ympärille perustama huvipuisto kerää yhä varoja lastensuojelutyöhön."
+      },
+      "unusual": {
+        "fr": "Les « jarrumiehet » (freineurs des montagnes russes de 1951) forment un club ultra-sélectif de vingt personnes seulement : le métier était tellement prestigieux qu'il s'est longtemps transmis entre pilotes d'élite et mécaniciens passionnés !",
+        "en": "The coaster’s onboard 'jarrumiehet' (brakemen) form an ultra-elite squad of roughly twenty people—one of Helsinki’s most coveted summer jobs since 1951!",
+        "fi": "Vuoristoradan jarrumiehet muodostavat vain noin kahdenkymmenen hengen huippuryhmän – kyseessä on ollut yksi Helsingin halutuimmista kesätöistä vuodesta 1951!"
+      }
+    },
+    "photoUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a5/Linnanm%C3%A4ki_ilmasta_27.5.2017.jpg/960px-Linnanm%C3%A4ki_ilmasta_27.5.2017.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "photoCredit": "Wikimedia Commons"
   },
   {
     "id": "hel-114",
-    "kind": 5,
+    "kind": 6,
     "name": "Hietarannan uimaranta",
     "address": "Hiekkarannantie 11",
     "latitude": 60.17435,
     "longitude": 24.9075,
     "url": "https://palvelukartta.hel.fi/en/unit/40142",
-    "fr": "Hietsu, la grande plage de sable la plus proche du centre.",
-    "en": "Hietsu, the big sandy beach closest to the centre."
+    "fr": "« Hietsu » : la Copacabana nordique où l'on bronzait à 10 000 l'été… dans un ancien dépôt de sable municipal !",
+    "en": "'Hietsu': downtown’s sandy sunset beach that began by accident when citizens started sunbathing on a municipal sand dump!",
+    "fi": "'Hietsu': keskustan rakastettu hiekkaranta, joka syntyi kun kaupunkilaiset valtasivat sataman hiekkavaraston auringonottoon!",
+    "longDescription": {
+      "fr": "À l'ouest de Töölö, la grande courbe de sable fin de Hietaranta regarde droit vers le soleil couchant. Terrains de beach-volley, nageurs courageux d'hiver comme d'été et couchers de soleil flamboyants à 22 h 30 en juin en font le rendez-vous balnéaire numéro un du centre.",
+      "en": "West of Töölö, Hietaranta’s wide sandy crescent faces straight into the evening sun—packed with beach volleyball players on white June nights at 10:30 pm and hardy ice swimmers come winter.",
+      "fi": "Töölön länsirannalla Hietarannan leveä hietikko kylpee ilta-auringossa: kesäöinä pelataan rantalentopalloa ja talvella pulahdetaan avantoon."
+    },
+    "tips": {
+      "fr": "Venez un soir clair de juin vers 21 h 30 : la lumière dorée rasante dure deux heures entières sur la baie de Seurasaarenselkä.",
+      "en": "Come around 9:30 pm on a clear June evening when golden hour lingers for two full hours across the water.",
+      "fi": "Saavu selkeänä kesäkuun iltana puoli kymmenen maissa, kun kultainen ilta-aurinko viipyy meren yllä tuntikausia."
+    },
+    "history": {
+      "classic": {
+        "fr": "Officiellement inaugurée en plage municipale en 1929, Hietaranta accueillait jusqu'à 20 000 baigneurs par jour dans les années 1930.",
+        "en": "Officially opened as a municipal beach in 1929, 'Hietsu' drew up to 20,000 bathers on sunny days in the 1930s.",
+        "fi": "Vuonna 1929 viralliseksi uimarannaksi avattu Hietsu keräsi 1930-luvun hellepäivinä jopa 20 000 uimaria päivässä."
+      },
+      "unusual": {
+        "fr": "Ce n'était pas une plage naturelle ! La Ville utilisait le terrain pour stocker d'immenses montagnes de sable dragué au fond de la mer pour les chantiers… jusqu'à ce que les habitants débarquent en maillot de bain et forcent la mairie à leur céder le tas de sable !",
+        "en": "It wasn't a natural beach at all! The City used the shore to dump barges of dredged seabed sand for construction—until locals showed up in swimsuits, refused to leave, and turned the sandpile into a beach!",
+        "fi": "Hietsu ei ole luonnonhiekkaranta: kaupunki varastoi paikalle merestä ruopattua rakennushiekkaa, kunnes helsinkiläiset saapuivat uimapuvuissa ja ottivat hiekkakasan omakseen!"
+      }
+    },
+    "photoUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/65/Hietaranta_Helsinki_2022-09-19_03.jpg/960px-Hietaranta_Helsinki_2022-09-19_03.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "photoCredit": "Wikimedia Commons"
   },
   {
     "id": "hel-115",
@@ -381,8 +1085,33 @@
     "latitude": 60.16312,
     "longitude": 24.9466,
     "url": "https://admuseo.fi/en/visit-us/",
-    "fr": "Le musée de l’architecture et du design. Vérifier les horaires avant de venir.",
-    "en": "The museum of architecture and design. Check opening times before you come."
+    "fr": "Pourquoi les ciseaux orange Fiskars, les tabourets à trois pieds et les tasses Moomin ont conquis la planète.",
+    "en": "Discover why orange Fiskars scissors, three-legged birch stools and Moomin mugs conquered everyday homes worldwide.",
+    "fi": "Täällä selviää, miksi oranssit Fiskarsin sakset, kolmijalkaiset jakkarat ja Muumimukit valloittivat maailman.",
+    "longDescription": {
+      "fr": "Dans un château néogothique en briques de 1894, l'ancien lycée suédois abrite désormais le Musée réuni de l'Architecture et du Design : en Finlande, le beau design n'a jamais été un luxe élitiste, mais une façon ingénieuse de rendre le quotidien simple, durable et chaleureux.",
+      "en": "Inside an 1894 neo-Gothic brick schoolhouse in Ullanlinna, the newly united Architecture & Design Museum shows how Finnish design made everyday life democratic, durable and quietly witty.",
+      "fi": "Vuoden 1894 uusgoottilaisessa koulurakennuksessa Arkkitehtuuri- ja designmuseo näyttää, kuinka suomalaisesta muotoilusta tuli osa jokaisen arkea."
+    },
+    "tips": {
+      "fr": "Après la visite, flânez dans les rues voisines Korkeavuorenkatu et Fredrikinkatu : c'est le cœur vivant des petites boutiques d'artisans et galeries du Design District.",
+      "en": "Step right outside onto Korkeavuorenkatu afterward—the surrounding blocks pack independent studios, vintage shops and cosy cafés.",
+      "fi": "Jatka museosta suoraan Korkeavuorenkadun kivijalkapuoteihin ja kahviloihin keskelle Design Districtiä."
+    },
+    "history": {
+      "classic": {
+        "fr": "La collection du Design Museum remonte à 1873 (l'une des plus anciennes au monde), installée dans ce bâtiment de Gustaf Nyström depuis 1978 et fusionnée en 2024–2025 avec le Musée d'Architecture.",
+        "en": "Founded in 1873 as a teaching collection for craftsmen, the museum moved into Gustaf Nyström’s 1894 school building in 1978 and merged with the Architecture Museum in 2024.",
+        "fi": "Jo vuonna 1873 perustettu kokoelma on toiminut Gustaf Nyströmin suunnittelemassa talossa vuodesta 1978 ja yhdistyi arkkitehtuurimuseon kanssa 2024."
+      },
+      "unusual": {
+        "fr": "La couleur orange mythique des ciseaux Fiskars de 1967 exposés ici est née par pur hasard : le machiniste de l'usine a coulé le premier prototype avec un fond de plastique orange resté d'un presse-agrumes, et un vote interne à 9 voix contre 7 l'a sauvée face au noir !",
+        "en": "The famous 1967 orange Fiskars scissors on display got their colour by sheer accident: a factory operator moulded prototypes using leftover orange plastic from a juicer—and orange beat black in an internal vote by just 9 to 7!",
+        "fi": "Kuuluisat vuoden 1967 Fiskarsin sakset saivat oranssin värinsä sattumalta mehupuristimesta ylijääneestä muovierästä – ja oranssi voitti mustan tehtaan sisäisessä äänestyksessä vain äänin 9–7!"
+      }
+    },
+    "photoUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c3/Designmuseo_2019.jpg/960px-Designmuseo_2019.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "photoCredit": "Wikimedia Commons"
   },
   {
     "id": "hel-116",
@@ -392,30 +1121,101 @@
     "latitude": 60.16703,
     "longitude": 24.94728,
     "url": "https://www.savoyhelsinki.fi/en/",
-    "fr": "Un restaurant au dernier étage, dont le décor de 1937 est signé Aino et Alvar Aalto.",
-    "en": "A top-floor restaurant whose 1937 interior is by Aino and Alvar Aalto."
+    "fr": "Un palace suspendu au-dessus de l'Esplanade où Aino et Alvar Aalto ont dessiné jusqu'au célèbre vase Savoy en 1937 !",
+    "en": "A rooftop dining landmark above Esplanadi where Aino and Alvar Aalto designed everything—including the iconic 1937 Savoy Vase!",
+    "fi": "Esplanadin kattojen yllä leijuva klassikkoravintola, jonka vuoden 1937 sisustukseen Aino ja Alvar Aalto loivat Savoy-maljakon!",
+    "longDescription": {
+      "fr": "Au 8e étage face aux toits de cuivre du centre, Savoy marie boiseries chaleureuses signées Aino et Alvar Aalto, terrasse potagère sur le toit et haute gastronomie franco-finlandaise. La table préférée du maréchal Mannerheim est toujours dressée dans l'angle.",
+      "en": "High on the 8th floor above Esplanadi’s linden trees, Savoy preserves its original warm 1937 Aino and Alvar Aalto interior alongside a rooftop herb garden and Franco-Finnish fine dining.",
+      "fi": "Kahdeksannessa kerroksessa Esplanadin yllä Savoy hurmaa Aino ja Alvar Aallon alkuperäisellä vuoden 1937 puusisustuksella ja kattoterassillaan."
+    },
+    "tips": {
+      "fr": "Le déjeuner en semaine est nettement plus accessible que le grand menu du soir, et demandez à voir la table d'angle historique de Mannerheim.",
+      "en": "Book weekday lunch for a much gentler bill than evening tasting menus—and peek at Marshal Mannerheim’s preserved corner table.",
+      "fi": "Arkilounas on huomattavasti illallista huokeampi tapa kokea Aaltojen suunnittelema sali ja kurkistaa Mannerheimin kulmapöytää."
+    },
+    "history": {
+      "classic": {
+        "fr": "Inauguré en 1937 avec un intérieur intégralement conçu par Aino et Alvar Aalto et réalisé par Artek.",
+        "en": "Opened in 1937 with bespoke lighting, furniture and wood panelling crafted entirely by Aino and Alvar Aalto with Artek.",
+        "fi": "Vuonna 1937 avatun ravintolan koko sisustuksen kalusteista valaisimiin suunnittelivat Aino ja Alvar Aalto."
+      },
+      "unusual": {
+        "fr": "Le célèbre vase ondulé d'Alvar Aalto présenté au concours de 1936 portait le nom de code facétieux « Eskimonaisen nahkahousut » (« Culotte en cuir d'une femme esquimaude ») avant d'être rebaptisé sobrement « Vase Savoy » pour ce restaurant !",
+        "en": "Alvar Aalto originally entered the world-famous wavy Savoy Vase into its 1936 glass competition under the cheeky codename 'Eskimo Woman’s Leather Breeches'!",
+        "fi": "Maailmankuulu Savoy-maljakko osallistui vuoden 1936 suunnittelukilpailuun Alvar Aallon kujeilevalla työnimellä 'Eskimonaisen nahkahousut'!"
+      }
+    }
   },
   {
     "id": "hel-117",
-    "kind": 4,
+    "kind": 7,
     "name": "Artek Helsinki",
     "address": "Keskuskatu 1 B",
     "latitude": 60.16813,
     "longitude": 24.94328,
     "url": "https://artek.fi/en/where-to-buy/artek-helsinki",
-    "fr": "La boutique d’Artek, la maison de meubles des Aalto.",
-    "en": "The shop of Artek, the Aaltos’ furniture company."
+    "fr": "Le temple vivant du bouleau courbé : ici, même un tabouret de 1933 à trois pieds semble avoir été inventé demain matin.",
+    "en": "The flagship temple of bent Finnish birch, where a three-legged 1933 stool still looks designed tomorrow morning.",
+    "fi": "Taivutetun suomalaisen koivun lippulaivamyymälä, jossa vuoden 1933 kolmijalkainen jakkara näyttää yhä tulevaisuudelta.",
+    "longDescription": {
+      "fr": "Au cœur du centre-ville sur Keskuskatu, la boutique-manifeste d'Artek se visite comme une galerie chaleureuse : fauteuils Paimio, suspensions « Ruche » dorées, tissus imprimés et objets du quotidien fidèles à la devise de 1935 : unir l'art et la technologie.",
+      "en": "Right on pedestrianised Keskuskatu, Artek’s flagship reads like a warm, touchable gallery of Paimio armchairs, Beehive brass lamps and timeless textiles uniting art and technology since 1935.",
+      "fi": "Keskuskadun kävelykadulla Artekin myymälää voi kiertää kuin lämminhenkistä galleriaa Paimio-tuoleista Mehiläispesä-valaisimiin."
+    },
+    "tips": {
+      "fr": "Ne manquez pas à deux rues de là « Artek 2nd Cycle » (Pieni Roobertinkatu) où la marque rachète et revend d'authentiques tabourets Stool 60 patinés par soixante ans de vie !",
+      "en": "After browsing here, pop over to 'Artek 2nd Cycle' on Pieni Roobertinkatu, where vintage mid-century Aalto stools aged over 60 years get a second life!",
+      "fi": "Piipahda myös Pienen Roobertinkadun 'Artek 2nd Cyclessa', jossa kymmeniä vuosia palvelleet vintage-jakkarat saavat uuden kodin!"
+    },
+    "history": {
+      "classic": {
+        "fr": "Fondée en octobre 1935 par Alvar et Aino Aalto, Maire Gullichsen et Nils-Gustav Hahl pour diffuser un mobilier moderne lumineux et fonctionnel.",
+        "en": "Founded in October 1935 by Alvar and Aino Aalto, Maire Gullichsen and Nils-Gustav Hahl to champion democratic modernist furniture and art.",
+        "fi": "Alvar ja Aino Aalto, Maire Gullichsen ja Nils-Gustav Hahl perustivat Artekin lokakuussa 1935 yhdistämään taiteen ja tekniikan."
+      },
+      "unusual": {
+        "fr": "Pour prouver la solidité incassable de son bois de bouleau courbé à la vapeur, Alvar Aalto jetait théâtralement ses tabourets Stool 60 à travers la pièce lors des démonstrations aux acheteurs sceptiques !",
+        "en": "To prove his steam-bent birch L-legs wouldn't snap, Alvar Aalto famously hurled Stool 60 prototypes repeatedly across the floor in front of startled buyers!",
+        "fi": "Todistaakseen taivutetun L-jalan kestävyyden Alvar Aalto viskoi Stool 60 -jakkaroita toistuvasti pitkin lattiaa epäilevien ostajien edessä!"
+      }
+    },
+    "photoUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9e/Artek_Shop.jpg/960px-Artek_Shop.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "photoCredit": "Wikimedia Commons"
   },
   {
     "id": "hel-118",
-    "kind": 4,
+    "kind": 7,
     "name": "Akateeminen Kirjakauppa",
     "address": "Keskuskatu 1",
     "latitude": 60.16788,
     "longitude": 24.94339,
-    "url": "https://palvelukartta.hel.fi/en/unit/20551",
-    "fr": "Une grande librairie dans un immeuble d’Alvar Aalto.",
-    "en": "A large bookshop in a building by Alvar Aalto."
+    "url": "https://www.akateeminen.com/",
+    "fr": "Une cathédrale de marbre blanc coiffée de puits de lumière en forme de livres ouverts, signée Alvar Aalto !",
+    "en": "A soaring white-marble atrium crowned by giant skylights shaped like open books, designed by Alvar Aalto!",
+    "fi": "Alvar Aallon suunnittelema valkoinen marmoriaula, jonka kattoikkunat muistuttavat avattuja kirjoja!",
+    "longDescription": {
+      "fr": "On pousse la porte d'Akateeminen Kirjakauppa et l'on se retrouve au milieu d'une place intérieure monumentale sur trois étages. Tout en haut, trois verrières prismatiques en cristal captent le moindre rayon du ciel nordique et le diffusent sans ombre sur des milliers de livres en finnois, suédois, anglais et français.",
+      "en": "Step into the Academic Bookstore and you enter a three-storey marble courtyard bathed in soft daylight pouring through three huge crystalline skylights shaped like open pages.",
+      "fi": "Akateemiseen Kirjakauppaan astuessa avautuu kolmikerroksinen marmoriaula, johon kolme valtavaa kattoikkunaa siivilöi pohjoisen päivänvalon."
+    },
+    "tips": {
+      "fr": "Montez prendre un café au Café Aalto à la mezzanine du 2e étage (fauteuils en cuir noir et laiton d'origine) pour contempler la géométrie des verrières juste en face.",
+      "en": "Climb to the 2nd-floor balcony for coffee at Café Aalto—original black leather chairs and brass tables overlooking the whole marble atrium.",
+      "fi": "Nouse toisen kerroksen parvelle Café Aaltoon istumaan alkuperäisiin mustiin nahkatuoleihin suoraan kattoikkunoiden alle."
+    },
+    "history": {
+      "classic": {
+        "fr": "Librairie fondée en 1893, installée depuis 1969 dans le « Kirjatalo » (Maison du Livre) dessiné spécialement par Alvar Aalto.",
+        "en": "Founded in 1893, the bookshop moved in 1969 into the custom-built 'Kirjatalo' (Book House) designed by Alvar Aalto.",
+        "fi": "Vuonna 1893 perustettu kirjakauppa muutti vuonna 1969 Alvar Aallon varta vasten suunnittelemaan Kirjataloon."
+      },
+      "unusual": {
+        "fr": "Les verrières géantes sont composées de doubles pyramides de verre si lourdes et si audacieuses que les ingénieurs de 1969 ont dû inventer un système de chauffage invisible dedans pour faire fondre le poids de la neige l'hiver !",
+        "en": "Those sculptural glass skylights are so massive that 1969 engineers embedded hidden heating elements inside the double-glazed prisms to melt heavy winter snow loads!",
+        "fi": "Veistokselliset kattoikkunat ovat niin painavat, että niiden lasirakenteiden sisään rakennettiin vuonna 1969 oma lämmitys sulattamaan talven lumikuormat!"
+      }
+    }
   },
   {
     "id": "hel-119",
@@ -425,8 +1225,33 @@
     "latitude": 60.17592,
     "longitude": 24.9327,
     "url": "https://www.finlandiatalo.fi/en/",
-    "fr": "La grande salle d’Alvar Aalto, au bord de la baie de Töölö.",
-    "en": "Alvar Aalto’s great hall on Töölö Bay."
+    "fr": "Le paquebot blanc d'Alvar Aalto au bord de la baie de Töölö, dont les plaques de marbre italien se sont mises à sourire au froid !",
+    "en": "Alvar Aalto’s white marble concert hall on Töölö Bay—famous both for peace treaties and marble slabs that curved in the frost!",
+    "fi": "Alvar Aallon valkoinen marmoriveistos Töölönlahden rannalla – kuuluisa ETYK-kokouksesta ja pakkasessa käyristyneestä marmoristaan!",
+    "longDescription": {
+      "fr": "Se détachant en blanc pur devant l'eau et les arbres de Töölönlahti, le palais Finlandia se lit comme une partition symphonique : une longue aile horizontale d'où jaillit soudain la tour asymétrique de la grande salle de concert.",
+      "en": "Rising gleaming white beside Töölö Bay, Finlandia Hall reads like sheet music in stone: a long low wing punctuated by the dramatic rising tower of the main auditorium.",
+      "fi": "Töölönlahden rannasta kohoava Finlandia-talo piirtyy maisemaan kuin kivinen partituuri, jonka huipentaa konserttisalin nouseva torniosa."
+    },
+    "tips": {
+      "fr": "Tout juste rouvert après sa grande rénovation : promenez-vous le long de la rive de Töölönlahti côté est pour admirer sa silhouette entière reflétée dans l'eau.",
+      "en": "Freshly reopened after a major renovation—walk along the eastern shore of Töölö Bay for the classic mirror-reflection shot across the water.",
+      "fi": "Juuri peruskorjauksesta avautunut talo heijastuu kauneimmin veteen Töölönlahden itärannan kävelytieltä katsottuna."
+    },
+    "history": {
+      "classic": {
+        "fr": "Dessiné par Alvar Aalto et achevé en 1971 (aile des congrès en 1975), c'est ici que fut signé l'Acte final d'Helsinki (CSCE) en août 1975 par 35 chefs d'État.",
+        "en": "Designed by Alvar Aalto and completed in 1971, it hosted 35 world leaders signing the historic Helsinki Accords during the Cold War in August 1975.",
+        "fi": "Alvar Aallon suunnittelema ja vuonna 1971 valmistunut talo isännöi elokuussa 1975 historiallista ETYK-huippukokousta."
+      },
+      "unusual": {
+        "fr": "Aalto tenait absolument au marbre blanc de Carrare pour amener la Méditerranée à Helsinki… sauf que le gel finlandais a fait gondoler les plaques en forme de tuiles ! La rénovation récente a dû remplacer des milliers de dalles par un nouveau marbre résistant au grand nord.",
+        "en": "Aalto insisted on thin Italian Carrara marble to bring Mediterranean light north—only for Finnish freeze-thaw winters to warp the slabs into dishes, triggering decades of architectural debate!",
+        "fi": "Aalto halusi julkisivuun välimerellistä Carraran marmoria, mutta Suomen pakkaset taivuttivat ohuet laatat kuperiksi – aiheuttaen vuosikymmenten arkkitehtuuriväittelyn!"
+      }
+    },
+    "photoUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cc/Finlandia_Hall-7141.jpg/960px-Finlandia_Hall-7141.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "photoCredit": "Wikimedia Commons"
   },
   {
     "id": "hel-120",
@@ -436,8 +1261,31 @@
     "latitude": 60.18818,
     "longitude": 24.94439,
     "url": "https://www.kulttuuritalo.fi/en/",
-    "fr": "Une salle de concert d’Aalto, achevée en 1958.",
-    "en": "A concert hall by Aalto, completed in 1958."
+    "fr": "Une vague sensuelle de briques rouges dessinée par Aalto et montée par des bénévoles où Jimi Hendrix et Queen ont fait trembler les murs !",
+    "en": "Alvar Aalto’s sinuous red-brick wave, built by volunteers and rocked by Jimi Hendrix, Led Zeppelin and Queen!",
+    "fi": "Alvar Aallon kaartuva punatiiliaalto, joka rakennettiin talkoovoimin ja jossa Jimi Hendrix ja Queen ovat soittaneet!",
+    "longDescription": {
+      "fr": "Face au parc d'Alppila, Kulttuuritalo (« Kultsa ») montre la facette la plus chaleureuse d'Alvar Aalto : un mur aveugle ondulant composé de briques trapézoïdales dessinées sur mesure pour épouser la courbe acoustique parfaite de l'auditorium.",
+      "en": "Across from Alppila park, Kulttuuritalo ('Kultsa') showcases Aalto at his warmest: a flowing facade laid with custom wedge-shaped bricks wrapping an acoustically acclaimed concert hall.",
+      "fi": "Alppilassa kohoava Kulttuuritalo ('Kultsa') kaartuu pehmeästi Alvar Aallon varta vasten muotoilemien kiilatiilien ansiosta."
+    },
+    "tips": {
+      "fr": "Approchez-vous à trente centimètres du mur courbe côté rue Sturenkatu pour observer la forme biseautée unique des briques inventées par Aalto pour tourner sans jamais casser la ligne !",
+      "en": "Step right up to the curved brick wall along Sturenkatu to inspect the special wedge-shaped bricks Aalto invented so the curve wouldn't show jagged edges!",
+      "fi": "Astu aivan Sturenkadun puoleisen kaarevan seinän viereen katsomaan Aallon kehittämiä erikoiskiilatiiliä!"
+    },
+    "history": {
+      "classic": {
+        "fr": "Construit entre 1952 et 1958 sur les plans d'Alvar Aalto pour les associations ouvrières et culturelles, doté d'une acoustique légendaire.",
+        "en": "Built between 1952 and 1958 to Alvar Aalto’s designs as a cultural centre with one of Northern Europe’s finest concert acoustics.",
+        "fi": "Vuosina 1952–1958 Alvar Aallon piirustusten mukaan rakennettu talo tunnetaan huippuakustiikastaan."
+      },
+      "unusual": {
+        "fr": "Une grande partie du chantier a été bâtie bénévolement le soir et le week-end (« talkoot »), et sa scène à l'acoustique symphonique a accueilli en mai 1967 un concert électrique explosif de Jimi Hendrix dont tout Helsinki parle encore !",
+        "en": "Much of the brickwork was laid by unpaid weekend volunteers ('talkoot')—and in May 1967 its pristine classical hall hosted a legendary ear-splitting gig by Jimi Hendrix!",
+        "fi": "Iso osa talosta muurattiin vapaaehtoisilla talkoilla – ja toukokuussa 1967 sen hienostuneessa konserttisalissa täräytti legendaarisen keikan itse Jimi Hendrix!"
+      }
+    }
   },
   {
     "id": "hel-121",
@@ -447,8 +1295,31 @@
     "latitude": 60.19669,
     "longitude": 24.87636,
     "url": "https://www.alvaraalto.fi/en/location/the-aalto-house/",
-    "fr": "La maison d’Aino et Alvar Aalto. Visite guidée seulement, à réserver.",
-    "en": "Aino and Alvar Aalto’s home. Guided tours only, so book ahead."
+    "fr": "La maison-atelier intime où Aino et Alvar Aalto ont inventé le modernisme chaleureux en bois et brique dès 1936.",
+    "en": "The intimate 1936 home-and-studio where Aino and Alvar Aalto softened stark modernism with wood, brick and plants.",
+    "fi": "Aino ja Alvar Aallon vuonna 1936 valmistunut lämminhenkinen koti ja toimisto Munkkiniemen Riihitiellä.",
+    "longDescription": {
+      "fr": "Rue Riihitie, loin des cubes froids en béton, les Aalto ont bâti en 1936 leur propre nid familial doublé d'un atelier d'architecture : cloison coulissante entre travail et salon, piano, cheminée, bois naturel et terrasse ouverte sur les arbres.",
+      "en": "Tucked on quiet Riihitie in 1936, Aino and Alvar Aalto built a Manifesto you could actually live in: warm timber cladding, sliding partitions separating work from family life, fireplaces and sunny terraces.",
+      "fi": "Rauhallisella Riihitiellä Aino ja Alvar Aalto rakensivat vuonna 1936 kodin ja toimiston, jossa modernismi pehmeni puulla, takkatulella ja puutarhalla."
+    },
+    "tips": {
+      "fr": "Visite guidée en petit groupe uniquement — réservez votre créneau en ligne avant de prendre le tram 4 vers Munkkiniemi.",
+      "en": "Small-group guided tours only—book online ahead of hopping on Tram 4 out to Munkkiniemi.",
+      "fi": "Vain pienryhmäopastuksella – varaa lippu verkosta etukäteen ennen kuin hyppäät raitiovaunuun numero 4."
+    },
+    "history": {
+      "classic": {
+        "fr": "Achevée en août 1936 par Aino et Alvar Aalto, la maison servit à la fois de résidence familiale et d'agence jusqu'à la construction du Studio Aalto voisin en 1955.",
+        "en": "Completed in August 1936 by Aino and Alvar Aalto, serving as both family home and architectural office until Studio Aalto opened nearby in 1955.",
+        "fi": "Elokuussa 1936 valmistunut talo toimi sekä perheen kotina että arkkitehtitoimistona vuoteen 1955 saakka."
+      },
+      "unusual": {
+        "fr": "Sur le toit-terrasse, le couple s'amusait à prendre le soleil à l'abri des regards… et les jeunes architectes de l'agence racontaient qu'on sentait l'odeur du rôti du dimanche filtrer depuis la cuisine d'Aino pendant qu'on finissait une charrette de concours !",
+        "en": "Young architects drafting competition entries in the studio wing fondly recalled the smell of Aino’s Sunday dinner drifting straight through the sliding door between office and living room!",
+        "fi": "Toimistosiivessä kilpailutöitä piirtäneet nuoret arkkitehdit muistelivat, kuinka keittiöstä leijaili sunnuntaipaistin tuoksu liukuoven takaa kesken piirustusurakan!"
+      }
+    }
   },
   {
     "id": "hel-122",
@@ -457,9 +1328,34 @@
     "address": "Itäinen Papinkatu 2",
     "latitude": 60.1843,
     "longitude": 24.94936,
-    "url": "https://palvelukartta.hel.fi/en/unit/43114",
-    "fr": "À midi et à 18 h, ses cloches jouent un choral écrit par Sibelius.",
-    "en": "At noon and 6 pm, its bells play a chorale written by Sibelius."
+    "url": "https://www.helsinginseurakunnat.fi/kallionkirkko",
+    "fr": "Une tour de granit gris perchée si haut que les navires la voyaient en mer — et dont les cloches jouent du Sibelius deux fois par jour !",
+    "en": "A towering grey-granite landmark visible far out at sea, whose bells ring a melody composed by Jean Sibelius twice daily!",
+    "fi": "Kallion harmaagraniittinen maamerkki, jonka kellot soittavat Jean Sibeliuksen säveltämän sävelmän kahdesti päivässä!",
+    "photoUrl": "https://upload.wikimedia.org/wikipedia/commons/3/37/Kallio_church%2C_Helsinki_2004-06.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "photoCredit": "Wikimedia Commons",
+    "longDescription": {
+      "fr": "Au sommet de l'axe de Unioninkatu et Siltasaarenkatu, la silhouette romantique nationale de l'église de Kallio domine tout le nord du centre-ville comme un phare de pierre. À l'intérieur, fresques Jugendstil et bois sculptés baignent dans un calme surprenant.",
+      "en": "Crowning the long straight vista looking north from downtown, Kallio Church rises like a National Romantic granite lighthouse, hiding warm Art Nouveau woodcarvings and frescoes inside.",
+      "fi": "Pitkän katuakselin päässä kohoava Lars Sonckin suunnittelema Kallion kirkko vartioi kaupunkia kuin harmaagraniittinen majakka."
+    },
+    "tips": {
+      "fr": "Soyez sur le parvis à 12 h 00 ou à 18 h 00 pile : sept cloches de bronze venues d'Allemagne jouent une mélodie composée spécialement pour l'église par Jean Sibelius !",
+      "en": "Stand outside at exactly 12:00 noon or 6:00 pm to hear seven bronze bells play the chorale Jean Sibelius composed specifically for this tower!",
+      "fi": "Seiso kirkon edustalla tasan klo 12 tai klo 18 kuullaksesi seitsemän pronssikellon soittavan Jean Sibeliuksen varta vasten säveltämän koraalin!"
+    },
+    "history": {
+      "classic": {
+        "fr": "Dessinée par Lars Sonck dans un style mêlant Romantisme national et Art nouveau, l'église fut consacrée en 1912.",
+        "en": "Designed by architect Lars Sonck blending National Romanticism and Art Nouveau, the granite church was consecrated in 1912.",
+        "fi": "Lars Sonckin suunnittelema kansallisromanttinen ja jugendvaikutteinen graniittikirkko vihittiin käyttöön vuonna 1912."
+      },
+      "unusual": {
+        "fr": "Son clocher culmine à 94 mètres au-dessus du niveau de la mer : pendant la Seconde Guerre mondiale, son sommet servait de poste de guet aérien stratégique pour repérer les bombardiers approchant d'Helsinki !",
+        "en": "Rising 94 metres above sea level, its belfry served during World War II as a vital air-defence lookout post scanning the horizon for incoming bombers!",
+        "fi": "94 metriä merenpinnan yläpuolelle kohoava kellotorni toimi toisen maailmansodan aikana tärkeänä ilmavalvontapaikkana!"
+      }
+    }
   },
   {
     "id": "hel-123",
@@ -469,8 +1365,33 @@
     "latitude": 60.16744,
     "longitude": 24.9503,
     "url": "https://www.kappeli.fi/en/",
-    "fr": "Le café-restaurant de l’Esplanade où Sibelius retrouvait ses amis artistes.",
-    "en": "The Esplanade café-restaurant where Sibelius met his artist friends."
+    "fr": "La serre-verrière de 1867 au milieu des tilleuls où Sibelius, Eino Leino et Gallen-Kallela refaisaient le monde jusqu'à l'aube.",
+    "en": "An 1867 glass pavilion under Esplanadi’s lime trees where Sibelius and Finland’s Golden Age artists debated till dawn.",
+    "fi": "Esplanadin lehmuskujan lasipaviljonki vuodesta 1867, jossa Sibelius, Eino Leino ja Gallen-Kallela paransivat maailmaa.",
+    "longDescription": {
+      "fr": "Planté comme une lanterne de verre et de fonte au bout du parc de l'Esplanade face au kiosque à musique, Kappeli sert cafés du matin, pâtisseries et déjeuners nordiques depuis plus d'un siècle et demi sous ses lustres scintillants.",
+      "en": "Glowing like a cast-iron glass lantern at the harbour end of Esplanadi Park opposite an outdoor bandstand, Kappeli has poured morning coffees and festive dinners for over 150 years.",
+      "fi": "Esplanadin puiston päässä vastapäätä soittolavaa loistava Kappeli on tarjoillut kahvia ja juhlaillallisia jo yli puolen vuosisadan ja vuosisadan ajan."
+    },
+    "tips": {
+      "fr": "Pas besoin de réserver un grand repas : le côté Café (entrée ouest sous la verrière) accueille librement pour un simple café-brioche face aux concerts gratuits d'été du kiosque !",
+      "en": "You don't need a full dinner reservation: enter the Café wing on the west side for coffee and pastry right opposite free summer bandstand concerts!",
+      "fi": "Koko illallista ei tarvitse varata: länsipäädyn kahvilapuolelle voi poiketa pelkälle kahville ja leivokselle puiston soittolavaa vastapäätä!"
+    },
+    "history": {
+      "classic": {
+        "fr": "Ouvert en 1867 par le confiseur Jeremias Ekblom sur les plans de Hampus Dalström, son surnom « Kappeli » (« la Chapelle ») venait d'un ancien kiosque à lait voisin tenu par un vendeur surnommé le Pasteur.",
+        "en": "Opened in 1867, its name 'Kappeli' ('The Chapel') came from an earlier wooden milk booth here run by a pious stallholder nicknamed 'Pastor'.",
+        "fi": "Vuonna 1867 avattu ravintola peri 'Kappeli'-nimensä paikalla aiemmin seisseestä pienestä maitokojusta."
+      },
+      "unusual": {
+        "fr": "Vers 1890, le restaurateur Wetterhoff passait un accord tacite avec les jeunes artistes sans le sou : le poète Eino Leino ou les peintres offraient croquis et fresques murales au sous-sol contre des assiettes chaudes — œuvres toujours visibles aujourd'hui !",
+        "en": "In the 1890s, sympathetic restaurateur Onni Wetterhoff let broke young Golden Age painters pay off their lunch bills by painting frescoes straight onto the cellar walls—still preserved downstairs!",
+        "fi": "1890-luvulla ravintoloitsija Onni Wetterhoff antoi rahattomien nuorten mestarien maksaa laskunsa maalaamalla teoksia kellarisalin seinille – ja ne ovat tallella yhä!"
+      }
+    },
+    "photoUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/68/Esplanade_Chapel_restaurant_in_Helsinki%2C_Finland%2C_2021_January.jpg/960px-Esplanade_Chapel_restaurant_in_Helsinki%2C_Finland%2C_2021_January.jpg?utm_source=fi.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "photoCredit": "Wikimedia Commons"
   },
   {
     "id": "hel-124",
@@ -480,8 +1401,21 @@
     "latitude": 60.1737,
     "longitude": 24.93507,
     "url": "https://musiikkitalo.fi/en/",
-    "fr": "La maison de la musique, qui abrite aussi l’Académie Sibelius.",
-    "en": "The music centre, also home to the Sibelius Academy."
+    "fr": "Une salle de concert en forme de vignoble enterrée sous une pelouse publique où tout le monde peut grimper gratuitement !",
+    "en": "A world-class vineyard-style concert hall tucked beneath a sloping public roof terrace anyone can walk up for free!",
+    "fi": "Maailmanluokan konserttitalo, jonka viistoon laskevalle kattotasanteelle kuka tahansa voi kiivetä vapaasti!",
+    "longDescription": {
+      "fr": "Face au Parlement, Musiikkitalo cache sous son toit incliné le foyer commun des deux grands orchestres symphoniques d'Helsinki et de l'Académie Sibelius. Ses foyers lumineux, son café et souvent des répétitions ou concerts d'étudiants en journée sont grands ouverts aux curieux.",
+      "en": "Facing Parliament House, Musiikkitalo unites two symphony orchestras and the Sibelius Academy under a copper-and-glass roof ramp—with bright public foyers and frequent free student recitals.",
+      "fi": "Eduskuntataloa vastapäätä Musiikkitalo kokoaa saman katon alle kaksi sinfoniaorkesteria, Sibelius-Akatemian ja kaikille avoimet valoisat lämpiöt."
+    },
+    "tips": {
+      "fr": "Regardez au milieu de la pelouse sur le toit : une sculpture géante d'un homme en costume chantant la bouche grande ouverte (« Laulupuu / Gaïa », 6 mètres de haut) monte la garde devant le Parlement !",
+      "en": "Walk up the exterior roof terrace to meet ' Chant / Pikku jättiläinen'—a surreal 6-metre-tall sculpture of a suited man singing open-mouthed toward Parliament!",
+      "fi": "Kävele ulkoterassille tervehtimään kuusimetristä pukuun pukeutunutta laulajaveistosta, joka laulaa suu ammollaan kohti Eduskuntataloa!"
+    },
+    "photoUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c3/Helsinki_Music_Centre_%2888289%29.jpg/960px-Helsinki_Music_Centre_%2888289%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "photoCredit": "Wikimedia Commons"
   },
   {
     "id": "hel-125",
@@ -491,7 +1425,342 @@
     "latitude": 60.18206,
     "longitude": 24.91334,
     "url": "https://palvelukartta.hel.fi/en/unit/23211",
-    "fr": "Une œuvre abstraite d’Eila Hiltunen, inaugurée en 1967.",
-    "en": "An abstract work by Eila Hiltunen, unveiled in 1967."
+    "fr": "Six cents tuyaux d'acier soudés à la main qui chantent dans le vent marin — et qui ont déclenché une tempête parce qu'il manquait la tête de Sibelius !",
+    "en": "Six hundred hand-welded steel pipes humming in the sea breeze—which sparked an uproar because Sibelius’s face wasn't on it!",
+    "fi": "Kuusisataa käsin hitsattua teräsputkea merituulessa – teos, joka nostatti myrskyn, koska siitä puuttui Sibeliuksen kasvot!",
+    "longDescription": {
+      "fr": "Suspendue au-dessus d'un rocher de Töölö au milieu des bouleaux, la sculpture monumentale de 24 tonnes d'Eila Hiltunen évoque à la fois des grandes orgues, une forêt d'hiver et l'onde sonore de Finlandia. On peut marcher droit dessous et écouter l'écho de sa propre voix dans les tubes.",
+      "en": "Floating above a glacier-scoured granite outcrop among Töölö’s birches, Eila Hiltunen’s 24-tonne stainless-steel sculpture suggests organ pipes, northern forests and soundwaves—step right underneath and hum into the tubes!",
+      "fi": "Töölön rantakallion yllä leijuva Eila Hiltusen 24-tonninen teräsveistos vangitsee metsän ja musiikin liikkeeseen – astu putkien alle kuuntelemaan tuulen huminaa."
+    },
+    "tips": {
+      "fr": "Venez tôt le matin ou en soirée pour éviter les cars touristiques, glissez la tête sous les gros tuyaux pour entendre la résonance du vent, puis descendez 150 mètres au sud boire un chocolat chaud au Café Regatta !",
+      "en": "Come early morning or evening to dodge tour buses, step right underneath the steel pipes to hear the wind resonate, then walk 150 metres south to Café Regatta for a cinnamon bun!",
+      "fi": "Tule aamulla tai illalla turistibussien ulkopuolella, kuuntele tuulen kaiku putkien alla ja kävele sen jälkeen 150 metriä etelään Café Regattaan pullalle!"
+    },
+    "history": {
+      "classic": {
+        "fr": "Sculpté et soudé pendant six ans par l'artiste Eila Hiltunen, le monument de 600 tubes d'acier inoxydable a été inauguré le 7 septembre 1967.",
+        "en": "Hand-textured and welded over six years by sculptor Eila Hiltunen from 600 acid-proof steel pipes, the monument was unveiled on 7 September 1967.",
+        "fi": "Kuvanveistäjä Eila Hiltusen kuuden vuoden ajan hitsaama 600 teräsputken monumentti paljastettiin 7. syyskuuta 1967."
+      },
+      "unusual": {
+        "fr": "Quand les Helsinkois ont découvert en 1961 que le monument choisi était abstrait, le scandale fut tel qu'Eila Hiltunen a dû ajouter à côté un portrait figuratif du visage de Sibelius sur le rocher voisin pour calmer les conservateurs furieux !",
+        "en": "When citizens learned in 1961 the winning design was abstract, the public outcry grew so fierce that Hiltunen had to add a separate figurative bust of Sibelius’s face on the rock beside it to appease critics!",
+        "fi": "Abstrakti voittajaehdotus nostatti 1960-luvulla niin kiivaan kansalaisväittelyn, että Hiltusen täytyi lisätä viereiselle kalliolle erillinen Sibeliuksen kasvokuva rauhoittaakseen arvostelijat!"
+      }
+    }
+  },
+  {
+    "id": "hel-126",
+    "kind": 2,
+    "name": "Oodi",
+    "address": "Töölönlahdenkatu 4",
+    "url": "https://oodihelsinki.fi/en/",
+    "latitude": 60.17397,
+    "longitude": 24.93816,
+    "fr": "Le salon géant en bois d'Helsinki : on y emprunte des livres, des guitares, des machines à coudre et des imprimantes 3D gratuitement.",
+    "en": "Helsinki's giant wooden living room: borrow books, guitars, sewing machines and 3D printers for free.",
+    "fi": "Helsingin puinen olohuone: lainaa kirjoja, kitaroita, ompelukoneita ja 3D-tulostimia maksutta.",
+    "longDescription": {
+      "fr": "Inaugurée en 2018 face au Parlement, Oodi réinvente l'idée même de bibliothèque publique. Rez-de-chaussée ouvert sur la ville, atelier créatif bruissant au deuxième niveau, et « Paradis des livres » baigné de lumière sous un plafond nuage au dernier étage.",
+      "en": "Opened in 2018 facing Parliament, Oodi reinvents what a public library can be: bustling civic hall below, maker-space workshops in the middle, and a serene cloud-ceilinged 'Book Heaven' on top.",
+      "fi": "Vuonna 2018 Eduskuntataloa vastapäätä avattu Oodi yhdistää kansalaistorin, kaupunkiverstaan ja ylimmän kerroksen valoisan Kirjataivaan."
+    },
+    "tips": {
+      "fr": "Montez au 3e étage et sortez sur le balcon des citoyens face au Parlement pour l’une des meilleures vues gratuites du centre.",
+      "en": "Head to the 3rd-floor Citizens’ Balcony facing Parliament for one of the best free views in downtown Helsinki.",
+      "fi": "Käy kolmannen kerroksen Kansalaisparvekkeella Eduskuntataloa vastapäätä ihailemassa ilmaisia keskustanäkymiä."
+    },
+    "history": {
+      "classic": {
+        "fr": "Dessinée par ALA Architects et offerte pour le centenaire de l’indépendance finlandaise (2018).",
+        "en": "Designed by ALA Architects and gifted to mark Finland’s centenary of independence (2018).",
+        "fi": "ALA Arkkitehtien suunnittelema Oodi avattiin Suomen satavuotisjuhlan lahjaksi vuonna 2018."
+      },
+      "unusual": {
+        "fr": "Au lieu d’être enfermés dans des salles silencieuses, les 100 000 livres sont triés en sous-sol par des robots qui se promènent sous vos pieds avant de monter par un ascenseur automatique.",
+        "en": "Beneath your feet, automated sorting robots shuttle Oodi’s 100,000 books into lifts before bringing them upstairs to Book Heaven.",
+        "fi": "Kellarissa älykkäät robotit lajittelevat Oodin 100 000 kirjaa automaattisesti ennen niiden nostamista yläkertaan."
+      }
+    }
+  },
+  {
+    "id": "hel-127",
+    "kind": 2,
+    "name": "Kansalliskirjasto",
+    "address": "Unioninkatu 36",
+    "url": "https://www.kansalliskirjasto.fi/en",
+    "latitude": 60.17041,
+    "longitude": 24.95027,
+    "fr": "La plus belle salle néoclassique de Finlande : coupoles pastel, balcons en fer forgé et silence feutré.",
+    "en": "Finland’s grandest neoclassical library: pastel domes, wrought-iron balconies and hushed awe.",
+    "fi": "Suomen upein uusklassistinen kirjasto: pastellinvärisiä kupoleita ja hiljaista kauneutta.",
+    "longDescription": {
+      "fr": "À deux pas de la place du Sénat, la Bibliothèque nationale signée Carl Ludvig Engel ouvre librement sa rotonde peinte en trompe-l'œil. On y chuchote par respect pour les étudiants, mais l'entrée est gratuite pour admirer la voûte étoilée.",
+      "en": "Steps from Senate Square, Carl Ludvig Engel’s National Library opens its pastel frescoed rotunda to curious visitors free of charge.",
+      "fi": "Senaatintorin kupeessa Carl Ludvig Engelin suunnitteleman Kansalliskirjaston kupolisaliin pääsee kurkistamaan maksutta."
+    },
+    "tips": {
+      "fr": "Déposez sac et manteau dans les casiers gratuits à l’entrée et entrez sur la pointe des pieds dans la salle nord.",
+      "en": "Leave bags and coats in the free lockers at the entrance and step quietly into the north hall.",
+      "fi": "Jätä takki ja laukku ilmaisiin kaappeihin eteisessä ja kurkista hiljaa pohjoissaliin."
+    },
+    "history": {
+      "classic": {
+        "fr": "Dessinée par Carl Ludvig Engel et achevée en 1840–1845 après le transfert de l’université depuis Turku.",
+        "en": "Designed by Carl Ludvig Engel and completed in 1840–1845 after the university relocated from Turku.",
+        "fi": "Carl Ludvig Engelin suunnittelema kirjasto valmistui vuosina 1840–1845 yliopiston muutettua Turusta."
+      },
+      "unusual": {
+        "fr": "Elle possède encore une salle de dépôt légal contenant quasiment chaque journal, affiche et brochure imprimés en Finlande depuis le XIXe siècle.",
+        "en": "Its legal-deposit vaults preserve nearly every newspaper, leaflet and poster printed in Finland since the 1800s.",
+        "fi": "Sen vapaakappalekokoelmissa säilyy lähes jokainen Suomessa 1800-luvulta asti painettu lehti ja juliste."
+      }
+    }
+  },
+  {
+    "id": "hel-128",
+    "kind": 4,
+    "name": "Teurastamo",
+    "address": "Työpajankatu 2",
+    "url": "https://teurastamo.com/en/",
+    "latitude": 60.18908,
+    "longitude": 24.97188,
+    "fr": "Les anciens abattoirs de 1933 reconvertis en cour gourmande, distillerie, boulangerie et barbecues libres.",
+    "en": "Helsinki’s 1933 former slaughterhouse turned lively courtyard food court, distillery and public grill.",
+    "fi": "Vuoden 1933 entinen teurastamo, josta tuli rento ruokapiha, tislaamo ja kaikille avoin grillialue.",
+    "longDescription": {
+      "fr": "À Kalasatama, derrière un portail en briques jaunes, Teurastamo réunit torréfacteur, glacier artisanal, distillerie de gin et food court décontracté. En été, les habitants s'approprient les grands barbecues publics posés au milieu de la cour.",
+      "en": "In Kalasatama behind yellow-brick gates, Teurastamo gathers coffee roasters, craft ice cream, a gin distillery and casual kitchens around a communal outdoor grill.",
+      "fi": "Kalasataman keltaisen tiiliportin takaa löytyy paahtimo, jäätelötehdas, tislaamo ja yhteinen pihagrilli."
+    },
+    "tips": {
+      "fr": "Vérifiez le programme des marchés nocturnes et apéros d’été sur le site officiel : les samedis ensoleillés, la cour ne désemplit pas.",
+      "en": "Check the official calendar for summer night markets and courtyard tastings on sunny Saturdays.",
+      "fi": "Tarkista kesätapahtumat ja lauantaimarkkinat viralliselta sivulta ennen vierailua."
+    }
+  },
+  {
+    "id": "hel-129",
+    "kind": 7,
+    "name": "Marimekko",
+    "address": "Pohjoisesplanadi 33",
+    "url": "https://www.marimekko.com/",
+    "latitude": 60.16761,
+    "longitude": 24.94378,
+    "fr": "La maison mère des coquelicots Unikko et des tissus joyeux nés en Finlande en 1951.",
+    "en": "The flagship home of iconic Unikko poppies and bold Finnish printed textiles since 1951.",
+    "fi": "Ikonisten Unikko-kuosien ja rohkeiden suomalaisten tekstiilien lippulaivamyymälä vuodesta 1951.",
+    "longDescription": {
+      "fr": "Sur l'Esplanade, cette boutique vitrine déploie robes rayées, céramiques et rouleaux de tissus colorés qui éclairent les longs hivers nordiques. Un incontournable du shopping design d'Helsinki.",
+      "en": "On Esplanadi, this flagship showcases bold striped shirts, ceramics and bolts of printed cotton designed to brighten dark Nordic winters.",
+      "fi": "Esplanadin myymälä esittelee raitapaidat, keramiikan ja värikkäät kankaat keskellä Helsinkiä."
+    },
+    "tips": {
+      "fr": "Si vous cherchez des tissus au mètre à prix doux, poussez jusqu’à l’outlet d’usine Marimekko à Herttoniemi (ligne de métro est).",
+      "en": "For discounted fabrics and archive prints, hop on the metro east to the Marimekko Factory Outlet in Herttoniemi.",
+      "fi": "Edullisempia kankaita ja löytöjä varten kannattaa poiketa metrolla Herttoniemen tehtaanmyymälässä."
+    }
+  },
+  {
+    "id": "hel-130",
+    "kind": 4,
+    "name": "Hietalahden kauppahalli",
+    "address": "Lönnrotinkatu 34",
+    "url": "https://hietalahdenkauppahalli.fi/en/",
+    "latitude": 60.16304,
+    "longitude": 24.92943,
+    "fr": "La halle food court la plus vivante d’Helsinki : tapas, ramen, poisson fumé et terrasse ensoleillée place Hietalahti.",
+    "en": "Helsinki’s liveliest food-hall hangout: ramen, tapas, smoked fish and sunny outdoor terraces on Hietalahti Square.",
+    "fi": "Helsingin eläväisin ruokahalli: ramenia, tapaksia, savukalaa ja aurinkoinen terassi Hietalahdentorilla.",
+    "longDescription": {
+      "fr": "À l'ouest du centre, cette grande halle néo-Renaissance de 1903 rassemble des micro-comptoirs du monde entier autour d'une allée centrale gourmande. L'été, tout le quartier déborde sur le parvis avec le célèbre marché aux puces d'Hietalahti juste devant.",
+      "en": "West of downtown, this 1903 brick market hall gathers independent food stalls from around the globe—spilling outdoors every summer alongside Helsinki’s famous Hietalahti flea market.",
+      "fi": "Vuoden 1903 tiilihalli kokoaa maailman makuja saman katon alle, ja kesäisin tunnelma leviää ulos kuuluisan Hietalahden kirpputorin viereen."
+    },
+    "tips": {
+      "fr": "En été, combinez votre déjeuner sous la halle avec une chasse aux trésors vintage sur le marché aux puces extérieur (fermé quand il pleut fort).",
+      "en": "In summer, pair lunch inside the hall with vintage treasure-hunting at the outdoor flea market right outside.",
+      "fi": "Kesällä yhdistä lounas hallissa ulkona pyörivään Hietalahden kirpputoriin."
+    },
+    "history": {
+      "classic": {
+        "fr": "Dessinée par Selim A. Lindqvist et ouverte en 1903 pour désengorger le port sud, la halle est l’une des trois grandes halles historiques d’Helsinki.",
+        "en": "Designed by Selim A. Lindqvist and opened in 1903, it is one of Helsinki’s three historic covered market halls.",
+        "fi": "Selim A. Lindqvistin suunnittelema ja vuonna 1903 avattu halli on yksi Helsingin kolmesta historiallisesta kauppahallista."
+      },
+      "unusual": {
+        "fr": "Le bâtiment fut restauré puis converti en temple moderne de la cuisine de rue après avoir frôlé l’oubli dans les années 1990 — preuve qu’à Helsinki, un bon bol de soupe bat toujours les supermarchés !",
+        "en": "After struggling in the 1990s, the hall reinvented itself as a bustling street-food hub while keeping every original brick arch intact.",
+        "fi": "Hiljaisempien 1990-luvun vuosien jälkeen halli nousi uuteen kukoistukseen katuruokakeitaana alkuperäiset tiilikaaret säilyttäen."
+      }
+    }
+  },
+  {
+    "id": "hel-131",
+    "kind": 6,
+    "name": "Pihlajasaari",
+    "address": "Pihlajasaari (ferry depuis Merisatamanranta)",
+    "url": "https://www.hel.fi/en/culture-and-leisure/outdoor-activities-parks-and-nature-destinations/islands/pihlajasaari",
+    "latitude": 60.13982,
+    "longitude": 24.91728,
+    "fr": "Dix minutes de bateau pour atteindre l’île-plage culte d’Helsinki : cabines en bois colorées, sable fin et rochers chauds.",
+    "en": "A ten-minute boat ride to Helsinki’s beloved beach island: pastel wooden changing cabins, fine sand and sun-warmed rocks.",
+    "fi": "Kymmenen minuutin venematka Helsingin rakastetuimmalle rantasaarelle: värikkäitä uimakoppeja, hiekkaa ja lämpimiä rantakallioita.",
+    "longDescription": {
+      "fr": "C'est l'escapade balnéaire préférée des locaux : deux petites îles reliées par un pont piéton, une eau claire sur fond de voiliers et des cabines de bain vintage rayées qui donnent des airs de carte postale nordique.",
+      "en": "Locals’ favourite summer escape: two rocky islets linked by a footbridge, clear Baltic coves and vintage painted bathhouses straight off a Nordic postcard.",
+      "fi": "Kaupunkilaisten suosikkikesäsaari: kaksi kävelysillalla yhdistettyä saarta, hiekkarantoja ja nostalgisia uimakoppeja."
+    },
+    "tips": {
+      "fr": "Les bateaux-bus JT-Line partent de Merisatamanranta (près de Café Carusel) d’avril à octobre ; hors saison, l’île ne dispose pas de desserte régulière.",
+      "en": "Catch the summer waterbus from Merisatamanranta (near Café Carusel) from spring to early autumn.",
+      "fi": "Kesäisin vesibussi kulkee Merisatamanrannasta Café Caruselin läheltä keväästä alkusyksyyn."
+    }
+  },
+  {
+    "id": "hel-132",
+    "kind": 5,
+    "name": "Vallisaari",
+    "address": "Vallisaari (ferry depuis Kauppatori)",
+    "url": "https://www.nationalparks.fi/vallisaari",
+    "latitude": 60.13879,
+    "longitude": 25.00766,
+    "fr": "L’île forteresse voisine de Suomenlinna où la nature sauvage a tranquillement repris possession des anciens remparts.",
+    "en": "Suomenlinna’s wilder neighbour island, where lush forest and coastal trails have quietly reclaimed old stone fortifications.",
+    "fi": "Suomenlinnan villimpi naapurisaari, jossa rehevä luonto on vallannut vanhat vallitukset takaisin.",
+    "longDescription": {
+      "fr": "Longtemps fermée au public comme base militaire, Vallisaari s'est ouverte en 2016 : étangs secrets, tunnels anciens, sentier panoramique sur l'archipel et papillons rares sur les prairies fleuries.",
+      "en": "Closed to the public for decades as a military zone, Vallisaari opened in 2016 with hidden ponds, clifftop lookouts and meadows bursting with rare butterflies.",
+      "fi": "Vuosikymmeniä suljettuna ollut sotilassaari avautui vuonna 2016: näköalapaikkoja, lampia ja harvinaisia perhosniittyjä."
+    },
+    "tips": {
+      "fr": "En haute saison, suivez la boucle balisée de 3 km jusqu’au belvédère Aleksanterinpatteri pour la vue sur Suomenlinna et le large.",
+      "en": "Follow the marked 3 km loop up to the Aleksanterinpatteri lookout for sweeping views over Suomenlinna and the sea.",
+      "fi": "Kierrä merkitty 3 km rengasreitti Aleksanterinpatterin näköalapaikalle asti."
+    }
+  },
+  {
+    "id": "hel-133",
+    "kind": 2,
+    "name": "Seurasaaren ulkomuseo",
+    "address": "Seurasaari",
+    "url": "https://www.kansallismuseo.fi/en/seurasaari-open-air-museum",
+    "latitude": 60.18303,
+    "longitude": 24.88547,
+    "fr": "Toute la Finlande en bois réunie sur une île paisible : fermes anciennes, église de 1686 et écureuils peu timides.",
+    "en": "Historic wooden Finland gathered on one peaceful island: centuries-old farmsteads, a 1686 church and famously bold squirrels.",
+    "fi": "Koko vanha puu-Suomi yhdellä rauhallisella saarella: historiallisia talonpoikaistaloja, vuoden 1686 kirkko ja kesyjä oravia.",
+    "longDescription": {
+      "fr": "On traverse le long pont blanc en bois pour changer d'époque : près de 87 bâtiments ruraux démontés dans toute la Finlande et remontés ici au milieu des pins forment une promenade intemporelle, avec les grands feux de Juhannus au solstice d'été.",
+      "en": "Cross the white wooden footbridge into another century: 87 traditional timber buildings brought from across Finland stand among tall pines, hosting famous Midsummer bonfires every June.",
+      "fi": "Valkoisen puusillan yli astutaan menneeseen: 87 eri puolilta Suomea tuotua historiallista rakennusta seisoo mäntyjen keskellä."
+    },
+    "tips": {
+      "fr": "L’accès aux sentiers de l’île est gratuit toute l’année ; seul l’intérieur des maisons anciennes est payant en été.",
+      "en": "Walking the island trails is free year-round; tickets only apply to enter the historic wooden interiors in summer.",
+      "fi": "Saaren poluille on vapaa pääsy ympäri vuoden; sisätilat ovat avoinna kesäkaudella."
+    }
+  },
+  {
+    "id": "hel-134",
+    "kind": 5,
+    "name": "Sinebrychoffin puisto",
+    "address": "Bulevardi 40",
+    "url": "https://www.hel.fi/en/culture-and-leisure/outdoor-activities-parks-and-nature-destinations/parks/sinebrychoff-park",
+    "latitude": 60.16206,
+    "longitude": 24.93265,
+    "fr": "« Koffin puisto » : la colline favorite d’Helsinki pour la luge en hiver et les pique-niques dorés en fin d’après-midi.",
+    "en": "“Koffin puisto”: Helsinki’s go-to hill for sledding in winter and golden-hour picnics in summer.",
+    "fi": "Koffin puisto: helsinkiläisten lempimäki talven pulkkalaskuun ja kesäiltojen piknikkeihin.",
+    "longDescription": {
+      "fr": "Caché juste derrière l'ancien palais de la brasserie Sinebrychoff à Punavuori, ce parc vallonné offre pelouses pentues, petite tour octogonale en pierre et vue dégagée sur les toits de brique d'Eira et Punavuori.",
+      "en": "Tucked behind the historic Sinebrychoff brewery mansion in Punavuori, this rolling hillside park pairs picnic lawns with a miniature stone lookout tower.",
+      "fi": "Punavuoren Sinebrychoffin museon takana kohoava kumpuileva puisto yhdistää pikniknurmikot ja pienen kivitornin."
+    },
+    "tips": {
+      "fr": "Faites le tour de la petite tour en pierre tout en haut de la butte : elle marque la plus belle perspective sur le quartier de Punavuori.",
+      "en": "Climb to the little stone tower at the top of the slope for the best vantage over Punavuori’s rooftops.",
+      "fi": "Kiipeä mäen huipulle pienen kivitornin juurelle ihailemaan Punavuoren kattoja."
+    }
+  },
+  {
+    "id": "hel-135",
+    "kind": 4,
+    "name": "Hietalahden kirpputori",
+    "address": "Hietalahdentori",
+    "url": "https://www.hel.fi/en/business-and-work/entrepreneurs-and-businesses/markets-and-squares/hietalahti-market-square",
+    "latitude": 60.16265,
+    "longitude": 24.92991,
+    "fr": "Le grand marché aux puces en plein air d’Helsinki : verrerie vintage Iittala, vinyles et trouvailles nordiques à chiner devant la halle.",
+    "en": "Helsinki’s beloved open-air flea market: vintage Iittala glassware, vinyl and quirky Nordic finds right beside the market hall.",
+    "fi": "Helsingin klassisin ulkokirpputori: vintage-lasia, vinyylejä ja arjen aarteita kauppahallin edustalla.",
+    "longDescription": {
+      "fr": "Dès les beaux jours, la place pavée devant Hietalahden kauppahalli se remplit de tréteaux débordant de lampes rétro, céramiques Arabia, vestes en laine et curiosités de greniers finlandais. Même sans acheter, flâner entre les stands raconte cinquante ans de vie quotidienne à Helsinki.",
+      "en": "From spring through early autumn, the cobbled square outside Hietalahti Market Hall fills with trestle tables stacked with retro lamps, Arabia ceramics, wool coats and Attic curios.",
+      "fi": "Keväästä syksyyn Hietalahden tori täyttyy pöydistä, joilla kimaltelevat Arabia-astiat, retrolamput ja löydöt kodeista."
+    },
+    "tips": {
+      "fr": "Saison principalement du printemps au début d’automne (tôt le matin pour les meilleures pièces de design) ; prévoyez un petit sac en toile et quelques pièces.",
+      "en": "Peak flea-market season runs spring to early autumn—arrive early on sunny Saturdays for the best vintage design pieces.",
+      "fi": "Paras sesonki on keväästä alkusyksyyn – saavu aurinkoisena lauantaina ajoissa parhaiden löytöjen perään."
+    }
+  },
+  {
+    "id": "hel-136",
+    "kind": 4,
+    "name": "Hakaniemen tori & kirpputori",
+    "address": "Hakaniementori",
+    "url": "https://www.hel.fi/en/business-and-work/entrepreneurs-and-businesses/markets-and-squares/hakaniemi-market-square",
+    "latitude": 60.17947,
+    "longitude": 24.9513,
+    "fr": "Le marché populaire de Hakaniemi, célèbre pour ses stands de café, ses légumes locaux et son grand marché aux puces du premier dimanche du mois.",
+    "en": "Hakaniemi’s bustling neighbourhood square, famous for coffee tents, seasonal produce and its lively first-Sunday flea market.",
+    "fi": "Hakaniemen vilkas tori, joka tunnetaan kahviteltoista, satokauden herkuista ja kuukauden ensimmäisen sunnuntain maalaismarkkinoista.",
+    "longDescription": {
+      "fr": "Moins touristique que le port sud, la place de Hakaniemi est le vrai cœur commerçant de l'est du centre : marchands de baies, boulangers, chineurs et habitués s'y retrouvent autour des grandes tentes rouges et orange.",
+      "en": "More local than South Harbour, Hakaniemi Square is the working heart of Helsinki’s east side—berries, pastries and weekend treasure-hunting under colourful tents.",
+      "fi": "Kauppatoria paikallisempi Hakaniementori kokoaa marjanmyyjät, kahvittelijat ja kirppiskiertelijät saman torin äärelle."
+    },
+    "tips": {
+      "fr": "Le premier dimanche de chaque mois, les grands marchés traditionnels (« Maalaismarkkinat ») doublent la taille des étals.",
+      "en": "On the first Sunday of every month, the expanded country market packs the entire square with regional producers and vintage finds.",
+      "fi": "Kuukauden ensimmäisenä sunnuntaina tori laajenee perinteisiksi maalaismarkkinoiksi."
+    }
+  },
+  {
+    "id": "hel-137",
+    "kind": 4,
+    "name": "The Train Factory (Konepaja)",
+    "address": "Bruno Granholmin kuja 2",
+    "url": "https://www.thetrainfactory.fi/",
+    "latitude": 60.19319,
+    "longitude": 24.94636,
+    "fr": "Les anciens ateliers ferroviaires en briques rouges de Vallila reconvertis en grand food court vibrant et repaire culturel.",
+    "en": "Vallila’s historic red-brick railway workshops reborn as a lively food court and creative hub.",
+    "fi": "Vallilan vanha punatiilinen konepaja, josta tuli vilkas food court ja urbaani kohtaamispaikka.",
+    "longDescription": {
+      "fr": "À deux pas du quartier de Kallio, les immenses halles industrielles de Konepaja abritent aujourd'hui des comptoirs gourmands du monde entier (street food, nouilles, mezze, smash burgers, cafés et bars), le tout sous de superbes verrières et charpentes d'usine de 1903.",
+      "en": "Just north of Kallio, the soaring 1903 red-brick locomotive halls of Konepaja now host global street-food counters, craft bars and cafes beneath original steel trusses and skylights.",
+      "fi": "Kallion kupeessa vuoden 1903 punatiiliset veturihallit kokoavat katuruokakojuja, baareja ja kahviloita korkeiden kattoikkunoiden alle."
+    },
+    "tips": {
+      "fr": "Parfait pour un déjeuner ou un dîner en groupe quand personne n’a envie de la même cuisine — et continuez ensuite la promenade dans les cours de briques rouges de Konepaja.",
+      "en": "Ideal for a group meal when everyone craves something different—then wander the restored red-brick Konepaja courtyards outside.",
+      "fi": "Erinomainen ryhmäruokapaikka, kun jokainen haluaa eri keittiön – kierrä lopuksi Konepajan punatiiliset sisäpihat."
+    },
+    "history": {
+      "classic": {
+        "fr": "Construits en 1903 sur les plans de Bruno Granholm, les ateliers de Pasila / Konepaja ont réparé les locomotives et wagons des chemins de fer finlandais pendant près d’un siècle.",
+        "en": "Designed by Bruno Granholm and built in 1903, these sprawling brick workshops maintained Finland’s trains and carriages for nearly a century.",
+        "fi": "Bruno Granholmin suunnittelema vuoden 1903 konepaja huolsi Suomen vetureita ja junavaunuja lähes vuosisadan ajan."
+      },
+      "unusual": {
+        "fr": "La ruelle s’appelle Bruno Granholmin kuja en hommage à l’architecte qui a dessiné non seulement cette usine, mais aussi des centaines de gares en bois romantique partout en Finlande !",
+        "en": "The courtyard lane honours architect Bruno Granholm, who designed not just this factory but hundreds of Finland’s storybook wooden railway stations!",
+        "fi": "Kuja on nimetty arkkitehti Bruno Granholmin mukaan, joka piirsi myös satoja Suomen romanttisista puurautatieasemista!"
+      }
+    }
   }
 ]

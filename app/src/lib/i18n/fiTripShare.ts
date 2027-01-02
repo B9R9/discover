@@ -1,6 +1,6 @@
 // Finnois — Matkan jakaminen
 export const fiTripShare = {
-  'tripShare.title': 'Jaa matka',
+  'tripShare.title': 'Jaa « {name} »',
   'tripShare.kicker': 'Jaa reittisi',
   'tripShare.hint': 'Ystäväsi näkevät reittisi ja pysähtymisesi.',
   'tripShare.confirm': 'Jaa',

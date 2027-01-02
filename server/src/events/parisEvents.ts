@@ -8,7 +8,7 @@ const API =
   'https://opendata.paris.fr/api/explore/v2.1/catalog/datasets/que-faire-a-paris-/records';
 const USER_AGENT = 'Detour/0.1 (+https://github.com/B9R9/discover)';
 const FIELDS =
-  'id,title,lead_text,date_start,date_end,occurrences,address_name,address_zipcode,lat_lon,price_type,price_detail,qfap_tags,url';
+  'id,title,lead_text,date_start,date_end,occurrences,address_name,address_zipcode,lat_lon,price_type,price_detail,qfap_tags,url,cover_url,cover_credit';
 const PAGE = 100;
 const DAYS_AHEAD = 90;
 const DAY_MS = 86_400_000;
@@ -128,6 +128,13 @@ export function parseParisRecord(raw: Json, now: Date): DetourEvent[] {
   if (LOCAL_VENUES.test(placeName) || NOT_A_VENUE.test(placeName) || ACTIVITIES.test(title))
     return [];
   const price = clean(raw.price_detail, 200);
+  const coverUrl =
+    typeof raw.cover_url === 'string' &&
+    raw.cover_url.startsWith('https://') &&
+    raw.cover_url.length <= 500
+      ? raw.cover_url
+      : '';
+  const coverCredit = clean(raw.cover_credit, 160);
   const base = {
     title,
     theme: '',
@@ -140,6 +147,8 @@ export function parseParisRecord(raw: Json, now: Date): DetourEvent[] {
     priceNote: price.length <= 60 ? price : '',
     venueId: parisVenueId(placeName),
     url: typeof url === 'string' && url.startsWith('https://') ? url : '',
+    ...(coverUrl ? { imageUrl: coverUrl } : {}),
+    ...(coverUrl && coverCredit ? { imageCredit: coverCredit } : {}),
   };
   const period = slotOf(raw.date_start, raw.date_end);
   if (!period || period.endsAt < now.toISOString()) return [];

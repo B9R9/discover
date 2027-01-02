@@ -22,7 +22,8 @@ export function postgresEventsStore(sql: Sql): EventsStore {
       return sql<DetourEvent[]>`
         select id, title, kind, theme, description, place_name as "placeName", area,
           latitude, longitude, starts_at as "startsAt", ends_at as "endsAt", free,
-          price_note as "priceNote", venue_id as "venueId", url, texts
+          price_note as "priceNote", venue_id as "venueId", url,
+          image_url as "imageUrl", image_credit as "imageCredit", texts
         from events
         where coalesce(ends_at, starts_at + make_interval(hours => ${DEFAULT_HOURS})) >= now()
         order by starts_at

@@ -1,0 +1,33 @@
+{
+  "areaId": "fiskars",
+  "places": [
+    {
+      "name": "Fiskarsin ruukki (Ironworks)",
+      "category": "heritage",
+      "latitude": 60.1303,
+      "longitude": 23.5435,
+      "source": "https://fiskarsvillage.fi/"
+    },
+    {
+      "name": "Onoma Cooperative Gallery",
+      "category": "culture",
+      "latitude": 60.1294,
+      "longitude": 23.5426,
+      "source": "https://onoma.fi/"
+    },
+    {
+      "name": "Fiskarsin Panimo",
+      "category": "food",
+      "latitude": 60.1288,
+      "longitude": 23.5419,
+      "source": "https://fiskarsinpanimo.fi/"
+    },
+    {
+      "name": "Kupru (Copper Smithy)",
+      "category": "shop",
+      "latitude": 60.1307,
+      "longitude": 23.5439,
+      "source": "https://fiskarsvillage.fi/"
+    }
+  ]
+}

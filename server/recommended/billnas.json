@@ -1,0 +1,26 @@
+{
+  "areaId": "billnas",
+  "places": [
+    {
+      "name": "Billnäsin ruukki",
+      "category": "heritage",
+      "latitude": 60.0882,
+      "longitude": 23.6494,
+      "source": "https://billnas.fi/"
+    },
+    {
+      "name": "Iso Paja (Great Workshop)",
+      "category": "culture",
+      "latitude": 60.0879,
+      "longitude": 23.6502,
+      "source": "https://billnas.fi/"
+    },
+    {
+      "name": "Mustionjoki Riverside",
+      "category": "nature",
+      "latitude": 60.0888,
+      "longitude": 23.6486,
+      "source": "https://billnas.fi/"
+    }
+  ]
+}

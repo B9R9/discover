@@ -5,6 +5,6 @@ export const fiGalleryImport = {
   'galleryImport.hint': 'Valitse kuvia löytääksesi paikkoja.',
   'galleryImport.select': 'Valitse kuvat',
   'galleryImport.import': 'Tuo',
-  'galleryImport.done': 'Tuotu.',
+  'galleryImport.done': '{count} tuotu.',
   'galleryImport.error.invalid': 'Tarkista kuvat.',
 };

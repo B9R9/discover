@@ -11,14 +11,7 @@ import {
 import type { SharedWalk } from '@discover/shared';
 import { useSQLiteContext } from 'expo-sqlite';
 import { useEffect, useMemo, useRef, useState } from 'react';
-import {
-  Pressable,
-  ScrollView,
-  StyleSheet,
-  Text,
-  View,
-  type NativeSyntheticEvent,
-} from 'react-native';
+import { ScrollView, StyleSheet, View, type NativeSyntheticEvent } from 'react-native';
 import * as Location from 'expo-location';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
@@ -29,8 +22,10 @@ import { CitySwitch } from '@/components/CitySwitch';
 import { EventVenueCard } from '@/components/EventVenueCard';
 import { EventVenueLayers, PlaceEventBadges } from '@/components/EventVenueLayers';
 import { PlaceBubble, WalkBubble } from '@/components/MapBubbles';
+import { MapControls } from '@/components/MapControls';
 import { MapToggles } from '@/components/MapToggles';
 import { PlaceEvents } from '@/components/PlaceEvents';
+import { PlacePageModal } from '@/components/PlacePageModal';
 import { UserPositionLayers } from '@/components/UserPositionLayers';
 import { UserRouteLayers } from '@/components/UserRouteLayers';
 import { WalkLayers } from '@/components/WalkLayers';
@@ -51,7 +46,7 @@ import { fetchFootRoute } from '@/features/walks/footRoute';
 import { placesAlongWalk } from '@/features/walks/placesAlongWalk';
 import { pathBounds } from '@/features/walks/pathBounds';
 import { walkStartingAt } from '@/features/walks/walkStartingAt';
-import { spacing, radius, fonts } from '@/theme/tokens';
+import { spacing } from '@/theme/tokens';
 import { useTheme } from '@/theme/useTheme';
 
 // Marges autour d'une balade : les boutons sur les côtés, la fiche de la balade en bas.
@@ -84,6 +79,7 @@ function CityMap({ city }: { city: City }) {
   };
 
   const [selectedId, setSelectedId] = useState<string | null>(null);
+  const [openPlaceId, setOpenPlaceId] = useState<string | null>(null);
   const [selectedWalkId, setSelectedWalkId] = useState<string | null>(null);
   const [showEvents, setShowEvents] = useState(true);
   const [selectedVenueId, setSelectedVenueId] = useState<string | null>(null);
@@ -128,10 +124,13 @@ function CityMap({ city }: { city: City }) {
   const activeClips = useWalkClips(activeWalk);
   // Pendant une balade, les salles sont filtrées comme les lieux : à 200 m du tracé au plus.
   const venues = useMemo(() => {
-    const all = eventVenues(events ?? [], new Date());
+    const all = eventVenues(events ?? [], new Date(), city.id);
     return activeWalk ? placesAlongWalk(all, activeWalk) : all;
-  }, [events, activeWalk]);
-  const busyPlaces = useMemo(() => placesWithEvents(events ?? [], new Date()), [events]);
+  }, [events, activeWalk, city.id]);
+  const busyPlaces = useMemo(
+    () => placesWithEvents(events ?? [], new Date(), city.id),
+    [events, city.id],
+  );
   const selectedVenue = venues.find((venue) => venue.id === selectedVenueId) ?? null;
   const drawnWalks = useMemo(() => {
     if (activeWalk) return [activeWalk];
@@ -225,6 +224,11 @@ function CityMap({ city }: { city: City }) {
       camera.current?.flyTo({ center: start, zoom: 14, duration: 500 });
     }
   };
+
+  const availableCategories = useMemo(
+    () => [...new Set(guidePlaces.map((p) => p.category).filter(Boolean) as string[])],
+    [guidePlaces],
+  );
 
   // Lieux affichés : les catégories cochées et, pendant une balade, seulement autour du chemin
   const shownPlaces = useMemo(() => {
@@ -335,62 +339,27 @@ function CityMap({ city }: { city: City }) {
         <CitySwitch />
       </SafeAreaView>
 
-      {/* Boussole / indication nord en mode navigation */}
-      {navigationMode && heading !== null && (
-        <View
-          style={[styles.compass, { backgroundColor: colors.paperLight, borderColor: colors.ink }]}
-        >
-          <Text style={{ fontSize: 20 }}>🧭</Text>
-          <Text style={[styles.compassText, { color: colors.ink }]}>{Math.round(heading)}°</Text>
-        </View>
-      )}
-
       <MapToggles
         activeCategories={activeCategories}
+        availableCategories={availableCategories}
         onCategory={toggleCategory}
         showWalks={activeWalk ? null : showWalks}
         onWalks={() => setShowWalks(!showWalks)}
-        showEvents={venues.length > 0 ? showEvents : null}
+        showEvents={venues.length > 0 || busyPlaces.length > 0 ? showEvents : null}
         onEvents={() => {
           setShowEvents(!showEvents);
           setSelectedVenueId(null);
         }}
       />
 
-      {/* Boutons ronds flottants à droite */}
-      <View style={styles.fabColumn}>
-        {/* Bouton mode navigation GPS */}
-        <Pressable
-          onPress={toggleNavigation}
-          style={[
-            styles.fab,
-            {
-              backgroundColor: navigationMode ? '#1E88E5' : colors.paperLight,
-              borderColor: colors.ink,
-            },
-          ]}
-        >
-          <Text style={{ fontSize: 20 }}>{navigationMode ? '📡' : '📍'}</Text>
-        </Pressable>
-        <Pressable
-          onPress={centerOnUser}
-          style={[styles.fab, { backgroundColor: colors.paperLight, borderColor: colors.ink }]}
-        >
-          <Text style={{ fontSize: 20 }}>🎯</Text>
-        </Pressable>
-        <Pressable
-          onPress={zoomIn}
-          style={[styles.fab, { backgroundColor: colors.paperLight, borderColor: colors.ink }]}
-        >
-          <Text style={[styles.fabText, { color: colors.ink }]}>+</Text>
-        </Pressable>
-        <Pressable
-          onPress={zoomOut}
-          style={[styles.fab, { backgroundColor: colors.paperLight, borderColor: colors.ink }]}
-        >
-          <Text style={[styles.fabText, { color: colors.ink }]}>−</Text>
-        </Pressable>
-      </View>
+      <MapControls
+        navigationMode={navigationMode}
+        heading={heading}
+        onToggleNavigation={toggleNavigation}
+        onCenterOnUser={centerOnUser}
+        onZoomIn={zoomIn}
+        onZoomOut={zoomOut}
+      />
 
       {selected && (
         <PlaceBubble
@@ -400,6 +369,7 @@ function CityMap({ city }: { city: City }) {
           walkFromHere={walkFromHere !== null}
           onRoute={showRouteToPoi}
           onWalks={activeWalk ? null : showWalksFromPoi}
+          onOpenPage={() => setOpenPlaceId(selected.id)}
           onClose={() => setSelectedId(null)}
           details={
             <ScrollView style={styles.events}>
@@ -437,6 +407,12 @@ function CityMap({ city }: { city: City }) {
         />
       )}
       <WalkViewerModal walk={listening ? activeWalk : null} onClose={() => setListening(false)} />
+      <PlacePageModal
+        placeId={openPlaceId}
+        events={events}
+        onClose={() => setOpenPlaceId(null)}
+        onRoute={selected ? showRouteToPoi : null}
+      />
 
       {!mapLoaded && <MapLoading failed={mapFailed} />}
     </View>
@@ -448,43 +424,4 @@ const styles = StyleSheet.create({
   cities: { position: 'absolute', top: spacing.sm, left: spacing.md },
   // The card never covers the whole map: a long programme scrolls inside it.
   events: { maxHeight: 240, flexGrow: 0 },
-  compass: {
-    position: 'absolute',
-    top: spacing.lg,
-    right: spacing.md,
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: spacing.xs,
-    paddingHorizontal: spacing.md,
-    paddingVertical: spacing.xs,
-    borderRadius: radius.md,
-    borderWidth: 1.5,
-  },
-  compassText: {
-    fontFamily: fonts.bodyBold,
-    fontSize: 14,
-  },
-  fabColumn: {
-    position: 'absolute',
-    right: spacing.md,
-    top: '30%',
-    gap: spacing.md,
-  },
-  fab: {
-    width: 48,
-    height: 48,
-    borderRadius: 24,
-    borderWidth: 2,
-    alignItems: 'center',
-    justifyContent: 'center',
-    shadowColor: '#000',
-    shadowOffset: { width: 0, height: 2 },
-    shadowOpacity: 0.2,
-    shadowRadius: 4,
-    elevation: 4,
-  },
-  fabText: {
-    fontSize: 24,
-    fontFamily: fonts.bodyBold,
-  },
 });

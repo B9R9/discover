@@ -1,0 +1,47 @@
+{
+  "areaId": "tampere",
+  "places": [
+    {
+      "name": "Tampereen kauppahalli",
+      "category": "market",
+      "latitude": 61.49722,
+      "longitude": 23.75861,
+      "source": "https://tampereenkauppahalli.fi/"
+    },
+    {
+      "name": "Finlaysonin alue",
+      "category": "heritage",
+      "latitude": 61.5011,
+      "longitude": 23.7575,
+      "source": "https://www.finlaysoninalue.fi/"
+    },
+    {
+      "name": "Rajaportin sauna",
+      "category": "leisure",
+      "latitude": 61.50501,
+      "longitude": 23.70422,
+      "source": "https://www.rajaportinsauna.fi/"
+    },
+    {
+      "name": "Muumimuseo",
+      "category": "culture",
+      "latitude": 61.49602,
+      "longitude": 23.78123,
+      "source": "https://muumimuseo.fi/"
+    },
+    {
+      "name": "Pyynikin näkötorni",
+      "category": "viewpoint",
+      "latitude": 61.49642,
+      "longitude": 23.73241,
+      "source": "https://www.munkkikahvila.net/"
+    },
+    {
+      "name": "Rauhaniemen kansankylpylä",
+      "category": "beach",
+      "latitude": 61.51435,
+      "longitude": 23.78245,
+      "source": "https://www.rauhaniemi.net/"
+    }
+  ]
+}

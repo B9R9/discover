@@ -1,0 +1,40 @@
+{
+  "areaId": "rovaniemi",
+  "places": [
+    {
+      "name": "Arktikum",
+      "category": "culture",
+      "latitude": 66.50794,
+      "longitude": 25.72596,
+      "source": "https://www.arktikum.fi/"
+    },
+    {
+      "name": "Rovaniemen kaupunginkirjasto (Aalto)",
+      "category": "culture",
+      "latitude": 66.4972,
+      "longitude": 25.7224,
+      "source": "https://www.rovaniemi.fi/"
+    },
+    {
+      "name": "Korundi House of Culture",
+      "category": "culture",
+      "latitude": 66.50159,
+      "longitude": 25.71603,
+      "source": "https://www.korundi.fi/"
+    },
+    {
+      "name": "Lappia-talo (Aalto)",
+      "category": "heritage",
+      "latitude": 66.49645,
+      "longitude": 25.7219,
+      "source": "https://www.rovaniemi.fi/"
+    },
+    {
+      "name": "Jätkänkynttilä Bridge",
+      "category": "viewpoint",
+      "latitude": 66.5048,
+      "longitude": 25.7412,
+      "source": "https://www.visitrovaniemi.fi/"
+    }
+  ]
+}

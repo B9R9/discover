@@ -46,7 +46,8 @@ export function useGPSTracking(enabled: boolean): {
           setPosition({
             latitude: loc.coords.latitude,
             longitude: loc.coords.longitude,
-            heading: loc.coords.heading >= 0 ? loc.coords.heading : null,
+            heading:
+              loc.coords.heading !== null && loc.coords.heading >= 0 ? loc.coords.heading : null,
             accuracy: loc.coords.accuracy,
           });
         },

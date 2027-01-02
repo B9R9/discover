@@ -1,20 +1,32 @@
 import { readFile, writeFile } from 'node:fs/promises';
 
 import { connect } from '../db.ts';
-import { fetchLinkedEvents, selectEvents } from './linkedEvents.ts';
+import { fetchLinkedEvents, selectEvents, toDetourEvent } from './linkedEvents.ts';
 import { fetchParisEvents } from './parisEvents.ts';
 import { saveCollectedEvents } from './saveCollected.ts';
 import { parseEvents, seedEvent } from './seed.ts';
 
 // npm run events -- collect                          (needs DATABASE_URL)
 // npm run events -- collect --dry-run                prints what would be saved, no database
+// npm run events -- helsinki                         refreshes the fallback events of Helsinki inside the app
 // npm run events -- paris                            refreshes the events of Paris inside the app
 // npm run events -- seed <file.json> [more files]    (needs DATABASE_URL)
 const [command, ...files] = process.argv.slice(2);
 const dryRun = files[0] === '--dry-run';
 
+const HELSINKI_FILE = new URL(
+  '../../../app/src/features/events/helsinkiEvents.json',
+  import.meta.url,
+);
 const PARIS_FILE = new URL('../../../app/src/features/events/parisEvents.json', import.meta.url);
 
+if (command === 'helsinki') {
+  const events = selectEvents(await fetchLinkedEvents(new Date())).map(toDetourEvent);
+  if (events.length === 0) throw new Error('No event collected: nothing written');
+  await writeFile(HELSINKI_FILE, `${JSON.stringify(events, null, 2)}\n`);
+  console.log(`${events.length} Helsinki event(s) written`);
+  process.exit(0);
+}
 if (command === 'paris') {
   const events = await fetchParisEvents(new Date());
   if (events.length === 0) throw new Error('No event collected: nothing written');
@@ -24,7 +36,7 @@ if (command === 'paris') {
 }
 if (command !== 'collect' && (command !== 'seed' || files.length === 0)) {
   console.error(
-    'Usage: npm run events -- collect [--dry-run] | paris | seed <file.json> [more files]',
+    'Usage: npm run events -- collect [--dry-run] | helsinki | paris | seed <file.json> [more files]',
   );
   process.exit(1);
 }

@@ -12,9 +12,26 @@ export const PLACE_CATEGORIES = [
   'beach',
   'leisure',
   'food',
+  'market',
   'shop',
 ] as const;
 export type PlaceCategory = (typeof PLACE_CATEGORIES)[number];
+
+export type IceTrackState = 'open' | 'closed' | 'unknown';
+
+export interface IceTrackStatus {
+  id: string;
+  name: string;
+  status: IceTrackState;
+  condition: string;
+  url: string;
+}
+
+export interface IceStatusResponse {
+  cityId: 'helsinki';
+  checkedAt: string;
+  tracks: IceTrackStatus[];
+}
 
 export interface Place {
   id: PlaceId;
@@ -101,6 +118,8 @@ export interface DetourEvent {
   // `venueId` is the id of the venue in the city's register ("tprek:20861" is Kiasma).
   venueId?: string | null;
   url?: string;
+  imageUrl?: string;
+  imageCredit?: string;
   texts?: EventTexts;
 }
 
@@ -218,4 +237,20 @@ export interface WalkClip {
   // Signed, short-lived.
   audioUrl: string;
   mine: boolean;
+}
+
+// Privacy-safe local editorial sponsor card (no GPS, no user id, no tracking SDK).
+export interface NativeSponsor {
+  id: string;
+  cityId: string;
+  title: string;
+  subtitle: string;
+  ctaLabel: string;
+  url: string;
+  badge: string;
+}
+
+export interface SponsorsResponse {
+  cityId: string;
+  sponsors: NativeSponsor[];
 }

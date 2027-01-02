@@ -15,7 +15,6 @@ import { FilterChip } from './FilterChip';
 const SHORT_LIST = 3;
 // Paris has hundreds of concerts: unfolding them all at once would freeze the screen.
 const STEP = 20;
-const FEASTS = 2;
 
 // The programme of the whole city, for the venues that are not in the guide (most concerts).
 // Closed by default on the long list: the guide below stays the heart of the screen.
@@ -73,11 +72,9 @@ export function CityEventsSection({
       {city === 'helsinki' && (
         <>
           <Text style={styles.subtitle}>{t('events.nextFeasts')}</Text>
-          {upcomingFeasts(now)
-            .slice(0, FEASTS)
-            .map((feast) => (
-              <FeastRow key={`${feast.id}-${feast.from.getFullYear()}`} feast={feast} now={now} />
-            ))}
+          {upcomingFeasts(now).map((feast) => (
+            <FeastRow key={`${feast.id}-${feast.from.getFullYear()}`} feast={feast} now={now} />
+          ))}
         </>
       )}
       <Text style={styles.note}>

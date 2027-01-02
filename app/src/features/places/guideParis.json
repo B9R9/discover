@@ -4,77 +4,194 @@
     "kind": 0,
     "name": "Télescope Café",
     "address": "5 rue Villedo",
-    "url": "https://www.timeout.fr/paris/restaurants/cafes-et-coffee-shop-paris",
-    "fr": "Un petit café de puristes à deux pas du Palais-Royal, torréfié sur place.",
-    "en": "A purist’s little coffee bar near the Palais-Royal, roasted on site.",
+    "url": "https://www.telescopecafe.com/",
+    "fr": "Le QG des puristes du grain à deux pas du Palais-Royal : ici, pas de sirop fluo, juste du café de haute voltige.",
+    "en": "The coffee purist’s hideout by the Palais-Royal: zero neon syrups, just precision-brewed beans.",
     "latitude": 48.86615,
-    "longitude": 2.33636
+    "longitude": 2.33636,
+    "fi": "Kahvipuristien piilopaikka Palais-Royalin vieressä: ei siirappeja, vain huolella paahdettua kahvia.",
+    "longDescription": {
+      "fr": "Quand Télescope a ouvert rue Villedo en 2012, commander un café filtre à Paris relevait presque de la provocation. Dans cette minuscule salle claire où les habitués du quartier croisent des chefs japonais voisins, chaque tasse est pesée au dixième de gramme. On vient pour comprendre pourquoi un grain éthiopien peut soudain goûter la bergamote, et pour croquer un cookie encore tiède en écoutant le moulin ronronner.",
+      "en": "When Télescope opened on Rue Villedo in 2012, ordering filter coffee in Paris felt mildly rebellious. Inside this bright pocket-sized room where locals rub shoulders with chefs from nearby Japanese kitchens, every cup is weighed to the tenth of a gram. Come to discover how an Ethiopian bean can taste like bergamot—and grab a warm cookie while the grinder hums.",
+      "fi": "Kun Télescope avautui Rue Villedolle vuonna 2012, suodatinkahvin tilaaminen Pariisissa tuntui melkein kapinalta. Pienessä valoisassa salissa jokainen kuppi punnitaan gramman kymmenesosan tarkkuudella, ja tuore keksi kruunaa hetken."
+    },
+    "tips": {
+      "fr": "Ordinateurs fermés sur place : prenez votre espresso au comptoir puis filez le savourer à trois minutes sous les arcades du jardin du Palais-Royal.",
+      "en": "No laptops allowed inside: sip at the counter or walk three minutes to the quiet arcades of the Palais-Royal garden.",
+      "fi": "Ei kannettavia tietokoneita: nauti kahvi tiskillä tai kävele kolmessa minuutissa Palais-Royalin puistoon."
+    }
   },
   {
     "id": "par-1",
     "kind": 0,
     "name": "Ten Belles",
     "address": "10 rue de la Grange-aux-Belles",
-    "url": "https://www.timeout.fr/paris/restaurants/cafes-et-coffee-shop-paris",
-    "fr": "Un filtre et un scone avant de longer le canal Saint-Martin.",
-    "en": "Filter coffee and a scone before a stroll along the Canal Saint-Martin.",
+    "url": "https://www.tenbelles.com/",
+    "fr": "Le pionnier du canal Saint-Martin où le scone au comté rivalise sérieusement avec l'espresso.",
+    "en": "The Canal Saint-Martin pioneer where savoury Comté scones give the espresso fierce competition.",
     "latitude": 48.87349,
-    "longitude": 2.36474
+    "longitude": 2.36474,
+    "fi": "Canal Saint-Martinin kahvipioneeri, jossa suolainen Comté-skonsse haastaa espresson.",
+    "longDescription": {
+      "fr": "À vingt mètres des écluses du canal Saint-Martin, cette échoppe boisée avec mezzanine a converti tout le 10e arrondissement au café de spécialité. Ça sent le pain au levain grillé, les scones tout juste sortis du four et les grains torréfiés par leur propre atelier. Même serré coude à coude sur la banquette, l'ambiance reste joyeusement décontractée.",
+      "en": "Twenty metres from the Canal Saint-Martin locks, this wood-lined café with a tiny mezzanine converted the 10th arrondissement to specialty coffee. Expect the scent of toasted sourdough, oven-warm scones and beans from their own roastery.",
+      "fi": "Kahdenkymmenen metrin päässä Canal Saint-Martinin suluista tämä pieni kaksikerroksinen kahvila tuoksuu hapanjuurileivälle, uunituoreille skonsseille ja omalle paahtimolle."
+    },
+    "tips": {
+      "fr": "Prenez un filtre et une saucisse-brioche à emporter pour vous asseoir les pieds au-dessus de l'eau face à la passerelle Bichat.",
+      "en": "Grab a filter coffee and sausage roll to go, then sit along the canal edge opposite the Bichat footbridge.",
+      "fi": "Ota suodatinkahvi ja leivonnainen mukaan ja istahda kanavan reunalle Bichat-sillan kohdalle."
+    }
   },
   {
     "id": "par-2",
     "kind": 0,
     "name": "Maison Fleuret",
     "address": "30 rue des Saints-Pères",
-    "url": "https://www.timeout.fr/paris/restaurants/cafes-et-coffee-shop-paris",
-    "fr": "Une ancienne librairie toute en bois, sans ordinateurs.",
-    "en": "A former wood-panelled bookshop, no laptops allowed.",
+    "url": "https://www.maisonfleuret.fr/",
+    "fr": "Une ancienne librairie de 1872 toute en boiseries où l'on feuillette désormais des tartes maison plutôt que des grimoires.",
+    "en": "An 1872 wood-panelled bookshop where homemade tarts have replaced dusty tomes.",
     "latitude": 48.85549,
-    "longitude": 2.33086
+    "longitude": 2.33086,
+    "fi": "Vuoden 1872 puupaneloitu kirjakauppa, jossa selaillaan nykyään kotitekoisia piiraita kirjojen sijaan.",
+    "longDescription": {
+      "fr": "À Saint-Germain-des-Prés, derrière une devanture vert bouteille qui n'a presque pas bougé depuis le XIXe siècle, Maison Fleuret cache un salon feutré aux étagères de chêne. Les écrans y sont bannis : on entend de nouveau le tintement des cuillères sur la porcelaine et les conversations chuchotées autour d'un chocolat chaud épais.",
+      "en": "Behind a bottle-green facade in Saint-Germain-des-Prés virtually unchanged since the 19th century, Maison Fleuret hides an oak-shelved parlour. Screens are banned here, bringing back the clink of porcelain spoons and hushed conversations over thick hot chocolate.",
+      "fi": "Tummanvihreän 1800-luvun julkisivun takana Saint-Germain-des-Prés'ssä Maison Fleuret kätkee tammipaneloidun salongin, jossa tietokoneet on kielletty ja kaakao on paksua."
+    },
+    "tips": {
+      "fr": "Visez les fauteuils clubs du fond en début d'après-midi en semaine : le week-end, la file déborde sur le trottoir des Saints-Pères.",
+      "en": "Aim for the leather club chairs at the back on a weekday afternoon; weekend queues spill onto Rue des Saints-Pères.",
+      "fi": "Tähtää takaosan nojatuoleihin arki-iltapäivänä – viikonloppuisin jono ulottuu kadulle."
+    },
+    "history": {
+      "classic": {
+        "fr": "Le lieu a abrité dès 1872 une librairie d'érudition au cœur du quartier des éditeurs et de l'École des Beaux-Arts.",
+        "en": "From 1872 onwards, the premises housed an antiquarian bookshop right in the publishing and Fine Arts quarter.",
+        "fi": "Tilassa toimi vuodesta 1872 lähtien antikvaarinen kirjakauppa keskellä kustantamoiden ja taidekoulun korttelia."
+      },
+      "unusual": {
+        "fr": "En restaurant la boutique, les artisans ont retrouvé derrière les rayonnages d'anciennes fiches bibliographiques oubliées depuis l'entre-deux-guerres, gardées comme porte-bonheur.",
+        "en": "During restoration, craftsmen found interwar bibliographic index cards slipped behind the oak shelving—kept on site for good luck.",
+        "fi": "Kunnostuksessa tammipaneelien takaa löytyi maailmansotien välisiä kirjastokortteja, jotka jätettiin taloon onnenkaluksi."
+      }
+    }
   },
   {
     "id": "par-3",
     "kind": 1,
     "name": "Bouillon Pigalle",
     "address": "22 boulevard de Clichy",
-    "url": "https://www.pariszigzag.fr/bars-et-restos/restaurants-paris-insolite/les-meilleurs-bouillons-de-paris",
-    "fr": "Les classiques français à petit prix, dans une grande salle sans réservation.",
-    "en": "French classics at low prices in a big room, no booking.",
+    "url": "https://bouillonlesite.com/fr/bouillon-pigalle",
+    "fr": "Œuf mayo à prix mini et ballet de gilets noirs dans un paquebot survolté au pied de Montmartre.",
+    "en": "Pocket-money œuf mayo and a whirlwind of black waistcoats at the foot of Montmartre.",
     "latitude": 48.88262,
-    "longitude": 2.33741
+    "longitude": 2.33741,
+    "fi": "Edullisia kananmuna-majoneesiannoksia ja vauhdikasta tarjoilua Montmartren juurella.",
+    "longDescription": {
+      "fr": "Sous la grande verrière à l'étage, trois cents convives trinquent coude à coude sur des nappes en papier pendant que les serveurs slaloment avec six assiettes sur les bras. Le Bouillon Pigalle a ressuscité en 2017 la vieille formule parisienne : manger vite, chaud, bruyant et scandaleusement abordable, du poireau vinaigrette aux profiteroles noyées de chocolat.",
+      "en": "Under the upstairs skylight, three hundred diners clink glasses elbow-to-elbow over paper tablecloths while waiters slalom past balancing six plates at once. Opened in 2017, Bouillon Pigalle revived the classic Parisian formula: fast, hot, lively and wildly affordable.",
+      "fi": "Yläkerran lasikaton alla kolmesataa ruokailijaa kilistelee vierekkäin paperiliinojen äärellä. Bouillon Pigalle herätti henkiin vanhan pariisilaisen perinteen: nopeaa, lämmintä ja hämmästyttävän edullista ruokaa."
+    },
+    "tips": {
+      "fr": "Venez à 11 h 45 pile ou après 22 h 15 pour esquiver le serpent d'attente sur le boulevard, et demandez la mezzanine sous la verrière.",
+      "en": "Arrive right at 11:45 am or after 10:15 pm to skip the boulevard queue, and ask for the glass-roofed upstairs room.",
+      "fi": "Saavu täsmälleen klo 11.45 tai klo 22.15 jälkeen välttääksesi jonon, ja pyydä paikkaa yläkerran lasikaton alta."
+    },
+    "history": {
+      "classic": {
+        "fr": "Les « bouillons » sont nés à Paris en 1855 grâce au boucher Pierre-Louis Duval, qui servait un bouillon de bœuf réconfortant aux ouvriers des Halles.",
+        "en": "Parisian 'bouillons' began in 1855 when butcher Pierre-Louis Duval started serving hot beef broth and meat to Les Halles market workers.",
+        "fi": "Pariisin 'bouillon'-ravintolat syntyivät vuonna 1855, kun teurastaja Pierre-Louis Duval alkoi tarjota lihalientä torityöläisille."
+      },
+      "unusual": {
+        "fr": "À la Belle Époque, on comptait plus de 250 bouillons à Paris : c'étaient les toutes premières chaînes de restauration rapide d'Europe, où l'addition se griffonnait directement sur la nappe !",
+        "en": "By 1900 Paris had over 250 bouillons—Europe’s earliest fast-casual chains, where waiters famously scribbled your bill straight onto the tablecloth!",
+        "fi": "1900-luvun alussa Pariisissa oli yli 250 bouillonia – ja tarjoilijat kirjoittivat laskun suoraan pöytäliinaan!"
+      }
+    },
+    "photoUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/14/Paris_Chartier_1304.jpg/960px-Paris_Chartier_1304.jpg?utm_source=fr.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "photoCredit": "Wikimedia Commons"
   },
   {
     "id": "par-4",
     "kind": 1,
     "name": "Bouillon Julien",
     "address": "46 rue du Faubourg-Saint-Denis",
-    "url": "https://www.pariszigzag.fr/bars-et-restos/restaurants-paris-insolite/les-meilleurs-bouillons-de-paris",
-    "fr": "Un décor Art nouveau de 1906, classé Monument historique.",
-    "en": "A listed Art Nouveau dining room from 1906.",
+    "url": "https://www.bouillon-julien.com/",
+    "fr": "Dîner dans un bijou Art nouveau classé de 1906 pour le prix d'un sandwich de gare.",
+    "en": "Dine inside a listed 1906 Art Nouveau jewel for the price of a train-station sandwich.",
     "latitude": 48.87054,
-    "longitude": 2.35322
+    "longitude": 2.35322,
+    "fi": "Illallinen suojellussa vuoden 1906 jugendsalissa rautatieaseman voileivän hinnalla.",
+    "longDescription": {
+      "fr": "On pousse la porte du faubourg Saint-Denis et, soudain, des paons de verre, des femmes-fleurs en pâte de verre et un bar en acajou de Majorelle vous sautent aux yeux. Le Bouillon Julien prouve qu'à Paris, le grand décor historique n'est pas réservé aux portefeuilles ministériels : l'ambiance est joyeuse, populaire et baignée d'une lumière vert céladon.",
+      "en": "Push open the door on Faubourg Saint-Denis and glass peacocks, floral nymphs and a Majorelle mahogany bar immediately steal the show. Bouillon Julien proves grand Parisian heritage isn't reserved for ministerial budgets.",
+      "fi": "Astu sisään Faubourg Saint-Denis'ltä ja kohtaat lasiset riikinkukot, kukkanymfit ja Majorellen mahonkibaarin – upeassa jugendsalissa syödään edullisesti."
+    },
+    "tips": {
+      "fr": "Levez les yeux vers les quatre panneaux des saisons de Louis Trézel et repérez les porte-manteaux en laiton entre les banquettes avant de vous asseoir.",
+      "en": "Look up at Louis Trézel’s four glass panels of the seasons, and use the original brass coat racks above the banquettes.",
+      "fi": "Katso ylös Louis Trézelin neljään vuodenaikalasimaalaukseen ja huomaa alkuperäiset messinkinaulakot."
+    },
+    "history": {
+      "classic": {
+        "fr": "Inauguré en 1906 par l'architecte Édouard Fournier avec les maîtres verriers Louis Trézel et Hippolyte Boulenger, la salle est classée Monument historique.",
+        "en": "Designed in 1906 by architect Édouard Fournier with master glassmakers Louis Trézel and Hippolyte Boulenger, the dining room is a listed historic monument.",
+        "fi": "Vuonna 1906 valmistunut arkkitehti Édouard Fournierin suunnittelema sali on suojeltu historiallinen monumentti."
+      },
+      "unusual": {
+        "fr": "Édith Piaf avait sa table attitrée (la numéro 24 !) pour y attendre son grand amour, le boxeur Marcel Cerdan. Quant à la couleur vert céladon des murs, on l'avait recouverte de peinture beige pendant quarante ans avant de la redécouvrir en grattant en 2018 !",
+        "en": "Édith Piaf always booked Table 24 while waiting for boxer Marcel Cerdan—and the room’s original celadon-green walls were hidden under beige paint for 40 years until scraped clean in 2018!",
+        "fi": "Édith Piaf istui aina pöydässä 24 odottamassa nyrkkeilijä Marcel Cerdania, ja salin alkuperäinen seladoninvihreä väri paljastui vasta vuonna 2018 beigen maalikerroksen alta!"
+      }
+    },
+    "photoUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b1/Restaurant_Julien.JPG/960px-Restaurant_Julien.JPG?utm_source=fr.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "photoCredit": "Wikimedia Commons"
   },
   {
     "id": "par-5",
     "kind": 1,
     "name": "Bistrot des Tournelles",
     "address": "6 rue des Tournelles",
-    "url": "https://www.timeout.com/paris/en/restaurants/best-restaurants-in-paris",
-    "fr": "Un bistrot à l’ancienne entre la Bastille et la place des Vosges.",
-    "en": "An old-school bistro between Bastille and Place des Vosges.",
+    "url": "https://www.bistrotdestournelles.com/",
+    "fr": "Le bistrot parisien tel qu'on le rêve au cinéma : comptoir en zinc, cordon-bleu sérieux et zéro chichi.",
+    "en": "The Parisian bistro straight out of a movie: zinc counter, serious cordon bleu and zero fuss.",
     "latitude": 48.85413,
-    "longitude": 2.36743
+    "longitude": 2.36743,
+    "fi": "Elokuvista tuttu pariisilaisbistro: sinkkitiski, mehevä cordon bleu ja lämmin tunnelma.",
+    "longDescription": {
+      "fr": "À mi-chemin entre le tumulte de Bastille et le calme royal de la place des Vosges, le Bistrot des Tournelles coche toutes les cases du bonheur bistrotier : miroirs piqués, banquettes serrées, frites dorées au couteau et crème brûlée cassante sous la cuillère. Rien n'y sonne faux ou fabriqué pour Instagram.",
+      "en": "Halfway between lively Bastille and serene Place des Vosges, Bistrot des Tournelles hits every classic note: speckled mirrors, cosy banquettes, hand-cut fries and crackly crème brûlée.",
+      "fi": "Bastillen ja Place des Vosgesin puolivälissä Bistrot des Tournelles hurmaa patinoituneilla peileillä, käsin leikatuilla ranskalaisilla ja rapealla crème brûléella."
+    },
+    "tips": {
+      "fr": "Réservez plusieurs jours à l'avance sur le site officiel, et demandez une place près du comptoir pour voir valser les plats du soir.",
+      "en": "Book several days ahead on their official site, and request a seat near the zinc bar to watch the evening service fly.",
+      "fi": "Varaa pöytä päiviä etukäteen viralliselta sivulta ja pyydä paikka tiskin läheltä."
+    }
   },
   {
     "id": "par-6",
     "kind": 1,
     "name": "Le Baratin",
     "address": "3 rue Jouye-Rouve",
-    "url": "https://www.timeout.com/paris/en/restaurants/best-restaurants-in-paris",
-    "fr": "Une table de quartier à Belleville, à réserver.",
-    "en": "A Belleville neighbourhood favourite. Book ahead.",
+    "url": "",
+    "fr": "L'institution secrète de Belleville où les grands chefs viennent manger incognito le soir de repos.",
+    "en": "Belleville’s cult bistro where Michelin chefs eat incognito on their night off.",
     "latitude": 48.87308,
-    "longitude": 2.38286
+    "longitude": 2.38286,
+    "fi": "Bellevillen kulttibistro, jossa huippukokit syövät vapaailtoinaan.",
+    "longDescription": {
+      "fr": "Une façade quelconque d'ancien troquet de Belleville, une ardoise griffonnée à la craie et, en cuisine, Raquel Carena qui règne depuis plus de trente ans sur l'une des tables les plus sincères de Paris. Ici, le ris de veau ou le pot-au-feu font taire les tablées dès la première bouchée.",
+      "en": "Behind an unassuming Belleville storefront and a chalked menu board, chef Raquel Carena has cooked some of Paris’s most soulful bistro food for over thirty years.",
+      "fi": "Vaatimattoman Belleville-julkisivun ja liitutaulun takana Raquel Carena on kokannut yli kolmekymmentä vuotta Pariisin sielukkainta bistroruokaa."
+    },
+    "tips": {
+      "fr": "Pas de site web : passez un coup de fil pour réserver, et traversez la rue juste avant vers le belvédère de Belleville pour le coucher de soleil.",
+      "en": "No website here—call ahead to book, and stop by the Belleville viewpoint up the street for sunset beforehand.",
+      "fi": "Ei verkkosivua – varaa puhelimitse ja piipahda ennen illallista Bellevillen näköalatasanteella."
+    }
   },
   {
     "id": "par-7",
@@ -82,10 +199,35 @@
     "name": "Musée du Louvre",
     "address": "Rue de Rivoli",
     "url": "https://www.louvre.fr/",
-    "fr": "De la pyramide à la cour Carrée, un ancien palais devenu musée.",
-    "en": "From the pyramid to the Cour Carrée, a palace turned museum.",
+    "fr": "Huit siècles de rois, de complots et 35 000 œuvres sous une pyramide qui fit hurler tout Paris.",
+    "en": "Eight centuries of kings, plots and 35,000 artworks beneath a glass pyramid that scandalised Paris.",
     "latitude": 48.86101,
-    "longitude": 2.33583
+    "longitude": 2.33583,
+    "fi": "Kahdeksan vuosisataa kuninkaita ja 35 000 taideteosta lasipyramidin alla, joka kuohutti Pariisia.",
+    "longDescription": {
+      "fr": "On pourrait marcher quatorze kilomètres dans les couloirs du Louvre sans repasser deux fois devant le même tableau. Avant d'être le plus grand musée du monde, ce fut une forteresse médiévale aux douves obscures, puis un palais royal géant où les artistes squattaient carrément des ateliers sous les combles.",
+      "en": "You could walk fourteen kilometres through the Louvre without passing the same painting twice. Long before becoming the world’s most visited museum, it was a moated medieval fortress and a sprawling palace where artists lived under the eaves.",
+      "fi": "Louvren käytäviä voisi kävellä neljätoista kilometriä näkemättä samaa taulua kahdesti. Ennen museota rakennus oli keskiaikainen linnoitus ja kuninkaanlinna."
+    },
+    "tips": {
+      "fr": "Évitez la file sous la Pyramide : entrez par le passage Richelieu ou le Carrousel souterrain, et filez respirer dans les cours vitrées Puget et Marly.",
+      "en": "Skip the outdoor Pyramid queue via the underground Carrousel entrance, and escape the crowds in the airy glass-roofed Marly courtyard.",
+      "fi": "Vältä pyramidin jono kulkemalla maanalaisen Carrousel-sisäänkäynnin kautta ja hengähdä valoisalla Marly-sisäpihalla."
+    },
+    "history": {
+      "classic": {
+        "fr": "Bâti vers 1190 par Philippe Auguste comme forteresse défensive, transformé en résidence royale à la Renaissance, le Louvre devient musée public en 1793 sous la Révolution.",
+        "en": "Built around 1190 by King Philip Augustus as a fortress and turned into a Renaissance palace, the Louvre opened as a public museum during the French Revolution in 1793.",
+        "fi": "Kuningas Filip II August rakennutti Louvren linnoitukseksi noin vuonna 1190, ja Ranskan vallankumous avasi sen julkiseksi museoksi vuonna 1793."
+      },
+      "unusual": {
+        "fr": "En 1911, la Joconde a disparu pendant deux ans ! L'ouvrier Vincenzo Peruggia s'était simplement caché dans un placard à balais le dimanche soir avant de sortir le lundi matin avec le tableau sous sa blouse blanche — et la police a même soupçonné Guillaume Apollinaire et Pablo Picasso !",
+        "en": "In 1911 the Mona Lisa vanished for two years! Handyman Vincenzo Peruggia simply hid in a broom closet overnight and walked out Monday morning with the painting under his white smock—while police briefly suspected Pablo Picasso!",
+        "fi": "Vuonna 1911 Mona Lisa katosi kahdeksi vuodeksi! Työmies Vincenzo Peruggia piiloutui siivouskomeroon ja käveli ulos taulu työtakkinsa alla – ja poliisi ehti epäillä jopa Pablo Picassoa!"
+      }
+    },
+    "photoUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/66/Louvre_Museum_Wikimedia_Commons.jpg/960px-Louvre_Museum_Wikimedia_Commons.jpg?utm_source=fr.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "photoCredit": "Wikimedia Commons"
   },
   {
     "id": "par-8",
@@ -93,10 +235,35 @@
     "name": "Musée d'Orsay",
     "address": "Esplanade Valéry-Giscard-d’Estaing",
     "url": "https://www.musee-orsay.fr/",
-    "fr": "Les impressionnistes sous la verrière d’une ancienne gare.",
-    "en": "Impressionists beneath the glass roof of a former station.",
+    "fr": "La seule gare au monde où les locomotives ont cédé les quais à Van Gogh, Monet et Manet.",
+    "en": "The only train station on earth where locomotives handed the platforms over to Van Gogh and Monet.",
     "latitude": 48.85996,
-    "longitude": 2.32656
+    "longitude": 2.32656,
+    "fi": "Maailman ainoa rautatieasema, jonka laitureilla höyryveturit tekivät tilaa Van Goghille ja Monet'lle.",
+    "longDescription": {
+      "fr": "Sous l'immense nef métallique inondée de lumière et gardée par son horloge dorée, on devine encore le départ des grands express de 1900. Mais au lieu des sifflets de train, on croise aujourd'hui le Déjeuner sur l'herbe, les danseuses de Degas et les nuits étoilées d'Arles.",
+      "en": "Beneath the soaring iron-and-glass nave and its gilded station clock, you can still picture turn-of-the-century express trains—now replaced by Degas dancers, Manet scandals and Van Gogh’s starry nights.",
+      "fi": "Valtavan lasikaton ja kultaisen asemakellon alla voi yhä kuvitella vuoden 1900 pikajunat – nyt laitureilla odottavat Degas'n tanssijat ja Van Goghin tähtiyöt."
+    },
+    "tips": {
+      "fr": "Montez directement au 5e étage dès l'ouverture : vous aurez les impressionnistes au calme ET la vue sur le Sacré-Cœur à travers le cadran géant de l'horloge.",
+      "en": "Take the lift straight to the 5th floor at opening time for peaceful Impressionist rooms and the view of Sacré-Cœur right through the giant glass clockface.",
+      "fi": "Nouse heti avaamisaikaan viidenteen kerrokseen: näet impressionistit rauhassa ja Sacré-Cœurin jättiläiskellon läpi."
+    },
+    "history": {
+      "classic": {
+        "fr": "Construite par Victor Laloux pour l'Exposition universelle de 1900, la gare d'Orsay fut sauvée de la démolition dans les années 1970 et inaugurée en musée en 1986.",
+        "en": "Built by Victor Laloux for the 1900 World’s Fair, Gare d'Orsay narrowly escaped demolition in the 1970s before reopening as a museum in 1986.",
+        "fi": "Vuoden 1900 maailmannäyttelyyn rakennettu Orsayn asema pelastui purkamiselta 1970-luvulla ja avautui museona vuonna 1986."
+      },
+      "unusual": {
+        "fr": "Ses quais étaient devenus si courts pour les trains modernes qu'Orson Welles y a tourné le décor cauchemardesque du « Procès » de Kafka en 1962 dans la gare désaffectée — et l'immeuble a failli être rasé pour construire un hôtel géant en béton !",
+        "en": "Once its platforms grew too short for modern trains, Orson Welles filmed Kafka’s 'The Trial' inside the deserted station in 1962—right before Paris nearly bulldozed it for a concrete hotel!",
+        "fi": "Kun laiturit jäivät liian lyhyiksi moderneille junille, Orson Welles kuvasi tyhjällä asemalla Kafkan 'Oikeusjutun' vuonna 1962 – ja rakennus meinattiin purkaa betonihotellin tieltä!"
+      }
+    },
+    "photoUrl": "https://thumb.wikimedia.org/wikipedia/fr/thumb/7/73/Logo_mus%C3%A9e_d%27Orsay.png/960px-Logo_mus%C3%A9e_d%27Orsay.png?utm_source=fr.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "photoCredit": "Wikimedia Commons"
   },
   {
     "id": "par-9",
@@ -104,10 +271,35 @@
     "name": "Musée de l'Orangerie",
     "address": "Jardin des Tuileries",
     "url": "https://www.musee-orangerie.fr/",
-    "fr": "Les Nymphéas de Monet, dans deux salles ovales baignées de lumière.",
-    "en": "Monet’s Water Lilies in two oval, light-filled rooms.",
+    "fr": "Cent mètres de Nymphéas cousus de lumière dans l'ancien abri d'hiver des orangers impériaux.",
+    "en": "A hundred metres of shimmering Water Lilies inside the imperial orange trees' winter greenhouse.",
     "latitude": 48.86378,
-    "longitude": 2.32267
+    "longitude": 2.32267,
+    "fi": "Sata metriä Monet'n Lumpeita keisarillisten appelsiinipuiden entisessä talvikasvihuoneessa.",
+    "photoUrl": "https://upload.wikimedia.org/wikipedia/fr/0/04/Mus%C3%A9edel%27orangerielogo.jpg?utm_source=fr.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "photoCredit": "Wikimedia Commons",
+    "longDescription": {
+      "fr": "Au bout de la terrasse des Tuileries, deux salles blanches en forme du signe de l'infini vous enveloppent à 360 degrés dans le jardin d'eau de Giverny. Pas de cadres dorés, pas d'angles droits : juste le saule, les reflets des nuages et le silence presque religieux des visiteurs assis au centre.",
+      "en": "At the river end of the Tuileries, two white oval rooms shaped like an infinity symbol wrap you 360 degrees inside Monet’s Giverny pond—no heavy frames, no sharp corners, just drifting clouds and water.",
+      "fi": "Tuileries'n puiston päässä kaksi äärettömyysmerkin muotoista ovaalisalia ympäröivät kävijän Monet'n Givernyn lummelammella."
+    },
+    "tips": {
+      "fr": "Asseyez-vous cinq minutes sur le banc central de la deuxième salle en reculant : de près on ne voit que des coups de brosse fous, à six mètres l'eau se met littéralement à bouger.",
+      "en": "Sit on the centre bench for five full minutes: up close it looks like wild brushwork, six metres back the water starts to ripple.",
+      "fi": "Istu keskellä olevalle penkille: läheltä näet vain villejä siveltimenvetoja, kuuden metrin päästä vesi alkaa väreillä."
+    },
+    "history": {
+      "classic": {
+        "fr": "Édifiée en 1852 sous Napoléon III pour abriter les orangers des Tuileries du gel, l'Orangerie accueille en 1927 les Nymphéas offerts à la France par Claude Monet.",
+        "en": "Built in 1852 under Napoleon III to shelter the Tuileries orange trees, the Orangerie unveiled Claude Monet’s Water Lilies gift to France in 1927.",
+        "fi": "Vuonna 1852 appelsiinipuiden talvisuojaksi rakennettu Orangerie sai vuonna 1927 Claude Monet'n Ranskalle lahjoittamat Lumpeet."
+      },
+      "unusual": {
+        "fr": "En 1960, pour installer une collection à l'étage, on a coulé une dalle de béton juste au-dessus des Nymphéas, coupant net la lumière naturelle du ciel voulue par Monet ! Il a fallu attendre quarante ans pour casser le plafond et rendre le soleil aux toiles.",
+        "en": "In 1960, builders poured a concrete floor right above the Water Lilies to add upstairs galleries—blocking the natural skylight Monet insisted on! It took 40 years to demolish that slab and let daylight back in.",
+        "fi": "Vuonna 1960 Lumpeiden yläpuolelle valettiin betonivälipohja, joka peitti Monet'n vaatiman luonnonvalon – katto avattiin uudelleen vasta 40 vuotta myöhemmin!"
+      }
+    }
   },
   {
     "id": "par-10",
@@ -115,97 +307,574 @@
     "name": "Musée Carnavalet",
     "address": "23 rue de Sévigné",
     "url": "https://www.carnavalet.paris.fr/",
-    "fr": "L’histoire de Paris racontée dans un hôtel particulier du Marais.",
-    "en": "The story of Paris in a Marais mansion.",
+    "fr": "La machine à remonter le temps de Paris, gratuite, des pirogues préhistoriques aux enseignes de cabarets.",
+    "en": "Paris’s free time-machine, from prehistoric dugout canoes to swinging Belle Époque shop signs.",
     "latitude": 48.8575,
-    "longitude": 2.3627
+    "longitude": 2.3627,
+    "fi": "Pariisin ilmainen aikakone esihistoriallisista ruuhista Belle Époquen kapakkakyltteihin.",
+    "longDescription": {
+      "fr": "Installé dans deux hôtels particuliers du Marais reliés par des jardins à la française, Carnavalet est le grenier merveilleux de la capitale. On passe de la salle des enseignes en fer forgé à la bijouterie Art nouveau dessinée par Alphonse Mucha, puis à la chambre de liège où Marcel Proust écrivait la nuit.",
+      "en": "Spanning two Marais mansions linked by manicured courtyard gardens, Carnavalet is the capital’s wondrous attic—from wrought-iron tavern signs to Alphonse Mucha’s surreal Art Nouveau jeweller’s shop and Marcel Proust’s cork-lined bedroom.",
+      "fi": "Kahdessa Marais'n palatsissa toimiva Carnavalet vie takorautaisista kauppahuoneiden kylteistä Alphonse Muchan kultasepänliikkeeseen ja Marcel Proustin korkilla vuorattuun makuuhuoneeseen."
+    },
+    "tips": {
+      "fr": "Les collections permanentes sont 100 % gratuites sans réservation obligatoire en semaine : ne manquez surtout pas la boutique Fouquet de Mucha dès le rez-de-chaussée.",
+      "en": "Permanent collections are completely free! Don’t miss Alphonse Mucha’s jaw-dropping Fouquet jewellery boutique on the ground floor.",
+      "fi": "Pysyvä näyttely on täysin ilmainen! Älä ohita pohjakerroksen upeaa Muchan suunnittelemaa Fouquet-kultasepänliikettä."
+    },
+    "history": {
+      "classic": {
+        "fr": "L'hôtel construit en 1548 fut habité pendant près de vingt ans par la marquise de Sévigné avant de devenir en 1880 le musée de l'Histoire de Paris.",
+        "en": "Built in 1548 and home to letter-writer Madame de Sévigné for nearly twenty years, the mansion opened as the Museum of the History of Paris in 1880.",
+        "fi": "Vuonna 1548 rakennettu palatsi oli kirjailija Madame de Sévignén koti lähes 20 vuotta ennen muuttumistaan Pariisin kaupunginmuseoksi vuonna 1880."
+      },
+      "unusual": {
+        "fr": "Son nom intrigant n'a rien à voir avec le carnaval : c'est la déformation parisienne du nom breton de sa ancienne propriétaire, Madame de Kernevenoy — que personne à Paris n'arrivait à prononcer correctement !",
+        "en": "Its name has nothing to do with 'carnival'—it’s how 16th-century Parisians mangled the Breton surname of widow Madame de Kernevenoy because nobody could pronounce it!",
+        "fi": "Museon nimi ei liity karnevaaliin lainkaan, vaan syntyi, kun pariisilaiset väänsivät bretagnelaisen lesken Kernevenoyn vaikean sukunimen suuhunsa sopivaksi!"
+      }
+    },
+    "photoUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c6/Cour_Louis_XIV_au_Mus%C3%A9e_Carnavalet_%C3%A0_Paris_le_30_septembre_2016_-_17.jpg/960px-Cour_Louis_XIV_au_Mus%C3%A9e_Carnavalet_%C3%A0_Paris_le_30_septembre_2016_-_17.jpg?utm_source=fr.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "photoCredit": "Wikimedia Commons"
   },
   {
     "id": "par-11",
     "kind": 3,
     "name": "Hammam de la Mosquée de Paris",
     "address": "39 rue Geoffroy-Saint-Hilaire",
-    "url": "https://parisjetaime.com/culture/hammam-de-la-mosquee-de-paris-p1529",
-    "fr": "Mosaïques, marbre et vapeur. Jours séparés femmes et hommes : appeler avant de venir.",
-    "en": "Mosaics, marble and steam. Separate days for women and men: call ahead.",
+    "url": "https://www.grandemosqueedeparis.fr/",
+    "fr": "Un palais hispano-mauresque parfumé au thé à la menthe et à l'eucalyptus en plein Quartier latin.",
+    "en": "A Moorish-tiled oasis scented with eucalyptus and fresh mint tea right in the Latin Quarter.",
     "latitude": 48.84178,
-    "longitude": 2.35564
+    "longitude": 2.35564,
+    "fi": "Maurilaisten mosaiikkien, eukalyptushöyryn ja tuoreen minttuteen keidas keskellä Latinalaiskorttelia.",
+    "longDescription": {
+      "fr": "On franchit une porte sculptée face au Jardin des Plantes et Paris disparaît d'un coup. Sous les coupoles ajourées et les zelliges colorés, on alterne salles tièdes et vapeur brûlante avant de s'attabler dans le patio aux oiseaux autour d'un verre de thé à la menthe versé de très haut et d'une corne de gazelle.",
+      "en": "Step through a carved wooden doorway opposite the Jardin des Plantes and Paris melts away. Beneath pierced domes and colourful zellige tiles, steam rooms give way to a bird-filled courtyard serving high-poured mint tea and honey pastries.",
+      "fi": "Veistetyn puuoven takana Pariisi katoaa hetkessä: värikkäiden mosaiikkien ja höyryhuoneiden jälkeen sisäpihalla odottavat linnunlaulu, minttutee ja leivonnaiset."
+    },
+    "tips": {
+      "fr": "Le hammam a désormais des horaires stricts (souvent réservé aux femmes) : vérifiez sur le site officiel avant de venir, mais le salon de thé du patio, lui, est ouvert à tous toute la journée !",
+      "en": "Check current hammam gender schedules on the official site before packing a swimsuit—though the gorgeous courtyard tearoom next door welcomes everyone all day!",
+      "fi": "Tarkista hammamin aukioloajat viralliselta sivulta etukäteen – viereinen upea sisäpihan teehuone on kuitenkin avoinna kaikille koko päivän!"
+    },
+    "history": {
+      "classic": {
+        "fr": "Inaugurée en 1926 par des artisans venus du Maroc en hommage aux soldats musulmans tombés pour la France en 1914–1918, c'est la plus ancienne mosquée de France métropolitaine.",
+        "en": "Inaugurated in 1926 by Moroccan master craftsmen to honour Muslim soldiers who died for France in WWI, it is mainland France’s oldest mosque.",
+        "fi": "Vuonna 1926 marokkolaisten käsityömestarien rakentama moskeija on Manner-Ranskan vanhin."
+      },
+      "unusual": {
+        "fr": "Sous l'Occupation allemande, le recteur Si Kaddour Benghabrit a utilisé les souterrains et de faux certificats de filiation musulmane pour sauver des dizaines de familles juives et le chanteur Salim Halali des rafles nazies.",
+        "en": "During the Nazi occupation, rector Si Kaddour Benghabrit secretly sheltered Jewish families—including singer Salim Halali—using underground passages and forged Muslim birth certificates.",
+        "fi": "Toisen maailmansodan miehityksen aikana moskeijan johtaja Si Kaddour Benghabrit pelasti kymmeniä juutalaisperheitä maanalaisilla käytävillä ja väärennetyillä todistuksilla."
+      }
+    },
+    "photoUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/ce/Grande_Mosqu%C3%A9e_de_Paris.JPG/960px-Grande_Mosqu%C3%A9e_de_Paris.JPG?utm_source=fr.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "photoCredit": "Wikimedia Commons"
   },
   {
     "id": "par-12",
     "kind": 3,
     "name": "O'Kari Hammam",
     "address": "22 rue Dussoubs",
-    "url": "https://parisjetaime.com/culture/o-kari-hammam-spa-paris-p1527",
-    "fr": "Un hammam traditionnel et ses gommages, près de Montorgueil. Se renseigner sur l’accès.",
-    "en": "A traditional hammam with scrubs near Montorgueil. Check admission rules.",
+    "url": "https://o-kari.com/",
+    "fr": "Une parenthèse de vapeur, de savon noir et de pierre chaude cachée derrière les pavés de Montorgueil.",
+    "en": "A hidden cocoon of warm stone, black soap and steam tucked behind Montorgueil’s cobblestones.",
     "latitude": 48.8657,
-    "longitude": 2.34893
+    "longitude": 2.34893,
+    "fi": "Lämpimän kiven, mustan saippuan ja höyryn piilopaikka Montorgueilin mukulakivikorttelissa.",
+    "longDescription": {
+      "fr": "Fondé par Karima Lasfar, O'Kari transforme les caves voûtées en pierre blonde du 2e arrondissement en rituel méditerranéen complet : étuve à l'eucalyptus, gommage vigoureux au gant de kessa, savon noir d'Alep et citronnade fraîche à la fleur d'oranger pour atterrir en douceur.",
+      "en": "Founded by Karima Lasfar inside vaulted limestone cellars in the 2nd arrondissement, O'Kari turns bathing into a full Mediterranean ritual with eucalyptus steam, kessa-glove scrubs and fresh orange-blossom lemonade.",
+      "fi": "Holumuurattuihin kalkkikivikellareihin rakennettu O'Kari tarjoaa perinteisen välimerellisen kylpyrituaalin eukalyptushöyryineen ja appelsiininkukkalimonadeineen."
+    },
+    "tips": {
+      "fr": "Réservez obligatoirement en avance et vérifiez les créneaux femmes / mixtes sur leur site officiel avant de bloquer votre après-midi.",
+      "en": "Advance booking is essential—check women-only versus mixed days on their official site before planning your afternoon.",
+      "fi": "Ennakkovaraus on välttämätön – tarkista naisten ja sekavuorojen päivät viralliselta verkkosivulta."
+    }
   },
   {
     "id": "par-13",
     "kind": 4,
     "name": "Marché d'Aligre",
     "address": "Place d’Aligre",
-    "url": "https://paris.fr/lieux/marche-couvert-beauvau-marche-d-aligre-5480",
-    "fr": "Une halle, des étals dans la rue et des puces, du mardi au dimanche matin.",
-    "en": "A covered hall, street stalls and a flea market, Tuesday to Sunday mornings.",
+    "url": "https://www.paris.fr/lieux/marche-couvert-beauvau-marche-d-aligre-5480",
+    "fr": "Le marché le plus gouailleur de Paris : d'un côté le fromage affiné, de l'autre une théière chinée à 3 euros.",
+    "en": "Paris’s liveliest market square: aged cheeses on one side, three-euro flea-market teapots on the other.",
     "latitude": 48.84904,
-    "longitude": 2.37775
+    "longitude": 2.37775,
+    "fi": "Pariisin eläväisin tori: toisella puolella kypsytettyjä juustoja, toisella kolmen euron kirpputuriaarteita.",
+    "longDescription": {
+      "fr": "Six matins par semaine, la rue d'Aligre crie ses prix à pleins poumons pendant que la halle couverte Beauvau aligne volaillers, torréfacteurs et charcutiers en tablier blanc. Au milieu de la place, les brocanteurs déballent vaisselle dépareillée et vieux vinyles : le vieux Paris populaire dans son jus, vivant et irrésistible.",
+      "en": "Six mornings a week, street vendors bellow prices down Rue d'Aligre while the covered Beauvau market hall lines up cheesemongers and butchers—and flea-market dealers spread vintage vinyl and crockery across the central square.",
+      "fi": "Kuutena aamuna viikossa Rue d'Aligre täyttyy torikauppiaiden huudoista, katetun Beauvau-kauppahallin herkuista ja keskiaukion kirpputoripöydistä."
+    },
+    "tips": {
+      "fr": "Fermé le lundi ! Venez vers 10 h 30, composez un pique-nique sous la halle Beauvau, puis finissez par un verre au comptoir à tonneaux du Baron Rouge juste à côté.",
+      "en": "Closed Mondays! Come around 10:30 am, assemble picnic supplies inside the covered hall, then clink glasses by the wine barrels at Le Baron Rouge around the corner.",
+      "fi": "Suljettu maanantaisin! Tule klo 10.30 maissa, kokoa eväät kauppahallista ja piipahda kulman takana Le Baron Rouge -viinibaarin tynnyreiden äärellä."
+    },
+    "history": {
+      "classic": {
+        "fr": "Construite en 1779 par l'architecte Samson-Nicolas Lenoir sur les terres de l'ancienne abbaye Saint-Antoine, la halle Beauvau est l'un des plus vieux marchés couverts de Paris.",
+        "en": "Built in 1779 by architect Samson-Nicolas Lenoir on former abbey grounds, the Beauvau hall is one of Paris’s oldest surviving covered markets.",
+        "fi": "Vuonna 1779 entisen luostarin maille rakennettu Beauvaun kauppahalli on Pariisin vanhimpia katettuja toreja."
+      },
+      "unusual": {
+        "fr": "Sous le Second Empire, une véritable « bourse aux croûtons de pain » se tenait ici : on revendait les restes de banquets bourgeois pour nourrir les lapins et faire la soupe populaire du faubourg !",
+        "en": "Under the Second Empire, the square hosted an actual 'bread-crust exchange' where leftovers from wealthy banquets were traded for rabbit feed and working-class soup pots!",
+        "fi": "1800-luvulla aukiolla toimi oikea 'leivänkanttipörssi', jossa porvarillisten pitojen leivänmurut myytiin eteenpäin keittoihin ja kaneille!"
+      }
+    },
+    "photoUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0a/March%C3%A9_d%27Aligre.jpg/960px-March%C3%A9_d%27Aligre.jpg?utm_source=fr.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "photoCredit": "Wikimedia Commons"
   },
   {
     "id": "par-14",
     "kind": 4,
     "name": "Marché Saint-Quentin",
     "address": "85 bis boulevard de Magenta",
-    "url": "https://www.timeout.fr/paris/shopping/meilleurs-marches",
-    "fr": "Une grande halle couverte où déjeuner entre les étals, sauf le lundi.",
-    "en": "A large covered hall for lunch among the stalls, closed Mondays.",
+    "url": "https://www.paris.fr/lieux/marche-couvert-saint-quentin-5488",
+    "fr": "La plus grande halle Baltard de Paris encore debout, transformée en QG mondial du déjeuner sur le pouce.",
+    "en": "Paris’s largest surviving iron-and-glass market hall, reborn as a round-the-world lunch counter.",
     "latitude": 48.8772,
-    "longitude": 2.3549
+    "longitude": 2.3549,
+    "fi": "Pariisin suurin säilynyt rauta-lasikauppahalli, jossa lounastetaan ympäri maailmaa saman katon alla.",
+    "longDescription": {
+      "fr": "À cinq minutes des gares de l'Est et du Nord, cette cathédrale de fonte et de briques de 1866 abrite côte à côte poissonniers traditionnels et comptoirs fumants : couscous berbère, empanadas, spécialités brésiliennes ou pasta fraîche. On déjeune perché sur un tabouret au milieu des cabas à roulettes du quartier.",
+      "en": "Five minutes from Gare de l'Est, this 1866 cast-iron and brick hall pairs classic fishmongers with steaming lunch counters serving Moroccan couscous, Brazilian stews and fresh pasta right among the shopping trolleys.",
+      "fi": "Viiden minuutin päässä Gare de l'Estiltä tämä vuoden 1866 valurautahalli yhdistää perinteiset ruokatiskit ja höyryävät katuruokakeittiöt."
+    },
+    "tips": {
+      "fr": "Idéal si vous avez une heure d'attente avant un train Gare de l'Est ou Gare du Nord (fermé le lundi).",
+      "en": "The ultimate one-hour lunch stop before catching a train at Gare de l'Est or Gare du Nord (closed Mondays).",
+      "fi": "Täydellinen tunnin lounaspaikka ennen junaa Gare de l'Estiltä tai Gare du Nordilta (suljettu maanantaisin)."
+    },
+    "history": {
+      "classic": {
+        "fr": "Édifié en 1866 dans le style des pavillons Baltard sous les grands travaux d'Haussmann, le marché occupe l'emplacement de l'ancienne prison Saint-Lazare.",
+        "en": "Erected in 1866 in the iron-and-glass Baltard style during Haussmann’s rebuilding of Paris, it stands near the former Saint-Lazare prison farm.",
+        "fi": "Vuonna 1866 Haussmannin kaupunkiuudistuksen aikaan pystytetty valurautahalli edustaa klassista Baltard-arkkitehtuuria."
+      },
+      "unusual": {
+        "fr": "Pendant le siège de Paris de 1870, faute de bœuf et de mouton, certains étals des halles parisiennes affichaient le cours du jour du mulet… et même des pensionnaires exotiques du Jardin des Plantes !",
+        "en": "During the 1870 Siege of Paris, when beef ran out, Parisian market stalls famously posted daily prices for mule—and eventually exotic animals from the zoo!",
+        "fi": "Pariisin piirityksen aikana vuonna 1870 naudanlihan loputtua kauppahallien tiskeillä myytiin muulia ja lopulta jopa eläintarhan eksoottisia asukkaita!"
+      }
+    },
+    "photoUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a6/March%C3%A9_Saint-Quentin_%C3%A0_Paris_le_17_juillet_2015_-_12.jpg/960px-March%C3%A9_Saint-Quentin_%C3%A0_Paris_le_17_juillet_2015_-_12.jpg?utm_source=fr.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "photoCredit": "Wikimedia Commons"
   },
   {
     "id": "par-15",
     "kind": 5,
     "name": "Jardin du Luxembourg",
     "address": "Rue de Médicis",
-    "url": "https://parisjetaime.com/a-voir-a-faire-a-paris-i001",
-    "fr": "Une chaise verte, le bassin et l’ombre de la fontaine Médicis.",
-    "en": "A green chair, the pond and the shade of the Medici Fountain.",
+    "url": "https://jardin.senat.fr/",
+    "fr": "Des chaises vertes en fer que tout Paris déplace au centimètre près pour suivre le moindre rayon de soleil.",
+    "en": "Iconic green metal chairs dragged inch by inch across the gravel to chase every ray of Parisian sun.",
     "latitude": 48.847,
-    "longitude": 2.3366
+    "longitude": 2.3366,
+    "fi": "Kuuluisat vihreät rautatuolit, joita pariisilaiset siirtelevät sentti sentiltä auringonsäteiden perässä.",
+    "longDescription": {
+      "fr": "Le « Luco », c'est le salon à ciel ouvert de la Rive gauche : les enfants poussent à la baguette de petits voiliers en bois de 1920 sur le grand bassin octogonal, les joueurs d'échecs s'affrontent sous les marronniers et la fontaine Médicis offre le coin le plus romantique de Paris à l'abri des klaxons.",
+      "en": "Affectionately nicknamed 'Le Luco', this Left Bank sanctuary sees children prodding vintage wooden sailboats across the octagonal pond, fierce chess matches beneath chestnut trees, and quiet daydreaming beside the shaded Medici Fountain.",
+      "fi": "'Le Luco' on vasemman rannan olohuone: lapset ohjaavat puisia purjeveneitä altaalla, shakinpelaajat keskittyvät kastanjapuiden alla ja Medicin suihkulähde tarjoaa varjoisan rauhan."
+    },
+    "tips": {
+      "fr": "Ne vous asseyez jamais sur les pelouses (les gardes du Sénat sifflent plus vite que leur ombre, sauf sur la pelouse autorisée côté rue Guynemer) — attrapez plutôt une chaise inclinée dite « bain de soleil » gratuitement !",
+      "en": "Don't step on the main lawns (Senate guards blow their whistles instantly, except on the designated picnic lawn by Rue Guynemer)—grab one of the free reclining green chairs instead!",
+      "fi": "Älä astu päänurmikoille (senaatin vartijat viheltävät pilliin heti!) – nappaa sen sijaan maksuton vihreä lepotuoli ja käännä se kohti aurinkoa."
+    },
+    "history": {
+      "classic": {
+        "fr": "Créé à partir de 1612 par la reine Marie de Médicis nostalgique des jardins Boboli de sa Florence natale, le jardin appartient aujourd'hui au Sénat français.",
+        "en": "Commissioned in 1612 by Queen Marie de' Medici in tribute to Florence’s Boboli Gardens, the park is owned and run by the French Senate.",
+        "fi": "Kuningatar Maria de' Medicin vuonna 1612 Firenzen Boboli-puutarhan muistoksi perustama puisto kuuluu nykyään Ranskan senaatille."
+      },
+      "unusual": {
+        "fr": "Au fond sud-ouest du jardin se cache un rucher fondé en 1856 et un verger conservatoire de plus de mille variétés anciennes de pommes et de poires : le miel récolté est vendu une seule fois par an à l'automne et s'arrache en deux heures !",
+        "en": "Tucked in the southwest corner is an 1856 beekeeping school and an orchard of 1,000 heritage apple and pear varieties—its honey goes on sale once every autumn and sells out in hours!",
+        "fi": "Puiston lounaiskulmassa piilee vuodesta 1856 toiminut mehiläistarha sekä tuhannen harvinaisen omena- ja päärynälajikkeen tarha, jonka hunaja myydään syksyisin loppuun tunneissa!"
+      }
+    },
+    "photoUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/92/LuxembourgMontparnasse.JPG/960px-LuxembourgMontparnasse.JPG?utm_source=fr.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "photoCredit": "Wikimedia Commons"
   },
   {
     "id": "par-16",
     "kind": 5,
     "name": "Parc des Buttes-Chaumont",
     "address": "1 rue Botzaris",
-    "url": "https://parisjetaime.com/a-voir-a-faire-a-paris-i001",
-    "fr": "Falaises, passerelle et belvédère dans le parc le plus escarpé de Paris.",
-    "en": "Cliffs, a footbridge and a lookout in Paris’s steepest park.",
+    "url": "https://www.paris.fr/lieux/parc-des-buttes-chaumont-1757",
+    "fr": "Des falaises vertigineuses, un pont dessiné par Eiffel et un temple perché… le tout moulé dans du ciment sur d'anciennes carrières !",
+    "en": "Sheer cliffs, a bridge by Gustave Eiffel and a hilltop temple—all sculpted over former gypsum quarries!",
     "latitude": 48.8799,
-    "longitude": 2.3828
+    "longitude": 2.3828,
+    "fi": "Jyrkkiä kallioita, Gustave Eiffelin suunnittelema silta ja kukkulan temppeli vanhan kipsilouhoksen päällä!",
+    "photoUrl": "https://upload.wikimedia.org/wikipedia/commons/3/3c/ParcDesButtesChaumont.JPG?utm_source=fr.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "photoCredit": "Wikimedia Commons",
+    "longDescription": {
+      "fr": "Oubliez les allées sages tracées à la règle : aux Buttes-Chaumont, ça grimpe sec, l'eau tombe en cascade de 32 mètres dans une grotte à fausses stalactites, et une passerelle suspendue mène au temple de la Sibylle d'où Montmartre vous regarde droit dans les yeux.",
+      "en": "Forget ruler-straight avenues: Buttes-Chaumont climbs steeply past a 32-metre waterfall inside a faux-stalactite grotto, crossing a swaying suspension bridge to the Temple of Sibyl facing Montmartre.",
+      "fi": "Unohda viivoittimella vedetyt käytävät: Buttes-Chaumontissa kiivetään jyrkkiä polkuja 32-metrisen vesiputouksen ja tippukiviluolan ohi riippusillalle, jolta avautuu huima näkymä Montmartrelle."
+    },
+    "tips": {
+      "fr": "Grimpez sur l'île du Belvédère une heure avant le coucher du soleil, puis redescendez prendre un verre à la guinguette Rosa Bonheur nichée en haut du parc.",
+      "en": "Climb to the Belvédère island an hour before sunset, then stroll over to the lively Rosa Bonheur guinguette tucked inside the park.",
+      "fi": "Kiipeä Belvédèren saarelle tunti ennen auringonlaskua ja jatka puiston sisällä toimivaan iloiseen Rosa Bonheur -kesäkahvilaan."
+    },
+    "history": {
+      "classic": {
+        "fr": "Aménagé en 1867 par l'ingénieur Adolphe Alphand sur d'anciennes carrières de gypse et une décharge redoutée, le parc est le chef-d'œuvre paysager du Second Empire.",
+        "en": "Engineered in 1867 by Adolphe Alphand atop exhausted gypsum quarries and wasteland, the park was the landscaping triumph of Napoleon III’s Paris.",
+        "fi": "Insinyööri Adolphe Alphandin vuonna 1867 vanhojen kipsilouhosten päälle rakentama puisto on toisen keisarikunnan maisemataiteen mestariteos."
+      },
+      "unusual": {
+        "fr": "Au Moyen Âge, la colline sinistre abritait le gibet de Montfaucon où pendaient les condamnés — et lors de la création du parc, on a utilisé la pierre extraite ici même pour plâtrer une bonne partie de Paris (d'où l'expression anglaise « Plaster of Paris » !).",
+        "en": "In medieval times these bleak hills held the dreaded Gibbet of Montfaucon—and the gypsum mined right underneath gave the English language the term 'Plaster of Paris'!",
+        "fi": "Keskiajalla kukkulalla sijaitsi pelätty Montfauconin hirsipuu, ja alueen kipsikaivoksista syntyi englannin kielen käsite 'Plaster of Paris'!"
+      }
+    }
   },
   {
     "id": "par-17",
     "kind": 5,
     "name": "Grandes Serres du Jardin des Plantes",
     "address": "57 rue Cuvier",
-    "url": "https://parisjetaime.com/culture/les-grandes-serres-du-jardin-des-plantes-museum-national-d-histoire-naturelle-p3571",
-    "fr": "La forêt tropicale au chaud, sous le verre du Jardin des Plantes.",
-    "en": "Tropical forest kept warm under glass at the Jardin des Plantes.",
+    "url": "https://www.jardindesplantesdeparis.fr/",
+    "fr": "Une jungle tropicale humide et un désert mexicain sous des cathédrales de verre et de fer de 1836.",
+    "en": "A steaming tropical jungle and a Mexican desert beneath soaring 1836 iron-and-glass cathedrals.",
     "latitude": 48.84299,
-    "longitude": 2.35677
+    "longitude": 2.35677,
+    "fi": "Höyryävä sademetsä ja meksikolainen aavikko vuoden 1836 rauta-lasikatedraalien alla.",
+    "longDescription": {
+      "fr": "Quand il bruine à Paris, pousser la porte des Grandes Serres, c'est changer d'hémisphère en trois pas : buée chaude sur les lunettes, lianes géantes, bananiers, rocher artificiel à escalader au milieu des fougères arborescentes, puis traversée soudaine des cactus géants de Nouvelle-Calédonie et des déserts arides.",
+      "en": "On a drizzly Paris day, stepping into the Grandes Serres switches hemispheres in three paces: mist on your glasses, giant vines, a climbable indoor rock amid tree ferns, and towering cacti.",
+      "fi": "Sateisena Pariisin-päivänä astuminen suuriin kasvihuoneisiin vie kolmessa askeleessa tropiikkiin: köynnöksiä, saniaispuita, sisäkallio ja jättikaktuksia."
+    },
+    "tips": {
+      "fr": "Grimpez l'escalier caché dans le grand rocher de la serre tropicale pour dominer la canopée sous la verrière Art déco.",
+      "en": "Climb the narrow steps carved into the indoor rock of the rainforest house to look down over the canopy under the Art Deco glass roof.",
+      "fi": "Kiipeä trooppisen kasvihuoneen sisäkallioon kaiverrettuja portaita pitkin katsomaan latvustoa ylhäältä päin."
+    },
+    "history": {
+      "classic": {
+        "fr": "Construites entre 1834 et 1836 par Charles Rohault de Fleury, ce sont parmi les plus anciennes serres monumentales métalliques au monde, remaniées avec un portail Art déco en 1937.",
+        "en": "Built between 1834 and 1836 by Charles Rohault de Fleury, they rank among the world’s earliest monumental metal greenhouses, given an Art Deco entrance in 1937.",
+        "fi": "Vuosina 1834–1836 rakennetut kasvihuoneet kuuluvat maailman vanhimpiin metallirunkoisiin jättikasvihuoneisiin."
+      },
+      "unusual": {
+        "fr": "Pendant le terrible hiver du siège de 1870–1871, des obus prussiens ont brisé les vitres par -15 °C : les jardiniers ont brûlé leurs propres meubles et planches dans des braseros de fortune toute la nuit pour sauver les plantes tropicales centenaires !",
+        "en": "During the freezing 1870 Prussian siege, shells shattered the glass panes at -15 °C—gardeners burned spare planks and furniture in makeshift braziers all night to save rare centuries-old plants!",
+        "fi": "Vuoden 1870 jääkylmän piirityksen aikana tykistötuli rikkoi lasit -15 asteen pakkasessa, ja puutarhurit polttivat puulankkuja ja kalusteita läpi yön pelastaakseen harvinaiset tropiikin kasvit!"
+      }
+    }
   },
   {
     "id": "par-18",
     "kind": 5,
     "name": "Parc de Belleville",
     "address": "47 rue des Couronnes",
-    "url": "https://parisjetaime.com/article/balade-sur-les-hauteurs-de-belleville-a788",
-    "fr": "Des terrasses de jardin et tout Paris au bout du regard.",
-    "en": "Garden terraces with all of Paris at your feet.",
+    "url": "https://www.paris.fr/lieux/parc-de-belleville-1767",
+    "fr": "Le balcon secret de l'Est parisien où la tour Eiffel joue à cache-cache au-dessus d'une vigne perchée.",
+    "en": "East Paris’s secret balcony where the Eiffel Tower peeks above a hillside vineyard.",
     "latitude": 48.8711,
-    "longitude": 2.3847
+    "longitude": 2.3847,
+    "fi": "Itä-Pariisin salainen parveke, jolta Eiffel-torni pilkistää viinitarhan yläpuolelta.",
+    "longDescription": {
+      "fr": "À 108 mètres d'altitude — l'un des plus hauts sommets naturels de Paris avec Montmartre — le parc de Belleville dégringole en terrasses fleuries, cascades en escalier et tonnelles ombragées. Tout en haut, sur l'esplanade rue Piat, Paris s'étale d'un seul tenant du Panthéon à la tour Eiffel, sans la foule du Sacré-Cœur.",
+      "en": "Perched 108 metres up—rivalling Montmartre as Paris’s highest natural peak—Parc de Belleville cascades down in flowered terraces and water steps. From the Rue Piat esplanade at the top, all Paris unfolds without Sacré-Cœur’s crowds.",
+      "fi": "108 metrin korkeudessa Bellevillen puisto laskeutuu kukkaterasseina alas rinnettä, ja huipun Rue Piat -tasanteelta koko Pariisi avautuu jalkojen juureen ilman ruuhkaa."
+    },
+    "tips": {
+      "fr": "Arrivez par le haut (métro Pyrénées, rue Piat) plutôt que par le bas : vos mollets vous remercieront et l'effet « waouh » du panorama est immédiat.",
+      "en": "Start from the top entrance (Pyrénées metro, Rue Piat) rather than climbing from below—your calves will thank you and the panoramic reveal is instant.",
+      "fi": "Saavu yläkautta (Pyrénées-metro, Rue Piat) alakautta kiipeämisen sijaan: säästät pohkeitasi ja maisema avautuu heti kerralla."
+    },
+    "history": {
+      "classic": {
+        "fr": "Inauguré en 1988 par l'architecte François Debulois et le paysagiste Paul Brichet, le parc perpétue avec ses 140 pieds de vigne le passé viticole des coteaux de Belleville.",
+        "en": "Opened in 1988 by architect François Debulois and landscape designer Paul Brichet, the park honours Belleville’s winemaking hills with 140 grapevines.",
+        "fi": "Vuonna 1988 avattu puisto kunnioittaa Bellevillen rinteiden vanhaa viininviljelyhistoriaa 140 viiniköynnöksellään."
+      },
+      "unusual": {
+        "fr": "Le petit vin aigrelet récolté autrefois sur cette colline, le « piquette » ou « guinguet », était vendu hors taxes juste derrière la barrière d'octroi : c'est lui qui a donné naissance au mot français « guinguette » !",
+        "en": "The tart young local wine once pressed on this hillside—called 'guinguet' and sold tax-free just outside Paris’s customs wall—literally gave French the word 'guinguette' (open-air dance tavern)!",
+        "fi": "Tämän kukkulan rinteillä aikoinaan puristettu kirpeä nuori 'guinguet'-viini, jota myytiin tullimuurin ulkopuolella ilman veroja, antoi ranskan kieleen sanan 'guinguette' (ulkoilmakapakka)!"
+      }
+    },
+    "photoUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b0/P1010851_Paris_XX_Parc_de_Belleville_reductwk.JPG/960px-P1010851_Paris_XX_Parc_de_Belleville_reductwk.JPG?utm_source=fr.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "photoCredit": "Wikimedia Commons"
+  },
+  {
+    "id": "par-19",
+    "kind": 4,
+    "name": "Marché des Enfants-Rouges",
+    "address": "39 rue de Bretagne",
+    "url": "https://www.paris.fr/lieux/marche-des-enfants-rouges-5462",
+    "latitude": 48.86284,
+    "longitude": 2.3622,
+    "fr": "Le plus vieux marché couvert de Paris (1615), devenu food court serré et joyeux dans le Haut-Marais.",
+    "en": "Paris’s oldest covered market (1615), now a bustling tight-knit food court in the upper Marais.",
+    "fi": "Pariisin vanhin katettu tori (1615), nykyään vilkas ruokakeidas Marais’ssa.",
+    "longDescription": {
+      "fr": "Coincé entre deux immeubles de la rue de Bretagne, ce marché historique aligne tajines marocains fumants, galettes bretonnes, comptoirs japonais et stands libanais sous sa halle métallique.",
+      "en": "Tucked off Rue de Bretagne, this 1615 hall packs steaming Moroccan tagines, Breton galettes, Japanese bento counters and Lebanese mezze shoulder to shoulder.",
+      "fi": "Rue de Bretagnen sisäpihalla historiallinen halli yhdistää marokkolaiset taginet, bretagnelaiset galettet ja japanilaisen kotiruoan."
+    },
+    "tips": {
+      "fr": "Arrivez avant 12 h 15 ou après 14 h pour décrocher un tabouret sous la halle (fermé le lundi).",
+      "en": "Come before 12:15 pm or after 2 pm to grab a stool inside (closed Mondays).",
+      "fi": "Saavu ennen klo 12.15 tai klo 14 jälkeen saadaksesi istumapaikan (suljettu maanantaisin)."
+    },
+    "history": {
+      "classic": {
+        "fr": "Créé en 1615 sous Louis XIII près d’un hospice d’orphelins vêtus de capes rouges, d’où son nom.",
+        "en": "Founded in 1615 under Louis XIII beside an orphanage whose children wore bright red cloaks.",
+        "fi": "Perustettu vuonna 1615 puna-asuisten orpolasten hoitolan viereen, mistä nimi on peräisin."
+      },
+      "unusual": {
+        "fr": "Ses étals ont survécu à la Révolution, à Haussmann et à une menace de démolition en 1994 grâce à la mobilisation des voisins du Marais.",
+        "en": "Its stalls survived the Revolution, Haussmann’s wrecking balls and a 1994 demolition plan stopped by fierce Marais neighbours.",
+        "fi": "Tori selvisi vallankumouksesta, Haussmannin purkutöistä ja vuoden 1994 purku-uhasta naapuruston vastustuksen ansiosta."
+      }
+    }
+  },
+  {
+    "id": "par-20",
+    "kind": 4,
+    "name": "Ground Control",
+    "address": "81 rue du Charolais",
+    "url": "https://www.groundcontrolparis.com/",
+    "latitude": 48.84426,
+    "longitude": 2.3821,
+    "fr": "Un ancien hangar de tri postal transformé en immense food court, librairie et scène culturelle près de la gare de Lyon.",
+    "en": "A former rail-mail sorting depot turned sprawling food court, bookshop and hangout near Gare de Lyon.",
+    "fi": "Entinen postilajitteluhalli, josta tuli valtava food court ja kulttuurikeskus Gare de Lyonin lähellä.",
+    "longDescription": {
+      "fr": "Sur 6 000 m² industriels, Ground Control rassemble stands de street food du monde entier, bar à bières, boutique indépendante et grande terrasse ensoleillée derrière les voies ferrées.",
+      "en": "Spanning 6,000 m² of raw rail depot, Ground Control gathers global street-food stalls, craft bars, indie shops and a huge sunny courtyard.",
+      "fi": "6 000 neliön hallissa kohtaat maailman katuruoat, käsityöläisoluet, kirjakaupan ja aurinkoisen terassin."
+    },
+    "tips": {
+      "fr": "Fermé le lundi et mardi : vérifiez les horaires sur le site officiel avant de passer attendre votre train à la gare de Lyon.",
+      "en": "Closed Mondays and Tuesdays—check opening hours on the official site before swinging by near Gare de Lyon.",
+      "fi": "Suljettu maanantaisin ja tiistaisin – tarkista aukioloajat viralliselta sivulta."
+    }
+  },
+  {
+    "id": "par-21",
+    "kind": 4,
+    "name": "La Félicità",
+    "address": "5 parvis Alan-Turing",
+    "url": "https://www.lafelicita.fr/",
+    "latitude": 48.83396,
+    "longitude": 2.37128,
+    "fr": "Un food court italien XXL installé dans la halle Freyssinet, avec wagons-restaurants et cinq cuisines ouvertes.",
+    "en": "A cavernous Italian food court inside the Freyssinet rail hall, complete with vintage train carriages and five open kitchens.",
+    "fi": "Valtava italialainen food court historiallisessa Freyssinet-rautatiehallissa viiden keittiön kera.",
+    "longDescription": {
+      "fr": "Au cœur de Station F dans le 13e, cette cathédrale de béton de 4 500 m² aligne pizzas napolitaines au feu de bois, pâtes fraîches et glaces artisanales sous des guirlandes lumineuses.",
+      "en": "Inside Station F in the 13th arrondissement, this 4,500 m² concrete hall serves wood-fired Neapolitan pizza, fresh pasta and gelato beneath glowing string lights.",
+      "fi": "13. kaupunginosan Station F -keskuksessa tarjoillaan puu-uunipizzaa, tuorepastaa ja jäätelöä näyttävän betonihallin alla."
+    },
+    "tips": {
+      "fr": "Les files sont plus courtes avant midi ou vers 14 h 30 ; la grande terrasse sud-est parfaite aux beaux jours.",
+      "en": "Queues thin out before noon or after 2:30 pm—and the outdoor terrace shines on sunny afternoons.",
+      "fi": "Jonot ovat lyhyimmillään ennen puolta päivää tai klo 14.30 jälkeen."
+    }
+  },
+  {
+    "id": "par-22",
+    "kind": 2,
+    "name": "Bibliothèque Sainte-Geneviève",
+    "address": "10 place du Panthéon",
+    "url": "https://www.bsg.univ-paris3.fr/",
+    "latitude": 48.84705,
+    "longitude": 2.34588,
+    "fr": "Une cathédrale de fonte et de lumière face au Panthéon où les lampes vertes éclairent des générations d’étudiants depuis 1851.",
+    "en": "An iron-vaulted reading cathedral facing the Panthéon where green desk lamps have glowed since 1851.",
+    "fi": "Vuoden 1851 takorautainen lukusali Panthéonia vastapäätä vihreiden lukulamppujen loisteessa.",
+    "longDescription": {
+      "fr": "Chef-d'œuvre d'Henri Labrouste, sa salle de lecture de 85 mètres semble tout droit sortie d'un roman de Jules Verne avec ses fines colonnes de fonte et sa double nef voûtée.",
+      "en": "Henri Labrouste’s 1851 masterpiece stretches 85 metres on slender cast-iron columns beneath a twin vaulted ceiling that feels straight out of Jules Verne.",
+      "fi": "Henri Labrousten vuonna 1851 valmistunut 85-metrinen lukusali hurmaa kevyillä valurautapylväillään."
+    },
+    "tips": {
+      "fr": "La salle est réservée aux lecteurs inscrits, mais des visites guidées gratuites permettent d’y entrer sur inscription via le site officiel.",
+      "en": "The reading hall is for registered readers, though free guided visits can be booked through the library’s official site.",
+      "fi": "Lukusali on varattu rekisteröityneille lukijoille, mutta maksuttomia opastuksia voi varata viralliselta sivulta."
+    },
+    "history": {
+      "classic": {
+        "fr": "Construite entre 1843 et 1851 par Henri Labrouste, c’est l’un des tout premiers grands édifices publics assumant sa structure métallique apparente.",
+        "en": "Built between 1843 and 1851 by Henri Labrouste, it pioneered exposed cast-iron architecture in public buildings.",
+        "fi": "Henri Labrousten vuosina 1843–1851 rakentama kirjasto oli uranuurtaja näkyvän metallirakenteen käytössä."
+      },
+      "unusual": {
+        "fr": "Regardez les 810 noms gravés sur la façade extérieure en pierre : ils sont rangés par ordre chronologique de Moïse à Berzelius — comme un gigantesque sommaire de bibliothèque gravé dans le mur !",
+        "en": "Its outer stone wall carries 810 famous thinkers’ names carved in chronological order from Moses to Berzelius—like a giant table of contents.",
+        "fi": "Ulkoseinään on kaiverrettu 810 ajattelijan nimet aikajärjestyksessä kuin jättiläismäinen sisällysluettelo."
+      }
+    }
+  },
+  {
+    "id": "par-23",
+    "kind": 2,
+    "name": "BnF Richelieu",
+    "address": "5 rue Vivienne",
+    "url": "https://www.bnf.fr/fr/richelieu",
+    "latitude": 48.86776,
+    "longitude": 2.33835,
+    "fr": "La célèbre salle Ovale restaurée et accessible gratuitement : verrière spectaculaire, boiseries et BD en libre accès.",
+    "en": "Paris’s gloriously restored Oval Reading Room, open free to all beneath a breathtaking skylight.",
+    "fi": "Upeasti entisöity ovaali lukusali, joka on avoinna kaikille maksutta lasikaton alla.",
+    "longDescription": {
+      "fr": "Fraîchement rouverte après douze ans de travaux, la salle Ovale de la Bibliothèque nationale est désormais ouverte gratuitement à tous, sans carte de lecteur. Asseyez-vous dans l'ovale monumental sous les médaillons des grandes villes du monde.",
+      "en": "Reopened after twelve years of restoration, the Oval Room now welcomes everyone free without a reader card beneath glowing ceiling medallions.",
+      "fi": "Kaksitoista vuotta kestäneen remontin jälkeen ovaalisali on avoinna kaikille ilmaiseksi ilman kirjastokorttia."
+    },
+    "tips": {
+      "fr": "Entrée par le 5 rue Vivienne et pause calme dans le petit jardin Vivienne juste derrière.",
+      "en": "Enter at 5 Rue Vivienne and take a breather in the quiet Vivienne garden behind the gallery.",
+      "fi": "Sisäänkäynti osoitteessa 5 Rue Vivienne – poikkea myös takana olevaan rauhalliseen puutarhaan."
+    }
+  },
+  {
+    "id": "par-24",
+    "kind": 7,
+    "name": "Shakespeare and Company",
+    "address": "37 rue de la Bûcherie",
+    "url": "https://www.shakespeareandcompany.com/",
+    "latitude": 48.85258,
+    "longitude": 2.34712,
+    "fr": "La librairie anglophone la plus légendaire du monde, où des milliers de jeunes écrivains ont dormi entre les étagères.",
+    "en": "The world’s most storied English bookshop, where thousands of young writers once slept between the shelves.",
+    "fi": "Maailman legendaarisin englanninkielinen kirjakauppa, jossa tuhannet nuoret kirjailijat ovat yöpyneet hyllyjen välissä.",
+    "longDescription": {
+      "fr": "Face à Notre-Dame, ce labyrinthe de livres empilés du sol au plafond craque sous les pas. Un tampon souvenir peut être apposé sur la page de garde de chaque livre acheté, juste à côté de leur café donnant sur la Seine.",
+      "en": "Across the river from Notre-Dame, this creaky labyrinth stacks books floor to ceiling—and stamps every purchase inside the cover.",
+      "fi": "Notre-Damea vastapäätä tämä nariseva kirjalabyrintti leimaa jokaisen ostetun kirjan muistoksi."
+    },
+    "tips": {
+      "fr": "Passez tôt le matin dès l’ouverture pour éviter la file sur le trottoir et montez découvrir la salle de lecture à l’étage.",
+      "en": "Stop by right at opening to skip the sidewalk queue and explore the cosy upstairs reading room.",
+      "fi": "Tule heti avaamisaikaan välttääksesi kadun jonon ja kurkista yläkerran lukuhuoneeseen."
+    },
+    "history": {
+      "classic": {
+        "fr": "Fondée en 1951 par George Whitman en hommage à Sylvia Beach, elle perpétue la tradition littéraire du Quartier latin.",
+        "en": "Opened in 1951 by George Whitman in tribute to Sylvia Beach’s original interwar shop.",
+        "fi": "George Whitman perusti kirjakaupan vuonna 1951 kunnianosoituksena Sylvia Beachille."
+      },
+      "unusual": {
+        "fr": "Des milliers de « Tumbleweeds » (jeunes voyageurs-écrivains) y ont logé gratuitement en échange de deux heures d’aide par jour et de la promesse de lire un livre par jour !",
+        "en": "Thousands of young 'Tumbleweeds' stayed free on shop benches in exchange for two hours of shelving, writing a one-page bio and reading a book a day!",
+        "fi": "Tuhannet nuoret kirjailijat yöpyivät kaupassa ilmaiseksi auttamalla kaksi tuntia päivässä ja lukemalla kirjan päivässä!"
+      }
+    }
+  },
+  {
+    "id": "par-25",
+    "kind": 6,
+    "name": "Bassin de la Villette",
+    "address": "Quai de la Seine / Quai de la Loire",
+    "url": "https://www.paris.fr/lieux/baignade-du-bassin-de-la-villette-16629",
+    "latitude": 48.88495,
+    "longitude": 2.37123,
+    "fr": "Les bassins d’été et transats au bord du canal : la plage urbaine où Paris plonge les pieds en plein mois de juillet.",
+    "en": "Floating summer pools and canal-side loungers—where Paris cools off right in the water every July.",
+    "fi": "Kelluvat kesäuima-altaat ja aurinkotuolit kanavan varrella keskellä Pariisia.",
+    "longDescription": {
+      "fr": "Entre la rotonde de la Villette et le canal de l’Ourcq, les trois bassins gratuits ouverts en été (Paris Plages) offrent une vraie parenthèse balnéaire sur les quais, avec pétanque et bateaux électriques tout autour.",
+      "en": "Between the Villette rotunda and Canal de l’Ourcq, three free summer floating pools transform the quays into an instant waterside beach.",
+      "fi": "Kolme ilmaista kelluvaa kesäallasta muuttavat kanavarannan rantakeitaaksi heinä-elokuussa."
+    },
+    "tips": {
+      "fr": "Baignade surveillée et gratuite en été uniquement (mi-juillet à début septembre) ; hors saison, les quais restent top pour marcher jusqu’au parc de la Villette.",
+      "en": "Free supervised swimming runs in summer only (July–August); off-season, stroll the quays toward Parc de la Villette.",
+      "fi": "Maksuton valvottu uinti vain kesäkaudella – muulloin ranta sopii hienosti kävelylle."
+    }
+  },
+  {
+    "id": "par-26",
+    "kind": 4,
+    "name": "Puces de Saint-Ouen",
+    "address": "140 rue des Rosiers, Saint-Ouen",
+    "url": "https://www.pucesdeparissaintouen.com/",
+    "latitude": 48.90211,
+    "longitude": 2.34243,
+    "fr": "Le plus grand marché d’antiquités et de puces au monde : 7 hectares de ruelles, de meubles cultes et de trésors insolites.",
+    "en": "The world’s largest antiques and flea market: 7 hectares of alleyways packed with mid-century icons, vintage fashion and curiosities.",
+    "fi": "Maailman suurin antiikki- ja kirpputorikortteli: 7 hehtaaria kujia täynnä vintagea ja harvinaisuuksia.",
+    "longDescription": {
+      "fr": "Des allées feutrées du marché Paul Bert Serpette aux guitares vintage de Dauphine et aux stands populaires de Vernaison, les Puces de Saint-Ouen forment une véritable ville dans la ville où l'on passe des heures à s'émerveiller.",
+      "en": "From high-end design dealers at Paul Bert Serpette to labyrinthine Vernaison stalls, Saint-Ouen feels like an entire vintage city hidden just north of Paris.",
+      "fi": "Paul Bert Serpetten designliikkeistä Vernaisonin labyrinttikujille – Saint-Ouen on kuin oma vintage-kaupunkinsa Pariisin pohjoislaidalla."
+    },
+    "tips": {
+      "fr": "Ouvert surtout samedi, dimanche et lundi ! Ne manquez pas le marché Vernaison (le plus pittoresque) et marchez d’un pas tranquille en gardant l’œil sur vos affaires près du métro.",
+      "en": "Mainly open Saturday–Monday! Start at Vernaison for classic flea-market charm and Paul Bert Serpette for museum-worthy design.",
+      "fi": "Avoinna pääosin lauantaista maanantaihin – aloita tunnelmalliselta Vernaisonin kujalta."
+    },
+    "history": {
+      "classic": {
+        "fr": "Regroupé officiellement à Saint-Ouen à partir de 1885 après l’expulsion des chiffonniers hors des fortifications de Paris.",
+        "en": "Formally gathered outside the city walls in 1885 when rag-and-bone merchants were pushed out of central Paris.",
+        "fi": "Kokoontui virallisesti Saint-Oueniin vuonna 1885 Pariisin kaupunginmuurien ulkopuolelle."
+      },
+      "unusual": {
+        "fr": "On raconte que le nom « marché aux puces » viendrait des vêtements et meubles d’occasion vendus à même la rue… parfois encore habités par quelques puces !",
+        "en": "The very phrase “flea market” (marché aux puces) originates right here from the old clothes and rugs sold outdoors!",
+        "fi": "Koko ”kirpputori”-nimityksen kerrotaan saaneen alkunsa juuri täältä Pariisin kaduilta myydyistä vanhoista vaatteista ja huonekaluista."
+      }
+    }
+  },
+  {
+    "id": "par-27",
+    "kind": 4,
+    "name": "Puces de Vanves",
+    "address": "Avenue Georges-Lafenestre, 75014",
+    "url": "https://www.pucesdevanves.fr/",
+    "latitude": 48.82474,
+    "longitude": 2.31043,
+    "fr": "Les puces les plus accessibles et conviviales de Paris : vaisselle ancienne, affiches, bibelots et négociation avec le sourire.",
+    "en": "Paris’s friendliest weekend flea market: vintage tableware, old posters, cameras and easy-going bargaining.",
+    "fi": "Pariisin leppoisin viikonloppukirpputori: vanhoja astioita, julisteita, kameroita ja aitoa löytämisen iloa.",
+    "longDescription": {
+      "fr": "Beaucoup moins intimidantes que Saint-Ouen, les Puces de Vanves alignent près de 380 marchands de quartier le long des avenues du 14e. Parfait pour repartir avec une carafe bistro, un vieux livre d'art ou une curiosité glissable dans une valise.",
+      "en": "Far less intimidating than Saint-Ouen, Vanves lines two leafy 14th-arrondissement avenues with roughly 380 dealers selling carry-on-friendly treasures.",
+      "fi": "Noin 380 myyjää levittäytyy 14. kaupunginosan lehmusten alle – täydellinen paikka matkalaukkuun mahtuville löydöille."
+    },
+    "tips": {
+      "fr": "Uniquement samedi et dimanche matin (7 h à 14 h) — venez avant 9 h 30 pour les meilleures trouvailles.",
+      "en": "Saturday and Sunday mornings only (7 am–2 pm); arrive before 9:30 am for the best picks.",
+      "fi": "Vain lauantai- ja sunnuntaiaamuisin klo 7–14 – tule ennen puoli kymmentä."
+    }
+  },
+  {
+    "id": "par-28",
+    "kind": 4,
+    "name": "Puces de Montreuil",
+    "address": "Avenue du Professeur-André-Lemierre, 75020",
+    "url": "https://www.paris.fr/lieux/marche-aux-puces-de-montreuil-18998",
+    "latitude": 48.8562,
+    "longitude": 2.4148,
+    "fr": "Le paradis de la fripe au kilo, du bleu de travail vintage et des chineurs patients à l’est de Paris.",
+    "en": "East Paris’s raw treasure hunt for vintage denim, French workwear jackets and second-hand bargains.",
+    "fi": "Itä-Pariisin rosoinen vintage-paratiisi: vanhoja työtakkeja, farkkuja ja edullisia löytöjä.",
+    "longDescription": {
+      "fr": "Tout près de la porte de Montreuil, ces puces brutes et populaires restent le repaire des amoureux de mode vintage française : blousons en moleskine, outils anciens, vinyles et pièces chinées directement sur bâche.",
+      "en": "By Porte de Montreuil, this lively, unpolished market is a goldmine for classic French moleskin work jackets, denim and vinyl.",
+      "fi": "Porte de Montreuilin vieressä sijaitseva tori on aarreaitta klassisten ranskalaisten työtakkien ja vinyylien etsijöille."
+    },
+    "tips": {
+      "fr": "Ouvert samedi, dimanche et lundi : fouillez les piles de fripes au calme le lundi matin et emportez un peu de liquide.",
+      "en": "Open Saturday, Sunday and Monday—Monday morning is calmer, and small cash notes help when bargaining.",
+      "fi": "Avoinna la–ma; maanantaiaamu on rauhallisin hetki kierrellä ja käteinen helpottaa kaupantekoa."
+    }
   }
 ]

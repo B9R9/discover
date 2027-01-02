@@ -393,7 +393,13 @@ curl -s https://detour-api-30ul.onrender.com/health
 
 Tableau de bord : https://dashboard.render.com/web/srv-db55qr4s728c73bv7g50 (journaux, variables, déploiements). Après 15 min sans requête, l'offre gratuite s'endort : le premier appel prend environ 30 s, l'app garde son cache pendant ce temps (délai de 10 s puis repli).
 
-Événements d'Helsinki (expos, concerts) : GitHub Actions, chaque jour à 02:00 UTC (`.github/workflows/events.yml`, même secret `DATABASE_URL`). Première mise en ligne, dans cet ordre : appliquer `server/supabase/migrations/20270101000000_collected_events.sql` (elle suppose `20261107060000_events.sql` déjà passée), fusionner (Render redéploie l'API), puis lancer la collecte une première fois. Sans la migration, la collecte échoue et `GET /events` répond 500 ; l'app garde alors le dernier programme connu.
+### Audio Chatterbox (français de France métropolitaine H/F + EN/FI)
+
+1. Préparer 6 WAV mono 24 kHz propres (12–20 s chacun) dans `voice_prompts/` : `fr_metro_female.wav`, `fr_metro_male.wav` (France métropolitaine, **zéro accent québécois**), `en_female.wav`, `en_male.wav`, `fi_female.wav`, `fi_male.wav`.
+2. Vérifier le plan de génération : `python3 scripts/generate_chatterbox_audios.py --city helsinki --prompts-dir ./voice_prompts --dry-run`.
+3. Générer le pilote (2 F / 2 H) : `python3 scripts/generate_chatterbox_audios.py --city helsinki --prompts-dir ./voice_prompts --pilot` puis ouvrir `docs/demo/ecoute-voix-pilote.html`.
+
+Événements d'Helsinki (expos, concerts, images autorisées) : GitHub Actions, chaque jour à 02:00 UTC (`.github/workflows/events.yml`, même secret `DATABASE_URL`). Première mise en ligne, dans cet ordre : appliquer `server/supabase/migrations/20270101000000_collected_events.sql` puis `server/supabase/migrations/20270102000000_event_images.sql` (elles supposent `20261107060000_events.sql` déjà passée), fusionner (Render redéploie l'API), puis lancer la collecte une première fois. Avant un build mobile, rafraîchir aussi le snapshot embarqué de secours avec `cd server && npm run events -- helsinki` (`app/src/features/events/helsinkiEvents.json`), afin que le premier lancement à froid affiche tout de suite le programme même pendant les ~30 s de réveil de Render.
 
 Événements de Paris : pas de tâche planifiée. Avant un build, `cd server && npm run events -- paris` réécrit `app/src/features/events/parisEvents.json` (pas de base, pas de clé). Si la commande échoue avec « records read out of », l'API a changé de pages pendant la lecture : relancer.
 

@@ -5,6 +5,6 @@ export const svGalleryImport = {
   'galleryImport.hint': 'Välj foton för att upptäcka platser.',
   'galleryImport.select': 'Välj foton',
   'galleryImport.import': 'Importera',
-  'galleryImport.done': 'Importerat.',
+  'galleryImport.done': '{count} importerade.',
   'galleryImport.error.invalid': 'Kontrollera fotona.',
 };

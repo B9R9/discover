@@ -9,7 +9,7 @@ export const svTrips = {
   'trips.resume': 'Återuppta',
   'trips.distance': 'Avstånd',
   'trips.duration': 'Varaktighet',
-  'trips.places': 'Platser',
+  'trips.places': '{count} platser',
   'trips.error.invalid': 'Kontrollera uppgifterna.',
   'trips.error.unknown': 'Denna resa finns inte längre.',
 };

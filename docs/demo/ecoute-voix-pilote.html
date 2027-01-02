@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Détour — Page d'écoute pilote (Voix France métropolitaine H/F)</title>
+    <style>
+      body { font-family: system-ui, sans-serif; background: #EFE4CC; color: #2A2630; max-width: 720px; margin: 2rem auto; padding: 0 1rem; }
+      h1 { margin-bottom: 0.25rem; }
+      .note { color: #5E5866; margin-top: 0; }
+      .card { background: #FFFDF6; border: 2px solid #2A2630; border-radius: 8px; padding: 1rem; margin: 1rem 0; }
+      .badge { display: inline-block; font-size: 0.75rem; font-weight: 700; text-transform: uppercase; background: #103D3B; color: #FFF7E6; padding: 0.2rem 0.5rem; border-radius: 99px; margin-right: 0.5rem; }
+      audio { width: 100%; margin-top: 0.5rem; }
+    </style>
+  </head>
+  <body>
+    <h1>Détour — Écoute pilote</h1>
+    <p class="note">
+      Direction validée : <strong>français de France métropolitaine sans accent québécois</strong>, alternance <strong>Femme / Homme</strong>, et vraies ambiances mixées à 16 %.
+      Générez les fichiers avec <code>python3 scripts/generate_chatterbox_audios.py --city helsinki --prompts-dir ./voice_prompts --pilot</code>.
+    </p>
+    <div class="card">
+      <span class="badge">FR · Femme</span><strong>Café Engel</strong>
+      <audio controls src="../../server/generated-audio/helsinki/fr/hel-0.m4a"></audio>
+    </div>
+    <div class="card">
+      <span class="badge">FR · Homme</span><strong>Ekberg 1852</strong>
+      <audio controls src="../../server/generated-audio/helsinki/fr/hel-2.m4a"></audio>
+    </div>
+    <div class="card">
+      <span class="badge">EN · Femme</span><strong>Café Engel</strong>
+      <audio controls src="../../server/generated-audio/helsinki/en/hel-0.m4a"></audio>
+    </div>
+    <div class="card">
+      <span class="badge">FI · Homme</span><strong>Ekberg 1852</strong>
+      <audio controls src="../../server/generated-audio/helsinki/fi/hel-2.m4a"></audio>
+    </div>
+  </body>
+</html>

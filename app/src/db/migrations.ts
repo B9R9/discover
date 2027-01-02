@@ -157,6 +157,15 @@ export const MIGRATIONS: readonly string[] = [
       CASE visibility WHEN 'public' THEN COALESCE(genre, 'spot') ELSE 'personal' END, 0
     FROM personal_places;
   `,
+  // Lightweight city packs (POIs, metadata, ETag) cached locally so the binary stays lean.
+  `
+  CREATE TABLE city_packs (
+    city_id TEXT PRIMARY KEY,
+    etag TEXT NOT NULL DEFAULT '',
+    payload_json TEXT NOT NULL,
+    updated_at INTEGER NOT NULL
+  );
+  `,
 ];
 
 export async function migrate(db: Db, migrations: readonly string[] = MIGRATIONS): Promise<void> {

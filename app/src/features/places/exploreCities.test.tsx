@@ -23,6 +23,7 @@ afterEach(async () => {
 test('Explore shows every address of the chosen city, and only those', async () => {
   await render(<Explore />);
   expect(screen.getByText('Aleksanterinkatu 26')).toBeTruthy();
+  await fireEvent.press(screen.getByLabelText('Helsinki'));
   await fireEvent.press(screen.getByText('Paris'));
   // What CityChangeOverlay does once it covers the app, then when it leaves.
   await act(async () => {

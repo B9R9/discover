@@ -5,8 +5,12 @@ import { categorize } from './categorize.ts';
 
 test('categorize maps known OSM tags', () => {
   assert.equal(categorize({ tourism: 'museum' }), 'culture');
+  assert.equal(categorize({ amenity: 'library' }), 'culture');
+  assert.equal(categorize({ amenity: 'marketplace' }), 'market');
+  assert.equal(categorize({ amenity: 'food_court' }), 'market');
   assert.equal(categorize({ natural: 'beach' }), 'beach');
   assert.equal(categorize({ leisure: 'park' }), 'nature');
+  assert.equal(categorize({ shop: 'books' }), 'shop');
 });
 
 test('categorize follows key priority', () => {

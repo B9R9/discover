@@ -1,0 +1,61 @@
+{
+  "areaId": "new-york",
+  "places": [
+    {
+      "name": "NYPL Stephen A. Schwarzman Building",
+      "category": "culture",
+      "latitude": 40.75318,
+      "longitude": -73.98225,
+      "source": "https://www.nypl.org/"
+    },
+    {
+      "name": "Chelsea Market",
+      "category": "market",
+      "latitude": 40.74244,
+      "longitude": -74.00611,
+      "source": "https://www.chelseamarket.com/"
+    },
+    {
+      "name": "Essex Market",
+      "category": "market",
+      "latitude": 40.71834,
+      "longitude": -73.98811,
+      "source": "https://www.essexmarket.nyc/"
+    },
+    {
+      "name": "Coney Island Beach",
+      "category": "beach",
+      "latitude": 40.5742,
+      "longitude": -73.9787,
+      "source": "https://www.nycgovparks.org/"
+    },
+    {
+      "name": "The High Line",
+      "category": "nature",
+      "latitude": 40.74799,
+      "longitude": -74.00476,
+      "source": "https://www.thehighline.org/"
+    },
+    {
+      "name": "Katz's Delicatessen (When Harry Met Sally)",
+      "category": "food",
+      "latitude": 40.72223,
+      "longitude": -73.98743,
+      "source": "https://katzsdelicatessen.com/"
+    },
+    {
+      "name": "Hook & Ladder 8 (Ghostbusters)",
+      "category": "heritage",
+      "latitude": 40.71955,
+      "longitude": -74.00668,
+      "source": "https://www.nyc.gov/"
+    },
+    {
+      "name": "Strand Book Store",
+      "category": "shop",
+      "latitude": 40.73322,
+      "longitude": -73.99077,
+      "source": "https://www.strandbooks.com/"
+    }
+  ]
+}

@@ -1,0 +1,54 @@
+{
+  "areaId": "bordeaux",
+  "places": [
+    {
+      "name": "Place de la Bourse & Miroir d'eau",
+      "category": "heritage",
+      "latitude": 44.84142,
+      "longitude": -0.56918,
+      "source": "https://www.bordeaux.fr/"
+    },
+    {
+      "name": "Marché des Capucins",
+      "category": "market",
+      "latitude": 44.83121,
+      "longitude": -0.56839,
+      "source": "https://www.marchedescapucins.com/"
+    },
+    {
+      "name": "Halles de Bacalan",
+      "category": "market",
+      "latitude": 44.86175,
+      "longitude": -0.55045,
+      "source": "https://www.biltoki.com/halles-de-bacalan/"
+    },
+    {
+      "name": "Darwin Éco-système",
+      "category": "culture",
+      "latitude": 44.84929,
+      "longitude": -0.56087,
+      "source": "https://darwin.camp/"
+    },
+    {
+      "name": "La Cité du Vin",
+      "category": "culture",
+      "latitude": 44.8624,
+      "longitude": -0.55068,
+      "source": "https://www.laciteduvin.com/"
+    },
+    {
+      "name": "CAPC musée d'art contemporain",
+      "category": "culture",
+      "latitude": 44.84829,
+      "longitude": -0.57207,
+      "source": "https://www.capc-bordeaux.fr/"
+    },
+    {
+      "name": "Rue Sainte-Catherine",
+      "category": "shop",
+      "latitude": 44.8384,
+      "longitude": -0.5735,
+      "source": "https://www.bordeaux.fr/"
+    }
+  ]
+}

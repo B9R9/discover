@@ -30,6 +30,7 @@ interface Store {
   // False until the store connection is up: no product nor purchase can be read before.
   ready: boolean;
   purchased: OwnedMap[];
+  productIds: string[];
   // Outcome of the last purchase or restore, shown under the maps. null: nothing to say.
   message: TranslationKey | null;
   buy: (productId: string) => void;
@@ -39,6 +40,7 @@ interface Store {
 const StoreContext = createContext<Store>({
   ready: false,
   purchased: [],
+  productIds: [],
   message: null,
   buy: () => {},
   restore: () => {},
@@ -112,6 +114,7 @@ export function StoreProvider({ children }: { children: ReactNode }) {
     () => ({
       ready,
       purchased,
+      productIds,
       message,
       buy: (productId) => {
         setMessage(null);
@@ -135,7 +138,7 @@ export function StoreProvider({ children }: { children: ReactNode }) {
           });
       },
     }),
-    [ready, purchased, message, refresh],
+    [ready, purchased, productIds, message, refresh],
   );
 
   return <StoreContext.Provider value={store}>{children}</StoreContext.Provider>;

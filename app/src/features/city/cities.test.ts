@@ -6,7 +6,7 @@ import { MOODS, SHORT_STOPS } from '@/features/places/guideMoods';
 import { GUIDES } from '@/features/places/useGuidePlaces';
 import { distanceMeters } from '@/lib/geo';
 
-import { CITIES, CITY_IDS, isCityWalk, isInCity, walkTitle } from './cities';
+import { CITIES, CITY_IDS, isAroundCity, isCityWalk, isInCity, walkTitle } from './cities';
 
 const root = join(__dirname, '../../../..');
 const point = ([longitude, latitude]: [number, number]) => ({ longitude, latitude });
@@ -31,10 +31,27 @@ test('every bundled walk belongs to one city, whole, with steps a walker can lin
 
 test('a walk is listed in its own city only', () => {
   const paris = getSharedWalks(CITIES.paris);
-  expect(paris).toHaveLength(16);
+  expect(paris).toHaveLength(18);
   expect(paris.every((walk) => isCityWalk(CITIES.paris, walk))).toBe(true);
   expect(paris.some((walk) => isCityWalk(CITIES.helsinki, walk))).toBe(false);
   expect(walkTitle('Paris : Montmartre')).toBe('Montmartre');
+});
+
+test('isAroundCity covers only the short 15 km suburban ring and excludes other autonomous cities', () => {
+  // Just north of Helsinki bounds (60.3 -> ~60.36, ~7 km out) -> included.
+  expect(isAroundCity(CITIES.helsinki, [24.94, 60.36])).toBe(true);
+  // Inside Helsinki bounds -> false (it is inside the city itself, not "around").
+  expect(isAroundCity(CITIES.helsinki, [24.94, 60.17])).toBe(false);
+  // Porvoo (~25.66, 60.39, ~24+ km east of Helsinki bounds) -> excluded (autonomous city!).
+  expect(isAroundCity(CITIES.helsinki, [25.66, 60.39])).toBe(false);
+  // Point belonging to another catalog city -> strictly excluded even if margin were huge.
+  expect(
+    isAroundCity(
+      { ...CITIES.helsinki, aroundMarginKm: 5000 },
+      CITIES.paris.center,
+      Object.values(CITIES),
+    ),
+  ).toBe(false);
 });
 
 test.each(CITY_IDS)('the bundled %s walks are the ones of the server', (id) => {

@@ -13,6 +13,8 @@ function hasValidSource(e: Record<string, unknown>): boolean {
   return (
     (e.venueId === undefined || e.venueId === null || typeof e.venueId === 'string') &&
     (e.url === undefined || typeof e.url === 'string') &&
+    (e.imageUrl === undefined || e.imageUrl === null || typeof e.imageUrl === 'string') &&
+    (e.imageCredit === undefined || e.imageCredit === null || typeof e.imageCredit === 'string') &&
     (e.texts === undefined ||
       (typeof e.texts === 'object' && e.texts !== null && Object.values(e.texts).every(isText)))
   );
@@ -48,9 +50,15 @@ export function parseEvents(body: unknown): DetourEvent[] | null {
   return Array.isArray(events) && events.every(isEvent) ? events : null;
 }
 
+// Render free tier takes ~30 s to wake up from sleep: allow 35 s on this background refresh.
+const EVENTS_WAKEUP_TIMEOUT_MS = 35_000;
+
 // Open to everyone: no session needed, and no position sent (the distance filter runs on the phone).
 export async function fetchEvents(): Promise<SocialResult<DetourEvent[]>> {
-  return toResult(await call('/events', 'GET', undefined, true), parseEvents);
+  return toResult(
+    await call('/events', 'GET', undefined, true, EVENTS_WAKEUP_TIMEOUT_MS),
+    parseEvents,
+  );
 }
 
 function isAttendance(value: unknown): value is EventAttendance {

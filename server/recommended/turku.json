@@ -1,0 +1,47 @@
+{
+  "areaId": "turku",
+  "places": [
+    {
+      "name": "Turun linna (Turku Castle)",
+      "category": "heritage",
+      "latitude": 60.43542,
+      "longitude": 22.22866,
+      "source": "https://www.turunlinna.fi/"
+    },
+    {
+      "name": "Turun tuomiokirkko",
+      "category": "heritage",
+      "latitude": 60.45242,
+      "longitude": 22.27824,
+      "source": "https://www.turuntuomiokirkko.fi/"
+    },
+    {
+      "name": "Turun kauppahalli",
+      "category": "market",
+      "latitude": 60.44943,
+      "longitude": 22.26471,
+      "source": "https://www.kauppahalli.fi/"
+    },
+    {
+      "name": "Turun pääkirjasto",
+      "category": "culture",
+      "latitude": 60.45066,
+      "longitude": 22.27225,
+      "source": "https://www.turku.fi/kirjasto"
+    },
+    {
+      "name": "Aboa Vetus Ars Nova",
+      "category": "culture",
+      "latitude": 60.45005,
+      "longitude": 22.27368,
+      "source": "https://www.aboavetusarsnova.fi/"
+    },
+    {
+      "name": "Ruissalo & Saaronniemen uimaranta",
+      "category": "beach",
+      "latitude": 60.42271,
+      "longitude": 22.10455,
+      "source": "https://www.turku.fi/"
+    }
+  ]
+}

@@ -50,7 +50,37 @@ test('an exhibition keeps its venue, its texts and its price', () => {
     free: false,
     priceNote: '0–23 €',
     url: 'https://kiasma.fi/en/',
+    imageUrl: '',
+    imageCredit: '',
   });
+});
+
+test('keeps event images only under permitted licenses with photographer credit', () => {
+  const withCcImage = parseLinkedEvent({
+    ...exhibition,
+    images: [
+      {
+        url: 'https://api.hel.fi/linkedevents/media/images/show.jpg',
+        license: 'cc_by',
+        photographer_name: 'Kansallisgalleria / Petri Virtanen',
+      },
+    ],
+  });
+  assert.equal(withCcImage?.imageUrl, 'https://api.hel.fi/linkedevents/media/images/show.jpg');
+  assert.equal(withCcImage?.imageCredit, 'Kansallisgalleria / Petri Virtanen');
+
+  const withUnknownLicense = parseLinkedEvent({
+    ...exhibition,
+    images: [
+      {
+        url: 'https://api.hel.fi/linkedevents/media/images/restricted.jpg',
+        license: 'all_rights_reserved',
+        photographer_name: 'Author',
+      },
+    ],
+  });
+  assert.equal(withUnknownLicense?.imageUrl, '');
+  assert.equal(withUnknownLicense?.imageCredit, '');
 });
 
 test('what a visitor should not see is left out', () => {

@@ -1,0 +1,40 @@
+{
+  "areaId": "blanc-mesnil",
+  "places": [
+    {
+      "name": "Parc urbain Jacques-Duclos",
+      "category": "nature",
+      "latitude": 48.9432,
+      "longitude": 2.4636,
+      "source": "https://www.blancmesnil.fr/"
+    },
+    {
+      "name": "Ferme Notre-Dame",
+      "category": "heritage",
+      "latitude": 48.9389,
+      "longitude": 2.4598,
+      "source": "https://www.blancmesnil.fr/"
+    },
+    {
+      "name": "Médiathèque Édouard-Glissant",
+      "category": "culture",
+      "latitude": 48.9369,
+      "longitude": 2.4619,
+      "source": "https://www.blancmesnil.fr/"
+    },
+    {
+      "name": "Deux Pièces Cuisine",
+      "category": "culture",
+      "latitude": 48.9355,
+      "longitude": 2.4622,
+      "source": "https://www.deuxpiecescuisine.net/"
+    },
+    {
+      "name": "Marché du Centre-Ville",
+      "category": "market",
+      "latitude": 48.9384,
+      "longitude": 2.4627,
+      "source": "https://www.blancmesnil.fr/"
+    }
+  ]
+}

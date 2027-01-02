@@ -531,6 +531,60 @@ Bilan : rien n'est supprimé, ni code, ni table, ni route. Pour remettre une fon
 
 Bilan : la carte demandait les objets touchés avec `layerIds`, que MapLibre 11 ignore (l'option est `layers`). Un départ était donc pris pour un lieu inconnu et rien ne s'ouvrait.
 
+## Retour UX : organisation et plans d'implémentation (2027-01-02)
+
+Vue d'ensemble, graphe de dépendances et règles de parallélisation : `docs/plans/README.md`.
+
+### Lot 1 — Événements du jour, fêtes avec POIs, images et sites officiels (`docs/plans/01-evenements-fetes-et-liens-poi.md`)
+- [x] Tâche 1.1 : Réparer l'affichage des concerts et expos d'Helsinki (snapshot Linked Events `helsinkiEvents.json` de 229 événements + timeout réveil Render 35 s + retry + cache SQLite ; reste à passer les migrations `20270101000000` et `20270102000000` sur Supabase prod)
+- [x] Tâche 1.2 : Filtrer la carte et les listes du jour sur les seuls événements actifs le jour même (fuseau local de la ville)
+- [x] Tâche 1.3 : Ajouter Lux Helsinki et les POIs d'étapes des fêtes (ex. Vappu : `1/2` Havis Amanda sur la place puis `2/2` parc de Kaivopuisto) — toutes visibles dans Explorer, seules les actives sur la carte
+- [x] Tâche 1.4 : Collecter et afficher les images des événements (vérification de licence `cc_by`/`event_only` + crédit photographe + vignette de repli)
+- [x] Tâche 1.5 : Remplacer les URLs de comparateurs/médias des POIs par leurs sites officiels directs + test automatique anti-comparateurs (`guideUrls.test.ts`)
+- [x] Tâche 1.6 : Afficher la version de l'app dans les Réglages (`SettingsModal` : version + branche/commit court + date via `expo-constants` et `app/app.config.js`)
+
+Bilan Lot 1 (2027-01-02) : codé, formaté et vérifié (`typecheck`, `lint`, tests app et serveur). À voir sur le téléphone et migrations SQL d'événements à pousser sur Supabase en ligne.
+
+### Lot 2 — Fiches POI longues, histoire insolite/classique et ton éditorial (`docs/plans/02-fiches-poi-histoire-et-editorial.md`)
+- [x] Tâche 2.1 : Modèle de fiche POI enrichie (photo d'en-tête avec crédit + repli polaroïd, infos pratiques, texte long, lecture audio directe depuis la description `usePoiAudio`) et écran plein écran `PlacePageModal` (Carte + Explorer)
+- [x] Tâche 2.2 : Blocs dédiés aux POIs historiques (histoire classique, histoire peu banale / insolite, tips sur place) accessibles dès l'infobulle (`HistoricalPlaceTabs`) et développés sur la fiche longue
+- [x] Tâche 2.3 : Action de partage (« pépite » via `sharePlace`) et refonte éditoriale complète des 64 POIs d'Helsinki et Paris (ton amusant, curieux et partageable en `fr`, `en`, `fi`)
+
+Bilan Lot 2 (2027-01-02) : codé, 64 lieux enrichis en 3 langues avec anecdotes sourcées et 45 photos Wikimedia Commons vérifiées, `MapScreen.tsx` découpé sous 430 lignes (`MapControls.tsx`), tests unitaires et composants au vert.
+
+### Lot 3 — Nouveaux filtres, catégories POI, balades Cinéma et glace à Helsinki (`docs/plans/03-filtres-categories-cinema-et-glace.md`)
+- [x] Tâche 3.1 : Taxonomie et filtres Carte/Explorer : Plages (`plage`), Shopping (`shopping`), Culture (`culture`, incluant Bibliothèques), et filtre séparé Marchés & Food courts (`marché`) ; mapping OSM `amenity=food_court`/`marketplace` → `market` et `library` → `culture`
+- [x] Tâche 3.2 : Enrichissement des POIs Marchés, Food courts, Plages, Bibliothèques et Shopping (Helsinki : 49 POIs dont Oodi, Kansalliskirjasto, Teurastamo, Marimekko + plages & shopping reclassés ; Paris : 26 POIs dont Enfants-Rouges, Ground Control, La Félicità, Ste-Geneviève, BnF Richelieu, Shakespeare & Co, Bassin de la Villette)
+- [x] Tâche 3.3 : Filtre « Aux alentours » dans Balades et `cities.ts` (rayon périurbain court 15 km hors `bounds`, excluant strictement les autres villes autonomes)
+- [x] Tâche 3.4 : Collection de balades thématiques Cinéma (Montmartre, Rive gauche / Inception, Helsinki Kaurismäki) + filtre « Cinéma »
+- [x] Tâche 3.5 : Marches sur la glace à Helsinki reliées au statut d'ouverture officiel des pistes municipales (`GET /cities/helsinki/ice-status`, politique *fail-closed* TTL 18 h) + bandeau de sécurité `IceSafetyBanner`
+
+Bilan Lot 3 (2027-01-02) : codé, formaté et testé (`typecheck`, `lint`, tests app et serveur).
+
+### Lot 4 — Architecture « App légère », fetch data et voix Chatterbox France métropolitaine H/F (`docs/plans/04-app-legere-fetch-et-audio-chatterbox.md`)
+- [x] Tâche 4.1 : Table SQLite `city_packs`, synchronisation delta `syncCityPack` (ETag / 304) et cache média `expo-file-system` (`mediaCache.ts`) par ville et langue
+- [x] Tâche 4.2 : Pipeline Python Chatterbox TTS (`scripts/generate_chatterbox_audios.py`) configuré **français de France métropolitaine sans accent québécois + alternance voix Homme / Femme** en `fr`, `en`, `fi` + page d'écoute pilote `docs/demo/ecoute-voix-pilote.html`
+- [x] Tâche 4.3 : Bibliothèque de clés d'ambiances réelles mutualisées (`ambiances.ts`, volume 16 %, réutilisées une seule fois entre `fr`/`en`/`fi`) et lecteur audio singleton `useDetourAudioPlayer.ts`
+- [x] Tâche 4.4 : Lecture audio directement depuis l'infobulle et la page longue d'un POI (Lot 2) + gestionnaire **Stockage hors-ligne** par ville dans `SettingsModal` (`OfflineStorageSection.tsx`)
+
+Bilan Lot 4 (2027-01-02) : architecture app légère, cache hors-ligne et pipeline Chatterbox FR métropole H/F prêts. Reste à fournir les 6 WAV de référence propres (`voice_prompts/`), générer et valider les pilotes sur `docs/demo/ecoute-voix-pilote.html`.
+
+### Lot 5 — Hiérarchie Pays → Villes → Villages d'art, tips pays et nouvelles destinations (`docs/plans/05-navigation-pays-villes-et-destinations.md`)
+- [x] Tâche 5.1 : Modèle hiérarchique Pays → Ville autonome / Village artistique (`destinations.ts`) et nouveau sélecteur groupé (`DestinationPickerSheet.tsx`, branché sur Carte `CitySwitch` et Réglages `SettingsModal`)
+- [x] Tâche 5.2 : Helper de transitions caméra Pays ↔ Destination (`cameraTransitions.ts`, respectant « Réduire les animations ») et badges Villages d'art 🎨
+- [x] Tâche 5.3 : Fiches « Culture & habitudes du pays » (`countryCulture.ts` + `CountryCultureCard.tsx` dans Explorer pour Finlande, France et États-Unis/New York)
+- [x] Tâche 5.4 : Destinations Finlande (villes autonomes) — seeds `server/recommended/{turku,porvoo,tampere,rovaniemi}.json`
+- [x] Tâche 5.5 : Villages artistiques finlandais — seeds `server/recommended/{fiskars,mathildedal,billnas}.json`
+- [x] Tâche 5.6 : Destinations France — seeds `server/recommended/{blanc-mesnil,bordeaux}.json`
+- [x] Tâche 5.7 : Destination États-Unis — seed `server/recommended/new-york.json`
+
+Bilan Lot 5 (2027-01-02) : architecture multi-pays (12 destinations autonomes, villages d'art distingués), sélecteur unifié Carte/Réglages, tips culturels pays et 10 packs initiaux prêts à être servis via `city_packs` (Lot 4).
+
+### Branches commerciales séparées (3 branches indépendantes)
+- [ ] Branche `feat/monetization` (`docs/plans/06-branche-monetisation.md`) : achats Ville/Pays, déblocage multi-audio et balades supplémentaires, pub native non intrusive
+- [ ] Branche `feat/travel-planner` (`docs/plans/07-branche-travel-planner.md`) : Travel Agenda / Planner (listes d'envies « à faire », organisation par jour et affichage sur la carte)
+- [ ] Branche `feat/personalized-events` (`docs/plans/08-branche-recommandations-evenements.md`) : moteur local SQLite de recommandation d'événements selon les visites et préférences
+
 ## Décisions prises
 - Ville de développement : Biscarrosse
 - Tuiles de carte : OpenFreeMap (OpenStreetMap, sans clé API)

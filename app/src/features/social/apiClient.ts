@@ -60,20 +60,26 @@ export async function call(
   method: string,
   body?: unknown,
   anonymous = false,
+  timeoutMs?: number,
 ): Promise<Answer | null> {
   const { data } = await supabase.auth.getSession();
   const token = data.session?.access_token;
   const baseUrl = process.env.EXPO_PUBLIC_API_URL;
   if ((!token && !anonymous) || !baseUrl) return null;
   try {
-    const response = await fetchWithTimeout(`${baseUrl}${path}`, {
-      method,
-      headers: {
-        ...(token ? { authorization: `Bearer ${token}` } : {}),
-        ...(body === undefined ? {} : { 'content-type': 'application/json' }),
+    const response = await fetchWithTimeout(
+      `${baseUrl}${path}`,
+      {
+        method,
+        headers: {
+          ...(token ? { authorization: `Bearer ${token}` } : {}),
+          ...(body === undefined ? {} : { 'content-type': 'application/json' }),
+        },
+        ...(body === undefined ? {} : { body: JSON.stringify(body) }),
       },
-      ...(body === undefined ? {} : { body: JSON.stringify(body) }),
-    });
+      fetch,
+      timeoutMs,
+    );
     return { status: response.status, body: parse(response.text) };
   } catch {
     return null;

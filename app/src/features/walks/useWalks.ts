@@ -12,7 +12,7 @@ import { useCity } from '@/features/city/useCity';
 const DEMO_MODE = true;
 
 // The walks made by Détour, and those of the user and their friends when signed in; read again when the tab comes into view.
-export function useWalks(): [SharedWalk[], () => void] {
+export function useWalks(includeAround = false): [SharedWalk[], () => void] {
   const db = useSQLiteContext();
   const city = useCity();
   const [walks, setWalks] = useState<SharedWalk[]>([]);
@@ -20,7 +20,7 @@ export function useWalks(): [SharedWalk[], () => void] {
     if (DEMO_MODE) {
       // The list does not wait for the routes, which can take seconds the first time.
       setWalks((shown) =>
-        shown.some((walk) => isCityWalk(city, walk)) ? shown : getSharedWalks(city),
+        shown.some((walk) => isCityWalk(city, walk, includeAround)) ? shown : getSharedWalks(city),
       );
       loadSharedWalks(db, city).then(setWalks).catch(console.warn);
       return;
@@ -30,10 +30,13 @@ export function useWalks(): [SharedWalk[], () => void] {
         if (result.ok) setWalks(result.value);
       })
       .catch(console.warn);
-  }, [db, city]);
+  }, [db, city, includeAround]);
 
   useFocusEffect(reload);
   // Filtered here, not when stored: the walks of the previous city may still be loading.
-  const shown = useMemo(() => walks.filter((walk) => isCityWalk(city, walk)), [walks, city]);
+  const shown = useMemo(
+    () => walks.filter((walk) => isCityWalk(city, walk, includeAround)),
+    [walks, city, includeAround],
+  );
   return [shown, reload];
 }

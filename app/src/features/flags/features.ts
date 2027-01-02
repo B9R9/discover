@@ -16,7 +16,11 @@ export type Feature =
   // The round camera button of the tab bar (2026-12-30). It is the only way in to the photo that discovers a place.
   | 'camera'
   // Settings rows to hear the voice trials for Helsinki (2027-01-01). Remove once a voice is chosen.
-  | 'voiceTrials';
+  | 'voiceTrials'
+  // Freemium unlock offers (city pack, country pack, multi-audio, extra walks) on feat/monetization.
+  | 'monetization'
+  // Privacy-safe local sponsored editorial cards shown only when monetization is active and user has no purchase.
+  | 'nativeAds';
 
 // Typed as boolean, not as literals, so a check on a hidden feature still type-checks its code.
 export const FEATURES: Readonly<Record<Feature, boolean>> = {
@@ -28,6 +32,8 @@ export const FEATURES: Readonly<Record<Feature, boolean>> = {
   outings: false,
   camera: false,
   voiceTrials: true,
+  monetization: false,
+  nativeAds: false,
 };
 
 // The tabs whose whole screen belongs to a hidden feature.

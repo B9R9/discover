@@ -44,6 +44,9 @@ import helsinkiRivageSud from '../../../assets/walks/helsinki-rivage-sud.json';
 import helsinkiUutela from '../../../assets/walks/helsinki-uutela.json';
 import helsinkiAalto from '../../../assets/walks/helsinki-aalto.json';
 import helsinkiSibeliusVie from '../../../assets/walks/helsinki-sibelius-vie.json';
+import parisCinemaMontmartre from '../../../assets/walks/paris-cinema-montmartre.json';
+import parisCinemaRiveGauche from '../../../assets/walks/paris-cinema-rive-gauche.json';
+import helsinkiCinemaKaurismaki from '../../../assets/walks/helsinki-cinema-kaurismaki.json';
 import type { SharedWalk, WalkStop } from '@discover/shared';
 
 import type { Db } from '@/db/types';
@@ -101,6 +104,9 @@ const walksData = [
   helsinkiUutela,
   helsinkiAalto,
   helsinkiSibeliusVie,
+  parisCinemaMontmartre,
+  parisCinemaRiveGauche,
+  helsinkiCinemaKaurismaki,
 ] as WalkData[];
 
 // The ids stay the position in the whole list, so a walk keeps its id whatever the city shown.

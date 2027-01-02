@@ -16,6 +16,7 @@ test('migrates an empty database to the latest version', async () => {
   );
   expect(tables.map((table) => table.name)).toEqual([
     'areas_cache',
+    'city_packs',
     'discovered_places',
     'owned_maps',
     'personal_places',
