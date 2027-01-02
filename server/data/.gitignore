@@ -1,0 +1,2 @@
+# Generated local SQLite databases and their WAL files
+*.db*

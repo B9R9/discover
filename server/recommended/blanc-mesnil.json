@@ -2,39 +2,39 @@
   "areaId": "blanc-mesnil",
   "places": [
     {
-      "name": "Parc urbain Jacques-Duclos",
+      "name": "Parc Anne de Kiev",
       "category": "nature",
-      "latitude": 48.9432,
-      "longitude": 2.4636,
-      "source": "https://www.blancmesnil.fr/"
-    },
-    {
-      "name": "Ferme Notre-Dame",
-      "category": "heritage",
-      "latitude": 48.9389,
-      "longitude": 2.4598,
-      "source": "https://www.blancmesnil.fr/"
+      "latitude": 48.945181,
+      "longitude": 2.468851,
+      "source": "https://www.blancmesnil.fr/votre-mairie/bienvenue-au-blanc-mesnil/le-parc-anne-de-kiev"
     },
     {
       "name": "Médiathèque Édouard-Glissant",
       "category": "culture",
-      "latitude": 48.9369,
-      "longitude": 2.4619,
-      "source": "https://www.blancmesnil.fr/"
+      "latitude": 48.944008,
+      "longitude": 2.465703,
+      "source": "https://www.blancmesnil.fr/les-loisirs/la-culture-au-blanc-mesnil/mediatheques"
     },
     {
-      "name": "Deux Pièces Cuisine",
-      "category": "culture",
-      "latitude": 48.9355,
-      "longitude": 2.4622,
-      "source": "https://www.deuxpiecescuisine.net/"
-    },
-    {
-      "name": "Marché du Centre-Ville",
+      "name": "Marché du centre",
       "category": "market",
-      "latitude": 48.9384,
+      "latitude": 48.935142,
       "longitude": 2.4627,
-      "source": "https://www.blancmesnil.fr/"
+      "source": "https://www.blancmesnil.fr/votre-mairie/bienvenue-au-blanc-mesnil/les-marches-alimentaires"
+    },
+    {
+      "name": "La Pièce Pointue / cité Pierre Semard",
+      "category": "heritage",
+      "latitude": 48.9333,
+      "longitude": 2.473901,
+      "source": "https://www.caue-observatoire.fr/ouvrage/la-piece-pointue-cite-pierre-semard-au-blanc-mesnil/"
+    },
+    {
+      "name": "Musée de l’Air et de l’Espace",
+      "category": "culture",
+      "latitude": 48.947988,
+      "longitude": 2.437012,
+      "source": "https://www.museeairespace.fr/visiteurs/acces/"
     }
   ]
 }

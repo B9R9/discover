@@ -1,0 +1,66 @@
+[
+  {
+    "key": "rain",
+    "fr": "Il pleut",
+    "en": "Rainy day",
+    "tip": "Mettez le cap sur la bibliothèque, le Chelsea Market ou Katz’s et vérifiez les horaires avant de partir.",
+    "hint": "Head to the library, Chelsea Market or Katz’s and check opening hours first.",
+    "ids": ["nyc-0", "nyc-1", "nyc-2"]
+  },
+  {
+    "key": "date",
+    "fr": "Soirée à deux",
+    "en": "Date night",
+    "tip": "Choisissez Katz’s, une promenade sur le High Line ou un moment au Brooklyn Bridge Park ; vérifiez les horaires du soir.",
+    "hint": "Choose Katz’s, a stroll on the High Line or time at Brooklyn Bridge Park; check evening hours.",
+    "ids": ["nyc-2", "nyc-3", "nyc-5"]
+  },
+  {
+    "key": "family",
+    "fr": "En famille",
+    "en": "Family time",
+    "tip": "Central Park, les aires de jeux du Brooklyn Bridge Park et les playgrounds de Rockaway Beach offrent des options en famille.",
+    "hint": "Central Park, Brooklyn Bridge Park’s playgrounds and Rockaway Beach’s playgrounds offer family options.",
+    "ids": ["nyc-4", "nyc-5", "nyc-7"]
+  },
+  {
+    "key": "green",
+    "fr": "Besoin de nature",
+    "en": "Outdoors",
+    "tip": "Le High Line, Central Park, Brooklyn Bridge Park ou les plages pour respirer dehors.",
+    "hint": "The High Line, Central Park, Brooklyn Bridge Park or the beaches for some time outdoors.",
+    "ids": ["nyc-3", "nyc-4", "nyc-5", "nyc-6", "nyc-7"]
+  },
+  {
+    "key": "sweet",
+    "fr": "Pause gourmande",
+    "en": "A sweet pause",
+    "tip": "Faites une pause au Chelsea Market ou goûtez le sandwich au pastrami de Katz’s.",
+    "hint": "Take a food break at Chelsea Market or try Katz’s pastrami sandwich.",
+    "ids": ["nyc-1", "nyc-2"]
+  },
+  {
+    "key": "local",
+    "fr": "Rencontrer New York",
+    "en": "Meet New York",
+    "tip": "Explorez le Lower East Side, Chelsea Market, Brooklyn et les plages pour découvrir la ville par quartiers.",
+    "hint": "Explore the Lower East Side, Chelsea Market, Brooklyn and the beaches through neighbourhoods.",
+    "ids": ["nyc-1", "nyc-2", "nyc-5", "nyc-6", "nyc-7"]
+  },
+  {
+    "key": "hour",
+    "fr": "J’ai une heure",
+    "en": "One hour",
+    "tip": "Choisissez une halte : la bibliothèque, Chelsea Market, le High Line ou Brooklyn Bridge Park.",
+    "hint": "Pick one stop: the library, Chelsea Market, the High Line or Brooklyn Bridge Park.",
+    "ids": ["nyc-0", "nyc-1", "nyc-3", "nyc-5"]
+  },
+  {
+    "key": "host",
+    "fr": "Les coups de cœur de votre Welcome Host",
+    "en": "Your Welcome Host’s local picks",
+    "tip": "Une sélection pour découvrir New York sans courir après les incontournables.",
+    "hint": "A selection to discover New York without chasing the biggest sights.",
+    "ids": ["nyc-0", "nyc-1", "nyc-2", "nyc-3", "nyc-4", "nyc-5", "nyc-6", "nyc-7"]
+  }
+]

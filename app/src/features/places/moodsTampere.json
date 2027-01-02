@@ -1,0 +1,66 @@
+[
+  {
+    "key": "rain",
+    "fr": "Il pleut",
+    "en": "Rainy day",
+    "tip": "Passe par le Moomin Museum ou la halle et vérifie les horaires.",
+    "hint": "Visit Moomin Museum or the market hall and check opening hours.",
+    "ids": ["tam-6", "tam-0", "tam-1"]
+  },
+  {
+    "key": "date",
+    "fr": "Soirée à deux",
+    "en": "Date night",
+    "tip": "Flâne entre Finlayson et la halle, puis fais une pause gourmande.",
+    "hint": "Stroll between Finlayson and the market hall, then take a sweet pause.",
+    "ids": ["tam-1", "tam-0", "tam-6"]
+  },
+  {
+    "key": "family",
+    "fr": "En famille",
+    "en": "Family time",
+    "tip": "Moomin Museum, Pyynikki et les anciens quartiers industriels.",
+    "hint": "Moomin Museum, Pyynikki and the old industrial districts.",
+    "ids": ["tam-6", "tam-7", "tam-2"]
+  },
+  {
+    "key": "green",
+    "fr": "Plein air",
+    "en": "Outdoors",
+    "tip": "Monte à Pyynikki ou suis le paysage des rapides et du lac.",
+    "hint": "Head up to Pyynikki or follow the rapids and lake landscape.",
+    "ids": ["tam-7", "tam-2", "tam-1"]
+  },
+  {
+    "key": "sweet",
+    "fr": "Une pause gourmande",
+    "en": "A sweet pause",
+    "tip": "Goûte les produits et les adresses de la halle de Tampere.",
+    "hint": "Taste the products and places at Tampere market hall.",
+    "ids": ["tam-0", "tam-1", "tam-6"]
+  },
+  {
+    "key": "local",
+    "fr": "Rencontrer Tampere",
+    "en": "Meet Tampere",
+    "tip": "Les saunas publics racontent une autre facette de la ville.",
+    "hint": "Public saunas tell another side of the city.",
+    "ids": ["tam-3", "tam-4", "tam-5"]
+  },
+  {
+    "key": "hour",
+    "fr": "Une heure suffira",
+    "en": "An hour is enough",
+    "tip": "Halle, Finlayson et Moomin Museum pour un tour court.",
+    "hint": "Market hall, Finlayson and Moomin Museum for a short tour.",
+    "ids": ["tam-0", "tam-1", "tam-6"]
+  },
+  {
+    "key": "host",
+    "fr": "Les coups de cœur de votre Welcome Host",
+    "en": "Your Welcome Host’s local picks",
+    "tip": "Une sélection locale pour découvrir Tampere sans courir.",
+    "hint": "A local selection to discover Tampere without rushing.",
+    "ids": ["tam-0", "tam-1", "tam-2", "tam-3", "tam-4", "tam-5", "tam-6", "tam-7"]
+  }
+]

@@ -56,6 +56,7 @@ export async function syncCityPack<T = unknown>(
   cityId: CityId | string,
   baseUrl: string | undefined = process.env.EXPO_PUBLIC_API_URL,
   fetchFn: typeof fetch = fetch,
+  isValid: (payload: T) => boolean = () => true,
 ): Promise<{ status: 'updated' | 'unchanged' | 'offline'; pack: CityPackRecord<T> | null }> {
   const cached = await readCachedCityPack<T>(db, cityId);
   if (!baseUrl) return { status: 'offline', pack: cached };
@@ -74,6 +75,7 @@ export async function syncCityPack<T = unknown>(
     const parsed = JSON.parse(res.text) as { etag?: string; data?: T };
     const etag = typeof parsed.etag === 'string' ? parsed.etag : '';
     const payload = (parsed.data ?? parsed) as T;
+    if (!isValid(payload)) return { status: 'offline', pack: cached };
     await saveCityPack(db, cityId, etag, payload);
     return { status: 'updated', pack: await readCachedCityPack<T>(db, cityId) };
   } catch {

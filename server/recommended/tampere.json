@@ -2,46 +2,60 @@
   "areaId": "tampere",
   "places": [
     {
-      "name": "Tampereen kauppahalli",
+      "name": "Tampereen kauppahalli (Tampere Market Hall)",
       "category": "market",
-      "latitude": 61.49722,
-      "longitude": 23.75861,
+      "latitude": 61.4969314,
+      "longitude": 23.758791,
       "source": "https://tampereenkauppahalli.fi/"
     },
     {
-      "name": "Finlaysonin alue",
+      "name": "Finlaysonin alue (Finlayson District)",
       "category": "heritage",
-      "latitude": 61.5011,
-      "longitude": 23.7575,
+      "latitude": 61.5019328,
+      "longitude": 23.7554496,
       "source": "https://www.finlaysoninalue.fi/"
     },
     {
-      "name": "Rajaportin sauna",
+      "name": "Tampella ja Pellavantori (Tampella & Pellavantori)",
+      "category": "heritage",
+      "latitude": 61.504336,
+      "longitude": 23.7622508,
+      "source": "https://www.tampere.fi/kulttuuri-ja-museot/tampereen-kulttuuriraitit/tampella-avautuu-raitti/tampellan-historiaa"
+    },
+    {
+      "name": "Rajaportin sauna (Rajaportti Sauna)",
       "category": "leisure",
-      "latitude": 61.50501,
-      "longitude": 23.70422,
+      "latitude": 61.502109,
+      "longitude": 23.7197484,
       "source": "https://www.rajaportinsauna.fi/"
     },
     {
-      "name": "Muumimuseo",
+      "name": "Rauhaniemen kansankylpylä (Rauhaniemi Public Spa)",
+      "category": "leisure",
+      "latitude": 61.5153621,
+      "longitude": 23.786687,
+      "source": "https://www.rauhaniemi.net/sauna/"
+    },
+    {
+      "name": "Kaupinojan sauna (Kaupinoja Sauna)",
+      "category": "leisure",
+      "latitude": 61.5152426,
+      "longitude": 23.8044577,
+      "source": "https://visittampere.fi/kayntikohde/kaupinojan-sauna/"
+    },
+    {
+      "name": "Muumimuseo (Moomin Museum)",
       "category": "culture",
-      "latitude": 61.49602,
-      "longitude": 23.78123,
+      "latitude": 61.4960741,
+      "longitude": 23.7829025,
       "source": "https://muumimuseo.fi/"
     },
     {
-      "name": "Pyynikin näkötorni",
-      "category": "viewpoint",
-      "latitude": 61.49642,
-      "longitude": 23.73241,
-      "source": "https://www.munkkikahvila.net/"
-    },
-    {
-      "name": "Rauhaniemen kansankylpylä",
-      "category": "beach",
-      "latitude": 61.51435,
-      "longitude": 23.78245,
-      "source": "https://www.rauhaniemi.net/"
+      "name": "Pyynikki ja näkötorni (Pyynikki & Observation Tower)",
+      "category": "nature",
+      "latitude": 61.4963778,
+      "longitude": 23.7319637,
+      "source": "https://visittampere.fi/kayntikohde/pyynikki/"
     }
   ]
 }

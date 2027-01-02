@@ -1,0 +1,66 @@
+[
+  {
+    "key": "rain",
+    "fr": "Il pleut",
+    "en": "Rainy day",
+    "tip": "Passe par la bibliothèque ou Forum Marinum et vérifie les horaires.",
+    "hint": "Visit the library or Forum Marinum and check opening hours.",
+    "ids": ["tur-3", "tur-6", "tur-1"]
+  },
+  {
+    "key": "date",
+    "fr": "Soirée à deux",
+    "en": "Date night",
+    "tip": "Flâne le long de l’Aura puis fais une pause gourmande au marché.",
+    "hint": "Stroll along the Aura then take a sweet break at the market.",
+    "ids": ["tur-5", "tur-2", "tur-6"]
+  },
+  {
+    "key": "family",
+    "fr": "En famille",
+    "en": "Family time",
+    "tip": "Château, Kakolanmäki et grande échappée nature à Ruissalo.",
+    "hint": "Castle, Kakolanmäki and a nature escape to Ruissalo.",
+    "ids": ["tur-0", "tur-7", "tur-4"]
+  },
+  {
+    "key": "green",
+    "fr": "Plein air",
+    "en": "Outdoors",
+    "tip": "Suis l’Aura ou pars à Ruissalo sans te presser.",
+    "hint": "Follow the Aura or head to Ruissalo without rushing.",
+    "ids": ["tur-5", "tur-4", "tur-7"]
+  },
+  {
+    "key": "sweet",
+    "fr": "Une pause gourmande",
+    "en": "A sweet pause",
+    "tip": "Goûte les produits du marché et une pause au bord de l’Aura.",
+    "hint": "Try market products and a pause by the Aura.",
+    "ids": ["tur-2", "tur-6", "tur-5"]
+  },
+  {
+    "key": "local",
+    "fr": "Rencontrer Turku",
+    "en": "Meet Turku",
+    "tip": "La bibliothèque, le château et Forum Marinum racontent la ville.",
+    "hint": "The library, castle and Forum Marinum tell the city’s story.",
+    "ids": ["tur-3", "tur-0", "tur-6"]
+  },
+  {
+    "key": "hour",
+    "fr": "Une heure suffira",
+    "en": "An hour is enough",
+    "tip": "Château, halle et berges de l’Aura pour un tour court.",
+    "hint": "Castle, market hall and Aura riverbanks for a short tour.",
+    "ids": ["tur-0", "tur-2", "tur-5"]
+  },
+  {
+    "key": "host",
+    "fr": "Les coups de cœur de votre Welcome Host",
+    "en": "Your Welcome Host’s local picks",
+    "tip": "Une sélection locale pour découvrir Turku sans courir.",
+    "hint": "A local selection to discover Turku without rushing.",
+    "ids": ["tur-0", "tur-1", "tur-2", "tur-3", "tur-5", "tur-6", "tur-7"]
+  }
+]

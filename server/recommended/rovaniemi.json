@@ -4,37 +4,58 @@
     {
       "name": "Arktikum",
       "category": "culture",
-      "latitude": 66.50794,
-      "longitude": 25.72596,
-      "source": "https://www.arktikum.fi/"
+      "latitude": 66.5075427,
+      "longitude": 25.72598,
+      "source": "https://www.visitrovaniemi.fi/attraction/arktikum/"
     },
     {
-      "name": "Rovaniemen kaupunginkirjasto (Aalto)",
+      "name": "Rovaniemi City Library",
       "category": "culture",
-      "latitude": 66.4972,
-      "longitude": 25.7224,
-      "source": "https://www.rovaniemi.fi/"
+      "latitude": 66.4964983,
+      "longitude": 25.7222541,
+      "source": "https://www.rovaniemi.fi/Asiointikanavat/Rovaniemen-kaupunginkirjaston-paakirjasto/288fd691-e285-4508-85f7-e5f8fa10b921"
+    },
+    {
+      "name": "Rovaniemi City Hall",
+      "category": "culture",
+      "latitude": 66.4963795,
+      "longitude": 25.7259084,
+      "source": "https://www.visitrovaniemi.fi/attraction/rovaniemi-aalto-centre/"
+    },
+    {
+      "name": "Lappia Hall",
+      "category": "heritage",
+      "latitude": 66.4970481,
+      "longitude": 25.7205185,
+      "source": "https://www.visitrovaniemi.fi/attraction/lappia-hall/"
     },
     {
       "name": "Korundi House of Culture",
       "category": "culture",
-      "latitude": 66.50159,
-      "longitude": 25.71603,
-      "source": "https://www.korundi.fi/"
+      "latitude": 66.50101,
+      "longitude": 25.7182267,
+      "source": "https://www.visitrovaniemi.fi/attraction/korundi-house-culture/"
     },
     {
-      "name": "Lappia-talo (Aalto)",
-      "category": "heritage",
-      "latitude": 66.49645,
-      "longitude": 25.7219,
-      "source": "https://www.rovaniemi.fi/"
+      "name": "Kemijoki–Ounasjoki Confluence",
+      "category": "nature",
+      "latitude": 66.5068804,
+      "longitude": 25.7414382,
+      "source": "https://www.visitrovaniemi.fi/summer-by-the-river-in-rovaniemi/"
     },
     {
-      "name": "Jätkänkynttilä Bridge",
-      "category": "viewpoint",
-      "latitude": 66.5048,
-      "longitude": 25.7412,
-      "source": "https://www.visitrovaniemi.fi/"
+      "name": "Santa Claus Village & Arctic Circle",
+      "category": "shop",
+      "latitude": 66.5444013,
+      "longitude": 25.8478997,
+      "source": "https://santaclausvillage.info/activities-and-experiences/arctic-circle/"
+    },
+    {
+      "name": "Ounasvaara Nature Trail",
+      "category": "nature",
+      "latitude": 66.5025048,
+      "longitude": 25.8020959,
+      "source": "https://www.visitrovaniemi.fi/attraction/ounasvaara-nature-trail/"
     }
   ]
 }

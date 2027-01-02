@@ -16,15 +16,17 @@ const SHORT_LIST = 2;
 export function PlaceEvents({
   placeId,
   events,
+  timeZone,
 }: {
   placeId: string;
   events: readonly DetourEvent[] | null;
+  timeZone?: string;
 }) {
   const now = new Date();
   const feasts = feastsAtPlace(placeId, now);
-  const here = eventsAtPlace(events ?? [], placeId, now);
+  const here = eventsAtPlace(events ?? [], placeId, now, timeZone);
   if (feasts.length + here.length === 0) return null;
-  return <EventList feasts={feasts} events={here} now={now} />;
+  return <EventList feasts={feasts} events={here} now={now} timeZone={timeZone} />;
 }
 
 // Two events, the others on demand.
@@ -32,10 +34,12 @@ export function EventList({
   feasts = [],
   events: here,
   now,
+  timeZone,
 }: {
   feasts?: readonly Feast[];
   events: readonly DetourEvent[];
   now: Date;
+  timeZone?: string;
 }) {
   const { colors } = useTheme();
   const [open, setOpen] = useState(false);
@@ -49,7 +53,7 @@ export function EventList({
         <FeastRow key={`${feast.id}-${feast.from.getFullYear()}`} feast={feast} now={now} />
       ))}
       {here.slice(0, open ? undefined : SHORT_LIST).map((event) => (
-        <EventRow key={event.id} event={event} now={now} />
+        <EventRow key={event.id} event={event} now={now} timeZone={timeZone} />
       ))}
       {hidden > 0 && (
         <Pressable

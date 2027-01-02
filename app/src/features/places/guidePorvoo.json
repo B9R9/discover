@@ -1,0 +1,214 @@
+[
+  {
+    "id": "por-0",
+    "kind": 2,
+    "name": "Porvoo Cathedral",
+    "address": "Kirkkotori 1, 06100 Porvoo",
+    "url": "https://www.porvoonseurakunta.fi/porvoon-tuomiokirkko",
+    "fr": "Un repère de pierre au-dessus de la vieille ville en bois.",
+    "en": "A stone landmark rising above the wooden old town.",
+    "fi": "Kivinen maamerkki puisen vanhan kaupungin yläpuolella.",
+    "latitude": 60.3971769,
+    "longitude": 25.6578489,
+    "longDescription": {
+      "fr": "Dédiée à Marie, la cathédrale a pris sa forme actuelle à la fin du XVe siècle. Son emplacement sur Kirkkotori permet de comprendre le rapport entre le centre religieux et les rues commerçantes de Porvoo.",
+      "en": "Dedicated to Mary, the cathedral took its present form at the end of the 15th century. Kirkkotori square shows how the religious centre relates to Porvoo’s shopping streets.",
+      "fi": "Neitsyt Marian mukaan nimetty tuomiokirkko sai nykyisen muotonsa 1400-luvun lopulla. Kirkkotori-aukio näyttää kirkon sijainnin vanhassa kaupungissa."
+    },
+    "tips": {
+      "fr": "Vérifie les horaires avant de visiter : les offices religieux peuvent les modifier. Le site officiel indique aussi des visites guidées et des concerts.",
+      "en": "Check opening hours before visiting because religious services can change them. The official tourist page also lists guided tours and free concerts.",
+      "fi": "Tarkista aukioloajat ennen vierailua, sillä jumalanpalvelukset voivat muuttaa niitä. Virallisella matkailusivulla on myös opastettuja kierroksia ja ilmaisia konsertteja."
+    }
+  },
+  {
+    "id": "por-1",
+    "kind": 2,
+    "name": "Vanha Porvoo (Old Porvoo)",
+    "address": "Vanha Porvoo, 06100 Porvoo",
+    "url": "https://www.visitporvoo.fi/en/sights/old-porvoo/",
+    "fr": "Des maisons en bois, des ruelles pavées et des boutiques à chaque coin de rue.",
+    "en": "Wooden houses, cobbled lanes and small shops around every corner.",
+    "fi": "Puisia taloja, kivettyjä kujia ja pieniä putiikkeja joka kadunkulmassa.",
+    "latitude": 60.3958,
+    "longitude": 25.6572,
+    "longDescription": {
+      "fr": "La vieille ville forme un ensemble de maisons colorées et de rues pavées au bord de la Porvoonjoki. On y trouve des cafés, des chocolateries, des galeries et de petites boutiques de design finlandais.",
+      "en": "The old town gathers colourful wooden houses and cobbled streets along the Porvoo River. Cafés, chocolateries, galleries and small Finnish design shops reward a slow walk.",
+      "fi": "Vanha Porvoo kokoaa värikkäät puis talot ja kivetyt kadut Porvoonjoen varrelle. Kahvilat, suklaatehtaat, galleriat ja pienet suomalaisen muotoilun putiikit palkitsevat rauhallisen kävelyn."
+    },
+    "tips": {
+      "fr": "Pars de Jokikatu ou Välikatu et laisse-toi porter par les ruelles. Les horaires des cafés et boutiques varient selon la saison.",
+      "en": "Start on Jokikatu or Välikatu and let the side streets lead you. Café and shop hours vary by season.",
+      "fi": "Aloita Jokikadulta tai Välikadulta ja anna kujien viedä. Kahviloiden ja putiikkien aukioloajat vaihtelevat sesongin mukaan."
+    }
+  },
+  {
+    "id": "por-2",
+    "kind": 2,
+    "name": "Red Shore Houses (Ranta-aitat)",
+    "address": "Porvoonjoki, Vanha Porvoo",
+    "url": "https://www.visitporvoo.fi/en/sights/must-see-in-porvoo/",
+    "fr": "Les greniers rouges du bord de l’eau, parmi les vues les plus photographiées de Porvoo.",
+    "en": "The red riverside warehouses, among Porvoo’s most photographed views.",
+    "fi": "Punaiset ranta-aitat, yksi Porvoon valokuvatuimmista näkymistä.",
+    "latitude": 60.3941452,
+    "longitude": 25.6575698,
+    "longDescription": {
+      "fr": "Ces bâtiments rouges bordent la Porvoonjoki et rappellent l’activité de port et d’entrepôt d’autrefois. Aujourd’hui, certains abritent des restaurants, des hébergements ou des boutiques.",
+      "en": "These red buildings line the Porvoo River and recall the town’s former port and warehouse life. Today some house restaurants, accommodation or shops.",
+      "fi": "Nämä punaiset rakennukset reunustavat Porvoonjokea ja muistuttavat entisestä satama- ja varastotoiminnasta. Nykyään niissä voi olla ravintoloita, majoitusta tai putiikkeja."
+    },
+    "tips": {
+      "fr": "Observes-les depuis le pont pour avoir la vue la plus large, sans bloquer le passage des piétons.",
+      "en": "Watch them from the bridge for the widest view without blocking pedestrians.",
+      "fi": "Katso niitä sillalta laajimman näkymän saamiseksi häiritsemättä jalankulkijoita."
+    },
+    "history": {
+      "classic": {
+        "fr": "La plupart de ces greniers ont été construits dans les années 1760 et ont servi d’entrepôts.",
+        "en": "Most of these warehouses were built in the 1760s and were used as storages.",
+        "fi": "Suurin osa näistä aitoista on rakennettu 1760-luvulla ja niitä on käytetty varastoina."
+      },
+      "unusual": {
+        "fr": "À la fin du XIXe siècle, l’un d’eux a aussi servi de douane municipale.",
+        "en": "At the end of the 19th century, one of them also served as the town customs house.",
+        "fi": "1800-luvun lopulla yksi niistä toimi myös kaupungin tullina."
+      }
+    }
+  },
+  {
+    "id": "por-3",
+    "kind": 7,
+    "name": "Brunberg Old Town Shop",
+    "address": "Välikatu 4, 06100 Porvoo",
+    "url": "https://www.brunberg.fi/yhteystiedot/",
+    "fr": "Une boutique de chocolats au cœur de la vieille ville.",
+    "en": "A chocolate shop in the heart of the old town.",
+    "fi": "Suklaakauppa vanhan kaupungin sydämessä.",
+    "latitude": 60.3945355,
+    "longitude": 25.6592475,
+    "longDescription": {
+      "fr": "La boutique Brunberg de Välikatu permet de découvrir les chocolats et confiseries de la maison dans le décor de la vieille ville. C’est une halte gourmande entre deux ruelles.",
+      "en": "Brunberg’s Välikatu shop lets you discover the company’s chocolates and sweets in the old-town setting. It makes a tasty stop between two lanes.",
+      "fi": "Brunbergin Välikadun kaupassa pääsee tutustumaan talon suklaisiin ja makeisiin vanhan kaupungin miljöössä. Herkullinen pysähdys kahden kujan välissä."
+    },
+    "tips": {
+      "fr": "Vérifie les horaires de la boutique sur le site Brunberg avant de faire le détour, surtout en basse saison.",
+      "en": "Check Brunberg’s shop hours before detouring, especially during the low season.",
+      "fi": "Tarkista Brunbergin kaupan aukioloajat ennen poikkeamaa, erityisesti sesongin ulkopuolella."
+    }
+  },
+  {
+    "id": "por-4",
+    "kind": 2,
+    "name": "J. L. Runeberg’s Home",
+    "address": "Aleksanterinkatu 3, 06100 Porvoo",
+    "url": "https://www.porvoo.fi/en/culture-and-leisure/culture/runebergs-home/",
+    "fr": "La maison du poète national finlandais, avec son mobilier et son jardin.",
+    "en": "Finland’s national poet’s home, with its furniture and garden.",
+    "fi": "Suomen kansallisrunoilijan koti, kalusteineen ja puutarhoineen.",
+    "latitude": 60.3903209,
+    "longitude": 25.6635249,
+    "longDescription": {
+      "fr": "La maison de Johan Ludvig Runeberg et de sa femme Fredrika évoque la vie d’une famille d’écrivains au XIXe siècle. Meubles, arts, vaisselle et plantes racontent le quotidien au-delà de la poésie.",
+      "en": "The home of Johan Ludvig Runeberg and his wife Fredrika evokes a writer’s family life in the 19th century. Furniture, art, tableware and plants tell everyday life beyond poetry.",
+      "fi": "Johan Ludvig Runebergin ja hänen vaimonsa Fredrikan koti välittää 1800-luvun kirjailijaperheen arkea. Kalusteet, taide, astiat ja kasvit kertovat arkea runouden ulkopuolelta."
+    },
+    "tips": {
+      "fr": "L’entrée principale a des marches : l’accès accessible se trouve derrière le bâtiment. Renseigne-toi auprès du musée si tu as besoin de l’ascenseur.",
+      "en": "The main entrance has stairs; the accessible entrance is behind the building. Contact the museum if you need the stair lift.",
+      "fi": "Pääsisäänkäynnissä on portaita; esteetön sisäänkäynti on rakennuksen takana. Ota tarvittaessa yhteyttä museoon hissin käytöstä."
+    },
+    "history": {
+      "classic": {
+        "fr": "Johan Ludvig Runeberg (1804–1877) et Fredrika (1807–1879) ont vécu dans cette maison avec leurs enfants.",
+        "en": "Johan Ludvig Runeberg (1804–1877) and Fredrika (1807–1879) lived here with their children.",
+        "fi": "Johan Ludvig Runeberg (1804–1877) ja Fredrika (1807–1879) asuivat tässä talossa lastensa kanssa."
+      },
+      "unusual": {
+        "fr": "Beaucoup de plantes du musée sont issues de boutures prises sur les plantes de Fredrika elle-même.",
+        "en": "Many museum plants come from cuttings taken from Fredrika’s own plants.",
+        "fi": "Monet museon kasvit ovat peräisin Fredrikan omista kasveista otetuista pistokkaista."
+      }
+    }
+  },
+  {
+    "id": "por-5",
+    "kind": 0,
+    "name": "Porvoon Paahtimo — Bar & Café",
+    "address": "Mannerheiminkatu 2, 06100 Porvoo",
+    "url": "https://porvoonpaahtimo.fi/en/contact-us/",
+    "fr": "Un café de torréfacteur pour souffler dans la vieille ville.",
+    "en": "A roaster’s café for a pause in the old town.",
+    "fi": "Paahtimon kahvila hengähdystaukoon vanhassa kaupungissa.",
+    "latitude": 60.3937102,
+    "longitude": 25.6580904,
+    "longDescription": {
+      "fr": "Le Bar & Café de Porvoon Paahtimo prolonge la visite par une pause café dans le quartier historique. La torréfaction reste une étape distincte à Jokikatu 4.",
+      "en": "Porvoon Paahtimo’s Bar & Café adds a coffee break to the historic district. The roastery itself is a separate stop at Jokikatu 4.",
+      "fi": "Porvoon Paahtimon Bar & Café tarjoaa kahvitauon historiallisessa kaupunginosassa. Itse paahtimo on erillinen kohde Jokikatu 4:ssä."
+    },
+    "tips": {
+      "fr": "Le café est ouvert toute l’année, mais les horaires varient selon la saison. Vérifie aussi les limites d’âge en soirée sur la page contacts.",
+      "en": "The café is open all year, but hours vary by season. Check the evening age limits on the contact page too.",
+      "fi": "Kahvila on auki ympäri vuoden, mutta aukioloajat vaihtelevat sesongin mukaan. Tarkista myös iltojen ikärajat yhteystietosivulta."
+    }
+  },
+  {
+    "id": "por-6",
+    "kind": 2,
+    "name": "Porvoo Main Library",
+    "address": "Papinkatu 20, 06100 Porvoo",
+    "url": "https://www.porvoo.fi/en/porvoo-city-library/",
+    "fr": "Une bibliothèque municipale ouverte sur le réseau Helle.",
+    "en": "A municipal library connected to the Helle library network.",
+    "fi": "Kunnallinen kirjasto, joka kuuluu Helle-kirjastoverkostoon.",
+    "latitude": 60.3970048,
+    "longitude": 25.667323,
+    "longDescription": {
+      "fr": "La bibliothèque principale de Porvoo donne accès aux services des bibliothèques Helle et à leur catalogue en ligne. On y trouve aussi des ordinateurs, des espaces réservables et des activités pour les enfants.",
+      "en": "Porvoo’s main library provides access to Helle library services and their online catalogue. It also offers computers, bookable spaces and activities for children.",
+      "fi": "Porvoon pääkirjasto tarjoaa Helle-kirjastojen palvelut ja verkkokirjaston. Siellä on myös tietokoneita, varattavia tiloja ja lasten aktiviteetteja."
+    },
+    "tips": {
+      "fr": "La première carte de bibliothèque est gratuite ; une pièce d’identité acceptée est demandée. Le catalogue Helle permet de réserver et de suivre les prêts.",
+      "en": "The first library card is free; an accepted ID is requested. The Helle catalogue can be used to reserve items and follow loans.",
+      "fi": "Ensimmäinen kirjastokortti on ilmainen; pyydetään hyväksytty henkilötodistus. Helle-verkkokirjastolla voi varata aineistoa ja seurata lainoja."
+    }
+  },
+  {
+    "id": "por-7",
+    "kind": 2,
+    "name": "Gallery Vanha Kappalaisentalo",
+    "address": "Välikatu 13, 06100 Porvoo",
+    "url": "https://www.porvoo.fi/en/culture-and-leisure/culture/gallery-vanha-kappalaisentalo/",
+    "fr": "Des expositions gratuites dans un bâtiment du XVIIIe siècle.",
+    "en": "Free exhibitions in an 18th-century building.",
+    "fi": "Ilmaisia näyttelyitä 1700-luvun rakennuksessa.",
+    "latitude": 60.395671,
+    "longitude": 25.6579906,
+    "longDescription": {
+      "fr": "Cette galerie installée dans une belle maison du XVIIIe siècle propose des expositions d’art contemporain dans le cœur de la vieille ville. L’entrée est gratuite et la cour intérieure invite à une pause.",
+      "en": "This gallery in a fine 18th-century house presents contemporary art in the heart of the old town. Entry is free and the courtyard invites a pause.",
+      "fi": "Tämä galleria kauniissa 1700-luvun talossa esittelee nykytaidetta vanhan kaupungin sydämessä. Sisäänpääsy on ilmainen ja sisäpiha kutsuu taukoon."
+    },
+    "tips": {
+      "fr": "L’accès se fait par le portail entre Café Fanny et Holm House. Le sol pavé et la pente peuvent compliquer l’accès ; le personnel peut installer des rampes.",
+      "en": "Enter through the gate between Café Fanny and Holm House. Cobblestones and a slope can make access difficult; staff can provide ramps.",
+      "fi": "Sisäänkäynti on Café Fannyn ja Holm House -talon välisestä portista. Kivitys ja rinne voivat vaikeuttaa pääsyä; henkilökunta voi asentaa rampin."
+    },
+    "history": {
+      "classic": {
+        "fr": "La galerie occupe un bâtiment du XVIIIe siècle sur la place de l’ancien hôtel de ville de Porvoo.",
+        "en": "The gallery occupies an 18th-century building on Porvoo’s Old Town Hall Square.",
+        "fi": "Galleria sijaitsee 1700-luvun rakennuksessa Porvoon vanhan kaupungintalon aukiolla."
+      },
+      "unusual": {
+        "fr": "L’entrée passe par un portail entre deux maisons et mène dans une cour cachée, loin de l’agitation de Välikatu.",
+        "en": "The entrance passes through a gate between two houses into a hidden courtyard, away from the bustle of Välikatu.",
+        "fi": "Sisäänkäynti kulkee kahden talon välisen portin kautta piilotettuun pihaan, Välikadun vilinän ulkopuolelle."
+      }
+    }
+  }
+]

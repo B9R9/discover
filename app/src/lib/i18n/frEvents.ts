@@ -2,6 +2,7 @@
 export const frEvents = {
   'events.title': "Aujourd'hui à Helsinki",
   'events.titleParis': "Aujourd'hui à Paris",
+  'events.titleDestination': "Aujourd'hui à {city}",
   'events.here': "À voir ici aujourd'hui",
   'events.nextFeasts': "Fêtes et traditions de l'année",
   'events.activeToday': "En cours aujourd'hui",
@@ -22,6 +23,7 @@ export const frEvents = {
   'events.onMap': 'Événements sur la carte',
   'events.source': "Source : Ville d'Helsinki, Linked Events (CC BY 4.0)",
   'events.sourceParis': 'Source : Ville de Paris, Que faire à Paris (ODbL)',
+  'events.sourceDestination': 'Programme local de {city}',
   'feast.lux.name': 'Lux Helsinki',
   'feast.lux.text':
     'Cinq soirs de janvier où des œuvres lumineuses transforment les façades et les places du centre, de 17 h à 22 h.',

@@ -47,6 +47,22 @@ import helsinkiSibeliusVie from '../../../assets/walks/helsinki-sibelius-vie.jso
 import parisCinemaMontmartre from '../../../assets/walks/paris-cinema-montmartre.json';
 import parisCinemaRiveGauche from '../../../assets/walks/paris-cinema-rive-gauche.json';
 import helsinkiCinemaKaurismaki from '../../../assets/walks/helsinki-cinema-kaurismaki.json';
+import porvooOldTown from '../../../assets/walks/porvoo-old-town.json';
+import turkuCentreAura from '../../../assets/walks/turku-centre-aura.json';
+import tampereCentreUsines from '../../../assets/walks/tampere-centre-usines.json';
+import tamperePyynikkiRajaportti from '../../../assets/walks/tampere-pyynikki-rajaportti.json';
+import tampereRauhaniemiKaupinoja from '../../../assets/walks/tampere-rauhaniemi-kaupinoja.json';
+import rovaniemiCentreAalto from '../../../assets/walks/rovaniemi-centre-aalto.json';
+import rovaniemiOunasvaara from '../../../assets/walks/rovaniemi-ounasvaara.json';
+import fiskarsVillage from '../../../assets/walks/fiskars-village.json';
+import fiskarsArtisans from '../../../assets/walks/fiskars-artisans.json';
+import billnasVillageFer from '../../../assets/walks/billnas-village-fer.json';
+import mathildedalVillage from '../../../assets/walks/mathildedal-village.json';
+import mathildedalTeijo from '../../../assets/walks/mathildedal-teijo.json';
+import blancMesnilCentre from '../../../assets/walks/blanc-mesnil-centre.json';
+import bordeauxCentre from '../../../assets/walks/bordeaux-centre.json';
+import bordeauxDarwinBacalan from '../../../assets/walks/bordeaux-darwin-bacalan.json';
+import newYorkChelseaHighLine from '../../../assets/walks/new-york-chelsea-high-line.json';
 import type { SharedWalk, WalkStop } from '@discover/shared';
 
 import type { Db } from '@/db/types';
@@ -107,6 +123,22 @@ const walksData = [
   parisCinemaMontmartre,
   parisCinemaRiveGauche,
   helsinkiCinemaKaurismaki,
+  porvooOldTown,
+  turkuCentreAura,
+  tampereCentreUsines,
+  tamperePyynikkiRajaportti,
+  tampereRauhaniemiKaupinoja,
+  rovaniemiCentreAalto,
+  rovaniemiOunasvaara,
+  fiskarsVillage,
+  fiskarsArtisans,
+  billnasVillageFer,
+  mathildedalVillage,
+  mathildedalTeijo,
+  blancMesnilCentre,
+  bordeauxCentre,
+  bordeauxDarwinBacalan,
+  newYorkChelseaHighLine,
 ] as WalkData[];
 
 // The ids stay the position in the whole list, so a walk keeps its id whatever the city shown.

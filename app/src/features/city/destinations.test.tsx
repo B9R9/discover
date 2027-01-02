@@ -4,6 +4,7 @@ import { CountryCultureCard } from '@/components/CountryCultureCard';
 import { DestinationPickerSheet } from '@/components/DestinationPickerSheet';
 import { setLanguage } from '@/lib/i18n/language';
 
+import { SKYLINES } from './skylines';
 import { DESTINATIONS, destinationsByCountry, findDestination } from './destinations';
 
 beforeEach(() => setLanguage('fr'));
@@ -50,6 +51,92 @@ test('DestinationPickerSheet groups countries and separates art villages', async
   expect(screen.getByText(/Bordeaux/)).toBeTruthy();
   expect(screen.getByText(/New York/)).toBeTruthy();
 });
+
+test('Porvoo is selectable and has its transition illustration', async () => {
+  const onSelect = jest.fn();
+  await render(
+    <DestinationPickerSheet
+      visible
+      selectedId="helsinki"
+      onSelect={onSelect}
+      onClose={jest.fn()}
+    />,
+  );
+  expect(findDestination('porvoo')?.bundled).toBe(true);
+  expect(SKYLINES.porvoo).toBeDefined();
+  fireEvent.press(screen.getByText('Porvoo'));
+  expect(onSelect).toHaveBeenCalledWith('porvoo');
+});
+
+test('Turku is selectable and has its transition illustration', async () => {
+  const onSelect = jest.fn();
+  await render(
+    <DestinationPickerSheet
+      visible
+      selectedId="helsinki"
+      onSelect={onSelect}
+      onClose={jest.fn()}
+    />,
+  );
+  expect(findDestination('turku')?.bundled).toBe(true);
+  expect(SKYLINES.turku).toBeDefined();
+  fireEvent.press(screen.getByText('Turku'));
+  expect(onSelect).toHaveBeenCalledWith('turku');
+});
+
+test('Tampere is selectable and has its transition illustration', async () => {
+  const onSelect = jest.fn();
+  await render(
+    <DestinationPickerSheet
+      visible
+      selectedId="helsinki"
+      onSelect={onSelect}
+      onClose={jest.fn()}
+    />,
+  );
+  expect(findDestination('tampere')?.bundled).toBe(true);
+  expect(SKYLINES.tampere).toBeDefined();
+  fireEvent.press(screen.getByText('Tampere'));
+  expect(onSelect).toHaveBeenCalledWith('tampere');
+});
+
+test('Rovaniemi is selectable and has its transition illustration', async () => {
+  const onSelect = jest.fn();
+  await render(
+    <DestinationPickerSheet
+      visible
+      selectedId="helsinki"
+      onSelect={onSelect}
+      onClose={jest.fn()}
+    />,
+  );
+  expect(findDestination('rovaniemi')?.bundled).toBe(true);
+  expect(SKYLINES.rovaniemi).toBeDefined();
+  fireEvent.press(screen.getByText('Rovaniemi'));
+  expect(onSelect).toHaveBeenCalledWith('rovaniemi');
+});
+
+test.each(['fiskars', 'billnas', 'mathildedal', 'blanc-mesnil', 'bordeaux', 'new-york'] as const)(
+  '%s is selectable and has its transition illustration',
+  async (id) => {
+    const onSelect = jest.fn();
+    const destination = findDestination(id);
+    await render(
+      <DestinationPickerSheet
+        visible
+        selectedId="helsinki"
+        onSelect={onSelect}
+        onClose={jest.fn()}
+      />,
+    );
+    expect(destination?.bundled).toBe(true);
+    expect(SKYLINES[id]).toBeDefined();
+    const label =
+      destination!.kind === 'art_village' ? `🎨 ${destination!.name}` : destination!.name;
+    fireEvent.press(screen.getByText(label));
+    expect(onSelect).toHaveBeenCalledWith(id);
+  },
+);
 
 test('CountryCultureCard toggles open and reveals country habits', async () => {
   await render(<CountryCultureCard countryId="finland" />);

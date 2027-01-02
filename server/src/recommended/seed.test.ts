@@ -46,6 +46,16 @@ test('French generic words do not match a neighbour', () => {
 for (const [area, [count, west, south, east, north]] of Object.entries({
   helsinki: [74, 24.8, 60.1, 25.25, 60.3],
   paris: [50, 2.22, 48.81, 2.47, 48.91],
+  porvoo: [8, 25.62, 60.37, 25.72, 60.42],
+  turku: [8, 22.0661599, 60.3335222, 22.4581649, 60.7372962],
+  tampere: [8, 23.62, 61.44, 23.9, 61.55],
+  rovaniemi: [8, 25.6, 66.45, 25.88, 66.56],
+  fiskars: [8, 23.51, 60.11, 23.58, 60.15],
+  billnas: [4, 23.62, 60.07, 23.68, 60.11],
+  mathildedal: [8, 22.87, 60.2, 22.94, 60.24],
+  'blanc-mesnil': [5, 2.43, 48.915, 2.49, 48.965],
+  bordeaux: [8, -0.65, 44.8, -0.51, 44.9],
+  'new-york': [8, -74.05, 40.57, -73.7, 40.92],
 } as const)) {
   test(`the ${area} file is valid, in the city and can be matched by name`, async () => {
     const url = new URL(`../../recommended/${area}.json`, import.meta.url);

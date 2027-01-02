@@ -1,0 +1,66 @@
+[
+  {
+    "key": "rain",
+    "fr": "Il pleut",
+    "en": "Rainy day",
+    "tip": "Passe par la chocolaterie ou le restaurant de Brukspatrons et vérifie les horaires.",
+    "hint": "Visit the chocolate factory or Brukspatrons restaurant and check opening hours.",
+    "ids": ["bil-2", "bil-1"]
+  },
+  {
+    "key": "date",
+    "fr": "Soirée à deux",
+    "en": "Date night",
+    "tip": "Dîne à Brukspatrons ou profite de la terrasse d’été de Scarlett O’Karis.",
+    "hint": "Dine at Brukspatrons or enjoy Scarlett O’Karis’s summer terrace.",
+    "ids": ["bil-1", "bil-3"]
+  },
+  {
+    "key": "family",
+    "fr": "En famille",
+    "en": "Family time",
+    "tip": "Découvre le village, puis choisis une expérience de chocolat en groupe ou une pause au restaurant.",
+    "hint": "Explore the village, then choose a group chocolate experience or a restaurant break.",
+    "ids": ["bil-0", "bil-2", "bil-1"]
+  },
+  {
+    "key": "green",
+    "fr": "Plein air",
+    "en": "Outdoors",
+    "tip": "Profite du paysage de la Mustionjoki dans le village et, en saison, de la terrasse de Scarlett O’Karis.",
+    "hint": "Enjoy the Mustionjoki landscape in the village and, in season, Scarlett O’Karis’s terrace.",
+    "ids": ["bil-0", "bil-3"]
+  },
+  {
+    "key": "sweet",
+    "fr": "Une pause gourmande",
+    "en": "A sweet pause",
+    "tip": "Goûte le chocolat de Billnäs puis fais une pause dans un restaurant du village.",
+    "hint": "Try Billnäs chocolate then take a break at a village restaurant.",
+    "ids": ["bil-2", "bil-1", "bil-3"]
+  },
+  {
+    "key": "local",
+    "fr": "Rencontrer Billnäs",
+    "en": "Meet Billnäs",
+    "tip": "Le village de fer, Brukspatrons et la chocolaterie racontent Billnäs.",
+    "hint": "The ironworks village, Brukspatrons and the chocolate factory tell Billnäs’s story.",
+    "ids": ["bil-0", "bil-1", "bil-2"]
+  },
+  {
+    "key": "hour",
+    "fr": "Une heure suffira",
+    "en": "An hour is enough",
+    "tip": "Village, chocolaterie et restaurant pour un détour court ; vérifie les horaires avant de partir.",
+    "hint": "Village, chocolate factory and restaurant for a short detour; check hours before leaving.",
+    "ids": ["bil-0", "bil-2", "bil-1"]
+  },
+  {
+    "key": "host",
+    "fr": "Les coups de cœur de votre Welcome Host",
+    "en": "Your Welcome Host’s local picks",
+    "tip": "Une sélection locale pour découvrir Billnäs sans courir après les incontournables.",
+    "hint": "A local selection to discover Billnäs without chasing the biggest sights.",
+    "ids": ["bil-0", "bil-1", "bil-2", "bil-3"]
+  }
+]

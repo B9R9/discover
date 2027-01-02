@@ -11,9 +11,20 @@ import type { Db } from './types';
 export interface Settings {
   nordic: boolean;
   city: CityId;
+  deletedCityPacks: CityId[];
   savedPlaces: string[];
   hostDemo: string[] | null;
   hostDemoParis: string[] | null;
+  hostDemoPorvoo: string[] | null;
+  hostDemoTurku: string[] | null;
+  hostDemoTampere: string[] | null;
+  hostDemoRovaniemi: string[] | null;
+  hostDemoFiskars: string[] | null;
+  hostDemoBillnas: string[] | null;
+  hostDemoMathildedal: string[] | null;
+  hostDemoBlancMesnil: string[] | null;
+  hostDemoBordeaux: string[] | null;
+  hostDemoNewYork: string[] | null;
   // Last programme read from our API, for the days without data. null before the first one.
   cityEvents: DetourEvent[] | null;
   onboardingDone: boolean;
@@ -31,9 +42,20 @@ type SettingKey = keyof Settings;
 const DEFAULTS: Settings = {
   nordic: true,
   city: 'helsinki',
+  deletedCityPacks: [],
   savedPlaces: [],
   hostDemo: null,
   hostDemoParis: null,
+  hostDemoPorvoo: null,
+  hostDemoTurku: null,
+  hostDemoTampere: null,
+  hostDemoRovaniemi: null,
+  hostDemoFiskars: null,
+  hostDemoBillnas: null,
+  hostDemoMathildedal: null,
+  hostDemoBlancMesnil: null,
+  hostDemoBordeaux: null,
+  hostDemoNewYork: null,
   cityEvents: null,
   onboardingDone: false,
   backgroundTracking: true,

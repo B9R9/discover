@@ -1,0 +1,178 @@
+[
+  {
+    "id": "nyc-0",
+    "kind": 2,
+    "name": "NYPL Stephen A. Schwarzman Building",
+    "address": "Fifth Ave & 42nd St, Manhattan, NY 10018",
+    "url": "https://www.nypl.org/locations/schwarzman",
+    "fr": "La bibliothèque de recherche phare de New York, avec les lions de marbre Patience et Fortitude et la Rose Main Reading Room.",
+    "en": "New York’s flagship research library, with the marble lions Patience and Fortitude and the Rose Main Reading Room.",
+    "fi": "New Yorkin tärkein tutkimuskirjasto, jossa marmoriset leijonat Patience ja Fortitude sekä Rose Main Reading Room -lukusali.",
+    "latitude": 40.753345,
+    "longitude": -73.982152,
+    "longDescription": {
+      "fr": "Ce bâtiment Beaux-Arts, à l’angle de la Fifth Avenue et de la 42e rue, est le flagship de la recherche de la New York Public Library. Les lions de marbre Patience et Fortitude et la Rose Main Reading Room en sont les repères les plus connus.",
+      "en": "This Beaux-Arts building at Fifth Avenue and 42nd Street is the flagship research library of the New York Public Library. The marble lions Patience and Fortitude and the Rose Main Reading Room are among its best-known features.",
+      "fi": "Tämä Beaux-Arts-tyylinen rakennus Fifth Avenuen ja 42. kadun kulmassa on New York Public Libraryn tärkein tutkimuskirjasto. Marmoriset leijonat Patience ja Fortitude sekä Rose Main Reading Room -lukusali ovat sen tunnetuimpia piirteitä."
+    },
+    "tips": {
+      "fr": "Consultez la page officielle du Schwarzman Building avant votre visite pour vérifier l’accès et les horaires, puis repérez les lions et la Rose Main Reading Room.",
+      "en": "Check the official Schwarzman Building page before visiting to verify access and opening hours, then look for the lions and the Rose Main Reading Room.",
+      "fi": "Tarkista viralliselta Schwarzman Building -sivulta ennen vierailua pääsy- ja aukioloajat ja etsi sitten leijonat sekä Rose Main Reading Room -lukusali."
+    }
+  },
+  {
+    "id": "nyc-1",
+    "kind": 4,
+    "name": "Chelsea Market",
+    "address": "75 Ninth Ave, between 15th & 16th Sts, Manhattan, NY 10011",
+    "url": "https://www.chelseamarket.com/visit",
+    "fr": "Un marché public dans l’ancienne factory de la National Biscuit Company.",
+    "en": "A public market in the former National Biscuit Company factory.",
+    "fi": "Julkinen markkina entisessä National Biscuit Companyn tehtaassa.",
+    "latitude": 40.742051,
+    "longitude": -74.004897,
+    "longDescription": {
+      "fr": "L’ancienne factory de la National Biscuit Company est devenue un marché public à Chelsea. La page officielle Our Story raconte cette transformation du bâtiment industriel.",
+      "en": "The former National Biscuit Company factory has become a public market in Chelsea. The official Our Story page tells the story of this industrial building’s transformation.",
+      "fi": "Entisestä National Biscuit Companyn tehtaasta on tullut julkinen markkina Chelsea-alueella. Virallinen Our Story -sivu kertoo teollisen rakennuksen muuttumisesta."
+    },
+    "tips": {
+      "fr": "Vérifiez les horaires des commerçants sur la page Visit Chelsea Market avant de venir, surtout si vous cherchez une adresse précise.",
+      "en": "Check traders’ opening hours on the Visit Chelsea Market page before coming, especially if you are looking for a specific venue.",
+      "fi": "Tarkista kauppiaiden aukioloajat Visit Chelsea Market -sivulta ennen tuloa, etenkin jos etsit tiettyä paikkaa."
+    }
+  },
+  {
+    "id": "nyc-2",
+    "kind": 1,
+    "name": "Katz’s Delicatessen",
+    "address": "205 E Houston St, Manhattan, NY 10002",
+    "url": "https://www.nyctourism.com/restaurants/katzs-delicatessen/",
+    "fr": "Une institution du Lower East Side connue pour son sandwich au pastrami et sa commande par ticket à l’entrée.",
+    "en": "A Lower East Side deli known for its pastrami sandwich and ticket-at-the-door ordering.",
+    "fi": "Lower East Siden tunnettu deli, jossa pastrami-voileipä on klassikko ja tilaus tehdään lipulla ovelta.",
+    "latitude": 40.722343,
+    "longitude": -73.987353,
+    "longDescription": {
+      "fr": "Sur East Houston Street, ce deli du Lower East Side est connu pour son sandwich au pastrami. Le ticket à l’entrée fait partie de l’expérience de commande ; le sandwich au pastrami et le ticket sont les deux repères de cette adresse.",
+      "en": "On East Houston Street, this Lower East Side deli is known for its pastrami sandwich. The ticket-at-the-door ordering system is part of the experience, with the pastrami sandwich and the door ticket as its two defining cues.",
+      "fi": "East Houston Streetilla sijaitseva Lower East Siden deli on tunnettu pastrami-voileivästään. Tilauslippu ovelta on osa kokemusta, ja pastrami-voileipä sekä ovelta otettava lippu ovat paikan tunnusmerkit."
+    },
+    "tips": {
+      "fr": "Vérifiez les horaires sur la page de tourisme et suivez le ticket à l’entrée pour la commande.",
+      "en": "Check opening hours on the tourism page and follow the ticket at the door for ordering.",
+      "fi": "Tarkista aukioloajat matkailusivulta ja seuraa tilausta varten ovelta otettavaa lippua."
+    }
+  },
+  {
+    "id": "nyc-3",
+    "kind": 5,
+    "name": "The High Line",
+    "address": "Gansevoort Street to West 34th Street, Manhattan, NY 10011",
+    "url": "https://www.thehighline.org/",
+    "fr": "Une ancienne ligne de chemin de fer élevée devenue parc public gratuit, de Gansevoort Street à West 34th Street.",
+    "en": "A historic elevated rail line turned free public park, from Gansevoort Street to West 34th Street.",
+    "fi": "Historiallinen, korotettu rautatielinja, joka on nykyään ilmainen julkinen puisto Gansevoort Streetin ja West 34th Streetin välillä.",
+    "latitude": 40.747704,
+    "longitude": -74.004891,
+    "longDescription": {
+      "fr": "Cette ancienne ligne de chemin de fer élevée va de Gansevoort Street à West 34th Street et est devenue un parc public gratuit. Il est exploité par Friends of the High Line sous licence de NYC Parks.",
+      "en": "This historic elevated rail line runs from Gansevoort Street to West 34th Street and has become a free public park. It is operated by Friends of the High Line under an NYC Parks licence.",
+      "fi": "Tämä historiallinen, korotettu rautatielinja kulkee Gansevoort Streetin ja West 34th Streetin välillä ja on muuttunut ilmaiseksi julkiseksi puistoksi. Sitä operoi Friends of the High Line NYC Parksin lisenssillä."
+    },
+    "tips": {
+      "fr": "Consultez le site officiel pour les accès et les horaires actuels, puis choisissez une section entre Gansevoort Street et West 34th Street.",
+      "en": "Check the official site for current access and opening hours, then choose a section between Gansevoort Street and West 34th Street.",
+      "fi": "Tarkista viralliselta sivulta nykyiset pääsy- ja aukioloajat ja valitse sitten osuus Gansevoort Streetin ja West 34th Streetin väliltä."
+    }
+  },
+  {
+    "id": "nyc-4",
+    "kind": 5,
+    "name": "Central Park",
+    "address": "Between Fifth Ave and Central Park West, Manhattan, NY 10024",
+    "url": "https://www.centralparknyc.org/",
+    "fr": "Un parc public créé en 1858, avec des espaces verts, des activités à billet et des concerts parfois gratuits.",
+    "en": "A public park created in 1858, with green spaces, ticketed activities and sometimes free concerts.",
+    "fi": "Vuonna 1858 perustettu julkinen puisto, jossa on viheralueita, lipullisia aktiviteetteja ja joskus ilmaisia konsertteja.",
+    "latitude": 40.782773,
+    "longitude": -73.965363,
+    "longDescription": {
+      "fr": "Créé en 1858 après une compétition de design menée en 1857–1858, Central Park est un parc public avec des espaces verts, un zoo, des patinoires et des salles de concert. Le zoo et le patinage sont à billet ; les concerts peuvent être gratuits ou payants, et l’accès au parc est distinct.",
+      "en": "Created in 1858 after a design competition held in 1857–1858, Central Park is a public park with green spaces, a zoo, skating rinks and concert venues. The zoo and skating are ticketed; concerts can be free or paid, and park access is separate.",
+      "fi": "Vuonna 1858 perustettu Central Park on julkinen puisto, jossa on viheralueita, eläintarha, luisteluradat ja konserttipaikkoja. Eläintarha ja luistelu ovat lipullisia; konsertit voivat olla ilmaisia tai lipullisia, ja puistoon pääsy on erillinen."
+    },
+    "tips": {
+      "fr": "Vérifiez les billets pour le zoo et le patinage ; les concerts peuvent être gratuits ou payants. Consultez le Conservancy et l’accès au parc séparément.",
+      "en": "Check tickets for the zoo and skating; concerts can be free or paid. Check the Conservancy and park access separately.",
+      "fi": "Tarkista liput eläintarhaan ja luisteluun; konsertit voivat olla ilmaisia tai lipullisia. Tarkista Conservancyn sivu ja puistoon pääsy erikseen."
+    }
+  },
+  {
+    "id": "nyc-5",
+    "kind": 5,
+    "name": "Brooklyn Bridge Park",
+    "address": "334 Furman St, Brooklyn, NY 11201",
+    "url": "https://brooklynbridgepark.org/",
+    "fr": "Une succession de quais à Brooklyn avec vues sur Manhattan, jardins, aires de jeux et pelouses, en accès libre.",
+    "en": "A series of piers in Brooklyn with Manhattan views, gardens, playgrounds and grassy areas, with free entry.",
+    "fi": "Brooklynin laitureja, joilta avautuvat näkymät Manhattaniin, puutarhoja, leikkipaikkoja ja nurmialueita sekä ilmainen pääsy.",
+    "latitude": 40.698289,
+    "longitude": -73.99993,
+    "longDescription": {
+      "fr": "Brooklyn Bridge Park est une succession de quais offrant des vues sur Manhattan, des jardins, des aires de jeux et des pelouses. L’accès est gratuit ; le site officiel permet de vérifier les informations de visite.",
+      "en": "Brooklyn Bridge Park is a series of piers offering Manhattan views, gardens, playgrounds and grassy areas. Entry is free; the official website provides current visitor information.",
+      "fi": "Brooklyn Bridge Park koostuu laitureista, joilta avautuvat näkymät Manhattaniin sekä puutarhoja, leikkipaikkoja ja nurmialueita. Pääsy on ilmainen; viralliselta verkkosivulta löytyy ajantasaiset vierailutiedot."
+    },
+    "tips": {
+      "fr": "Consultez le site officiel pour les accès et les horaires des jardins et aires de jeux ; l’entrée du parc est gratuite.",
+      "en": "Check the official site for access and opening hours for gardens and playgrounds; park entry is free.",
+      "fi": "Tarkista viralliselta sivulta puutarhojen ja leikkipaikkojen pääsy ja aukioloajat; puistoon pääsy on ilmaista."
+    }
+  },
+  {
+    "id": "nyc-6",
+    "kind": 6,
+    "name": "Coney Island Beach",
+    "address": "Coney Island Beach & Boardwalk, Brooklyn, NY",
+    "url": "https://www.nyctourism.com/attractions-tours/coney-island/",
+    "fr": "Des plages de l’Atlantique et un boardwalk réputé dans le monde.",
+    "en": "Atlantic beaches and a world-renowned boardwalk.",
+    "fi": "Atlantin rantoja ja maailmankuulu boardwalk.",
+    "latitude": 40.572842,
+    "longitude": -73.976089,
+    "longDescription": {
+      "fr": "Coney Island Beach offre des plages de l’Atlantique et un boardwalk réputé dans le monde, avec une ambiance balnéaire de Brooklyn.",
+      "en": "Coney Island Beach offers Atlantic beaches and a world-renowned boardwalk, with a Brooklyn seaside atmosphere.",
+      "fi": "Coney Island Beach tarjoaa Atlantin rantoja ja maailmankuulun boardwalkin, jossa on Brooklynin ranta-ambientti."
+    },
+    "tips": {
+      "fr": "Le point est représentatif du secteur ; consultez la page de tourisme pour choisir une section précise de la plage.",
+      "en": "The pin is representative of the area; check the tourism page to choose a specific beach section.",
+      "fi": "Piste on edustava alueen sijainti; valitse tarkka rantaosuus matkailusivulta."
+    }
+  },
+  {
+    "id": "nyc-7",
+    "kind": 6,
+    "name": "Rockaway Beach",
+    "address": "Beach 2nd St to Beach 149th St, Queens, NY 11693",
+    "url": "https://www.nyctourism.com/places/rockaway-beach/",
+    "fr": "Un spot de surf toute l’année à Rockaway Beach, avec des aires de jeux, la pêche, le volleyball et le basket-ball.",
+    "en": "A year-round surf spot at Rockaway Beach with playgrounds, fishing, volleyball and basketball.",
+    "fi": "Ympärivuotinen surffauspaikka Rockaway Beachilla, jossa on leikkipaikkoja, kalastusta, lentopalloa ja koripalloa.",
+    "latitude": 40.571494,
+    "longitude": -73.851524,
+    "longDescription": {
+      "fr": "Rockaway Beach est présentée comme un spot de surf toute l’année, avec des aires de jeux, la pêche, le volleyball et le basket-ball.",
+      "en": "Rockaway Beach is presented as a year-round surf spot with playgrounds, fishing, volleyball and basketball.",
+      "fi": "Rockaway Beach on esitelty ympärivuotisena surffauspaikkana, jossa on leikkipaikkoja, kalastusta, lentopalloa ja koripalloa."
+    },
+    "tips": {
+      "fr": "Le point est représentatif du secteur ; consultez la page de tourisme pour choisir un accès entre Beach 2nd St et Beach 149th St.",
+      "en": "The pin is representative of the area; check the tourism page to choose an access point between Beach 2nd St and Beach 149th St.",
+      "fi": "Piste on edustava alueen sijainti; valitse pääsy Beach 2nd Stn ja Beach 149th Stn väliltä matkailusivulta."
+    }
+  }
+]

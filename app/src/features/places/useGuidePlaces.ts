@@ -3,8 +3,19 @@ import { useMemo } from 'react';
 import type { CachedPlace } from '@/db/placesCache';
 import type { CityId } from '@/features/city/cities';
 import { useCity } from '@/features/city/useCity';
+import { useCityPack } from '@/features/city/useCityPack';
 import guideHelsinki from '@/features/places/guide.json';
 import guideParis from '@/features/places/guideParis.json';
+import guidePorvoo from '@/features/places/guidePorvoo.json';
+import guideTurku from '@/features/places/guideTurku.json';
+import guideTampere from '@/features/places/guideTampere.json';
+import guideRovaniemi from '@/features/places/guideRovaniemi.json';
+import guideFiskars from '@/features/places/guideFiskars.json';
+import guideBillnas from '@/features/places/guideBillnas.json';
+import guideMathildedal from '@/features/places/guideMathildedal.json';
+import guideBlancMesnil from '@/features/places/guideBlancMesnil.json';
+import guideBordeaux from '@/features/places/guideBordeaux.json';
+import guideNewYork from '@/features/places/guideNewYork.json';
 
 export interface LocalizedPlaceText {
   fr: string;
@@ -35,9 +46,19 @@ export interface GuidePlace {
   history?: PlaceHistory;
 }
 
-export const GUIDES: Record<CityId, GuidePlace[]> = {
+export const GUIDES: Partial<Record<CityId, GuidePlace[]>> = {
   helsinki: guideHelsinki,
   paris: guideParis,
+  porvoo: guidePorvoo,
+  turku: guideTurku,
+  tampere: guideTampere,
+  rovaniemi: guideRovaniemi,
+  fiskars: guideFiskars,
+  billnas: guideBillnas,
+  mathildedal: guideMathildedal,
+  'blanc-mesnil': guideBlancMesnil,
+  bordeaux: guideBordeaux,
+  'new-york': guideNewYork,
 };
 
 // `kind: 2` merges museums and libraries under `culture`.
@@ -58,8 +79,10 @@ export type GuideCategoryKey = (typeof CATEGORY_BY_KIND)[number];
 // Convertit les POIs de guide.json (explore) au format CachedPlace pour la carte.
 export function useGuidePlaces(): CachedPlace[] {
   const city = useCity();
+  const pack = useCityPack(city);
   return useMemo(() => {
-    return GUIDES[city.id].map((p) => ({
+    const places = pack?.places ?? GUIDES[city.id] ?? [];
+    return places.map((p) => ({
       id: p.id,
       areaId: city.areaId,
       name: p.name,
@@ -69,7 +92,7 @@ export function useGuidePlaces(): CachedPlace[] {
       discovered: false,
       recommended: true,
     }));
-  }, [city]);
+  }, [city, pack]);
 }
 
 // Catégories disponibles pour les toggles.

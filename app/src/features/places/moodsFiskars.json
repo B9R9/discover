@@ -1,0 +1,66 @@
+[
+  {
+    "key": "rain",
+    "fr": "Il pleut",
+    "en": "Rainy day",
+    "tip": "Passe par le musée de Fiskars, la galerie KWUM ou la coopérative ONOMA et garde un œil sur les horaires.",
+    "hint": "Visit the Fiskars Museum, KWUM gallery or ONOMA cooperative and check opening hours first.",
+    "ids": ["fisk-0", "fisk-3", "fisk-5", "fisk-1"]
+  },
+  {
+    "key": "date",
+    "fr": "Soirée à deux",
+    "en": "Date night",
+    "tip": "Dîne à l'auberge Wärdshus puis goûte une bière locale à la Veitsitehdas.",
+    "hint": "Dine at Wärdshus inn then taste a local beer at Veitsitehdas.",
+    "ids": ["fisk-2", "fisk-1", "fisk-4"]
+  },
+  {
+    "key": "family",
+    "fr": "En famille",
+    "en": "Family time",
+    "tip": "Explore le sentier des arbres, la forêt de Rissla et les cours de verre de Bianco Blu.",
+    "hint": "Explore the tree species path, Rissla forest and Bianco Blu glass courses.",
+    "ids": ["fisk-6", "fisk-7", "fisk-4", "fisk-0"]
+  },
+  {
+    "key": "green",
+    "fr": "Plein air",
+    "en": "Outdoors",
+    "tip": "Suis les sentiers de la forêt de Fiskars sans te presser.",
+    "hint": "Follow the forest trails of Fiskars without rushing.",
+    "ids": ["fisk-6", "fisk-7", "fisk-2"]
+  },
+  {
+    "key": "sweet",
+    "fr": "Une pause gourmande",
+    "en": "A sweet pause",
+    "tip": "Goûte les bières artesanales et les vins finlandais de la Veitsitehdas.",
+    "hint": "Try the craft beers and Finnish wines at Veitsitehdas.",
+    "ids": ["fisk-1", "fisk-2"]
+  },
+  {
+    "key": "local",
+    "fr": "Rencontrer Fiskars",
+    "en": "Meet Fiskars",
+    "tip": "La coopérative ONOMA et l'atelier de verre Bianco Blu donnent un aperçu de la création locale.",
+    "hint": "ONOMA cooperative and Bianco Blu glass studio offer a glimpse of local creativity.",
+    "ids": ["fisk-5", "fisk-4", "fisk-1"]
+  },
+  {
+    "key": "hour",
+    "fr": "Une heure suffira",
+    "en": "An hour is enough",
+    "tip": "Musée de Fiskars, galerie KWUM et coopérative ONOMA pour un tour court.",
+    "hint": "Fiskars Museum, KWUM gallery and ONOMA cooperative for a short tour.",
+    "ids": ["fisk-0", "fisk-3", "fisk-5"]
+  },
+  {
+    "key": "host",
+    "fr": "Les coups de cœur de votre Welcome Host",
+    "en": "Your Welcome Host’s local picks",
+    "tip": "Une sélection locale pour commencer sans courir après les incontournables.",
+    "hint": "A local selection to start without chasing the biggest sights.",
+    "ids": ["fisk-0", "fisk-2", "fisk-5", "fisk-6"]
+  }
+]

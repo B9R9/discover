@@ -47,7 +47,9 @@ export function EventVenueCard({ venue, onClose }: { venue: EventVenue; onClose:
             />
           </View>
         ) : null}
-        {venue.events.length > 0 && <EventList events={venue.events} now={now} />}
+        {venue.events.length > 0 && (
+          <EventList events={venue.events} now={now} timeZone={venue.timeZone} />
+        )}
       </ScrollView>
     </View>
   );

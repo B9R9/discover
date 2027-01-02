@@ -2,32 +2,60 @@
   "areaId": "mathildedal",
   "places": [
     {
-      "name": "Mathildedalin Ruukkitehtaat",
+      "name": "Ruukkitehtaat & History Exhibition",
       "category": "heritage",
-      "latitude": 60.2194,
-      "longitude": 22.9056,
-      "source": "https://www.mathildedal.fi/"
+      "latitude": 60.2195367,
+      "longitude": 22.9052315,
+      "source": "https://mathildedal.fi/en/things-to-do"
     },
     {
-      "name": "Kyläpanimo (Village Brewery)",
+      "name": "Café Mathildedal",
       "category": "food",
-      "latitude": 60.2189,
-      "longitude": 22.9062,
-      "source": "https://www.mathildedal.fi/"
+      "latitude": 60.2201303,
+      "longitude": 22.9039541,
+      "source": "https://mathildedal.fi/en/food-drink"
     },
     {
-      "name": "Kyläleipuri Bakery",
+      "name": "Bistro Bruket",
       "category": "food",
-      "latitude": 60.2192,
-      "longitude": 22.9051,
-      "source": "https://www.mathildedal.fi/"
+      "latitude": 60.2202428,
+      "longitude": 22.9036818,
+      "source": "https://mathildedal.fi/en/food-drink"
     },
     {
-      "name": "Teijo National Park Gateway",
+      "name": "Rooftop Sauna Hotel Mathildedal",
+      "category": "leisure",
+      "latitude": 60.2201303,
+      "longitude": 22.9039541,
+      "source": "https://mathildedal.fi/en/things-to-do"
+    },
+    {
+      "name": "Ironworks boutiques (Ruukin kehräämö ja puoti et al.)",
+      "category": "shop",
+      "latitude": 60.2193842,
+      "longitude": 22.9045817,
+      "source": "https://mathildedal.fi/en/things-to-do"
+    },
+    {
+      "name": "Kyläpanimo & Olutpuoti",
+      "category": "shop",
+      "latitude": 60.2166142,
+      "longitude": 22.9089006,
+      "source": "https://kylapanimo.fi/"
+    },
+    {
+      "name": "Mathilda Marina & sea swimming beach",
+      "category": "beach",
+      "latitude": 60.2200404,
+      "longitude": 22.9013457,
+      "source": "https://mathildedal.fi/en/things-to-do"
+    },
+    {
+      "name": "Teijo National Park & nature centre",
       "category": "nature",
-      "latitude": 60.2238,
-      "longitude": 22.9182,
-      "source": "https://www.nationalparks.fi/teijonp"
+      "latitude": 60.2101669,
+      "longitude": 22.9361659,
+      "source": "https://www.luontoon.fi/en/destinations/teijo-national-park"
     }
   ]
 }

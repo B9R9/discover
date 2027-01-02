@@ -3,8 +3,31 @@ import type { AreaId, SharedWalk } from '@discover/shared';
 import { distanceMeters } from '@/lib/geo';
 import type { TranslationKey } from '@/lib/i18n/t';
 
-export const CITY_IDS = ['helsinki', 'paris'] as const;
-export type CityId = (typeof CITY_IDS)[number];
+import { DESTINATION_IDS, DESTINATIONS, type CountryId, type DestinationId } from './destinations';
+
+export const CITY_IDS = DESTINATION_IDS;
+export type CityId = DestinationId;
+
+// Only these destinations currently have a complete local audio pack.
+// Keep this separate from CITY_IDS, which describes every selectable destination.
+export const AUDIO_CITY_IDS = ['helsinki', 'paris'] as const;
+export type AudioCityId = (typeof AUDIO_CITY_IDS)[number];
+
+// Content can arrive one destination at a time; the catalog itself is already complete.
+export const CONTENT_CITY_IDS = [
+  'helsinki',
+  'paris',
+  'porvoo',
+  'turku',
+  'tampere',
+  'rovaniemi',
+  'fiskars',
+  'billnas',
+  'mathildedal',
+  'blanc-mesnil',
+  'bordeaux',
+  'new-york',
+] as const;
 
 // Short suburban ring for the "Aux alentours" filter: never pulls in another autonomous city.
 export const AROUND_CITY_MARGIN_KM = 15;
@@ -13,9 +36,11 @@ export interface City {
   id: CityId;
   areaId: AreaId;
   name: string;
+  countryId: CountryId;
   country: TranslationKey;
   countryLine: TranslationKey;
   listenLine: TranslationKey;
+  timeZone: string;
   // [longitude, latitude]. Also the position shown while GPS navigation is off.
   center: [number, number];
   // [west, south, east, north]
@@ -24,28 +49,34 @@ export interface City {
   aroundMarginKm?: number;
 }
 
-export const CITIES: Record<CityId, City> = {
-  helsinki: {
-    id: 'helsinki',
-    areaId: 'helsinki',
-    name: 'Helsinki',
-    country: 'city.finland',
-    countryLine: 'walks.countryLine',
-    listenLine: 'walks.listenCity',
-    center: [24.9384, 60.1699],
-    bounds: [24.8, 60.1, 25.25, 60.3],
-  },
-  paris: {
-    id: 'paris',
-    areaId: 'paris',
-    name: 'Paris',
-    country: 'city.france',
-    countryLine: 'walks.countryLineFrance',
-    listenLine: 'walks.listenParis',
-    center: [2.3488, 48.8606],
-    bounds: [2.22, 48.81, 2.47, 48.91],
-  },
+const COUNTRY_COPY: Record<CountryId, Pick<City, 'country' | 'countryLine'>> = {
+  finland: { country: 'city.finland', countryLine: 'walks.countryLine' },
+  france: { country: 'city.france', countryLine: 'walks.countryLineFrance' },
+  usa: { country: 'city.usa', countryLine: 'walks.countryLineUsa' },
 };
+
+// Keep the existing Helsinki/Paris audio titles until each destination has its own pack.
+const LEGACY_LISTEN_LINES: Partial<Record<CityId, TranslationKey>> = {
+  helsinki: 'walks.listenCity',
+  paris: 'walks.listenParis',
+};
+
+export const CITIES = Object.fromEntries(
+  DESTINATIONS.map((destination) => [
+    destination.id,
+    {
+      id: destination.id,
+      areaId: destination.id,
+      name: destination.name,
+      countryId: destination.countryId,
+      ...COUNTRY_COPY[destination.countryId],
+      listenLine: LEGACY_LISTEN_LINES[destination.id] ?? 'walks.listenDestination',
+      timeZone: destination.timeZone,
+      center: destination.center,
+      bounds: destination.bounds,
+    },
+  ]),
+) as Record<CityId, City>;
 
 export function isInCity(city: City, [longitude, latitude]: readonly [number, number]): boolean {
   const [west, south, east, north] = city.bounds;
@@ -92,5 +123,6 @@ export function isCityWalk(
 
 // "Paris : le Marais" -> "le Marais": the city is already the title of the screen.
 export function walkTitle(name: string): string {
-  return name.replace(/^(Helsinki|Paris) : /, '');
+  const city = Object.values(CITIES).find((entry) => name.startsWith(`${entry.name} : `));
+  return city ? name.slice(city.name.length + 3) : name;
 }

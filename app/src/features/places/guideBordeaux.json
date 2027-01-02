@@ -1,0 +1,178 @@
+[
+  {
+    "id": "bor-0",
+    "kind": 2,
+    "name": "Miroir d’eau & Place de la Bourse",
+    "address": "Place de la Bourse 33000",
+    "url": "https://www.bordeaux-tourisme.com/sites-monuments/miroir-eau-place-bourse",
+    "fr": "La brume du Miroir d’eau danse sur la dalle de granit de la place de la Bourse.",
+    "en": "Mist from the Mirror Water drifts over the granite slab of Place de la Bourse.",
+    "fi": "Miroir d’eau -vesiaiheen sumuvaikutus näkyy Place de la Bourse -aukiolla graniittilaatan yllä.",
+    "latitude": 44.841692,
+    "longitude": -0.569083,
+    "longDescription": {
+      "fr": "La place de la Bourse est un ensemble classique construit entre 1735 et 1755. Le Miroir d’eau est une installation plus récente, avec un bassin souterrain de 800 m³ et des effets de miroir ou de brume.",
+      "en": "Place de la Bourse is an 18th-century ensemble built between 1735 and 1755. The more recent Mirror Water feature has an 800 m³ underground reservoir and mirror or mist effects.",
+      "fi": "Place de la Bourse on 1735–1755 rakennettu klassinen kokonaisuus. Myöhempi Mirror Water -teos sisältää 800 m³:n alla olevan altaan ja peili- tai sumuvaikutelmia."
+    },
+    "tips": {
+      "fr": "Le Miroir d’eau est hors service pour maintenance de novembre à avril selon Bordeaux Tourisme ; vérifiez les horaires avant de venir.",
+      "en": "The Mirror Water feature is out of service for maintenance from November to April according to Bordeaux Tourism; check hours before visiting.",
+      "fi": "Mirror Water on huoltotauolla marraskuusta huhtikuuhun Visit Bordeaux -sivun mukaan; tarkista aukioloajat ennen tuloa."
+    }
+  },
+  {
+    "id": "bor-1",
+    "kind": 4,
+    "name": "Marché des Capucins",
+    "address": "Place des Capucins",
+    "url": "https://www.marchedescapucins.com/",
+    "fr": "Un marché historique et des halles couvertes, avec plus de 80 vendeurs et artisans.",
+    "en": "A historic market and covered halls with more than 80 vendors and artisans.",
+    "fi": "Historiallinen tori ja katetut hallit, joissa on yli 80 myyjää ja käsityöläistä.",
+    "latitude": 44.830443,
+    "longitude": -0.567787,
+    "longDescription": {
+      "fr": "Le premier marché hebdomadaire des Capucins date de 1749. Après l’exposition de 1878, des structures métalliques sont réutilisées pour deux pavillons, puis réunis par une galerie en fer et en verre en 1881. Le site réunit plus de 80 vendeurs et artisans.",
+      "en": "The first weekly Capucins market dates from 1749. After the 1878 exposition, metal structures were reused for two pavilions and joined by an iron-and-glass gallery in 1881. The site brings together more than 80 vendors and artisans.",
+      "fi": "Capucins-torin ensimmäinen viikoittainen markkina on vuodelta 1749. Vuoden 1878 näyttelyn jälkeen metallirakenteita käytettiin uudelleen kahdessa paviljongissa, jotka yhdistettiin rauta- ja lasikäytävällä vuonna 1881. Alueella on yli 80 myyjää ja käsityöläistä."
+    },
+    "tips": {
+      "fr": "Vérifie les jours de marché et les horaires des commerçants sur le site officiel avant de venir.",
+      "en": "Check market days and traders’ opening hours on the official website before coming.",
+      "fi": "Tarkista markkinapäivät ja kauppiaiden aukioloajat viralliselta verkkosivulta ennen tuloa."
+    }
+  },
+  {
+    "id": "bor-2",
+    "kind": 4,
+    "name": "Les Halles de Bacalan",
+    "address": "15 quai du Maroc, 33300 Bordeaux",
+    "url": "https://biltoki.com/halles/halles-de-bacalan",
+    "fr": "Une halle de plus de 1 000 m², avec 22 stands et des produits du Sud-Ouest.",
+    "en": "A hall of over 1,000 m² with 22 stalls and South-West products.",
+    "fi": "Yli 1 000 neliömetrin halli, jossa on 22 koju ja Lounais-Ranskan tuotteita.",
+    "latitude": 44.8630981,
+    "longitude": -0.5515624,
+    "longDescription": {
+      "fr": "Biltoki a installé ces halles en 2017. Elles offrent plus de 1 000 m² et 22 stands ; 85 % des produits viennent du Sud-Ouest.",
+      "en": "Biltoki installed these halls in 2017. They offer more than 1,000 m² and 22 stalls; 85% of the products come from South-West France.",
+      "fi": "Biltoki asensi hallit vuonna 2017. Niissä on yli 1 000 neliömetriä tilaa ja 22 koju, ja 85 prosenttia tuotteista tulee Lounais-Ranskasta."
+    },
+    "tips": {
+      "fr": "Vérifie l’entrée au 15 quai du Maroc et les horaires sur la page Biltoki.",
+      "en": "Check the entrance at 15 quai du Maroc and opening hours on the Biltoki page.",
+      "fi": "Tarkista sisäänkäynti osoitteessa 15 quai du Maroc ja aukioloajat Biltoki-sivulta."
+    }
+  },
+  {
+    "id": "bor-3",
+    "kind": 2,
+    "name": "Darwin Écosystème / Caserne Niel",
+    "address": "87 quai des Queyries, 33100 Bordeaux",
+    "url": "https://www.bordeaux-tourisme.com/patrimoine-culturel/darwin-caserne-niel.html",
+    "fr": "Une ancienne caserne militaire devenue un écosystème urbain de plus de 3 ha.",
+    "en": "A former military barracks turned into a sustainable urban ecosystem of over 3 hectares.",
+    "fi": "Entinen sotilaskasarmi, joka on muuttunut yli 3 hehtaarin kestäväksi kaupunkiekosysteemiksi.",
+    "latitude": 44.849164,
+    "longitude": -0.561219,
+    "longDescription": {
+      "fr": "L’ancienne Caserne Niel, caserne militaire, a été convertie en un écosystème urbain durable de plus de 3 ha. On y trouve du street art, du skate, de la restauration et du coworking.",
+      "en": "The former Caserne Niel military barracks has been converted into a sustainable urban ecosystem covering more than 3 hectares, with street art, skateboarding, food and coworking.",
+      "fi": "Entinen Caserne Niel -sotilaskasarmi on muutettu yli 3 hehtaarin kestäväksi kaupunkiekosysteemiksi. Alueella on katutaidetta, skeittipaikkoja, ruokapaikkoja ja coworking-tiloja."
+    },
+    "tips": {
+      "fr": "Consulte la page Bordeaux Tourisme pour les accès et les horaires avant de faire le détour.",
+      "en": "Check the Bordeaux Tourisme page for access and opening hours before detouring.",
+      "fi": "Tarkista sisäänkäynnit ja aukioloajat Bordeaux Tourismin viralliselta sivulta ennen vierailua."
+    }
+  },
+  {
+    "id": "bor-4",
+    "kind": 2,
+    "name": "La Cité du Vin",
+    "address": "134 Quai de Bacalan / Esplanade de Pontac 33300",
+    "url": "https://www.laciteduvin.com/fr",
+    "fr": "Six univers et un belvédère à 360° pour découvrir le vin.",
+    "en": "Six universes and a 360-degree belvedere for discovering wine.",
+    "fi": "Kuusi maailmaa ja 360 asteen näköalatasanne viiniin tutustumiseen.",
+    "latitude": 44.862372,
+    "longitude": -0.550019,
+    "longDescription": {
+      "fr": "La Cité du Vin propose six univers et 18 modules. Son exposition permanente occupe 3 000 m² et son belvédère à 360° se trouve au 8e étage.",
+      "en": "La Cité du Vin offers six universes and 18 modules. Its permanent exhibition covers 3,000 m², and its 360-degree belvedere is on the 8th floor.",
+      "fi": "La Cité du Vinissa on kuusi maailmaa ja 18 moduulia. Pysyvä näyttely kattaa 3 000 neliömetriä, ja 360 asteen näköalatasanne sijaitsee 8. kerroksessa."
+    },
+    "tips": {
+      "fr": "Vérifie les horaires et les informations de visite sur le site officiel avant de monter au belvédère.",
+      "en": "Check opening hours and visitor information on the official website before going up to the belvedere.",
+      "fi": "Tarkista aukioloajat ja vierailutiedot viralliselta verkkosivulta ennen näköalatasanteelle nousua."
+    }
+  },
+  {
+    "id": "bor-5",
+    "kind": 2,
+    "name": "CAPC musée d’art contemporain",
+    "address": "7 rue Ferrère 33300",
+    "url": "https://www.capc-bordeaux.fr/",
+    "fr": "Un musée d’art contemporain installé dans l’Entrepôt Lainé, construit en 1824.",
+    "en": "A contemporary-art museum housed in the Entrepôt Lainé, built in 1824.",
+    "fi": "Nykyaikaisen taiteen museo Entrepôt Lainé -rakennuksessa, joka valmistui vuonna 1824.",
+    "latitude": 44.84864,
+    "longitude": -0.572157,
+    "longDescription": {
+      "fr": "Le CAPC a été fondé en 1973 et est devenu un musée d’art contemporain en 1984. Il occupe l’Entrepôt Lainé, un bâtiment construit en 1824.",
+      "en": "The CAPC was founded in 1973 and became a contemporary-art museum in 1984. It occupies the Entrepôt Lainé, a building constructed in 1824.",
+      "fi": "CAPC perustettiin vuonna 1973 ja siitä tuli nykytaiteen museo vuonna 1984. Se toimii Entrepôt Lainé -rakennuksessa, joka on rakennettu vuonna 1824."
+    },
+    "tips": {
+      "fr": "Consulte les expositions et les horaires sur le site du CAPC avant ta visite.",
+      "en": "Check the exhibitions and opening hours on the CAPC website before your visit.",
+      "fi": "Tarkista näyttelyt ja aukioloajat CAPC:n viralliselta verkkosivulta ennen vierailua."
+    }
+  },
+  {
+    "id": "bor-6",
+    "kind": 2,
+    "name": "Bibliothèque municipale Mériadeck",
+    "address": "85 cours du Maréchal Juin 33000",
+    "url": "https://www.bordeaux.fr/bibliotheque-meriadeck",
+    "fr": "Une grande bibliothèque municipale de 29 000 m², dont 9 000 m² publics, sur 11 niveaux.",
+    "en": "A large municipal library with 29,000 m², including 9,000 m² public, over 11 levels.",
+    "fi": "Suuri kunnallinen kirjasto, 29 000 neliömetriä, joista 9 000 yleisessä käytössä, 11 tasossa.",
+    "latitude": 44.835305,
+    "longitude": -0.586884,
+    "longDescription": {
+      "fr": "La bibliothèque Mériadeck accueille 700 000 visiteurs par an. Elle couvre 29 000 m², dont 9 000 m² accessibles au public, répartis sur 11 niveaux, avec plus d’un million de documents.",
+      "en": "Bordeaux’s Mériadeck library welcomes 700,000 visitors per year. It covers 29,000 m², including 9,000 m² open to the public over 11 levels, with more than one million documents.",
+      "fi": "Mériadeckin kunnallisessa kirjastossa vierailee 700 000 kävijää vuodessa. Siellä on 29 000 neliömetriä, joista 9 000 yleisessä käytössä 11 tasossa, ja yli miljoona aineistoa."
+    },
+    "tips": {
+      "fr": "Vérifie les horaires et les services sur la page de la bibliothèque sur bordeaux.fr avant ta visite.",
+      "en": "Check opening hours and services on the library page at bordeaux.fr before your visit.",
+      "fi": "Tarkista aukioloajat ja palvelut kirjaston sivulta bordeaux.fr-verkkosivustolla ennen vierailua."
+    }
+  },
+  {
+    "id": "bor-7",
+    "kind": 7,
+    "name": "Rue Sainte-Catherine",
+    "address": "Rue Sainte-Catherine, Bordeaux",
+    "url": "https://www.bordeaux-tourisme.com/patrimoine-culturel/rue-sainte-catherine.html",
+    "fr": "Une rue piétonne d’environ 1 200 m entre la place de la Comédie et la place de la Victoire.",
+    "en": "An approximately 1,200-metre pedestrian street linking Place de la Comédie and Place de la Victoire.",
+    "fi": "Noin 1 200 metriä pitkä jalankulkukatu, joka yhdistää Place de la Comédie -aukion ja Place de la Victoire -aukion.",
+    "latitude": 44.8397,
+    "longitude": -0.574146,
+    "longDescription": {
+      "fr": "La rue Sainte-Catherine mesure environ 1 200 m et est entièrement piétonne depuis 1984. Elle relie la place de la Comédie à la place de la Victoire.",
+      "en": "Rue Sainte-Catherine is approximately 1,200 metres long and has been fully pedestrian since 1984. It links Place de la Comédie with Place de la Victoire.",
+      "fi": "Rue Sainte-Catherine on noin 1 200 metriä pitkä ja ollut kokonaan jalankulkijoille varattu vuodesta 1984. Se yhdistää Place de la Comédie -aukion Place de la Victoire -aukioon."
+    },
+    "tips": {
+      "fr": "Le point correspond à un segment représentatif de la rue ; pars de la place de la Comédie ou de la place de la Victoire pour l’explorer.",
+      "en": "The pin represents a section of the street; start from Place de la Comédie or Place de la Victoire to explore it.",
+      "fi": "Piste edustaa yhtä kadun osuutta; aloita Place de la Comédie -aukiosta tai Place de la Victoire -aukiosta."
+    }
+  }
+]

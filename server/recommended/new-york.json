@@ -4,58 +4,58 @@
     {
       "name": "NYPL Stephen A. Schwarzman Building",
       "category": "culture",
-      "latitude": 40.75318,
-      "longitude": -73.98225,
-      "source": "https://www.nypl.org/"
+      "latitude": 40.753345,
+      "longitude": -73.982152,
+      "source": "https://www.nypl.org/locations/schwarzman"
     },
     {
       "name": "Chelsea Market",
       "category": "market",
-      "latitude": 40.74244,
-      "longitude": -74.00611,
-      "source": "https://www.chelseamarket.com/"
+      "latitude": 40.742051,
+      "longitude": -74.004897,
+      "source": "https://www.chelseamarket.com/visit"
     },
     {
-      "name": "Essex Market",
-      "category": "market",
-      "latitude": 40.71834,
-      "longitude": -73.98811,
-      "source": "https://www.essexmarket.nyc/"
-    },
-    {
-      "name": "Coney Island Beach",
-      "category": "beach",
-      "latitude": 40.5742,
-      "longitude": -73.9787,
-      "source": "https://www.nycgovparks.org/"
+      "name": "Katz’s Delicatessen",
+      "category": "food",
+      "latitude": 40.722343,
+      "longitude": -73.987353,
+      "source": "https://www.nyctourism.com/restaurants/katzs-delicatessen/"
     },
     {
       "name": "The High Line",
       "category": "nature",
-      "latitude": 40.74799,
-      "longitude": -74.00476,
+      "latitude": 40.747704,
+      "longitude": -74.004891,
       "source": "https://www.thehighline.org/"
     },
     {
-      "name": "Katz's Delicatessen (When Harry Met Sally)",
-      "category": "food",
-      "latitude": 40.72223,
-      "longitude": -73.98743,
-      "source": "https://katzsdelicatessen.com/"
+      "name": "Central Park",
+      "category": "nature",
+      "latitude": 40.782773,
+      "longitude": -73.965363,
+      "source": "https://www.centralparknyc.org/"
     },
     {
-      "name": "Hook & Ladder 8 (Ghostbusters)",
-      "category": "heritage",
-      "latitude": 40.71955,
-      "longitude": -74.00668,
-      "source": "https://www.nyc.gov/"
+      "name": "Brooklyn Bridge Park",
+      "category": "nature",
+      "latitude": 40.698289,
+      "longitude": -73.99993,
+      "source": "https://brooklynbridgepark.org/"
     },
     {
-      "name": "Strand Book Store",
-      "category": "shop",
-      "latitude": 40.73322,
-      "longitude": -73.99077,
-      "source": "https://www.strandbooks.com/"
+      "name": "Coney Island Beach",
+      "category": "beach",
+      "latitude": 40.572842,
+      "longitude": -73.976089,
+      "source": "https://www.nyctourism.com/attractions-tours/coney-island/"
+    },
+    {
+      "name": "Rockaway Beach",
+      "category": "beach",
+      "latitude": 40.571494,
+      "longitude": -73.851524,
+      "source": "https://www.nyctourism.com/places/rockaway-beach/"
     }
   ]
 }

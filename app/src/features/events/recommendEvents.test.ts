@@ -58,4 +58,21 @@ describe('recommendEvents', () => {
     expect(recs.some((r) => r.event.id === 'b1')).toBe(false);
     expect(recs[0]?.reasonKey).toBeTruthy();
   });
+
+  it('uses the destination timezone instead of the Helsinki default', () => {
+    const event = {
+      ...makeEvent('ny', 'ny:venue', 'concert'),
+      startsAt: '2027-01-02T23:30:00Z',
+      endsAt: '2027-01-03T02:00:00Z',
+    };
+    const profile = buildUserTasteProfile({
+      discoveredCategories: [],
+      favoritePlaceIds: [],
+      listenedWalkThemes: [],
+      explicitPrefs: [],
+    });
+
+    const recs = recommendEvents([event], profile, now, 'America/New_York');
+    expect(recs.map((entry) => entry.event.id)).toContain('ny');
+  });
 });

@@ -1,0 +1,66 @@
+[
+  {
+    "key": "rain",
+    "fr": "Il pleut",
+    "en": "Rainy day",
+    "tip": "Passe par la médiathèque ou le musée et vérifie les informations pratiques.",
+    "hint": "Visit the library or museum and check practical information first.",
+    "ids": ["blo-1", "blo-4"]
+  },
+  {
+    "key": "date",
+    "fr": "Soirée à deux",
+    "en": "Date night",
+    "tip": "Flâne au parc Anne de Kiev ou découvre la cité Pierre Semard et le musée.",
+    "hint": "Stroll in Anne de Kiev Park or discover Pierre Semard and the museum.",
+    "ids": ["blo-0", "blo-3", "blo-4"]
+  },
+  {
+    "key": "family",
+    "fr": "En famille",
+    "en": "Family time",
+    "tip": "Le parc, la médiathèque et le musée offrent plusieurs étapes à combiner.",
+    "hint": "The park, library and museum offer several stops to combine.",
+    "ids": ["blo-0", "blo-1", "blo-4"]
+  },
+  {
+    "key": "green",
+    "fr": "Plein air",
+    "en": "Outdoors",
+    "tip": "Suis le parc Anne de Kiev et observe la cité Pierre Semard sans te presser.",
+    "hint": "Follow Anne de Kiev Park and see Pierre Semard without rushing.",
+    "ids": ["blo-0", "blo-3"]
+  },
+  {
+    "key": "sweet",
+    "fr": "Une pause gourmande",
+    "en": "A sweet pause",
+    "tip": "Passe par le marché du centre pour une pause gourmande ; vérifie ses jours d’ouverture.",
+    "hint": "Stop at the centre market for a sweet pause; check its opening days.",
+    "ids": ["blo-2"]
+  },
+  {
+    "key": "local",
+    "fr": "Rencontrer Le Blanc-Mesnil",
+    "en": "Meet Le Blanc-Mesnil",
+    "tip": "La médiathèque, le marché et la cité Pierre Semard donnent un aperçu local.",
+    "hint": "The library, market and Pierre Semard ensemble offer a local glimpse.",
+    "ids": ["blo-1", "blo-2", "blo-3"]
+  },
+  {
+    "key": "hour",
+    "fr": "Une heure suffira",
+    "en": "An hour is enough",
+    "tip": "Choisis une seule halte : le parc, le marché ou le musée.",
+    "hint": "Pick one stop: the park, market or museum.",
+    "ids": ["blo-0", "blo-2", "blo-4"]
+  },
+  {
+    "key": "host",
+    "fr": "Les coups de cœur de votre Welcome Host",
+    "en": "Your Welcome Host’s local picks",
+    "tip": "Une sélection locale pour commencer sans courir après les incontournables.",
+    "hint": "A local selection to start without chasing the biggest sights.",
+    "ids": ["blo-0", "blo-1", "blo-2", "blo-3", "blo-4"]
+  }
+]

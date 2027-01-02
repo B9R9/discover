@@ -35,6 +35,21 @@ test('syncCityPack stores bundle in SQLite and honours 304 Not Modified and offl
   expect((await readCachedCityPack(db, 'helsinki'))?.payload).toEqual({ count: 57 });
 });
 
+test('syncCityPack refuses to cache a payload rejected by the boundary validator', async () => {
+  const db = openTestDb();
+  await migrate(db);
+  const result = await syncCityPack(
+    db,
+    'helsinki',
+    'https://api.example',
+    async () =>
+      new Response(JSON.stringify({ etag: '"bad"', data: { places: 'invalid' } }), { status: 200 }),
+    () => false,
+  );
+  expect(result.status).toBe('offline');
+  expect(await readCachedCityPack(db, 'helsinki')).toBeNull();
+});
+
 test('mediaCache builds safe per-city/per-lang paths and formats megabytes', () => {
   expect(localMediaPath('helsinki', 'fr', 'hel-0.m4a')).toContain(
     'detour-media/helsinki/fr/hel-0.m4a',

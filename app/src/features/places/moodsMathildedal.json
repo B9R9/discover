@@ -1,0 +1,66 @@
+[
+  {
+    "key": "rain",
+    "fr": "Il pleut",
+    "en": "Rainy day",
+    "tip": "Passe par l’exposition d’histoire, le café ou les boutiques et vérifie les horaires.",
+    "hint": "Visit the history exhibition, café or boutiques and check opening hours first.",
+    "ids": ["mat-0", "mat-1", "mat-4"]
+  },
+  {
+    "key": "date",
+    "fr": "Soirée à deux",
+    "en": "Date night",
+    "tip": "Dîne à Bistro Bruket puis fais une pause au café ou au bord de la mer.",
+    "hint": "Dine at Bistro Bruket then take a coffee break or a stroll by the sea.",
+    "ids": ["mat-2", "mat-1", "mat-6"]
+  },
+  {
+    "key": "family",
+    "fr": "En famille",
+    "en": "Family time",
+    "tip": "Explore l’histoire du village, la plage et les sentiers de Teijo.",
+    "hint": "Explore the village history, the beach and the trails of Teijo.",
+    "ids": ["mat-0", "mat-6", "mat-7"]
+  },
+  {
+    "key": "green",
+    "fr": "Plein air",
+    "en": "Outdoors",
+    "tip": "Suis le bord de mer ou pars randonner dans le parc national de Teijo.",
+    "hint": "Follow the seaside or go hiking in Teijo National Park.",
+    "ids": ["mat-6", "mat-7", "mat-0"]
+  },
+  {
+    "key": "sweet",
+    "fr": "Une pause gourmande",
+    "en": "A sweet pause",
+    "tip": "Goûte les spécialités du Café Mathildedal ou les desserts de Bistro Bruket.",
+    "hint": "Try the treats at Café Mathildedal or the desserts at Bistro Bruket.",
+    "ids": ["mat-1", "mat-2"]
+  },
+  {
+    "key": "local",
+    "fr": "Rencontrer Mathildedal",
+    "en": "Meet Mathildedal",
+    "tip": "Découvre les boutiques, la microbrasserie et l’histoire des forges.",
+    "hint": "Discover the boutiques, microbrewery and ironworks history.",
+    "ids": ["mat-4", "mat-5", "mat-0"]
+  },
+  {
+    "key": "hour",
+    "fr": "Une heure suffira",
+    "en": "An hour is enough",
+    "tip": "Exposition, café et boutiques pour un court tour dans le village.",
+    "hint": "Exhibition, café and boutiques for a short village tour.",
+    "ids": ["mat-0", "mat-1", "mat-4"]
+  },
+  {
+    "key": "host",
+    "fr": "Les coups de cœur de votre Welcome Host",
+    "en": "Your Welcome Host’s local picks",
+    "tip": "Une sélection locale pour découvrir le village sans courir après les incontournables.",
+    "hint": "A local selection to discover the village without chasing the biggest sights.",
+    "ids": ["mat-0", "mat-2", "mat-4", "mat-6", "mat-7"]
+  }
+]

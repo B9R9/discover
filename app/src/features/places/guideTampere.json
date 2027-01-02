@@ -1,0 +1,238 @@
+[
+  {
+    "id": "tam-0",
+    "kind": 4,
+    "name": "Tampere Market Hall",
+    "address": "Hämeenkatu 19, 33200 Tampere",
+    "url": "https://tampereenkauppahalli.fi/",
+    "fr": "Une halle historique animée, avec plus de 30 adresses à découvrir.",
+    "en": "A historic hall with more than 30 places to discover.",
+    "fi": "Historiallinen halli, jossa on yli 30 tutkittavaa paikkaa.",
+    "latitude": 61.4969314,
+    "longitude": 23.758791,
+    "longDescription": {
+      "fr": "La halle de Tampere sert la ville depuis plus de 120 ans. Son espace réunit cafés, restaurants et commerces : c’est un point de départ simple pour goûter la ville avant de continuer vers les rapides de Tammerkoski.",
+      "en": "Tampere’s market hall has served the city for more than 120 years. Its cafés, restaurants and shops make it an easy starting point for tasting the city before continuing towards Tammerkoski rapids.",
+      "fi": "Tampereen kauppahalli on palvellut kaupunkia yli 120 vuotta. Kahvilat, ravintolat ja kaupat tekevät siitä helpon paikan maistaa kaupunkia ennen Tammerkosken suuntaan jatkamista."
+    },
+    "tips": {
+      "fr": "Goûte avant de magasiner et consulte les horaires des commerçants sur le site de la halle.",
+      "en": "Taste before you shop and check the traders’ opening hours on the hall’s website.",
+      "fi": "Maista ennen ostoksia ja tarkista kauppiaiden aukioloajat hallin verkkosivulta."
+    },
+    "history": {
+      "classic": {
+        "fr": "La halle est un repère commercial du centre de Tampere depuis plus d’un siècle.",
+        "en": "The hall has been a commercial landmark in central Tampere for over a century.",
+        "fi": "Halli on ollut Tampereen keskustan kaupallinen maamerkki yli vuosisadan."
+      },
+      "unusual": {
+        "fr": "Plus de 30 cafés, restaurants et commerces se réunissent sous un même toit.",
+        "en": "More than 30 cafés, restaurants and shops share one roof.",
+        "fi": "Yli 30 kahvilaa, ravintolaa ja kauppaa jakaa saman katon."
+      }
+    }
+  },
+  {
+    "id": "tam-1",
+    "kind": 2,
+    "name": "Finlayson District",
+    "address": "Finlaysoninkatu, Tampere",
+    "url": "https://www.finlaysoninalue.fi/",
+    "fr": "D’anciennes usines en briques rouges au cœur du paysage de Tammerkoski.",
+    "en": "Former red-brick factories in the Tammerkoski landscape.",
+    "fi": "Entisiä punatiilitehtaita Tammerkosken maisemassa.",
+    "latitude": 61.5019328,
+    "longitude": 23.7554496,
+    "longDescription": {
+      "fr": "James Finlayson a fondé l’usine en 1820. Le quartier réunit aujourd’hui d’anciens bâtiments industriels en briques rouges et des lieux de vie autour des rapides de Tammerkoski.",
+      "en": "James Finlayson founded the factory in 1820. The district brings together former red-brick industrial buildings and new places to spend time beside the Tammerkoski rapids.",
+      "fi": "James Finlayson perusti tehtaan vuonna 1820. Alue yhdistää entisiä punatiiliteollisuusrakennuksia ja uusia oleskelupaikkoja Tammerkosken maisemassa."
+    },
+    "tips": {
+      "fr": "Fais le tour des façades avant d’entrer dans un lieu ; vérifie les expositions et horaires sur le site du quartier.",
+      "en": "Walk around the façades before entering a venue; check exhibitions and hours on the district website.",
+      "fi": "Kierrä julkisivut ennen sisäänmenoa; tarkista näyttelyt ja aukioloajat alueen verkkosivulta."
+    },
+    "history": {
+      "classic": {
+        "fr": "L’usine Finlayson a été fondée en 1820 et a marqué l’histoire industrielle de Tampere.",
+        "en": "Finlayson factory was founded in 1820 and shaped Tampere’s industrial history.",
+        "fi": "Finlaysonin tehdas perustettiin vuonna 1820 ja se muokkasi Tampereen teollisuushistoriaa."
+      },
+      "unusual": {
+        "fr": "Les briques rouges racontent une ville qui a grandi autour de l’eau et des rapides.",
+        "en": "The red bricks tell a city that grew around water and rapids.",
+        "fi": "Punaiset tiilet kertovat vedestä ja koskesta kasvaneesta kaupungista."
+      }
+    }
+  },
+  {
+    "id": "tam-2",
+    "kind": 2,
+    "name": "Tampella & Pellavantori",
+    "address": "Pellavantori, Tampella, Tampere",
+    "url": "https://www.tampere.fi/kulttuuri-ja-museot/tampereen-kulttuuriraitit/tampella-avautuu-raitti/tampellan-historiaa",
+    "fr": "Un ancien site industriel entre Tammerkoski et Näsijärvi.",
+    "en": "A former industrial site between Tammerkoski and Näsijärvi.",
+    "fi": "Entinen teollisuusalue Tammerkosken ja Näsijärven välissä.",
+    "latitude": 61.504336,
+    "longitude": 23.7622508,
+    "longDescription": {
+      "fr": "L’histoire municipale situe le site industriel de Tampella à 1844, avec un haut-fourneau, puis la formation de Tampella en 1861. Le quartier se trouve entre les rapides et le lac Näsijärvi.",
+      "en": "Tampere’s municipal history dates Tampella’s industrial site to an 1844 blast furnace, followed by the company’s formation in 1861. The district lies between the rapids and Lake Näsijärvi.",
+      "fi": "Tampereen kaupungin historian mukaan Tampellan teollisuusalue ajoittuu vuoteen 1844, jolloin oli masuuni, ja Tampella-yhtiö perustettiin vuonna 1861. Alue sijaitsee kosken ja Näsijärven välissä."
+    },
+    "tips": {
+      "fr": "Le point indiqué est la place de Pellavantori dans le district ; vérifie les accès et visites sur la page municipale.",
+      "en": "The pin marks Pellavantori square within the district; check access and visits on the municipal page.",
+      "fi": "Piste osoittaa Pellavantorin aukion aluetta; tarkista kulkuyhteydet ja vierailut kunnan sivulta."
+    },
+    "history": {
+      "classic": {
+        "fr": "Tampella est né d’un haut-fourneau en 1844 et d’une entreprise formée en 1861.",
+        "en": "Tampella began with a blast furnace in 1844 and a company formed in 1861.",
+        "fi": "Tampella sai alkunsa masuunista vuonna 1844 ja yhtiö perustettiin vuonna 1861."
+      },
+      "unusual": {
+        "fr": "Le district s’inscrit entre deux paysages : la rivière et le lac.",
+        "en": "The district sits between two landscapes: the river and the lake.",
+        "fi": "Alue sijoittuu kahden maiseman väliin: joen ja järven."
+      }
+    }
+  },
+  {
+    "id": "tam-3",
+    "kind": 3,
+    "name": "Rajaportti Sauna",
+    "address": "Pispalan valtatie 9, 33250 Tampere",
+    "url": "https://www.rajaportinsauna.fi/",
+    "fr": "Un sauna public ouvert en 1906, dans le quartier de Pispala.",
+    "en": "A public sauna opened in 1906 in the Pispala district.",
+    "fi": "Vuonna 1906 avattu yleinen sauna Pispalan alueella.",
+    "latitude": 61.502109,
+    "longitude": 23.7197484,
+    "longDescription": {
+      "fr": "Rajaportti a ouvert ses portes en 1906. Visit Tampere le présente comme le plus ancien sauna public finlandais encore en activité, un arrêt pour comprendre la place du sauna dans la vie locale.",
+      "en": "Rajaportti opened in 1906. Visit Tampere presents it as Finland’s oldest public sauna still operating, a stop to understand the place of saunas in local life.",
+      "fi": "Rajaportti avattiin vuonna 1906. Visit Tampere esittelee sen Suomen vanhimpana edelleen toiminnassa olevana yleisenä saunana, paikkana ymmärtää saunan merkitystä paikallisessa elämässä."
+    },
+    "tips": {
+      "fr": "Vérifie les horaires, les tarifs et les règles d’accès avant de venir ; prévois une serviette.",
+      "en": "Check hours, prices and access rules before coming; bring a towel.",
+      "fi": "Tarkista aukioloajat, hinnat ja pääsysäännöt ennen tuloa; ota pyyhe mukaan."
+    },
+    "history": {
+      "classic": {
+        "fr": "Le sauna public de Rajaportti date de 1906.",
+        "en": "Rajaportti public sauna dates from 1906.",
+        "fi": "Rajaportin yleinen sauna on vuodelta 1906."
+      },
+      "unusual": {
+        "fr": "Il est décrit comme le plus ancien sauna public finlandais encore en activité.",
+        "en": "It is described as Finland’s oldest public sauna still operating.",
+        "fi": "Sitä kuvaillaan Suomen vanhimpana edelleen toiminnassa olevana yleisenä saunana."
+      }
+    }
+  },
+  {
+    "id": "tam-4",
+    "kind": 3,
+    "name": "Rauhaniemi Public Spa",
+    "address": "Rauhaniementie 23 b, 33180 Tampere",
+    "url": "https://www.rauhaniemi.net/sauna/",
+    "fr": "Deux saunas traditionnels face à Näsijärvi, présents depuis 1929.",
+    "en": "Two traditional saunas facing Näsijärvi, present since 1929.",
+    "fi": "Kaksi perinteistä saunaa Näsijärven äärellä vuodesta 1929.",
+    "latitude": 61.5153621,
+    "longitude": 23.786687,
+    "longDescription": {
+      "fr": "L’exploitant décrit Rauhaniemi comme un lieu apprécié à Tampere depuis 1929. Le site propose deux saunas traditionnels finlandais avec une vue sur Näsijärvi.",
+      "en": "The operator describes Rauhaniemi as a Tampere favourite since 1929. The site has two traditional Finnish saunas with views over Näsijärvi.",
+      "fi": "Toiminnanharjoittaja kuvailee Rauhaniemen Tampereen suosikiksi vuodesta 1929. Sivustolla on kaksi perinteistä suomalaista saunaa, joilla on näkymä Näsijärvelle."
+    },
+    "tips": {
+      "fr": "Consulte les horaires et les conditions d’accès sur le site de l’exploitant avant de réserver.",
+      "en": "Check hours and access conditions on the operator’s website before booking.",
+      "fi": "Tarkista aukioloajat ja pääsyehdot toiminnanharjoittajan verkkosivulta ennen varaamista."
+    },
+    "history": {
+      "classic": {
+        "fr": "Rauhaniemi est associé à Tampere depuis 1929 selon son exploitant.",
+        "en": "According to its operator, Rauhaniemi has been associated with Tampere since 1929.",
+        "fi": "Toiminnanharjoittajan mukaan Rauhaniemi on liittynyt Tampereeseen vuodesta 1929."
+      },
+      "unusual": {
+        "fr": "Le site met en avant deux saunas et le lac plutôt qu’un simple bain thermal.",
+        "en": "The site highlights two saunas and the lake rather than a simple spa bath.",
+        "fi": "Sivusto korostaa kahta saunaa ja järveä pelkän kylpylän sijaan."
+      }
+    }
+  },
+  {
+    "id": "tam-5",
+    "kind": 3,
+    "name": "Kaupinoja Sauna",
+    "address": "Kaupinpuistonkatu 1A, Tampere",
+    "url": "https://visittampere.fi/kayntikohde/kaupinojan-sauna/",
+    "fr": "Un grand sauna avec un accès direct vers Näsijärvi.",
+    "en": "A large sauna with direct access towards Näsijärvi.",
+    "fi": "Suuri sauna, jolta on suora pääsy Näsijärvelle.",
+    "latitude": 61.5152426,
+    "longitude": 23.8044577,
+    "longDescription": {
+      "fr": "Visit Tampere décrit Kaupinoja comme un grand sauna dont un chemin et des escaliers mènent directement à Näsijärvi, pour la baignade en été comme en hiver.",
+      "en": "Visit Tampere describes Kaupinoja as a large sauna with a path and stairs directly to Näsijärvi for swimming in summer and winter.",
+      "fi": "Visit Tampere kuvailee Kaupinojaa suureksi saunaksi, jolta polku ja portaat johtavat suoraan Näsijärvelle uimiseen kesällä ja talvella."
+    },
+    "tips": {
+      "fr": "Vérifie l’accès au lac et les conditions de baignade avant de te lancer ; les horaires peuvent varier.",
+      "en": "Check lake access and swimming conditions before going in; hours may vary.",
+      "fi": "Tarkista pääsy järvelle ja uintiedellytykset ennen menemistä; aukioloajat voivat vaihdella."
+    }
+  },
+  {
+    "id": "tam-6",
+    "kind": 2,
+    "name": "Moomin Museum",
+    "address": "Yliopistonkatu 55, 33100 Tampere",
+    "url": "https://muumimuseo.fi/",
+    "fr": "Un musée immersif consacré aux illustrations et aux décors de Tove Jansson.",
+    "en": "An immersive museum dedicated to Tove Jansson’s illustrations and dioramas.",
+    "fi": "Immersivinen museo Tove Janssonin kuvituksista ja pienoismalleista.",
+    "latitude": 61.4960741,
+    "longitude": 23.7829025,
+    "longDescription": {
+      "fr": "Le Moomin Museum présente des illustrations originales de Tove Jansson et des décors détaillés. C’est une visite pour voir comment l’univers Moomin a été construit image par image.",
+      "en": "Moomin Museum presents original illustrations by Tove Jansson and detailed dioramas. It is a visit to see how the Moomins’ world was built image by image.",
+      "fi": "Muumimuseo esittelee Tove Janssonin alkuperäisiä kuvituksia ja yksityiskohtaisia pienoismalleja. Vierailu näyttää, miten Muumien maailma on rakennettu kuva kuvalta."
+    },
+    "tips": {
+      "fr": "Vérifie les horaires et les expositions en cours sur le site du musée avant ta visite.",
+      "en": "Check opening hours and current exhibitions on the museum website before visiting.",
+      "fi": "Tarkista aukioloajat ja käynnissä olevat näyttelyt museon verkkosivulta ennen vierailua."
+    }
+  },
+  {
+    "id": "tam-7",
+    "kind": 5,
+    "name": "Pyynikki & Observation Tower",
+    "address": "Pyynikin portaat, 33230 Tampere",
+    "url": "https://visittampere.fi/kayntikohde/pyynikki/",
+    "fr": "Une colline de nature avec plage, mini-golf et tour d’observation en granit.",
+    "en": "A nature hill with a beach, minigolf and a granite observation tower.",
+    "fi": "Luonnon kukkula rannalla, minigolfilla ja graniittisella näkötornilla.",
+    "latitude": 61.4963778,
+    "longitude": 23.7319637,
+    "longDescription": {
+      "fr": "Pyynikki réunit un paysage boisé, une plage et une tour d’observation en granit. Visit Tampere présente aussi le mini-golf du secteur ; c’est une pause nature à quelques pas du centre.",
+      "en": "Pyynikki combines a wooded landscape, a beach and a granite observation tower. Visit Tampere also highlights the area’s minigolf; it is a nature pause close to the centre.",
+      "fi": "Pyynikki yhdistää metsäisen maiseman, rannan ja graniittisen näkötornin. Visit Tampere mainitsee myös alueen minigolfin; se on luonnon tauko lähellä keskustaa."
+    },
+    "tips": {
+      "fr": "L’adresse et le code postal viennent d’OSM ; vérifie les accès à la tour et aux activités sur Visit Tampere.",
+      "en": "The address and postcode come from OSM; check tower access and activities on Visit Tampere.",
+      "fi": "Osoite ja postinumero tulevat OSM:stä; tarkista tornin pääsy ja aktiviteetit Visit Tampere -sivulta."
+    }
+  }
+]

@@ -2,32 +2,60 @@
   "areaId": "fiskars",
   "places": [
     {
-      "name": "Fiskarsin ruukki (Ironworks)",
+      "name": "Fiskars Museum",
       "category": "heritage",
-      "latitude": 60.1303,
-      "longitude": 23.5435,
-      "source": "https://fiskarsvillage.fi/"
+      "latitude": 60.1317625,
+      "longitude": 23.5546259,
+      "source": "https://fiskarsmuseum.fi/en"
     },
     {
-      "name": "Onoma Cooperative Gallery",
-      "category": "culture",
-      "latitude": 60.1294,
-      "longitude": 23.5426,
-      "source": "https://onoma.fi/"
-    },
-    {
-      "name": "Fiskarsin Panimo",
+      "name": "Veitsitehdas (Knife Factory)",
       "category": "food",
-      "latitude": 60.1288,
-      "longitude": 23.5419,
-      "source": "https://fiskarsinpanimo.fi/"
+      "latitude": 60.1308875,
+      "longitude": 23.5504844,
+      "source": "https://fiskarsvillage.fi/elamykset/veitsitehdas/"
     },
     {
-      "name": "Kupru (Copper Smithy)",
-      "category": "shop",
-      "latitude": 60.1307,
-      "longitude": 23.5439,
-      "source": "https://fiskarsvillage.fi/"
+      "name": "Fiskars Wärdshus",
+      "category": "food",
+      "latitude": 60.1273761,
+      "longitude": 23.5383212,
+      "source": "https://www.wardshus.fi/hotelli/"
+    },
+    {
+      "name": "KWUM Ceramics Museum",
+      "category": "culture",
+      "latitude": 60.1351631,
+      "longitude": 23.5605304,
+      "source": "https://www.kwum.fi/"
+    },
+    {
+      "name": "Bianco Blu Glass Studio",
+      "category": "culture",
+      "latitude": 60.1269981,
+      "longitude": 23.5410575,
+      "source": "https://biancoblu.fi/"
+    },
+    {
+      "name": "ONOMA Artisans Cooperative",
+      "category": "culture",
+      "latitude": 60.129872,
+      "longitude": 23.5422892,
+      "source": "https://onoma.fi/meista/"
+    },
+    {
+      "name": "Tree Species Path",
+      "category": "nature",
+      "latitude": 60.1287217,
+      "longitude": 23.5414899,
+      "source": "https://fiskarsvillage.fi/elamykset/puulajipolku/"
+    },
+    {
+      "name": "Rissla Forest Trail",
+      "category": "nature",
+      "latitude": 60.13653,
+      "longitude": 23.5445394,
+      "source": "https://fiskarsvillage.fi/elamykset/risslan-metsapolku/"
     }
   ]
 }

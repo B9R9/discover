@@ -61,7 +61,7 @@ export function PlaceEventBadges() {
       id="poi-events-badge"
       type="circle"
       source="pois"
-      filter={['==', ['get', 'hasEvents'], true]}
+      filter={['all', ['!', ['has', 'point_count']], ['==', ['get', 'hasEvents'], true]]}
       paint={{
         'circle-radius': 6,
         'circle-color': colors.lantern,

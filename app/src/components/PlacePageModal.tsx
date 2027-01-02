@@ -2,6 +2,7 @@ import type { DetourEvent } from '@discover/shared';
 import { useMemo, useState } from 'react';
 import { Image, Linking, Modal, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 
+import { useCity } from '@/features/city/useCity';
 import { guideText } from '@/features/places/guideText';
 import { sharePlace } from '@/features/places/sharePlace';
 import { GUIDE_CATEGORIES } from '@/features/places/useGuidePlaces';
@@ -35,6 +36,7 @@ function categoryLabel(category: string): string {
 // Full-screen notebook page of a POI: photo on top, practical info, audio, share, long description,
 // unusual & classic history (for historical places), on-site tips, and today's events.
 export function PlacePageModal({ placeId, events, onClose, onRoute = null }: PlacePageModalProps) {
+  const city = useCity();
   const { colors, nordic } = useTheme();
   const styles = useMemo(() => createStyles(colors, nordic), [colors, nordic]);
   const details = useMemo(() => (placeId ? guideText(placeId) : null), [placeId]);
@@ -163,7 +165,7 @@ export function PlacePageModal({ placeId, events, onClose, onRoute = null }: Pla
 
           {/* 6. Active events or feasts here today */}
           <Pressable style={styles.eventsWrap}>
-            <PlaceEvents placeId={details.id} events={events} />
+            <PlaceEvents placeId={details.id} events={events} timeZone={city.timeZone} />
           </Pressable>
         </ScrollView>
       </Screen>

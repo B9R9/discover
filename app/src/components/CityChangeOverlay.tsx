@@ -78,6 +78,7 @@ function CityScreen({ city }: { city: City }) {
   const pictureHeight = width * PICTURE_RATIO;
   const top = height * PICTURE_TOP;
   const horizon = top + pictureHeight * QUAY;
+  const skyline = SKYLINES[city.id];
   return (
     <Animated.View
       style={[styles.cover, screen]}
@@ -86,7 +87,7 @@ function CityScreen({ city }: { city: City }) {
       accessibilityLabel={`${city.name}, ${t(city.country)}`}
     >
       <View style={[styles.water, { top: horizon + spacing.xl }]} />
-      <Image source={SKYLINES[city.id]} style={{ top, width, height: pictureHeight }} />
+      {skyline && <Image source={skyline} style={{ top, width, height: pictureHeight }} />}
       {BARS.map((bar) => (
         <LoadingMistBar
           key={bar.y}

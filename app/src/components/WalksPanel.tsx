@@ -44,6 +44,7 @@ export function WalksPanel() {
   // Without the Cercle there is no account: the walks are read only.
   const signedIn = FEATURES.circle && Boolean(session);
   const city = useCity();
+  const skyline = SKYLINES[city.id];
   const store = useStore();
   const entitlements = useEntitlements(city.id);
   const showAd = FEATURES.nativeAds && entitlements.showNativeAds;
@@ -91,8 +92,8 @@ export function WalksPanel() {
       <ScrollView contentContainerStyle={styles.content}>
         {nordic && hasAudio && (
           <View style={styles.hero}>
-            <Image source={SKYLINES[city.id]} style={styles.skyline} accessible={false} />
-            <Text style={styles.headline}>{t(city.listenLine)}</Text>
+            {skyline && <Image source={skyline} style={styles.skyline} accessible={false} />}
+            <Text style={styles.headline}>{t(city.listenLine, { city: city.name })}</Text>
           </View>
         )}
         <ScrollView

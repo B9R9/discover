@@ -7,9 +7,11 @@ jest.mock('expo-sqlite', () => ({
 }));
 import type { DetourEvent } from '@discover/shared';
 import { fireEvent, render, screen } from '@testing-library/react-native';
+import { Text } from 'react-native';
 
 import { CityEventsSection } from '@/components/CityEventsSection';
 import { EventVenueCard } from '@/components/EventVenueCard';
+import type { CityId } from '@/features/city/cities';
 import { PlaceEvents } from '@/components/PlaceEvents';
 import { parseEvents } from '@/features/outings/outingsApi';
 import { setLanguage } from '@/lib/i18n/language';
@@ -25,6 +27,7 @@ import {
   placesWithEvents,
 } from './cityEvents';
 import { activeFeasts, feastsAtPlace, upcomingFeasts } from './feasts';
+import { useCityEvents } from './useCityEvents';
 import helsinkiEvents from './helsinkiEvents.json';
 import parisEvents from './parisEvents.json';
 
@@ -74,6 +77,22 @@ beforeEach(() => {
   setLanguage('fr');
 });
 afterEach(() => jest.useRealTimers());
+
+function EventCount({ city }: { city: CityId }) {
+  const events = useCityEvents(city);
+  return <Text>{events.length}</Text>;
+}
+
+test('a destination without an event pack does not inherit the Helsinki programme', async () => {
+  await render(<EventCount city="porvoo" />);
+  expect(screen.getByText('0')).toBeTruthy();
+});
+
+test('a destination without an event pack gets its own title and source', async () => {
+  await render(<CityEventsSection city="porvoo" events={[]} />);
+  expect(screen.getByText("Aujourd'hui à Porvoo")).toBeTruthy();
+  expect(screen.queryByText(/Helsinki/)).toBeNull();
+});
 
 test('only events active on the current day in the city timezone are shown', () => {
   const overToday = event('overToday', {

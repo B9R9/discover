@@ -1,6 +1,6 @@
 import type { CollectedKind, DetourEvent } from '@discover/shared';
 
-import type { CityId } from '@/features/city/cities';
+import { CITIES, type CityId } from '@/features/city/cities';
 import { currentLanguage, dateLocale } from '@/lib/i18n/language';
 import { t } from '@/lib/i18n/t';
 
@@ -43,11 +43,14 @@ function localDayString(timestamp: number, timeZone: string): string {
 }
 
 // True only when the event concerns the current calendar day in the city's timezone and is not over yet.
-export function isEventActiveToday(event: DetourEvent, now: Date): boolean {
+export function isEventActiveToday(
+  event: DetourEvent,
+  now: Date,
+  timeZone = timeZoneOf(event),
+): boolean {
   const time = now.getTime();
   if (endOf(event) < time) return false;
-  const tz = timeZoneOf(event);
-  return localDayString(startOf(event), tz) <= localDayString(time, tz);
+  return localDayString(startOf(event), timeZone) <= localDayString(time, timeZone);
 }
 
 // Active today only: open exhibitions soonest to close first, concerts of the day by start hour.
@@ -55,10 +58,13 @@ export function currentEvents(
   events: readonly DetourEvent[],
   kind: CollectedKind,
   now: Date,
+  timeZone?: string,
 ): DetourEvent[] {
   const rank = (event: DetourEvent) => (kind === 'exhibition' ? endOf(event) : startOf(event));
   return events
-    .filter((event) => event.venueId && event.kind === kind && isEventActiveToday(event, now))
+    .filter(
+      (event) => event.venueId && event.kind === kind && isEventActiveToday(event, now, timeZone),
+    )
     .sort((a, b) => rank(a) - rank(b));
 }
 
@@ -66,10 +72,14 @@ export function eventsAtPlace(
   events: readonly DetourEvent[],
   placeId: string,
   now: Date,
+  timeZone?: string,
 ): DetourEvent[] {
   const venues = PLACE_VENUES[placeId] ?? [];
   const here = events.filter((event) => event.venueId && venues.includes(event.venueId));
-  return [...currentEvents(here, 'concert', now), ...currentEvents(here, 'exhibition', now)];
+  return [
+    ...currentEvents(here, 'concert', now, timeZone),
+    ...currentEvents(here, 'exhibition', now, timeZone),
+  ];
 }
 
 // The guide places with an active event or an active feast today: they get a badge on the map.
@@ -79,8 +89,9 @@ export function placesWithEvents(
   city: CityId = 'helsinki',
 ): string[] {
   const activePlaceIds = new Set<string>();
+  const timeZone = CITIES[city].timeZone;
   for (const id of Object.keys(PLACE_VENUES)) {
-    if (eventsAtPlace(events, id, now).length > 0) activePlaceIds.add(id);
+    if (eventsAtPlace(events, id, now, timeZone).length > 0) activePlaceIds.add(id);
   }
   for (const feast of activeFeasts(now, city)) {
     for (const id of feast.placeIds) activePlaceIds.add(id);
@@ -103,6 +114,7 @@ export interface EventVenue {
   latitude: number;
   longitude: number;
   events: DetourEvent[];
+  timeZone?: string;
   feastStop?: FeastVenueStop;
 }
 
@@ -117,9 +129,10 @@ export function eventVenues(
 ): EventVenue[] {
   const known = new Set([WHOLE_CITY, ...Object.values(PLACE_VENUES).flat()]);
   const venues = new Map<string, EventVenue>();
+  const timeZone = CITIES[city].timeZone;
   for (const event of [
-    ...currentEvents(events, 'concert', now),
-    ...currentEvents(events, 'exhibition', now),
+    ...currentEvents(events, 'concert', now, timeZone),
+    ...currentEvents(events, 'exhibition', now, timeZone),
   ]) {
     const id = event.venueId;
     if (!id || known.has(id)) continue;
@@ -127,7 +140,7 @@ export function eventVenues(
     if (venue) venue.events.push(event);
     else {
       const { placeName: name, latitude, longitude } = event;
-      venues.set(id, { id, name, latitude, longitude, events: [event] });
+      venues.set(id, { id, name, latitude, longitude, events: [event], timeZone });
     }
   }
   for (const feast of activeFeasts(now, city)) {
@@ -140,6 +153,7 @@ export function eventVenues(
         latitude: step.latitude,
         longitude: step.longitude,
         events: [],
+        timeZone,
         feastStop: { feast, step, totalSteps },
       });
     }
@@ -163,10 +177,9 @@ const day = (time: number, withYear: boolean, timeZone?: string): string =>
   });
 
 // Always in the time of the city, also for someone preparing the trip from another country.
-export function eventDateLine(event: DetourEvent, now: Date): string {
+export function eventDateLine(event: DetourEvent, now: Date, timeZone = timeZoneOf(event)): string {
   const start = startOf(event);
   const end = endOf(event);
-  const timeZone = timeZoneOf(event);
   const shortDay = (time: number) =>
     day(time, new Date(time).getFullYear() !== now.getFullYear(), timeZone);
   if (end - start < DAY_MS) {

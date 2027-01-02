@@ -1,0 +1,66 @@
+[
+  {
+    "key": "rain",
+    "fr": "Il pleut",
+    "en": "Rainy day",
+    "tip": "Passe par Arktikum, la bibliothèque ou Korundi et vérifie les horaires.",
+    "hint": "Visit Arktikum, the library or Korundi and check opening hours.",
+    "ids": ["rov-0", "rov-1", "rov-4"]
+  },
+  {
+    "key": "date",
+    "fr": "Soirée à deux",
+    "en": "Date night",
+    "tip": "Observe le confluent des rivières puis flâne dans le centre Aalto.",
+    "hint": "Observe the river confluence then stroll through the Aalto centre.",
+    "ids": ["rov-5", "rov-1", "rov-4"]
+  },
+  {
+    "key": "family",
+    "fr": "En famille",
+    "en": "Family time",
+    "tip": "Arktikum, le cercle polaire et la nature d’Ounasvaara.",
+    "hint": "Arktikum, the Arctic Circle and Ounasvaara nature.",
+    "ids": ["rov-0", "rov-6", "rov-7"]
+  },
+  {
+    "key": "green",
+    "fr": "Plein air",
+    "en": "Outdoors",
+    "tip": "Pars sur le sentier d’Ounasvaara ou observe les deux rivières.",
+    "hint": "Head to the Ounasvaara trail or observe the two rivers.",
+    "ids": ["rov-7", "rov-5", "rov-6"]
+  },
+  {
+    "key": "sweet",
+    "fr": "Une pause gourmande",
+    "en": "A sweet pause",
+    "tip": "Fais une pause dans le village du Père Noël ou au cœur du centre culturel.",
+    "hint": "Take a pause at Santa Claus Village or in the cultural centre.",
+    "ids": ["rov-6", "rov-1", "rov-4"]
+  },
+  {
+    "key": "local",
+    "fr": "Rencontrer Rovaniemi",
+    "en": "Meet Rovaniemi",
+    "tip": "L’architecture Aalto et Korundi racontent une Rovaniemi moins cliché.",
+    "hint": "Aalto architecture and Korundi tell a less clichéd Rovaniemi.",
+    "ids": ["rov-1", "rov-2", "rov-3", "rov-4"]
+  },
+  {
+    "key": "hour",
+    "fr": "Une heure suffira",
+    "en": "An hour is enough",
+    "tip": "Bibliothèque, hôtel de ville et Lappia-talo pour un tour court.",
+    "hint": "Library, City Hall and Lappia Hall for a short tour.",
+    "ids": ["rov-1", "rov-2", "rov-3"]
+  },
+  {
+    "key": "host",
+    "fr": "Les coups de cœur de votre Welcome Host",
+    "en": "Your Welcome Host’s local picks",
+    "tip": "Une sélection locale pour découvrir Rovaniemi sans courir.",
+    "hint": "A local selection to discover Rovaniemi without rushing.",
+    "ids": ["rov-0", "rov-1", "rov-2", "rov-3", "rov-4", "rov-5", "rov-6", "rov-7"]
+  }
+]

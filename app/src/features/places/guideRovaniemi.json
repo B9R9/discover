@@ -1,0 +1,214 @@
+[
+  {
+    "id": "rov-0",
+    "kind": 2,
+    "name": "Arktikum",
+    "address": "Pohjoisranta 4, 96200 Rovaniemi",
+    "url": "https://www.visitrovaniemi.fi/attraction/arktikum/",
+    "fr": "Un centre scientifique et muséal dédié au nord, à ses cultures et à son histoire.",
+    "en": "A science centre and museum dedicated to the north, its cultures and history.",
+    "fi": "Tieteellinen keskus ja museo pohjoisesta, sen kulttuureista ja historiasta.",
+    "latitude": 66.5075427,
+    "longitude": 25.72598,
+    "longDescription": {
+      "fr": "Arktikum présente la nature nordique, les cultures et l’histoire de la Laponie. Ses expositions associent le Musée régional de Laponie et le Centre arctique de l’Université de Laponie.",
+      "en": "Arktikum presents northern nature, cultures and Lapland’s history. Its exhibitions bring together the Regional Museum of Lapland and the Arctic Centre at the University of Lapland.",
+      "fi": "Arktikum esittelee pohjoista luontoa, kulttuureja ja Lapin historiaa. Näyttelyt yhdistävät Lapin maakuntamuseon ja Lapin yliopiston Arktisen keskuksen aineistoja."
+    },
+    "tips": {
+      "fr": "Consulte les expositions et les horaires sur la page Visit Rovaniemi avant ta visite.",
+      "en": "Check exhibitions and opening hours on Visit Rovaniemi before visiting.",
+      "fi": "Tarkista näyttelyt ja aukioloajat Visit Rovaniemi -sivulta ennen vierailua."
+    }
+  },
+  {
+    "id": "rov-1",
+    "kind": 2,
+    "name": "Rovaniemi City Library",
+    "address": "Jorma Eton tie 6, 96100 Rovaniemi",
+    "url": "https://www.rovaniemi.fi/Asiointikanavat/Rovaniemen-kaupunginkirjaston-paakirjasto/288fd691-e285-4508-85f7-e5f8fa10b921",
+    "fr": "La première bâtisse du centre Aalto, achevée en 1965.",
+    "en": "The first Aalto Centre building, completed in 1965.",
+    "fi": "Ensimmäinen Aalto-keskuksen rakennus, valmistunut vuonna 1965.",
+    "latitude": 66.4964983,
+    "longitude": 25.7222541,
+    "longDescription": {
+      "fr": "Achevée en 1965, la bibliothèque municipale est la première bâtisse du centre Aalto. Avec l’hôtel de ville et Lappia-talo, elle forme le centre administratif et culturel de Rovaniemi.",
+      "en": "Completed in 1965, the municipal library is the first Aalto Centre building. Together with City Hall and Lappia Hall, it forms Rovaniemi’s administrative and cultural centre.",
+      "fi": "Vuonna 1965 valmistunut kaupunginkirjasto on ensimmäinen Aalto-keskuksen rakennus. Yhdessä kaupungintalon ja Lappia-talon kanssa se muodostaa Rovaniemen hallinto- ja kulttuurikeskuksen."
+    },
+    "tips": {
+      "fr": "Vérifie les horaires et les services sur la page municipale ; la bibliothèque est aussi une étape architecturale.",
+      "en": "Check hours and services on the municipal page; the library is also an architectural stop.",
+      "fi": "Tarkista aukioloajat ja palvelut kunnan sivulta; kirjasto on myös arkkitehtuurikohde."
+    },
+    "history": {
+      "classic": {
+        "fr": "La bibliothèque de 1965 ouvre le ensemble architectural dessiné par Alvar Aalto.",
+        "en": "The 1965 library opens the architectural ensemble designed by Alvar Aalto.",
+        "fi": "Vuoden 1965 kirjasto avaa Alvar Aallon suunnitteleman arkkitehtuurikokonaisuuden."
+      },
+      "unusual": {
+        "fr": "Trois bâtiments forment un centre administratif et culturel plutôt qu’un simple quartier de bibliothèque.",
+        "en": "Three buildings form an administrative and cultural centre rather than just a library quarter.",
+        "fi": "Kolme rakennusta muodostaa hallinto- ja kulttuurikeskuksen eikä vain kirjastoaluetta."
+      }
+    }
+  },
+  {
+    "id": "rov-2",
+    "kind": 2,
+    "name": "Rovaniemi City Hall",
+    "address": "Hallituskatu 7, 96100 Rovaniemi",
+    "url": "https://www.visitrovaniemi.fi/attraction/rovaniemi-aalto-centre/",
+    "fr": "Un hôtel de ville achevé en 1986, avec une tour en forme de cristal.",
+    "en": "A city hall completed in 1986, with a crystal-shaped council tower.",
+    "fi": "Vuonna 1986 valmistunut kaupungintalo, jossa on kiteen muotoinen valtuustosali.",
+    "latitude": 66.4963795,
+    "longitude": 25.7259084,
+    "longDescription": {
+      "fr": "L’hôtel de ville a été achevé après la mort d’Alvar Aalto en 1986, à partir de plans finalisés par Elissa Aalto. Sa haute tour du conseil a la forme d’un éclat de cristal.",
+      "en": "City Hall was completed after Alvar Aalto’s death in 1986, from plans finalized by Elissa Aalto. Its high council tower is shaped like a crystal shard.",
+      "fi": "Kaupungintalo valmistui Alvar Aallon kuoleman jälkeen vuonna 1986 Elissa Aallon viimeistelemien suunnitelmien mukaan. Korkea valtuustosali on muodoltaan kide."
+    },
+    "tips": {
+      "fr": "La page officielle signale des travaux : vérifie l’accès, les horaires et l’état de la renovation avant de venir.",
+      "en": "The official page mentions renovation work: check access, hours and the current state before coming.",
+      "fi": "Virallinen sivu mainitsee korjaustöitä: tarkista pääsy, aukioloajat ja nykytila ennen tuloa."
+    },
+    "history": {
+      "classic": {
+        "fr": "Le bâtiment a été achevé en 1986, après la mort d’Alvar Aalto.",
+        "en": "The building was completed in 1986, after Alvar Aalto’s death.",
+        "fi": "Rakennus valmistui vuonna 1986 Alvar Aallon kuoleman jälkeen."
+      },
+      "unusual": {
+        "fr": "Les plans ont été finalisés par Elissa Aalto ; la tour évoque un cristal.",
+        "en": "Elissa Aalto finalized the plans; the tower evokes a crystal.",
+        "fi": "Suunnitelmat viimeisteli Elissa Aalto; torni muistuttaa kidettä."
+      }
+    }
+  },
+  {
+    "id": "rov-3",
+    "kind": 2,
+    "name": "Lappia Hall",
+    "address": "Jorma Eton Tie 8 A, 96100 Rovaniemi",
+    "url": "https://www.visitrovaniemi.fi/attraction/lappia-hall/",
+    "fr": "Un toit en arche qui évoque les falaises de Laponie.",
+    "en": "An arched roof that evokes the fells of Lapland.",
+    "fi": "Kaarikatto, joka muistuttaa Lapin tuntureita.",
+    "latitude": 66.4970481,
+    "longitude": 25.7205185,
+    "longDescription": {
+      "fr": "Achevée en 1975, Lappia-talo est le dernier bâtiment qu’Alvar Aalto a vu achevé de son vivant. Son toit en arche évoque les reliefs de la Laponie.",
+      "en": "Completed in 1975, Lappia Hall is the last building Alvar Aalto saw completed before his death. Its arched roof evokes the fells of Lapland.",
+      "fi": "Vuonna 1975 valmistunut Lappia-talo on viimeinen rakennus, jonka Alvar Aalto näki valmiiksi elinaikanaan. Kaarikatto muistuttaa Lapin tuntureita."
+    },
+    "tips": {
+      "fr": "Utilise l’adresse officielle Jorma Eton Tie 8 A et vérifie les horaires sur Visit Rovaniemi.",
+      "en": "Use the official address Jorma Eton Tie 8 A and check hours on Visit Rovaniemi.",
+      "fi": "Käytä virallista osoitetta Jorma Eton Tie 8 A ja tarkista aukioloajat Visit Rovaniemi -sivulta."
+    },
+    "history": {
+      "classic": {
+        "fr": "Lappia-talo a été achevée en 1975.",
+        "en": "Lappia Hall was completed in 1975.",
+        "fi": "Lappia-talo valmistui vuonna 1975."
+      },
+      "unusual": {
+        "fr": "C’est le dernier ouvrage achevé que Alvar Aalto a vu aboutir.",
+        "en": "It is the last work Alvar Aalto saw completed.",
+        "fi": "Se on viimeinen työ, jonka Alvar Aalto näki valmistuvan."
+      }
+    }
+  },
+  {
+    "id": "rov-4",
+    "kind": 2,
+    "name": "Korundi House of Culture",
+    "address": "Lapinkävijäntie 4, 96100 Rovaniemi",
+    "url": "https://www.visitrovaniemi.fi/attraction/korundi-house-culture/",
+    "fr": "Une maison de la culture née d’un ancien dépôt de camions postaux.",
+    "en": "A house of culture born from a former mail-truck depot.",
+    "fi": "Kulttuuritalo, joka on syntynyt entisestä postiautojen varikosta.",
+    "latitude": 66.50101,
+    "longitude": 25.7182267,
+    "longDescription": {
+      "fr": "Korundi abrite le musée d’art de Rovaniemi et l’orchestre de chambre de Laponie. Le bâtiment était un dépôt de camions postaux et a survécu à la Seconde Guerre mondiale.",
+      "en": "Korundi is home to Rovaniemi Art Museum and the Lapland Chamber Orchestra. The building was a mail-truck depot and survived the Second World War.",
+      "fi": "Korundissa ovat Rovaniemen taidemuseo ja Lapin kamariorkesteri. Rakennus oli postiautojen varikko ja selvisi toisesta maailmansodasta."
+    },
+    "tips": {
+      "fr": "Vérifie les expositions, concerts et horaires sur la page Visit Rovaniemi.",
+      "en": "Check exhibitions, concerts and opening hours on Visit Rovaniemi.",
+      "fi": "Tarkista näyttelyt, konsertit ja aukioloajat Visit Rovaniemi -sivulta."
+    }
+  },
+  {
+    "id": "rov-5",
+    "kind": 5,
+    "name": "Kemijoki–Ounasjoki Confluence",
+    "address": "Kemijoki/Ounasjoki, Rovaniemi",
+    "url": "https://www.visitrovaniemi.fi/summer-by-the-river-in-rovaniemi/",
+    "fr": "Le croisement des deux rivières qui structure le paysage du centre.",
+    "en": "The crossing of the two rivers that shapes the city-centre landscape.",
+    "fi": "Kahden joen risteys, joka muokkaa keskustan maisemaa.",
+    "latitude": 66.5068804,
+    "longitude": 25.7414382,
+    "longDescription": {
+      "fr": "Visit Rovaniemi présente le croisement de la Kemijoki et de l’Ounasjoki comme un paysage marquant du centre. Le plan de 1945 d’Alvar Aalto utilisait déjà ces deux rivières et le centre pour dessiner la tête d’un renne.",
+      "en": "Visit Rovaniemi describes the Kemijoki–Ounasjoki crossing as a defining city-centre landscape. Alvar Aalto’s 1945 Reindeer Antler Plan already used the two rivers and the city centre to form a reindeer’s head.",
+      "fi": "Visit Rovaniemi kuvailee Kemijoen ja Ounasjoen risteystä keskustan merkittäväksi maisemaksi. Alvar Aallon vuoden 1945 poron sarvet -suunnitelma käytti jo kaksi jokea ja keskustaa poron pään muotoon."
+    },
+    "tips": {
+      "fr": "Le point suit l’intersection des axes OSM ; utilise les berges pour observer le croisement sans horaire fixe.",
+      "en": "The point follows the OSM centreline intersection; use the riverbanks to observe the crossing without a fixed schedule.",
+      "fi": "Piste seuraa OSM-keskiviivojen risteystä; käytä rantoja risteyksen katseluun ilman kiinteää aikataulua."
+    }
+  },
+  {
+    "id": "rov-6",
+    "kind": 7,
+    "name": "Santa Claus Village & Arctic Circle",
+    "address": "Tähtikuja 1, 96930 Napapiiri, Finland",
+    "url": "https://santaclausvillage.info/activities-and-experiences/arctic-circle/",
+    "fr": "La ligne du cercle polaire, des boutiques et le bureau de poste du village.",
+    "en": "The Arctic Circle line, boutiques and the village’s main post office.",
+    "fi": "Napapiirin merkintä, kaupat ja kylän pääposti.",
+    "latitude": 66.5444013,
+    "longitude": 25.8478997,
+    "longDescription": {
+      "fr": "Le village du Père Noël se trouve à huit kilomètres au nord du centre de Rovaniemi. La ligne du cercle polaire est marquée sur la place centrale ; le village compte aussi des boutiques et le bureau de poste principal du Père Noël.",
+      "en": "Santa Claus Village is eight kilometres north of Rovaniemi city centre. The Arctic Circle line is marked in the central square; the village also has boutiques and Santa’s Main Post Office.",
+      "fi": "Joulupukin kylä on kahdeksan kilometriä Rovaniemen keskustasta pohjoiseen. Napapiirin merkintä on keskusaukiolla; kylässä on myös kauppoja ja Joulupukin pääposti."
+    },
+    "tips": {
+      "fr": "Vérifie les horaires du village et de la poste avant de faire le trajet depuis le centre.",
+      "en": "Check village and post-office hours before travelling from the centre.",
+      "fi": "Tarkista kylän ja postin aukioloajat ennen matkaa keskustasta."
+    }
+  },
+  {
+    "id": "rov-7",
+    "kind": 5,
+    "name": "Ounasvaara Nature Trail",
+    "address": "Ounasvaara, Rovaniemi",
+    "url": "https://www.visitrovaniemi.fi/attraction/ounasvaara-nature-trail/",
+    "fr": "Un sentier balisé de 4,9 km avec forêt, marais et points de vue.",
+    "en": "A marked 4.9 km trail with forest, wetland and viewpoints.",
+    "fi": "Merkitty 4,9 km:n reitti metsän, suon ja näköalojen kanssa.",
+    "latitude": 66.5025048,
+    "longitude": 25.8020959,
+    "longDescription": {
+      "fr": "Le sentier circulaire d’Ounasvaara fait 4,9 km et traverse la forêt, une zone humide et des zones rocheuses. Visit Rovaniemi le décrit comme une randonnée de difficulté modérée avec plusieurs points de vue.",
+      "en": "Ounasvaara’s circular trail is 4.9 km long and crosses forest, wetland and rocky areas. Visit Rovaniemi describes a moderate hike with several viewpoints.",
+      "fi": "Ounasvaaran ympyräreitti on 4,9 km pitkä ja kulkee metsän, suon ja kallioisten alueiden läpi. Visit Rovaniemi kuvailee sitä keskivaikeaksi vaellukseksi useine näköaloineen."
+    },
+    "tips": {
+      "fr": "Vérifie la saison d’ouverture et l’état du sentier sur Visit Rovaniemi avant de partir.",
+      "en": "Check the trail’s season and condition on Visit Rovaniemi before leaving.",
+      "fi": "Tarkista reitin kausi ja kunto Visit Rovaniemi -sivulta ennen lähtöä."
+    }
+  }
+]

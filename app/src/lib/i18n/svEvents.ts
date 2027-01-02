@@ -4,6 +4,7 @@ import type { frEvents } from './frEvents';
 export const svEvents: Record<keyof typeof frEvents, string> = {
   'events.title': 'Idag i Helsingfors',
   'events.titleParis': 'Idag i Paris',
+  'events.titleDestination': 'Idag i {city}',
   'events.here': 'Här idag',
   'events.nextFeasts': 'Årets högtider och traditioner',
   'events.activeToday': 'Pågår idag',
@@ -24,6 +25,7 @@ export const svEvents: Record<keyof typeof frEvents, string> = {
   'events.onMap': 'Evenemang på kartan',
   'events.source': 'Källa: Helsingfors stad, Linked Events (CC BY 4.0)',
   'events.sourceParis': 'Källa: Paris stad, Que faire à Paris (ODbL)',
+  'events.sourceDestination': 'Lokalt program för {city}',
   'feast.lux.name': 'Lux Helsinki',
   'feast.lux.text':
     'Fem januarikvällar då ljuskonstverk förvandlar fasader och torg i centrum kl. 17–22.',

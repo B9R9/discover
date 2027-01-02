@@ -15,7 +15,7 @@ export function recommendEvents(
   const limit = options.limit ?? 5;
   const maxPerVenue = options.maxPerVenue ?? 2;
 
-  const active = events.filter((event) => isEventActiveToday(event, now));
+  const active = events.filter((event) => isEventActiveToday(event, now, timeZone));
   const ranked = active
     .map((event) => scoreEventForUser(event, profile))
     .filter((entry) => entry.score >= 0)

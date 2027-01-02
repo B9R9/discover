@@ -1,0 +1,112 @@
+[
+  {
+    "id": "blo-0",
+    "kind": 5,
+    "name": "Parc Anne de Kiev",
+    "address": "Allée des Droits de l’Homme, 93150 Le Blanc-Mesnil",
+    "url": "https://www.blancmesnil.fr/votre-mairie/bienvenue-au-blanc-mesnil/le-parc-anne-de-kiev",
+    "fr": "Le grand parc municipal du Blanc-Mesnil, avec un parcours botanique.",
+    "en": "The large municipal park of Le Blanc-Mesnil, with a botanical route.",
+    "fi": "Le Blanc-Mesnilin suuri kaupunginpuisto, jossa on kasvitieteellinen reitti.",
+    "latitude": 48.945181,
+    "longitude": 2.468851,
+    "longDescription": {
+      "fr": "Le parc Anne de Kiev couvre 24 hectares. La Ville le présente comme le plus grand parc municipal de Seine-Saint-Denis et mentionne un parcours botanique.",
+      "en": "Anne de Kiev Park covers 24 hectares. The city presents it as the largest municipal park in Seine-Saint-Denis and mentions a botanical route.",
+      "fi": "Puisto Anne de Kiev on 24 hehtaarin laajuinen. Kaupunki esittelee sen Seine-Saint-Denis’n suurimpana kunnallisena puistona ja mainitsee kasvitieteellisen reitin."
+    },
+    "tips": {
+      "fr": "Vérifie les informations pratiques sur la page municipale avant ta visite.",
+      "en": "Check the practical information on the municipal page before your visit.",
+      "fi": "Tarkista käytännön tiedot kaupungin sivulta ennen vierailua."
+    }
+  },
+  {
+    "id": "blo-1",
+    "kind": 2,
+    "name": "Médiathèque Édouard-Glissant",
+    "address": "1–5 place de la Libération, Le Blanc-Mesnil",
+    "url": "https://www.blancmesnil.fr/les-loisirs/la-culture-au-blanc-mesnil/mediatheques",
+    "fr": "Des documents, des services numériques et des animations culturelles dans une bibliothèque municipale.",
+    "en": "Documents, digital services and cultural activities in a municipal library.",
+    "fi": "Aineistoa, digitaalisia palveluja ja kulttuuritoimintaa kunnallisessa kirjastossa.",
+    "latitude": 48.944008,
+    "longitude": 2.465703,
+    "longDescription": {
+      "fr": "La médiathèque propose des documents, des services numériques et des animations culturelles. La Ville indique une inscription gratuite pour un an.",
+      "en": "The médiathèque offers documents, digital services and cultural activities. The city states that registration is free for one year.",
+      "fi": "Mediateekki tarjoaa aineistoa, digitaalisia palveluja ja kulttuuritoimintaa. Kaupunki ilmoittaa rekisteröitymisen olevan maksutonta yhdeksi vuodeksi."
+    },
+    "tips": {
+      "fr": "Vérifie les horaires et les conditions d’inscription sur la page municipale avant de venir.",
+      "en": "Check opening hours and registration conditions on the municipal page before visiting.",
+      "fi": "Tarkista aukioloajat ja rekisteröitymisehdot kaupungin sivulta ennen vierailua."
+    }
+  },
+  {
+    "id": "blo-2",
+    "kind": 4,
+    "name": "Marché du centre",
+    "address": "Avenue Pierre et Marie Curie, Le Blanc-Mesnil",
+    "url": "https://www.blancmesnil.fr/votre-mairie/bienvenue-au-blanc-mesnil/les-marches-alimentaires",
+    "fr": "Un marché alimentaire au centre du Blanc-Mesnil.",
+    "en": "A food market in central Le Blanc-Mesnil.",
+    "fi": "Ruokamarkkinat Le Blanc-Mesnilin keskustassa.",
+    "latitude": 48.935142,
+    "longitude": 2.4627,
+    "longDescription": {
+      "fr": "Le marché du centre se trouve sur l’avenue Pierre et Marie Curie. La page municipale recense les marchés alimentaires de la commune, dont ce marché du centre.",
+      "en": "The centre market is on Avenue Pierre et Marie Curie. The municipal page lists the commune’s food markets, including this centre market.",
+      "fi": "Keskustan markkinat sijaitsevat Avenue Pierre et Marie Curien varrella. Kaupungin sivulla on lueteltu kunnan ruokamarkkinat, mukaan lukien tämä keskustan markkina."
+    },
+    "tips": {
+      "fr": "Vérifie les jours et horaires du marché sur la page municipale avant ta visite.",
+      "en": "Check the market’s opening days and hours on the municipal page before your visit.",
+      "fi": "Tarkista markkinoiden aukioloajat kaupungin sivulta ennen vierailua."
+    }
+  },
+  {
+    "id": "blo-3",
+    "kind": 2,
+    "name": "La Pièce Pointue / cité Pierre Semard",
+    "address": "Rue de la Pièce Pointue, Le Blanc-Mesnil",
+    "url": "https://www.caue-observatoire.fr/ouvrage/la-piece-pointue-cite-pierre-semard-au-blanc-mesnil/",
+    "fr": "La cité Pierre Semard, un ensemble de 6 hectares de logements collectifs en bois.",
+    "en": "Cité Pierre Semard, a 6-hectare ensemble of collective housing built with wood.",
+    "fi": "Cité Pierre Semard on 6 hehtaarin laajuinen kokonaisuus, jossa on puusta rakennettuja kollektiivisia asuntoja.",
+    "latitude": 48.9333,
+    "longitude": 2.473901,
+    "longDescription": {
+      "fr": "La cité Pierre Semard forme un ensemble de 6 hectares. Le CAUE la présente comme le plus grand ensemble de logements collectifs en bois de France, avec 225 logements et 6 ateliers d’artistes. L’architecte est Iwona Buczkowska et l’ensemble a été achevé en 1993.",
+      "en": "Cité Pierre Semard forms a 6-hectare ensemble. CAUE describes it as France’s largest collective housing development built with wood, with 225 homes and 6 artist studios. The architect is Iwona Buczkowska and the ensemble was completed in 1993.",
+      "fi": "Cité Pierre Semard muodostaa 6 hehtaarin laajuisen kokonaisuuden. CAUE kuvailee sitä Ranskan suurimmaksi puusta rakennetuksi kollektiiviseksi asuntokokonaisuudeksi, jossa on 225 asuntoa ja 6 taiteilijoiden työhuonetta. Arkkitehti on Iwona Buczkowska ja kokonaisuus valmistui vuonna 1993."
+    },
+    "tips": {
+      "fr": "Consulte la page du CAUE avant ta visite pour les informations pratiques.",
+      "en": "Check the CAUE page before your visit for practical information.",
+      "fi": "Tarkista käytännön tiedot CAUE:n sivulta ennen vierailua."
+    }
+  },
+  {
+    "id": "blo-4",
+    "kind": 2,
+    "name": "Musée de l’Air et de l’Espace",
+    "address": "3 esplanade de l’Air et de l’Espace, 93350 Le Bourget",
+    "url": "https://www.museeairespace.fr/visiteurs/acces/",
+    "fr": "Un musée de l’aviation et de l’espace au Bourget.",
+    "en": "An aviation and space museum in Le Bourget.",
+    "fi": "Ilmailun ja avaruuden museo Le Bourget’ssa.",
+    "latitude": 48.947988,
+    "longitude": 2.437012,
+    "longDescription": {
+      "fr": "Le musée de l’Air et de l’Espace est situé au Bourget. Le Boarding Pass comprend 1 Boeing, 2 Concorde et 1 Dakota.",
+      "en": "The Musée de l’Air et de l’Espace is in Le Bourget. Boarding Pass includes 1 Boeing, 2 Concorde aircraft and 1 Dakota.",
+      "fi": "Ilmailun ja avaruuden museo sijaitsee Le Bourget’ssa. Boarding Pass sisältää 1 Boeingin, 2 Concorde-konetta ja 1 Dakotan."
+    },
+    "tips": {
+      "fr": "Consulte la page d’accès officielle avant ta visite pour vérifier les informations pratiques.",
+      "en": "Check the official access page before your visit for practical information.",
+      "fi": "Tarkista käytännön tiedot viralliselta pääsysivulta ennen vierailua."
+    }
+  }
+]

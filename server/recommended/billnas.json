@@ -4,23 +4,30 @@
     {
       "name": "Billnäsin ruukki",
       "category": "heritage",
-      "latitude": 60.0882,
-      "longitude": 23.6494,
-      "source": "https://billnas.fi/"
+      "latitude": 60.0851449,
+      "longitude": 23.6428579,
+      "source": "https://billnas.fi/en"
     },
     {
-      "name": "Iso Paja (Great Workshop)",
-      "category": "culture",
-      "latitude": 60.0879,
-      "longitude": 23.6502,
-      "source": "https://billnas.fi/"
+      "name": "Brukspatrons wärdshus & restaurant",
+      "category": "food",
+      "latitude": 60.0855669,
+      "longitude": 23.6423568,
+      "source": "https://billnas.fi/ravintola-en/"
     },
     {
-      "name": "Mustionjoki Riverside",
-      "category": "nature",
-      "latitude": 60.0888,
-      "longitude": 23.6486,
-      "source": "https://billnas.fi/"
+      "name": "Billnäs Chocolate Factory",
+      "category": "shop",
+      "latitude": 60.0848112,
+      "longitude": 23.6416796,
+      "source": "https://www.billnas-chocolate-factory.com/"
+    },
+    {
+      "name": "Scarlett O'Karis restaurant",
+      "category": "food",
+      "latitude": 60.0855385,
+      "longitude": 23.6433728,
+      "source": "https://billnas.fi/scarlett-okaris-4/"
     }
   ]
 }

@@ -1,0 +1,202 @@
+[
+  {
+    "id": "tur-0",
+    "kind": 2,
+    "name": "Turku Castle",
+    "address": "Linnankatu 80, 20100 Turku",
+    "url": "https://www.turunlinna.fi/",
+    "fr": "Une forteresse au bord de l’Aura, avec des expositions sur l’histoire finlandaise.",
+    "en": "A fortress by the Aura with exhibitions on Finnish history.",
+    "fi": "Auran rannalla oleva linna, jossa on Suomen historiaa käsitteleviä näyttelyitä.",
+    "latitude": 60.4353439,
+    "longitude": 22.2286238,
+    "longDescription": {
+      "fr": "Le château de Turku se dresse au bord de l’Aura et présente l’histoire du pays à travers ses salles et ses collections. C’est une étape naturelle pour comprendre le passé maritime et politique de la région.",
+      "en": "Turku Castle stands by the Aura and presents the country’s history through its rooms and collections. It is a natural stop to understand the region’s maritime and political past.",
+      "fi": "Turun linna seisoo Aurajoen rannalla ja esittelee maan historiaa saleissaan ja kokoelmissaan. Se on luonnollinen pysähdys alueen merellisen ja poliittisen menneisyyden ymmärtämiseen."
+    },
+    "tips": {
+      "fr": "Consulte les horaires, tarifs et visites guidées sur le site du château avant ta visite.",
+      "en": "Check the castle’s hours, tickets and guided tours on its official website before visiting.",
+      "fi": "Tarkista linnan aukioloajat, liput ja opastetut kierrokset viralliselta verkkosivulta ennen vierailua."
+    }
+  },
+  {
+    "id": "tur-1",
+    "kind": 2,
+    "name": "Turku Cathedral",
+    "address": "Tuomiokirkonkatu 1, 20500 Turku",
+    "url": "https://www.turuntuomiokirkko.fi/",
+    "fr": "Le sanctuaire national de Finlande, avec plus de 700 ans d’histoire.",
+    "en": "Finland’s national sanctuary, with more than 700 years of history.",
+    "fi": "Suomen kansallinen pyhäkkö, jolla on yli 700 vuotta historiaa.",
+    "latitude": 60.4524476,
+    "longitude": 22.2784509,
+    "longDescription": {
+      "fr": "La cathédrale de Turku est à la fois un lieu de culte actif et un trésor patrimonial. Le site officiel rappelle son rôle d’église de l’archevêque et de l’évêque de Turku, ainsi que plus de sept siècles d’histoire.",
+      "en": "Turku Cathedral is both an active place of worship and a heritage treasure. The official site describes its role as the archbishop’s and Turku bishop’s church, with more than seven centuries of history.",
+      "fi": "Turun tuomiokirkko on sekä aktiivinen rukouspaikka että kulttuuriaarre. Virallinen sivu kertoo sen roolista arkkipiispan ja Turun piispan kirkkona sekä yli seitsemän vuosisadan historiasta."
+    },
+    "tips": {
+      "fr": "Vérifie les travaux, les horaires et la visite virtuelle proposée sur le site officiel avant de venir.",
+      "en": "Check renovation work, opening hours and the virtual tour offered on the official website before coming.",
+      "fi": "Tarkista viralliselta sivulta korjaustyöt, aukioloajat ja tarjolla oleva virtuaalikierros ennen tuloa."
+    }
+  },
+  {
+    "id": "tur-2",
+    "kind": 4,
+    "name": "Turku Market Hall",
+    "address": "Eerikinkatu 16, 20100 Turku",
+    "url": "https://www.kauppahalli.fi/",
+    "fr": "Une halle historique ouverte en 1896, avec des produits locaux à déguster.",
+    "en": "A historic hall opened in 1896, with local products to taste.",
+    "fi": "Vuonna 1896 avattu historiallinen halli, josta löytää paikallisia herkkuja.",
+    "latitude": 60.4497468,
+    "longitude": 22.2660625,
+    "longDescription": {
+      "fr": "Ouverte en 1896, la halle de Turku est présentée comme la deuxième plus ancienne de Finlande. Son bâtiment patrimonial abrite des commerçants anciens et de nouvelles adresses pour goûter la cuisine locale.",
+      "en": "Opened in 1896, Turku Market Hall is presented as Finland’s second oldest. Its heritage building houses long-established traders and newer places to taste local food.",
+      "fi": "Vuonna 1896 avattu Turun kauppahalli on Suomen toiseksi vanhin. Sen kulttuurihistoriallisesti arvokkaassa rakennuksessa on pitkäaikaisia kauppiaita ja uusia paikkoja maistaa paikallista ruokaa."
+    },
+    "tips": {
+      "fr": "Goûte avant de magasiner et vérifie les horaires exceptionnels sur la page de la halle.",
+      "en": "Taste before you shop and check exceptional opening hours on the hall’s page.",
+      "fi": "Maista ennen ostoksia ja tarkista poikkeusaukioloajat hallin sivulta."
+    },
+    "history": {
+      "classic": {
+        "fr": "La halle a ouvert ses portes en 1896 au cœur du centre de Turku.",
+        "en": "The hall opened its doors in 1896 in the centre of Turku.",
+        "fi": "Halli avasi ovensa Turun keskustassa vuonna 1896."
+      },
+      "unusual": {
+        "fr": "Le site officiel la présente comme la deuxième plus ancienne halle de Finlande.",
+        "en": "The official site presents it as Finland’s second oldest market hall.",
+        "fi": "Virallinen sivu esittelee sen Suomen toiseksi vanhimpana kauppahallina."
+      }
+    }
+  },
+  {
+    "id": "tur-3",
+    "kind": 2,
+    "name": "Turku Main Library",
+    "address": "Linnankatu 2, 20100 Turku",
+    "url": "https://www.turku.fi/kirjasto",
+    "fr": "La bibliothèque principale d’un réseau municipal très étendu.",
+    "en": "The main library of a wide municipal network.",
+    "fi": "Turun pääkirjasto palvelee laajaa kunnallista verkostoa.",
+    "latitude": 60.4505074,
+    "longitude": 22.2711438,
+    "longDescription": {
+      "fr": "La bibliothèque principale de Turku fait partie d’un réseau avec dix bibliothèques de quartier et deux bibliothèques ambulantes. On y trouve des ordinateurs, des espaces réservables et des services pour les enfants.",
+      "en": "Turku’s main library belongs to a network with ten neighbourhood libraries and two mobile libraries. It offers computers, bookable spaces and services for children.",
+      "fi": "Turun pääkirjasto kuuluu verkostoon, jossa on kymmenen lähikirjastoa ja kaksi kirjastoautoa. Siellä on tietokoneita, varattavia tiloja ja palveluja lapsille."
+    },
+    "tips": {
+      "fr": "Consulta les horaires et les lieux sur la page municipale ; le catalogue en ligne facilite les réservations.",
+      "en": "Check hours and locations on the municipal page; the online catalogue makes reservations easier.",
+      "fi": "Tarkista aukioloajat ja toimipaikat kunnan sivulta; verkkokirjasto helpottaa varauksia."
+    }
+  },
+  {
+    "id": "tur-4",
+    "kind": 6,
+    "name": "Ruissalo & Saaronniemi Beach",
+    "address": "Kolkanpolku, Ruissalo, Turku",
+    "url": "https://www.visitturku.fi/escape-to-the-island-of-ruissalo",
+    "fr": "Une île nature près du centre, avec la plage de Saaronniemi.",
+    "en": "A natural island near the centre, with Saaronniemi beach.",
+    "fi": "Keskustan lähellä oleva luonnonsaari, jossa on Saaronniemen uimaranta.",
+    "latitude": 60.4216388,
+    "longitude": 22.0948574,
+    "longDescription": {
+      "fr": "Ruissalo offre une parenthèse nature accessible depuis Turku. La plage de Saaronniemi est un point de départ pour profiter du bord de mer sans quitter l’agglomération.",
+      "en": "Ruissalo offers a natural escape accessible from Turku. Saaronniemi beach is a starting point to enjoy the seaside without leaving the urban area.",
+      "fi": "Ruissalo tarjoaa luonnonrauhaa Turusta käsin. Saaronniemen uimaranta on lähtökohta meren rannasta nauttimiseen ilman kaupunkialueelta poistumista."
+    },
+    "tips": {
+      "fr": "Consulte la page Visit Turku pour les accès et les conditions de la plage avant de partir.",
+      "en": "Check Visit Turku for access information and beach conditions before leaving.",
+      "fi": "Tarkista Visit Turku -sivulta kulkuyhteydet ja rannan olosuhteet ennen lähtöä."
+    }
+  },
+  {
+    "id": "tur-5",
+    "kind": 5,
+    "name": "Aura Riverside",
+    "address": "Aurajokiranta, Turku",
+    "url": "https://www.visitturku.fi/the-aura-riverside-explore-local",
+    "fr": "Les berges de l’Aura pour flâner entre le centre et les musées.",
+    "en": "The Aura riverbanks for strolling between the centre and museums.",
+    "fi": "Aurajoen rannat keskustan ja museoiden välillä kävelyyn.",
+    "latitude": 60.4486009,
+    "longitude": 22.269883,
+    "longDescription": {
+      "fr": "Les berges de l’Aura forment un fil conducteur entre le centre de Turku, le château et les lieux culturels de la rivière. C’est une promenade simple pour voir la ville sous un autre angle.",
+      "en": "The Aura riverbanks connect central Turku, the castle and cultural places along the river. It is a simple walk to see the city from another angle.",
+      "fi": "Aurajoen rannat yhdistävät Turun keskustan, linnan ja joen varren kulttuurikohteet. Se on helppo kävely, joka näyttää kaupungin toisesta kulmasta."
+    },
+    "tips": {
+      "fr": "Marche sans horaire fixe et vérifie les événements riverains si tu veux prolonger la sortie.",
+      "en": "Walk without a fixed schedule and check riverside events if you want to extend the outing.",
+      "fi": "Kävele ilman kiinteää aikataulua ja tarkista rannan tapahtumat, jos haluat pidentää retkeä."
+    }
+  },
+  {
+    "id": "tur-6",
+    "kind": 2,
+    "name": "Forum Marinum",
+    "address": "Linnankatu 72, 20100 Turku",
+    "url": "https://www.forum-marinum.fi/",
+    "fr": "Un centre maritime dans un ancien milieu de chantier naval.",
+    "en": "A maritime centre in a historic shipyard setting.",
+    "fi": "Merikeskus historiallisessa telakkamiljöössä.",
+    "latitude": 60.4370732,
+    "longitude": 22.2359319,
+    "longDescription": {
+      "fr": "Forum Marinum est un centre maritime installé dans un ancien environnement de chantier naval au bord de l’Aura. Ses collections et ses navires-musées racontent la relation de Turku avec la mer.",
+      "en": "Forum Marinum is a maritime centre in a historic shipyard setting by the Aura. Its collections and museum ships tell Turku’s relationship with the sea.",
+      "fi": "Forum Marinum on merikeskus Aurajoen rannalla historiallisessa telakkamiljöössä. Sen kokoelmat ja museolaivat kertovat Turun suhteesta mereen."
+    },
+    "tips": {
+      "fr": "Vérifie les horaires et les navires ouverts sur le site officiel ; la visite peut être riche en marches.",
+      "en": "Check hours and which museum ships are open on the official site; visiting may involve stairs.",
+      "fi": "Tarkista viralliselta sivulta aukioloajat ja avoinna olevat museolaivat; vierailu voi sisältää portaita."
+    }
+  },
+  {
+    "id": "tur-7",
+    "kind": 5,
+    "name": "Kakolanmäki",
+    "address": "Kakolanmäki, Turku",
+    "url": "https://www.visitturku.fi/kakolanmaki---turun-kuumin-kukkula",
+    "fr": "Une colline de prison transformée en lieu de vie et de culture.",
+    "en": "A former prison hill transformed into a place of life and culture.",
+    "fi": "Entinen vankilakukkula, joka on muuttunut elämän ja kulttuurin paikaksi.",
+    "latitude": 60.443109,
+    "longitude": 22.2433173,
+    "longDescription": {
+      "fr": "Kakolanmäki a longtemps été associée à la prison de Turku. Le site officiel raconte sa transformation en adresse d’hôtellerie, de spa, de restauration et de culture, avec des visites à pied.",
+      "en": "Kakolanmäki has long been associated with Turku’s prison. The official article describes its transformation into accommodation, spa, restaurant and cultural destinations, with walks on site.",
+      "fi": "Kakolanmäki on pitkään liitetty Turun vankilaan. Virallinen artikkeli kertoo sen muuttumisesta majoitus-, spa-, ravintola- ja kulttuurikohteeksi kävelyretkineen."
+    },
+    "tips": {
+      "fr": "Visite le quartier à pied et vérifie les services actuels avant de réserver une activité.",
+      "en": "Explore the district on foot and check current services before booking an activity.",
+      "fi": "Tutustu alueeseen kävellen ja tarkista nykyiset palvelut ennen aktiviteetin varaamista."
+    },
+    "history": {
+      "classic": {
+        "fr": "Kakolanmäki a abrité la prison de Turku pendant une grande partie de son histoire récente.",
+        "en": "Kakolanmäki hosted Turku’s prison for much of its recent history.",
+        "fi": "Kakolanmäellä on ollut Turun vankila suuren osan sen viimeaikaisesta historiasta."
+      },
+      "unusual": {
+        "fr": "L’ancien site pénitentiaire est aujourd’hui présenté comme une destination d’hôtellerie, de bien-être et de restauration.",
+        "en": "The former prison site is now presented as a destination for accommodation, wellbeing and dining.",
+        "fi": "Entistä vankila-aluetta esitellään nykyään majoitus-, hyvinvointi- ja ravintolakohteena."
+      }
+    }
+  }
+]

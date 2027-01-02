@@ -1,6 +1,22 @@
 export type CountryId = 'finland' | 'france' | 'usa';
 export type DestinationKind = 'city' | 'art_village';
 
+export const DESTINATION_IDS = [
+  'helsinki',
+  'porvoo',
+  'turku',
+  'tampere',
+  'rovaniemi',
+  'fiskars',
+  'billnas',
+  'mathildedal',
+  'paris',
+  'blanc-mesnil',
+  'bordeaux',
+  'new-york',
+] as const;
+export type DestinationId = (typeof DESTINATION_IDS)[number];
+
 export interface Country {
   id: CountryId;
   flag: string;
@@ -10,7 +26,7 @@ export interface Country {
 }
 
 export interface Destination {
-  id: string;
+  id: DestinationId;
   countryId: CountryId;
   kind: DestinationKind;
   name: string;
@@ -75,6 +91,7 @@ export const DESTINATIONS: readonly Destination[] = [
     timeZone: 'Europe/Helsinki',
     center: [25.665, 60.3932],
     bounds: [25.62, 60.37, 25.72, 60.42],
+    bundled: true,
     tagline: {
       fr: 'Maisons en bois et greniers rouges.',
       en: 'Wooden old town and red riverside warehouses.',
@@ -88,7 +105,9 @@ export const DESTINATIONS: readonly Destination[] = [
     name: 'Turku',
     timeZone: 'Europe/Helsinki',
     center: [22.2666, 60.4518],
-    bounds: [22.15, 60.4, 22.38, 60.5],
+    // OSM relation bounding box, including Ruissalo and Saaronniemi beach.
+    bounds: [22.0661599, 60.3335222, 22.4581649, 60.7372962],
+    bundled: true,
     tagline: {
       fr: 'Ancienne capitale au bord de l’Aura.',
       en: 'Former capital along the Aura River.',
@@ -103,6 +122,7 @@ export const DESTINATIONS: readonly Destination[] = [
     timeZone: 'Europe/Helsinki',
     center: [23.761, 61.4978],
     bounds: [23.62, 61.44, 23.9, 61.55],
+    bundled: true,
     tagline: {
       fr: 'Capitale du sauna et briques rouges.',
       en: 'Sauna capital and red-brick mills.',
@@ -117,6 +137,7 @@ export const DESTINATIONS: readonly Destination[] = [
     timeZone: 'Europe/Helsinki',
     center: [25.7294, 66.5039],
     bounds: [25.6, 66.45, 25.88, 66.56],
+    bundled: true,
     tagline: {
       fr: 'Cercle polaire et architecture d’Aalto.',
       en: 'Arctic Circle and Alvar Aalto landmarks.',
@@ -132,6 +153,7 @@ export const DESTINATIONS: readonly Destination[] = [
     timeZone: 'Europe/Helsinki',
     center: [23.5435, 60.1303],
     bounds: [23.51, 60.11, 23.58, 60.15],
+    bundled: true,
     tagline: {
       fr: 'Village d’artisans et forges de 1649.',
       en: 'Artisan village and historic 1649 ironworks.',
@@ -146,6 +168,7 @@ export const DESTINATIONS: readonly Destination[] = [
     timeZone: 'Europe/Helsinki',
     center: [23.6494, 60.0882],
     bounds: [23.62, 60.07, 23.68, 60.11],
+    bundled: true,
     tagline: {
       fr: 'Forge historique et ateliers d’art (1641).',
       en: 'Historic 1641 ironworks and craft studios.',
@@ -160,6 +183,7 @@ export const DESTINATIONS: readonly Destination[] = [
     timeZone: 'Europe/Helsinki',
     center: [22.9056, 60.2194],
     bounds: [22.87, 60.2, 22.94, 60.24],
+    bundled: true,
     tagline: {
       fr: 'Village d’art, mer et alpagas près de Teijo.',
       en: 'Art village, coastal nature and alpacas by Teijo.',
@@ -190,6 +214,7 @@ export const DESTINATIONS: readonly Destination[] = [
     timeZone: 'Europe/Paris',
     center: [2.4609, 48.9389],
     bounds: [2.43, 48.915, 2.49, 48.965],
+    bundled: true,
     tagline: {
       fr: 'Grand parc urbain, cités-jardins et patrimoine.',
       en: 'Urban parklands, garden cities and local heritage.',
@@ -204,6 +229,7 @@ export const DESTINATIONS: readonly Destination[] = [
     timeZone: 'Europe/Paris',
     center: [-0.5792, 44.8378],
     bounds: [-0.65, 44.8, -0.51, 44.9],
+    bundled: true,
     tagline: {
       fr: 'Quais, halles gourmandes et pierre blonde.',
       en: 'River quays, food halls and golden limestone.',
@@ -219,10 +245,11 @@ export const DESTINATIONS: readonly Destination[] = [
     timeZone: 'America/New_York',
     center: [-73.9857, 40.7484],
     bounds: [-74.05, 40.57, -73.7, 40.92],
+    bundled: true,
     tagline: {
-      fr: 'Cinéma culte, bibliothèques, food courts et plages.',
-      en: 'Iconic film sets, libraries, food halls and beaches.',
-      fi: 'Elokuvapaikkoja, kirjastoja, food courteja ja rantoja.',
+      fr: 'Bibliothèques, food courts et plages.',
+      en: 'Libraries, food halls and beaches.',
+      fi: 'Kirjastoja, food courteja ja rantoja.',
     },
   },
 ];

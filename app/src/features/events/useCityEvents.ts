@@ -11,6 +11,7 @@ import parisEvents from './parisEvents.json';
 
 const HELSINKI_EVENTS: readonly DetourEvent[] = helsinkiEvents;
 const PARIS_EVENTS: readonly DetourEvent[] = parisEvents;
+const NO_EVENTS: readonly DetourEvent[] = [];
 
 // Helsinki reads the last programme cached on the phone (or the shipped Linked Events snapshot on
 // first launch / while Render wakes up), then refreshes in the background from `/events`.
@@ -43,5 +44,7 @@ export function useCityEvents(city: CityId): readonly DetourEvent[] {
     };
   }, [db, city]);
 
-  return city === 'paris' ? PARIS_EVENTS : helsinkiList;
+  if (city === 'helsinki') return helsinkiList;
+  if (city === 'paris') return PARIS_EVENTS;
+  return NO_EVENTS;
 }

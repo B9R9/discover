@@ -8,6 +8,8 @@
   },
   "scripts": {
     "dev": "node --watch --env-file-if-exists=.env src/index.ts",
+    "import:sqlite": "node src/content/importCityPacks.ts",
+    "demo:api": "node src/content/demoServer.ts",
     "typecheck": "tsc --noEmit",
     "test": "node --test \"src/**/*.test.ts\"",
     "collect": "node --env-file-if-exists=.env src/collect/index.ts",

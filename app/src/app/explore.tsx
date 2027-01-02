@@ -17,10 +17,11 @@ import { getSetting, setSetting } from '@/db/settings';
 import type { GeoPoint } from '@/db/types';
 import type { City } from '@/features/city/cities';
 import { useCity } from '@/features/city/useCity';
+import { useCityPack } from '@/features/city/useCityPack';
 import { useCityEvents } from '@/features/events/useCityEvents';
 import { FEATURES } from '@/features/flags/features';
 import { HOST_PICKS_KEY, MOODS, SHORT_STOPS, type Mood } from '@/features/places/guideMoods';
-import { GUIDES } from '@/features/places/useGuidePlaces';
+import { GUIDES, type GuidePlace } from '@/features/places/useGuidePlaces';
 import { useEntitlements } from '@/features/purchases/useEntitlements';
 import { useCitySponsor } from '@/features/purchases/useSponsors';
 import { distanceMeters } from '@/lib/geo';
@@ -34,6 +35,9 @@ const clean = (s: string) =>
     .replace(/[\u0300-\u036f]/g, '')
     .toLowerCase();
 
+const EMPTY_PLACES: GuidePlace[] = [];
+const EMPTY_MOODS: Mood[] = [];
+
 // Changing city starts from a clean screen: search, filters and local picks belong to one city.
 export default function Explore() {
   const city = useCity();
@@ -41,8 +45,9 @@ export default function Explore() {
 }
 
 function CityGuide({ city }: { city: City }) {
-  const places = GUIDES[city.id];
-  const moods = MOODS[city.id];
+  const pack = useCityPack(city);
+  const places = pack?.places ?? GUIDES[city.id] ?? EMPTY_PLACES;
+  const moods = pack?.moods ?? MOODS[city.id] ?? EMPTY_MOODS;
   const hostKey = HOST_PICKS_KEY[city.id];
   const entitlements = useEntitlements(city.id);
   const showAd = FEATURES.nativeAds && entitlements.showNativeAds;
@@ -89,13 +94,14 @@ function CityGuide({ city }: { city: City }) {
   const error = () =>
     Alert.alert(fr ? 'Action indisponible. Réessaie.' : 'Unavailable. Try again.');
   useEffect(() => {
-    const defaults = moods.find((m) => m.key === 'host')!.ids;
-    getSetting(db, hostKey)
-      .then((ids) => setHost(ids ?? defaults))
-      .catch(() => setHost(defaults));
     getSetting(db, 'savedPlaces')
       .then(save)
       .catch(() => save([]));
+    const defaults = moods.find((m) => m.key === 'host')?.ids ?? [];
+    if (!hostKey || defaults.length === 0) return;
+    getSetting(db, hostKey)
+      .then((ids) => setHost(ids ?? defaults))
+      .catch(() => setHost(defaults));
   }, [db, hostKey, moods]);
 
   function toggle(id: string) {
@@ -110,7 +116,7 @@ function CityGuide({ city }: { city: City }) {
   }
 
   function toggleHost(id: string) {
-    if (!host) return;
+    if (!host || !hostKey) return;
     const next = host.includes(id) ? host.filter((v) => v !== id) : [...host, id];
     setHost(next);
     queue.current = queue.current.then(() => setSetting(db, hostKey, next)).catch(error);
@@ -165,13 +171,13 @@ function CityGuide({ city }: { city: City }) {
           {fr ? 'Bonnes adresses' : 'Local picks'}
         </Text>
         <CitySwitch />
-        <CountryCultureCard countryId={city.id === 'paris' ? 'france' : 'finland'} />
+        <CountryCultureCard countryId={city.countryId} />
         {sponsor && <NativeSponsorCard sponsor={sponsor} visible={showAd} />}
         <CityEventsSection key={city.id} city={city.id} events={events} />
         {events && events.length > 0 && (
           <PersonalizedEventsSection
             events={events}
-            timeZone={city.id === 'paris' ? 'Europe/Paris' : 'Europe/Helsinki'}
+            timeZone={city.timeZone}
             favoritePlaceIds={saved ?? []}
           />
         )}
@@ -330,7 +336,7 @@ function CityGuide({ city }: { city: City }) {
             <Text style={{ fontFamily: fonts.title, fontSize: 24, color: c.ink }}>{p.name}</Text>
             <Text style={{ color: c.muted }}>{p.address}</Text>
             <Text style={{ color: c.ink, fontFamily: fonts.body, lineHeight: 22 }}>{p[lang]}</Text>
-            <PlaceEvents placeId={p.id} events={events} />
+            <PlaceEvents placeId={p.id} events={events} timeZone={city.timeZone} />
             <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: spacing.xl }}>
               <Pressable accessibilityRole="button" onPress={() => setOpenPlaceId(p.id)}>
                 <Text style={link}>{fr ? "Lire l'histoire →" : 'Read full story →'}</Text>

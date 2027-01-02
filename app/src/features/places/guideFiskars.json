@@ -1,0 +1,238 @@
+[
+  {
+    "id": "fisk-0",
+    "kind": 2,
+    "name": "Fiskars Museum",
+    "address": "Peltorivi 13, 10470 Fiskars, Finland",
+    "url": "https://fiskarsmuseum.fi/en",
+    "fr": "Un musée vivant dans les ateliers de la fonderie de fer de Fiskars.",
+    "en": "A living museum in the workshops of the Fiskars ironworks.",
+    "fi": "Elinävä museo Fiskarsin rautaruukin verstailla.",
+    "latitude": 60.1317625,
+    "longitude": 23.5546259,
+    "longDescription": {
+      "fr": "Installé dans d’anciens bâtiments de la fonderie, le musée retrace l’histoire de Fiskars depuis 1649 et la vie quotidienne des ateliers.",
+      "en": "Housed in old ironworks buildings, the museum traces Fiskars’ history from 1649 and everyday life in the workshops.",
+      "fi": "Vanhoissa ruukin rakennuksissa toimiva museo kertoo Fiskarsin historiasta vuodesta 1649 ja arkea verstailla."
+    },
+    "tips": {
+      "fr": "Vérifie les horaires et les expositions sur le site officiel du musée.",
+      "en": "Check opening hours and exhibitions on the official museum website.",
+      "fi": "Tarkista aukioloajat ja näyttelyt museon viralliselta sivulta."
+    },
+    "history": {
+      "classic": {
+        "fr": "La fonderie de Fiskars est documentée depuis 1649.",
+        "en": "Fiskars ironworks is documented from 1649.",
+        "fi": "Fiskarsin rautaruukki on dokumentoitu vuodesta 1649."
+      },
+      "unusual": {
+        "fr": "Le musée présente la vie quotidienne dans les anciens ateliers de la fonderie.",
+        "en": "The museum presents everyday life in the former ironworks workshops.",
+        "fi": "Museo esittelee arkea entisissä ruukin verstailla."
+      }
+    }
+  },
+  {
+    "id": "fisk-1",
+    "kind": 1,
+    "name": "Veitsitehdas (Knife Factory)",
+    "address": "Peltorivi 7, 10470 Fiskars, Finland",
+    "url": "https://fiskarsvillage.fi/elamykset/veitsitehdas/",
+    "fr": "Une ancienne fabrique de couteaux qui abrite aujourd'hui une brasserie et un domaine viticole.",
+    "en": "A former knife factory now housing a brewery and winery.",
+    "fi": "Entinen veitsitehdas, jossa toimii nykyään panimo ja viinitila.",
+    "latitude": 60.1308875,
+    "longitude": 23.5504844,
+    "longDescription": {
+      "fr": "Ce bâtiment a produit des couteaux et des ciseaux pendant des siècles jusqu'en 2001. Il abrite aujourd'hui Fiskarsin Panimo (la brasserie du village) et Noita Winery, avec un restaurant, une boutique et un bar de dégustation.",
+      "en": "This building produced knives and scissors for centuries until 2001. It now houses Fiskarsin Panimo (the village brewery) and Noita Winery, with a restaurant, shop and tasting bar.",
+      "fi": "Tässä rakennuksessa valmistettiin veitsiä ja saksia vuoteen 2001 asti. Nykyään siinä toimivat Fiskarsin Panimo -panimo ja Noita Winery ravintoloineen, kauppoineen ja maistelubaareineen."
+    },
+    "tips": {
+      "fr": "Ideal pour goûter des bières locales et des vins finlandais. Vérifie les horaires de dégustation.",
+      "en": "Great for tasting local beers and Finnish wines. Check tasting hours.",
+      "fi": "Erinomainen paikka maistaa paikallisia oluita ja suomalaisia viinejä. Tarkista maistelun aukioloajat."
+    },
+    "history": {
+      "classic": {
+        "fr": "La fabrique produisait des couteaux et des ciseaux de qualité depuis le XIXe siècle.",
+        "en": "The factory produced quality knives and scissors since the 19th century.",
+        "fi": "Tehdas valmisti laadukkaita veitsiä ja saksia 1800-luvulta lähtien."
+      },
+      "unusual": {
+        "fr": "La production de couteaux a cessé en 2001, marquant la fin d'une ère industrielle à Fiskars.",
+        "en": "Knife production ended in 2001, marking the close of an industrial era in Fiskars.",
+        "fi": "Veitsien valmistus loppui vuonna 2001, merkiten teollisen aikakauden päättymistä Fiskarsissa."
+      }
+    }
+  },
+  {
+    "id": "fisk-2",
+    "kind": 1,
+    "name": "Fiskars Wärdshus",
+    "address": "Fiskarsvägen 326 A, 10470 Fiskars, Finland",
+    "url": "https://www.wardshus.fi/hotelli/",
+    "fr": "La plus ancienne auberge encore en activité de Finlande.",
+    "en": "Finland's oldest operational inn.",
+    "fi": "Suomen vanhin edelleen toiminnassa oleva majatalo.",
+    "latitude": 60.1273761,
+    "longitude": 23.5383212,
+    "longDescription": {
+      "fr": "Fiskars Wärdshus propose un restaurant et quatre chambres doubles. L’auberge est présentée comme la plus ancienne encore en activité de Finlande.",
+      "en": "Fiskars Wärdshus offers a restaurant and four double rooms. The inn is presented as Finland’s oldest still operating.",
+      "fi": "Fiskars Wärdshus tarjoaa ravintolan ja neljä kahden hengen huonetta. Majataloa pidetään Suomen vanhimpana edelleen toiminnassa olevana."
+    },
+    "tips": {
+      "fr": "Vérifie les horaires et les réservations sur la page officielle du village.",
+      "en": "Check opening hours and reservations on the official village page.",
+      "fi": "Tarkista aukioloajat ja varaukset kylän viralliselta sivulta."
+    },
+    "history": {
+      "classic": {
+        "fr": "Fiskars Wärdshus est présenté comme la plus ancienne auberge encore en activité de Finlande.",
+        "en": "Fiskars Wärdshus is presented as Finland’s oldest inn still operating.",
+        "fi": "Fiskars Wärdshus on esitelty Suomen vanhimpana edelleen toiminnassa olevana majatalona."
+      },
+      "unusual": {
+        "fr": "L’auberge combine un restaurant et quatre chambres doubles dans le village.",
+        "en": "The inn combines a restaurant and four double rooms in the village.",
+        "fi": "Majatalossa on ravintola ja neljä kahden hengen huonetta kylässä."
+      }
+    }
+  },
+  {
+    "id": "fisk-3",
+    "kind": 2,
+    "name": "KWUM Ceramics Museum",
+    "address": "Baklurantie 12, 10470 Fiskars, Finland",
+    "url": "https://www.kwum.fi/",
+    "fr": "Un musée d'art céramique au cœur du village de Fiskars.",
+    "en": "A ceramics art museum in the heart of Fiskars village.",
+    "fi": "Keraamisen taiteen museo Fiskarsin kylän sydämessä.",
+    "latitude": 60.1351631,
+    "longitude": 23.5605304,
+    "longDescription": {
+      "fr": "KWUM présente des œuvres de céramique contemporaines et traditionnelles. Le musée met en valeur l'artisanat céramique finlandais dans un cadre patrimonial.",
+      "en": "KWUM presents contemporary and traditional ceramics. The museum showcases Finnish ceramics craftsmanship in a heritage setting.",
+      "fi": "KWUM esittelee nykyaikaista ja perinteistä keramiikkaa. Museo korostaa suomalaista keraamista käsityötä historiallisessa ympäristössä."
+    },
+    "tips": {
+      "fr": "Vérifie les expositions en cours sur le site du village. Une halte culturelle entre deux balades.",
+      "en": "Check current exhibitions on the village site. A cultural stop between two walks.",
+      "fi": "Tarkista käynnissä olevat näyttelyt kylän sivuilta. Kulttuurinen pysähdys kahden kävelykierroksen välissä."
+    }
+  },
+  {
+    "id": "fisk-4",
+    "kind": 2,
+    "name": "Bianco Blu Glass Studio",
+    "address": "Kuparivasarantie 7, 10470 Fiskars, Finland",
+    "url": "https://biancoblu.fi/",
+    "fr": "Un atelier de verrerie où l'on peut suivre des cours de soufflage de verre.",
+    "en": "A glass studio offering glass-blowing courses.",
+    "fi": "Lasistudio, jossa voi osallistua lasinpuhalluskursseille.",
+    "latitude": 60.1269981,
+    "longitude": 23.5410575,
+    "longDescription": {
+      "fr": "Bianco Blu propose des cours de soufflage de verre, une boutique de créations en verre et des performances d'artisans verriers. Une expérience créative unique à Fiskars.",
+      "en": "Bianco Blu offers glass-blowing courses, a shop of glass creations and performances by glass artisans. A unique creative experience in Fiskars.",
+      "fi": "Bianco Blu tarjoaa lasinpuhalluskursseja, kaupan lasitöitä ja lasinpuhaltajien esityksiä. Ainutlaatuinen luova kokemus Fiskarsissa."
+    },
+    "tips": {
+      "fr": "Réserve les cours à l'avance. Les démonstrations de verre sont fascinantes à regarder.",
+      "en": "Book courses in advance. Glass demonstrations are fascinating to watch.",
+      "fi": "Varaa kurssit etukäteen. Lasinäytökset ovat kiehtovia katsella."
+    }
+  },
+  {
+    "id": "fisk-5",
+    "kind": 2,
+    "name": "ONOMA Artisans Cooperative",
+    "address": "Fiskarsintie 360, 10470 Fiskars, Finland",
+    "url": "https://onoma.fi/meista/",
+    "fr": "Une coopérative d'artisans, designers et artistes de Fiskars.",
+    "en": "A cooperative of Fiskars craftspeople, designers and artists.",
+    "fi": "Fiskarsin käsityöläisten, muotoilijoiden ja taiteilijoiden osuuskunta.",
+    "latitude": 60.129872,
+    "longitude": 23.5422892,
+    "longDescription": {
+      "fr": "Installée à Uusi Kasarmi en 2024, ONOMA réunit les créateurs du village. On y trouve des expositions et le Curated Market, un marché des produits locaux.",
+      "en": "Based at Uusi Kasarmi since 2024, ONOMA brings together the village’s creators. You’ll find exhibitions and the Curated Market for local products.",
+      "fi": "Vuonna 2024 Uusi Kasarmiin asettunut ONOMA kokoaa kylän tekijät. Tarjolla on näyttelyitä ja Curated Market -paikallistuotteiden tori."
+    },
+    "tips": {
+      "fr": "Vérifie les expositions et les horaires sur la page ONOMA.",
+      "en": "Check exhibitions and opening hours on the ONOMA page.",
+      "fi": "Tarkista näyttelyt ja aukioloajat ONOMA-sivulta."
+    },
+    "history": {
+      "classic": {
+        "fr": "ONOMA est une coopérative de créateurs de Fiskars.",
+        "en": "ONOMA is a cooperative of Fiskars creators.",
+        "fi": "ONOMA on Fiskarsin tekijöiden osuuskunta."
+      },
+      "unusual": {
+        "fr": "Ses locaux d’Uusi Kasarmi sont ouverts en 2024.",
+        "en": "Its Uusi Kasarmi premises date from 2024.",
+        "fi": "Sen Uusi Kasarmin toimitilat ovat vuodelta 2024."
+      }
+    }
+  },
+  {
+    "id": "fisk-6",
+    "kind": 5,
+    "name": "Tree Species Path",
+    "address": "Fiskarsvägen 347, 10470 Fiskars, Finland (start: Old Mill)",
+    "url": "https://fiskarsvillage.fi/elamykset/puulajipolku/",
+    "fr": "Un sentier balisé d'environ 2 km où l'on découvre 25 espèces d'arbres.",
+    "en": "A marked trail of about 2 km to discover 25 tree species.",
+    "fi": "Noin 2 km pitkä merkitty polku, jossa tutustut 25 puulajiin.",
+    "latitude": 60.1287217,
+    "longitude": 23.5414899,
+    "longDescription": {
+      "fr": "Ce sentier balisé part du Vieux Moulin et permet de découvrir 25 espèces d'arbres dans un cadre forestier paisible. Une balade éducative et nature pour toute la famille.",
+      "en": "This marked trail starts at the Old Mill and lets you discover 25 tree species in a peaceful forest setting. An educational and nature walk for the whole family.",
+      "fi": "Tämä merkitty polku alkaa Vanhalta Myllyn ja mahdollistaa tutustumisen 25 puulajiin rauhallisessa metsäympäristössä. Oppiva ja luontokävely koko perheelle."
+    },
+    "tips": {
+      "fr": "Prévois de bonnes chaussures de marche. Le sentier est bien balisé mais peut être boueux après la pluie.",
+      "en": "Wear good walking shoes. The trail is well marked but can be muddy after rain.",
+      "fi": "Ota mukaan hyvät kävelykengät. Polku on hyvin merkitty mutta voi olla mutainen sateen jälkeen."
+    }
+  },
+  {
+    "id": "fisk-7",
+    "kind": 5,
+    "name": "Rissla Forest Trail",
+    "address": "Start: Långdalintie, 10470 Fiskars, Finland",
+    "url": "https://fiskarsvillage.fi/elamykset/risslan-metsapolku/",
+    "fr": "Un sentier forestier d'environ 4 km menant à l'ancienne centrale électrique de Rissla et à une cascade.",
+    "en": "A forest trail of about 4 km leading to the old Rissla power station and a waterfall.",
+    "fi": "Noin 4 km pitkä metsäpolku, joka johtaa vanhaan Risslan voimalaitokseen ja vesiputoukseen.",
+    "latitude": 60.13653,
+    "longitude": 23.5445394,
+    "longDescription": {
+      "fr": "Le sentier d’environ 4 km mène à l’ancienne centrale électrique de Rissla, construite en 1899, et à une cascade.",
+      "en": "The roughly 4 km trail leads to the old Rissla power station, built in 1899, and to a waterfall.",
+      "fi": "Noin 4 km:n polku johtaa vanhaan Risslan voimalaitokseen, joka on rakennettu vuonna 1899, ja vesiputoukseen."
+    },
+    "tips": {
+      "fr": "Vérifie l’accès au sentier et les conditions sur la page officielle du village.",
+      "en": "Check trail access and conditions on the official village page.",
+      "fi": "Tarkista polun pääsy ja olosuhteet kylän viralliselta sivulta."
+    },
+    "history": {
+      "classic": {
+        "fr": "La centrale électrique de Rissla a été construite en 1899.",
+        "en": "The Rissla power station was built in 1899.",
+        "fi": "Risslan voimalaitos rakennettiin vuonna 1899."
+      },
+      "unusual": {
+        "fr": "Le sentier relie la forêt à l’ancienne centrale et à sa cascade.",
+        "en": "The trail leads through the forest to the old power station and its waterfall.",
+        "fi": "Polku johtaa metsän läpi vanhaan voimalaitokseen ja vesiputoukseen."
+      }
+    }
+  }
+]

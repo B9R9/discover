@@ -1,0 +1,66 @@
+[
+  {
+    "key": "rain",
+    "fr": "Il pleut",
+    "en": "Rainy day",
+    "tip": "Passe par La Cité du Vin, le CAPC ou la bibliothèque Mériadeck et vérifie les horaires.",
+    "hint": "Visit La Cité du Vin, the CAPC or the Mériadeck library and check opening hours first.",
+    "ids": ["bor-4", "bor-5", "bor-6", "bor-1"]
+  },
+  {
+    "key": "date",
+    "fr": "Soirée à deux",
+    "en": "Date night",
+    "tip": "Fais une balade autour du Miroir d’eau puis découvre les univers de La Cité du Vin.",
+    "hint": "Take a stroll around the Mirror Water followed by the universes at La Cité du Vin.",
+    "ids": ["bor-0", "bor-4"]
+  },
+  {
+    "key": "family",
+    "fr": "En famille",
+    "en": "Family time",
+    "tip": "Observe le Miroir d’eau, flâne place des Capucins et explore les univers de La Cité du Vin.",
+    "hint": "Watch the Mirror Water, stroll around Capucins square and explore the universes at La Cité du Vin.",
+    "ids": ["bor-0", "bor-1", "bor-4"]
+  },
+  {
+    "key": "green",
+    "fr": "Plein air",
+    "en": "Outdoors",
+    "tip": "Reste dehors autour du Miroir d’eau et sur la rue Sainte-Catherine, puis explore Darwin.",
+    "hint": "Stay outdoors around the Mirror Water and on Rue Sainte-Catherine, then explore Darwin.",
+    "ids": ["bor-0", "bor-7", "bor-3"]
+  },
+  {
+    "key": "sweet",
+    "fr": "Une pause gourmande",
+    "en": "A sweet pause",
+    "tip": "Fais une pause gourmande au marché des Capucins ou aux halles de Bacalan.",
+    "hint": "Take a sweet pause at the Capucins market or the Bacalan food halls.",
+    "ids": ["bor-1", "bor-2"]
+  },
+  {
+    "key": "local",
+    "fr": "Rencontrer Bordeaux",
+    "en": "Meet Bordeaux",
+    "tip": "Découvre les produits du Sud-Ouest aux halles de Bacalan et la vie locale place des Capucins.",
+    "hint": "Discover South-West products at the Bacalan halls and local life at Capucins square.",
+    "ids": ["bor-2", "bor-1", "bor-6"]
+  },
+  {
+    "key": "hour",
+    "fr": "Une heure suffira",
+    "en": "An hour is enough",
+    "tip": "Pour un tour court, choisis le Miroir d’eau, la rue Sainte-Catherine ou le CAPC.",
+    "hint": "For a short tour, choose the Mirror Water, Rue Sainte-Catherine or the CAPC.",
+    "ids": ["bor-0", "bor-7", "bor-5"]
+  },
+  {
+    "key": "host",
+    "fr": "Les coups de cœur de votre Welcome Host",
+    "en": "Your Welcome Host’s local picks",
+    "tip": "Une sélection bordelaise entre patrimoine, marchés et culture.",
+    "hint": "A Bordeaux selection of heritage, markets and culture.",
+    "ids": ["bor-0", "bor-1", "bor-2", "bor-3", "bor-4", "bor-5", "bor-6", "bor-7"]
+  }
+]

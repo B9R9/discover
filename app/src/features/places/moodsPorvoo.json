@@ -1,0 +1,66 @@
+[
+  {
+    "key": "rain",
+    "fr": "Il pleut",
+    "en": "Rainy day",
+    "tip": "Passe par la galerie ou la bibliothèque et garde un œil sur les horaires.",
+    "hint": "Visit the gallery or library and check opening hours first.",
+    "ids": ["por-7", "por-6", "por-1"]
+  },
+  {
+    "key": "date",
+    "fr": "Soirée à deux",
+    "en": "Date night",
+    "tip": "Un café, un chocolat et une balade au bord de la rivière.",
+    "hint": "Have a coffee, some chocolate and a riverside walk.",
+    "ids": ["por-5", "por-3", "por-2"]
+  },
+  {
+    "key": "family",
+    "fr": "En famille",
+    "en": "Family time",
+    "tip": "Explore les ruelles, la galerie et le jardin de la maison Runeberg.",
+    "hint": "Explore the lanes, gallery and Runeberg House garden.",
+    "ids": ["por-1", "por-7", "por-4"]
+  },
+  {
+    "key": "green",
+    "fr": "Plein air",
+    "en": "Outdoors",
+    "tip": "Suis la rivière et les maisons en bois sans te presser.",
+    "hint": "Follow the river and wooden houses without rushing.",
+    "ids": ["por-1", "por-2", "por-4"]
+  },
+  {
+    "key": "sweet",
+    "fr": "Une pause gourmande",
+    "en": "A sweet pause",
+    "tip": "Goûte un chocolat Brunberg puis un café de torréfacteur.",
+    "hint": "Try Brunberg chocolate followed by a roaster’s coffee.",
+    "ids": ["por-3", "por-5"]
+  },
+  {
+    "key": "local",
+    "fr": "Rencontrer Porvoo",
+    "en": "Meet Porvoo",
+    "tip": "La bibliothèque et la galerie donnent un aperçu de la vie locale.",
+    "hint": "The library and gallery offer a glimpse of local life.",
+    "ids": ["por-6", "por-7", "por-4"]
+  },
+  {
+    "key": "hour",
+    "fr": "Une heure suffira",
+    "en": "An hour is enough",
+    "tip": "Cathédrale, vieilles ruelles et greniers rouges pour un tour court.",
+    "hint": "Cathedral, old lanes and red warehouses for a short tour.",
+    "ids": ["por-0", "por-1", "por-2"]
+  },
+  {
+    "key": "host",
+    "fr": "Les coups de cœur de votre Welcome Host",
+    "en": "Your Welcome Host’s local picks",
+    "tip": "Une sélection locale pour commencer sans courir après les incontournables.",
+    "hint": "A local selection to start without chasing the biggest sights.",
+    "ids": ["por-0", "por-1", "por-3", "por-4", "por-5", "por-6", "por-7"]
+  }
+]

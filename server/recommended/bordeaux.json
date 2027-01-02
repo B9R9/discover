@@ -2,53 +2,60 @@
   "areaId": "bordeaux",
   "places": [
     {
-      "name": "Place de la Bourse & Miroir d'eau",
+      "name": "Miroir d’eau & Place de la Bourse",
       "category": "heritage",
-      "latitude": 44.84142,
-      "longitude": -0.56918,
-      "source": "https://www.bordeaux.fr/"
+      "latitude": 44.841692,
+      "longitude": -0.569083,
+      "source": "https://www.bordeaux-tourisme.com/sites-monuments/miroir-eau-place-bourse"
     },
     {
       "name": "Marché des Capucins",
       "category": "market",
-      "latitude": 44.83121,
-      "longitude": -0.56839,
+      "latitude": 44.830443,
+      "longitude": -0.567787,
       "source": "https://www.marchedescapucins.com/"
     },
     {
-      "name": "Halles de Bacalan",
+      "name": "Les Halles de Bacalan",
       "category": "market",
-      "latitude": 44.86175,
-      "longitude": -0.55045,
-      "source": "https://www.biltoki.com/halles-de-bacalan/"
+      "latitude": 44.8630981,
+      "longitude": -0.5515624,
+      "source": "https://biltoki.com/halles/halles-de-bacalan"
     },
     {
-      "name": "Darwin Éco-système",
+      "name": "Darwin Écosystème / Caserne Niel",
       "category": "culture",
-      "latitude": 44.84929,
-      "longitude": -0.56087,
-      "source": "https://darwin.camp/"
+      "latitude": 44.849164,
+      "longitude": -0.561219,
+      "source": "https://www.bordeaux-tourisme.com/patrimoine-culturel/darwin-caserne-niel.html"
     },
     {
       "name": "La Cité du Vin",
       "category": "culture",
-      "latitude": 44.8624,
-      "longitude": -0.55068,
-      "source": "https://www.laciteduvin.com/"
+      "latitude": 44.862372,
+      "longitude": -0.550019,
+      "source": "https://www.laciteduvin.com/fr"
     },
     {
-      "name": "CAPC musée d'art contemporain",
+      "name": "CAPC musée d’art contemporain",
       "category": "culture",
-      "latitude": 44.84829,
-      "longitude": -0.57207,
+      "latitude": 44.84864,
+      "longitude": -0.572157,
       "source": "https://www.capc-bordeaux.fr/"
+    },
+    {
+      "name": "Bibliothèque municipale Mériadeck",
+      "category": "culture",
+      "latitude": 44.835305,
+      "longitude": -0.586884,
+      "source": "https://www.bordeaux.fr/bibliotheque-meriadeck"
     },
     {
       "name": "Rue Sainte-Catherine",
       "category": "shop",
-      "latitude": 44.8384,
-      "longitude": -0.5735,
-      "source": "https://www.bordeaux.fr/"
+      "latitude": 44.8397,
+      "longitude": -0.574146,
+      "source": "https://www.bordeaux-tourisme.com/patrimoine-culturel/rue-sainte-catherine.html"
     }
   ]
 }

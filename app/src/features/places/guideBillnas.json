@@ -1,0 +1,90 @@
+[
+  {
+    "id": "bil-0",
+    "kind": 2,
+    "name": "Billnäsin ruukki",
+    "address": "Bruksvägen, Billnäs",
+    "url": "https://billnas.fi/en",
+    "fr": "Un village de fer historique dans le paysage de la Mustionjoki, à environ une heure d’Helsinki.",
+    "en": "A historic ironworks village in the Mustionjoki landscape, about an hour from Helsinki.",
+    "fi": "Historiallinen ruukkimiljöö Mustionjoen maisemassa, noin tunnin ajomatkan päässä Helsingistä.",
+    "latitude": 60.0851449,
+    "longitude": 23.6428579,
+    "longDescription": {
+      "fr": "Billnäsin ruukki est un village historique de forges dont les activités ont débuté en 1641. Le site officiel le situe dans le paysage de la Mustionjoki, également appelée Svartån, à environ une heure de route d’Helsinki. Le secteur de Bruksvägen permet de découvrir cet ensemble historique et son environnement fluvial.",
+      "en": "Billnäsin ruukki is a historic ironworks village whose operations began in 1641. The official site places it in the Mustionjoki landscape, also called Svartån, about an hour’s drive from Helsinki. The Bruksvägen area brings together the historic setting and its river environment.",
+      "fi": "Billnäsin ruukki on historiallinen ruukkimiljöö, jonka toiminta alkoi vuonna 1641. Virallinen sivusto sijoittaa sen Mustionjoen maisemaan, jota kutsutaan myös nimellä Svartån, noin tunnin ajomatkan päähän Helsingistä. Bruksvägenin alue kokoaa historiallisen ympäristön ja sen jokimaiseman."
+    },
+    "tips": {
+      "fr": "Consulte le site officiel pour les informations pratiques et les horaires avant de partir.",
+      "en": "Check the official site for practical information and opening hours before setting out.",
+      "fi": "Tarkista viralliselta sivustolta käytännön tiedot ja aukioloajat ennen lähtöä."
+    }
+  },
+  {
+    "id": "bil-1",
+    "kind": 1,
+    "name": "Brukspatrons wärdshus & restaurant",
+    "address": "Bruksvägen, Billnäs",
+    "url": "https://billnas.fi/ravintola-en/",
+    "fr": "Un restaurant, des chambres d’hôtel et un sauna dans le village de Billnäs.",
+    "en": "A restaurant, hotel rooms and a sauna in Billnäs village.",
+    "fi": "Ravintola, hotellihuoneita ja sauna Billnäsin kylässä.",
+    "latitude": 60.0855669,
+    "longitude": 23.6423568,
+    "longDescription": {
+      "fr": "Brukspatrons wärdshus & restaurant associe la restauration et l’hébergement. La page principale présente 30 chambres d’hôtel ; la page d’hébergement détaille 43 chambres et appartements avec 87 lits au total, ainsi qu’un sauna.",
+      "en": "Brukspatrons wärdshus & restaurant combines dining and accommodation. The main page presents 30 hotel rooms; the accommodation page details 43 rooms and apartments with 87 beds in total, plus a sauna.",
+      "fi": "Brukspatrons wärdshus & restaurant yhdistää ravintolan ja majoituksen. Pääsivu mainitsee 30 hotellihuonetta; majoitussivu kertoo 43 huoneesta ja asunnosta, joissa on yhteensä 87 vuodetta, sekä saunasta."
+    },
+    "tips": {
+      "fr": "Vérifie les chambres, les tarifs et le sauna sur la page officielle d’hébergement.",
+      "en": "Check rooms, prices and the sauna on the official accommodation page.",
+      "fi": "Tarkista huoneet, hinnat ja sauna viralliselta majoitussivulta."
+    }
+  },
+  {
+    "id": "bil-2",
+    "kind": 7,
+    "name": "Billnäs Chocolate Factory",
+    "address": "Ruukintie 7, Billnäs, Finland",
+    "url": "https://www.billnas-chocolate-factory.com/",
+    "fr": "Une chocolaterie avec des expériences de fabrication de chocolat en groupe.",
+    "en": "A chocolate shop with group chocolate-making experiences.",
+    "fi": "Suklaakauppa ja suklaanvalmistuskokemuksia ryhmille.",
+    "latitude": 60.0848112,
+    "longitude": 23.6416796,
+    "longDescription": {
+      "fr": "La page officielle de Billnäs Chocolate Factory présente une boutique de chocolat et des expériences de fabrication en groupe. C’est une halte gourmande qui ajoute une activité collective à la découverte du village de fer.",
+      "en": "Billnäs Chocolate Factory’s official page presents a chocolate shop and group chocolate-making experiences. It is a sweet stop that adds a collective activity to the exploration of the ironworks village.",
+      "fi": "Billnäs Chocolate Factoryn virallinen sivusto esittelee suklaakaupan ja suklaanvalmistuskokemuksia ryhmille. Se on makea pysähdys, joka tarjoaa ryhmätoimintaa ruukkimiljöön tutkimisen jatkoksi."
+    },
+    "tips": {
+      "fr": "Vérifie l’entrée et les horaires sur le site officiel ; le point carte est représentatif du site de la factory.",
+      "en": "Check the entrance and hours on the official site; the map pin is representative of the factory site.",
+      "fi": "Tarkista sisäänkäynti ja aukioloajat viralliselta sivulta; karttapiste on edustava tehtaan alueen sijainti."
+    }
+  },
+  {
+    "id": "bil-3",
+    "kind": 1,
+    "name": "Scarlett O'Karis restaurant",
+    "address": "Billnäs",
+    "url": "https://billnas.fi/scarlett-okaris-4/",
+    "fr": "Un restaurant d’été avec terrasse dans le village de fer.",
+    "en": "A summer restaurant with a terrace in the ironworks village.",
+    "fi": "Kesäravintola terassilla ruukkimiljöössä.",
+    "latitude": 60.0855385,
+    "longitude": 23.6433728,
+    "longDescription": {
+      "fr": "La page officielle présente Scarlett O’Karis comme un restaurant d’été avec terrasse. Il complète l’offre de restauration de Billnäs avec une option saisonnière.",
+      "en": "The official page presents Scarlett O’Karis as a summer restaurant with a terrace. It adds a seasonal dining option to Billnäs ironworks village.",
+      "fi": "Virallinen sivusto esittelee Scarlett O’Kariksen kesäravintolana, jossa on terassi. Se täydentää Billnäsin ruukkimiljöön ravintolatarjontaa kausiluonteisella vaihtoehdolla."
+    },
+    "tips": {
+      "fr": "Vérifie la saison, les horaires et les conditions d’accès à la terrasse sur la page officielle avant ta visite.",
+      "en": "Check the season, opening hours and terrace access conditions on the official page before visiting.",
+      "fi": "Tarkista kausi, aukioloajat ja terassin käyttöehdot viralliselta sivustolta ennen vierailua."
+    }
+  }
+]

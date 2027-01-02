@@ -2,7 +2,7 @@ import type { CollectedKind, DetourEvent } from '@discover/shared';
 import { useMemo, useState } from 'react';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 
-import type { CityId } from '@/features/city/cities';
+import { CITIES, type CityId } from '@/features/city/cities';
 import { currentEvents } from '@/features/events/cityEvents';
 import { upcomingFeasts } from '@/features/events/feasts';
 import { t } from '@/lib/i18n/t';
@@ -30,7 +30,20 @@ export function CityEventsSection({
   const [kind, setKind] = useState<CollectedKind>('exhibition');
   const [shown, setShown] = useState(SHORT_LIST);
   const now = new Date();
-  const list = currentEvents(events ?? [], kind, now);
+  const destination = CITIES[city];
+  const title =
+    city === 'helsinki'
+      ? t('events.title')
+      : city === 'paris'
+        ? t('events.titleParis')
+        : t('events.titleDestination', { city: destination.name });
+  const source =
+    city === 'helsinki'
+      ? t('events.source')
+      : city === 'paris'
+        ? t('events.sourceParis')
+        : t('events.sourceDestination', { city: destination.name });
+  const list = currentEvents(events ?? [], kind, now, destination.timeZone);
   const hidden = list.length - shown;
   const choose = (next: CollectedKind) => {
     setKind(next);
@@ -39,7 +52,7 @@ export function CityEventsSection({
   return (
     <View style={styles.card}>
       <Text accessibilityRole="header" style={styles.title}>
-        {t(city === 'paris' ? 'events.titleParis' : 'events.title')}
+        {title}
       </Text>
       <View style={styles.chips}>
         <FilterChip
@@ -55,7 +68,13 @@ export function CityEventsSection({
       </View>
       {events && list.length === 0 && <Text style={styles.note}>{t('events.empty')}</Text>}
       {list.slice(0, shown).map((event) => (
-        <EventRow key={event.id} event={event} now={now} showVenue />
+        <EventRow
+          key={event.id}
+          event={event}
+          now={now}
+          showVenue
+          timeZone={destination.timeZone}
+        />
       ))}
       {list.length > SHORT_LIST && (
         <Pressable
@@ -77,9 +96,7 @@ export function CityEventsSection({
           ))}
         </>
       )}
-      <Text style={styles.note}>
-        {t(city === 'paris' ? 'events.sourceParis' : 'events.source')}
-      </Text>
+      <Text style={styles.note}>{source}</Text>
     </View>
   );
 }

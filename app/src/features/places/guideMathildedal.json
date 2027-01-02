@@ -1,0 +1,190 @@
+[
+  {
+    "id": "mat-0",
+    "kind": 2,
+    "name": "Ruukkitehtaat & History Exhibition",
+    "address": "Mathildedal ironworks area, 25660 Mathildedal, Finland",
+    "url": "https://mathildedal.fi/en/things-to-do",
+    "fr": "Un village de forges des années 1850 au bord de la mer, avec une exposition d’histoire gratuite.",
+    "en": "An 1850s ironworks village by the sea, with a free history exhibition.",
+    "fi": "1850-luvun ruukkikylä meren äärellä ja ilmainen historiannäyttely.",
+    "latitude": 60.2195367,
+    "longitude": 22.9052315,
+    "longDescription": {
+      "fr": "Ruukkitehtaat est un village de forges des années 1850 installé près de la mer, à la porte de l’archipel. L’exposition d’histoire retrace l’activité industrielle à partir d’objets et de machines fabriqués à Mathildedal et à Teijo. Elle se trouve dans l’ancienne scierie ; l’entrée est gratuite et la visite est possible tous les jours pendant l’été, ainsi que sur rendez-vous.",
+      "en": "Ruukkitehtaat is an 1850s ironworks village near the sea, at the gateway to the archipelago. The history exhibition traces industrial activity through objects and machinery manufactured in Mathildedal and Teijo. It is located in the historic sawmill; admission is free, and it is open every day during the summer and by appointment.",
+      "fi": "Ruukkitehtaat on 1850-luvun ruukkikylä meren läheisyydessä saariston portilla. Historiannäyttely kertoo teollisesta historiasta Mathildedalissa ja Teijossa valmistettujen esineiden ja koneiden avulla. Näyttely sijaitsee vanhassa sahassa. Pääsy on ilmainen, ja se on avoinna joka päivä kesällä sekä sopimuksen mukaan."
+    },
+    "tips": {
+      "fr": "Vérifie les horaires de l’exposition avant ta visite : elle est ouverte tous les jours en été et sur rendez-vous le reste de l’année. Les espaces extérieurs du village sont accessibles toute l’année, mais les commerces peuvent avoir des horaires saisonniers.",
+      "en": "Check the exhibition hours before visiting: it is open every day in summer and by appointment otherwise. The village outdoor areas are accessible year-round, but shops may have seasonal hours.",
+      "fi": "Tarkista näyttelyn aukioloajat ennen vierailua: se on avoinna joka päivä kesällä ja muulloin sopimuksen mukaan. Kylän ulkoalueet ovat avoinna ympäri vuoden, mutta liikkeiden aukioloajat voivat vaihdella sesongin mukaan."
+    },
+    "history": {
+      "classic": {
+        "fr": "Mathildedal est une ancienne forge dont l’activité remonte aux années 1850. La production de fer a duré un peu plus de cinquante ans avant que le site ne fabrique des machines agricoles.",
+        "en": "Mathildedal is a former ironworks whose activity dates back to the 1850s. Iron was produced for just over fifty years before the site began manufacturing agricultural machinery.",
+        "fi": "Mathildedal on entinen rautaruukki, jonka toiminta ulottuu 1850-luvulle. Rautaa valmistettiin hieman yli viisikymmentä vuotta, minkä jälkeen tehdas siirtyi maatalouskoneiden valmistukseen."
+      },
+      "unusual": {
+        "fr": "L’activité industrielle a cessé dans les années 1970 et le développement du tourisme a débuté en 2003. L’exposition rassemble des objets et des machines fabriqués à Mathildedal et à Teijo.",
+        "en": "Industrial operations ended in the 1970s and tourism development began in 2003. The exhibition brings together objects and machinery manufactured in Mathildedal and Teijo.",
+        "fi": "Teollinen toiminta päättyi 1970-luvulla ja matkailun kehittäminen alkoi vuonna 2003. Näyttely kokoaa Mathildedalissa ja Teijossa valmistettuja esineitä ja koneita."
+      }
+    }
+  },
+  {
+    "id": "mat-1",
+    "kind": 0,
+    "name": "Café Mathildedal",
+    "address": "Ruukinrannantie 6, 25660 Mathildedal, Finland",
+    "url": "https://mathildedal.fi/en/food-drink",
+    "fr": "Un café familial dans les forges, avec des pâtisseries faites sur place.",
+    "en": "A family-run café in the ironworks, serving pastries made on-site.",
+    "fi": "Perheyrityksen kahvila ruukkimiljöössä, paikan päällä valmistetuilla leivonnaisilla.",
+    "latitude": 60.2201303,
+    "longitude": 22.9039541,
+    "longDescription": {
+      "fr": "Café Mathildedal est un café familial dans le village des forges. L’entreprise familiale Hotel & Café Mathildedal a été fondée en 2010. Le café propose des pains à la cannelle frais, un gâteau aux carottes maison et des donuts végétaliens, tous préparés sur place avec des ingrédients finlandais locaux.",
+      "en": "Café Mathildedal is a family-run café in the ironworks village; Hotel & Café Mathildedal was founded in 2010. The menu includes oven-fresh cinnamon buns, the house carrot cake and vegan doughnuts, all made on-site with local Finnish ingredients.",
+      "fi": "Café Mathildedal on perheyrityksen kahvila ruukkikylässä; Hotel & Café Mathildedal -yritys perustettiin vuonna 2010. Kahvilassa valmistetaan paikan päällä paikallisista suomalaisista raaka-aineista muun muassa tuoreita korvapuusteja, talon porkkunakakkua ja vegaanisia donitseja."
+    },
+    "tips": {
+      "fr": "Vérifie les horaires du café sur le site officiel avant de t’arrêter, surtout hors saison. Les produits et les options du menu peuvent varier selon la saison.",
+      "en": "Check the café’s hours on the official site before stopping, especially outside the main season. Products and menu options can vary by season.",
+      "fi": "Tarkista kahvilan aukioloajat viralliselta sivustolta ennen pysähdystä, erityisesti sesongin ulkopuolella. Tuotteet ja menu voivat vaihdella sesongin mukaan."
+    }
+  },
+  {
+    "id": "mat-2",
+    "kind": 1,
+    "name": "Bistro Bruket",
+    "address": "Ruukinrannantie 6, 25660 Mathildedal, Finland",
+    "url": "https://mathildedal.fi/en/food-drink",
+    "fr": "Un restaurant décontracté dans les forges, du déjeuner au dîner.",
+    "en": "A relaxed ironworks restaurant serving lunch through dinner.",
+    "fi": "Rento ruukkimiljöön ravintola, joka tarjoaa lounasta illalliseen.",
+    "latitude": 60.2202428,
+    "longitude": 22.9036818,
+    "longDescription": {
+      "fr": "Bistro Bruket est un restaurant décontracté et chaleureux au cœur de Mathildedal. La carte propose des plats préparés avec des produits locaux et de saison, du déjeuner au dîner.",
+      "en": "Bistro Bruket is a relaxed, cosy restaurant in the heart of Mathildedal. Its dishes are prepared with local, seasonal produce and served from lunch through dinner.",
+      "fi": "Bistro Bruket on rento ja kodikas ravintola Mathildedalin ruukkikylän keskellä. Ruokalista tarjoaa huolella valmistettuja annoksia lounaasta illalliseen, paikallisista ja sesongin mukaisista raaka-aineista."
+    },
+    "tips": {
+      "fr": "Consulte le menu et les horaires sur le site officiel avant de réserver ; les services peuvent varier selon la saison.",
+      "en": "Check the menu and hours on the official site before making a reservation; services can vary by season.",
+      "fi": "Tarkista menu ja aukioloajat viralliselta sivustolta ennen pöytävarauksen tekemistä; palvelut voivat vaihdella sesongin mukaan."
+    }
+  },
+  {
+    "id": "mat-3",
+    "kind": 3,
+    "name": "Rooftop Sauna Hotel Mathildedal",
+    "address": "Ruukinrannantie 6, 25660 Mathildedal, Finland",
+    "url": "https://mathildedal.fi/en/things-to-do",
+    "fr": "Un sauna sur le toit de l’hôtel boutique, réservé aux clients et sur réservation.",
+    "en": "A rooftop sauna at the 13-room boutique hotel, for guests and by reservation.",
+    "fi": "Kattosauna 13-huoneisessa boutique-hotellissa, varattavissa hotellin vieraille.",
+    "latitude": 60.2201303,
+    "longitude": 22.9039541,
+    "longDescription": {
+      "fr": "Le Rooftop Sauna se trouve au sommet de Hotel Mathildedal, un boutique-hôtel de 13 chambres ouvert au printemps 2013 dans le village des forges. Le sauna est destiné aux clients de l’hôtel ; les réservations se font via les canaux officiels de l’hôtel.",
+      "en": "The rooftop sauna belongs to Hotel Mathildedal, a 13-room boutique hotel that opened in spring 2013 in the ironworks village. It is for hotel guests, with reservations through the official hotel channels.",
+      "fi": "Kattosauna sijaitsee Hotel Mathildedalissa, 13-huoneisessa boutique-hotellissa, joka avattiin keväällä 2013 ruukkikylään. Sauna on hotellin vieraille, ja varaukset tehdään hotellin virallisten kanavien kautta."
+    },
+    "tips": {
+      "fr": "Ne viens pas en supposant un accès public : le sauna est pour les clients de l’hôtel. Contacte l’hôtel pour les réservations et vérifie les conditions avant ta venue.",
+      "en": "Do not assume public access: the sauna is for hotel guests. Contact the hotel about reservations and check the conditions before coming.",
+      "fi": "Älä oleta, että sauna olisi julkisesti avoin: se on hotellin vieraille. Ota yhteyttä hotelliin varauksen ja pääsyehtojen varmistamiseksi ennen tuloa."
+    }
+  },
+  {
+    "id": "mat-4",
+    "kind": 7,
+    "name": "Ironworks boutiques (Ruukin kehräämö ja puoti et al.)",
+    "address": "Ruukinrannantie 6, 25660 Mathildedal, Finland",
+    "url": "https://mathildedal.fi/en/things-to-do",
+    "fr": "Six boutiques de produits finlandais dans le village des forges.",
+    "en": "Six boutiques selling Finnish clothing, crafts and local food.",
+    "fi": "Kuusi putiikkia suomalaisine vaatteineen, käsitöineen ja paikallisine elintarvikkeineen.",
+    "latitude": 60.2193842,
+    "longitude": 22.9045817,
+    "longDescription": {
+      "fr": "Les boutiques de Ruukkitehtaat réunissent six commerces dans le village des forges. On y trouve des vêtements finlandais, des brosses fabriquées à la main, des tricots en alpaga et des produits alimentaires locaux.",
+      "en": "The Ruukkitehtaat boutiques bring together six shops in the ironworks village. You can find Finnish clothing, handmade brushes, alpaca knitwear and locally sourced food.",
+      "fi": "Ruukkitehtaan putiikit kokoavat kuusi kauppaa ruukkikylään. Valikoimissa on suomalaisia vaatteita, käsin valmistettuja harjoja, alpakka-neuleita ja paikallisia elintarvikkeita."
+    },
+    "tips": {
+      "fr": "Vérifie les horaires de chaque boutique sur le site officiel ou auprès du commerce, car ils peuvent varier selon la saison.",
+      "en": "Check each boutique’s hours on the official site or with the shop, as they can vary by season.",
+      "fi": "Tarkista kunkin putiikin aukioloajat viralliselta sivustolta tai suoraan liikkeestä, sillä ne voivat vaihdella sesongin mukaan."
+    }
+  },
+  {
+    "id": "mat-5",
+    "kind": 7,
+    "name": "Kyläpanimo & Olutpuoti",
+    "address": "Matildan puistotie 4, 25660 Mathildedal, Finland",
+    "url": "https://kylapanimo.fi/",
+    "fr": "Une microbrasserie de village avec une boutique de bières locales.",
+    "en": "A village microbrewery with a shop selling local beers.",
+    "fi": "Kylän pienpanimo ja olutpuoti paikallisten oluiden kanssa.",
+    "latitude": 60.2166142,
+    "longitude": 22.9089006,
+    "longDescription": {
+      "fr": "Kyläpanimo est la microbrasserie de Mathildedal, installée dans le village des forges historique. Sa boutique, Olutpuoti, propose des bières artisanales locales à emporter ; des visites privées sont aussi proposées aux petits groupes.",
+      "en": "Kyläpanimo is Mathildedal’s microbrewery in the historic ironworks village. Its Olutpuoti shop sells local craft beers to take away, and private tours are available for small groups.",
+      "fi": "Kyläpanimo on Mathildedalin pienpanimo historiallisessa ruukkikylässä. Olutpuoti-myymälä myy paikallisia käsityöläisoluita mukaan otettavaksi, ja pienille ryhmille on tarjolla yksityisiä kierroksia."
+    },
+    "tips": {
+      "fr": "Vérifie les horaires d’Olutpuoti et les conditions de visite sur le site officiel avant de venir.",
+      "en": "Check Olutpuoti’s hours and the tour conditions on the official site before coming.",
+      "fi": "Tarkista Olutpuodin aukioloajat ja kierrosten ehdot viralliselta sivustolta ennen tuloa."
+    }
+  },
+  {
+    "id": "mat-6",
+    "kind": 6,
+    "name": "Mathilda Marina & sea swimming beach",
+    "address": "Ruukinrannantie 4, 25660 Mathildedal, Finland",
+    "url": "https://mathildedal.fi/en/things-to-do",
+    "fr": "Une plage de baignade en mer près de Mathilda Marina.",
+    "en": "A sea swimming beach near Mathilda Marina.",
+    "fi": "Meren uimapaikka Mathildan marinan lähettyvillä.",
+    "latitude": 60.2200404,
+    "longitude": 22.9013457,
+    "longDescription": {
+      "fr": "La plage de baignade en mer se trouve près de Mathilda Marina, au bout de Matildan puistotie. D’autres points de baignade sont présentés sur le lac Mathilda, près du Central Park de Mathildedal et dans le parc national de Teijo.",
+      "en": "The sea swimming beach is near Mathilda Marina, at the end of Matildan puistotie. Other swimming spots are listed on Lake Mathilda, by Mathildedal Central Park and in Teijo National Park.",
+      "fi": "Meren uimapaikka sijaitsee Mathildan marinan lähettyvillä Matildan puistotien päässä. Muita uimapaikkoja on Matildan järvellä Mathildedalin keskuspuiston lähellä ja Teijon kansallispuistossa."
+    },
+    "tips": {
+      "fr": "Vérifie l’accès à la plage et les conditions de baignade sur les pages officielles avant de te baigner ; les spots du lac et ceux de la mer sont distincts.",
+      "en": "Check beach access and swimming conditions on the official pages before going in; the lake and sea swimming spots are distinct.",
+      "fi": "Tarkista rannan pääsy ja uintiedellytykset virallisilta sivuilta ennen uintia; järven ja meren uimapaikat ovat erillisiä."
+    }
+  },
+  {
+    "id": "mat-7",
+    "kind": 5,
+    "name": "Teijo National Park & nature centre",
+    "address": "Matildanjärventie 84, 25660 Mathildedal, Finland",
+    "url": "https://www.luontoon.fi/en/destinations/teijo-national-park",
+    "fr": "Un parc national avec un centre nature pour préparer une randonnée.",
+    "en": "A national park with a nature centre for hike planning.",
+    "fi": "Kansallispuisto, jossa on luontokeskus retkien suunnitteluun.",
+    "latitude": 60.2101669,
+    "longitude": 22.9361659,
+    "longDescription": {
+      "fr": "Teijo National Park se trouve à côté du village de Mathildedal. Le Teijo Nature Center informe les randonneurs et campeurs, notamment pour les permis de pêche, le stationnement des caravanes et la location de sauna. Sur le lac Matildanjärvi, on peut aussi louer des kayaks, des canots, des planches de paddle ou des fatbikes.",
+      "en": "Teijo National Park is next to the village of Mathildedal. Teijo Nature Center provides information for hikers and campers, including fishing permits, caravan parking and sauna rentals. At Lake Matildanjärvi, kayaks, canoes, SUP boards and fatbikes can also be rented.",
+      "fi": "Teijon kansallispuisto sijaitsee Mathildedalin kylän vieressä. Teijo Nature Center tarjoaa tietoa vaeltajille ja retkeilijöille, muun muassa kalastusluvista, karavaanipaikoista ja saunan vuokrauksesta. Matildan järvellä voi myös vuokrata kanootteja, kajakkeja, SUP-lautoja ja fatbikepyöriä."
+    },
+    "tips": {
+      "fr": "Vérifie les informations et les services du centre sur les sites officiels avant le départ, et prévois des chaussures adaptées aux sentiers.",
+      "en": "Check the centre’s information and services on the official sites before setting off, and bring footwear suitable for the trails.",
+      "fi": "Tarkista keskuksen tiedot ja palvelut virallisilta sivuilta ennen lähtöä ja varaa mukaan retkeen sopivat kengät."
+    }
+  }
+]

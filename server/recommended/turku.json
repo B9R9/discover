@@ -4,44 +4,58 @@
     {
       "name": "Turun linna (Turku Castle)",
       "category": "heritage",
-      "latitude": 60.43542,
-      "longitude": 22.22866,
+      "latitude": 60.4353439,
+      "longitude": 22.2286238,
       "source": "https://www.turunlinna.fi/"
     },
     {
-      "name": "Turun tuomiokirkko",
+      "name": "Turun tuomiokirkko (Turku Cathedral)",
       "category": "heritage",
-      "latitude": 60.45242,
-      "longitude": 22.27824,
+      "latitude": 60.4524476,
+      "longitude": 22.2784509,
       "source": "https://www.turuntuomiokirkko.fi/"
     },
     {
-      "name": "Turun kauppahalli",
+      "name": "Turun kauppahalli (Turku Market Hall)",
       "category": "market",
-      "latitude": 60.44943,
-      "longitude": 22.26471,
+      "latitude": 60.4497468,
+      "longitude": 22.2660625,
       "source": "https://www.kauppahalli.fi/"
     },
     {
-      "name": "Turun pääkirjasto",
+      "name": "Turun pääkirjasto (Turku Main Library)",
       "category": "culture",
-      "latitude": 60.45066,
-      "longitude": 22.27225,
+      "latitude": 60.4505074,
+      "longitude": 22.2711438,
       "source": "https://www.turku.fi/kirjasto"
     },
     {
-      "name": "Aboa Vetus Ars Nova",
-      "category": "culture",
-      "latitude": 60.45005,
-      "longitude": 22.27368,
-      "source": "https://www.aboavetusarsnova.fi/"
+      "name": "Ruissalo & Saaronniemen uimaranta (Ruissalo & Saaronniemi Beach)",
+      "category": "beach",
+      "latitude": 60.4216388,
+      "longitude": 22.0948574,
+      "source": "https://www.visitturku.fi/escape-to-the-island-of-ruissalo"
     },
     {
-      "name": "Ruissalo & Saaronniemen uimaranta",
-      "category": "beach",
-      "latitude": 60.42271,
-      "longitude": 22.10455,
-      "source": "https://www.turku.fi/"
+      "name": "Aurajokiranta (Aura Riverside)",
+      "category": "nature",
+      "latitude": 60.4486009,
+      "longitude": 22.269883,
+      "source": "https://www.visitturku.fi/the-aura-riverside-explore-local"
+    },
+    {
+      "name": "Forum Marinum",
+      "category": "culture",
+      "latitude": 60.4370732,
+      "longitude": 22.2359319,
+      "source": "https://www.forum-marinum.fi/"
+    },
+    {
+      "name": "Kakolanmäki",
+      "category": "heritage",
+      "latitude": 60.443109,
+      "longitude": 22.2433173,
+      "source": "https://www.visitturku.fi/kakolanmaki---turun-kuumin-kukkula"
     }
   ]
 }

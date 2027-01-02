@@ -13,10 +13,12 @@ export function EventRow({
   event,
   now,
   showVenue = false,
+  timeZone,
 }: {
   event: DetourEvent;
   now: Date;
   showVenue?: boolean;
+  timeZone?: string;
 }) {
   const { colors } = useTheme();
   const styles = useMemo(() => createStyles(colors), [colors]);
@@ -24,7 +26,7 @@ export function EventRow({
   const { title, description } = eventText(event);
   const kind = t(event.kind === 'concert' ? 'events.concert' : 'events.exhibition');
   const facts = [
-    eventDateLine(event, now),
+    eventDateLine(event, now, timeZone),
     showVenue ? event.placeName : '',
     event.free ? t('outings.free') : event.priceNote,
   ].filter(Boolean);
