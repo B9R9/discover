@@ -34,6 +34,26 @@ const sounds: number[] = [
   require('../../../assets/audio/walk11.mp3'),
 ];
 
+// French Helsinki narrations, in the same route/scene order as `sounds` above.
+const helsinkiNarrations: number[] = [
+  require('../../../assets/audio/helsinki-centre-0.mp3'),
+  require('../../../assets/audio/helsinki-centre-1.mp3'),
+  require('../../../assets/audio/helsinki-centre-2.mp3'),
+  require('../../../assets/audio/helsinki-centre-3.mp3'),
+  require('../../../assets/audio/helsinki-architecture-0.mp3'),
+  require('../../../assets/audio/helsinki-architecture-1.mp3'),
+  require('../../../assets/audio/helsinki-architecture-2.mp3'),
+  require('../../../assets/audio/helsinki-architecture-3.mp3'),
+  require('../../../assets/audio/helsinki-suomenlinna-0.mp3'),
+  require('../../../assets/audio/helsinki-suomenlinna-1.mp3'),
+  require('../../../assets/audio/helsinki-suomenlinna-2.mp3'),
+  require('../../../assets/audio/helsinki-suomenlinna-3.mp3'),
+  require('../../../assets/audio/helsinki-katajanokka-jugend-0.mp3'),
+  require('../../../assets/audio/helsinki-katajanokka-jugend-1.mp3'),
+  require('../../../assets/audio/helsinki-katajanokka-jugend-2.mp3'),
+  require('../../../assets/audio/helsinki-katajanokka-jugend-3.mp3'),
+];
+
 const phoneRead = [
   { slug: 'centre', name: "Le centre d'Helsinki, de la gare à la cathédrale", scenes },
   ...catalog,
@@ -74,6 +94,14 @@ export function localScenes(walk: SharedWalk): GuideClip[] {
       durationMs: 22000,
       mine: false,
     };
+    if (index < phoneRead.length && french && 'story' in scene && typeof scene.story === 'string') {
+      return {
+        ...clip,
+        transcript: scene.fr.split(' · ')[0] + ' · ' + scene.story,
+        audioUrl: helsinkiNarrations[index * 4 + i]!,
+        narrated: true,
+      };
+    }
     if (!('story' in scene) || typeof scene.story !== 'string') {
       const sound = (index - phoneRead.length) * 4 + i;
       return {

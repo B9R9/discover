@@ -127,9 +127,10 @@ export function useAudioGuide(
             }
           });
         });
+        const timeoutMs = clip.narrated ? 180000 : 15000;
         timeout.current = setTimeout(() => {
           if (next === player.current) fail();
-        }, 15000);
+        }, timeoutMs);
         setStatus({ kind: 'playing', clip });
         next.play();
       } catch {
