@@ -22,6 +22,8 @@ test('migrates an empty database to the latest version', async () => {
     'personal_places',
     'photos',
     'places_cache',
+    'planner_items',
+    'planner_lists',
     'privacy_zones',
     'settings',
     'trips',

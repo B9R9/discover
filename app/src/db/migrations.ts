@@ -166,6 +166,29 @@ export const MIGRATIONS: readonly string[] = [
     updated_at INTEGER NOT NULL
   );
   `,
+  // Travel planner / agenda (feat/travel-planner): 100% local SQLite, never sent to the server.
+  `
+  CREATE TABLE planner_lists (
+    id TEXT PRIMARY KEY,
+    city_id TEXT NOT NULL,
+    title TEXT NOT NULL,
+    start_date TEXT,
+    end_date TEXT,
+    created_at INTEGER NOT NULL
+  );
+  CREATE TABLE planner_items (
+    id TEXT PRIMARY KEY,
+    list_id TEXT NOT NULL REFERENCES planner_lists(id) ON DELETE CASCADE,
+    day_index INTEGER,
+    item_type TEXT NOT NULL CHECK (item_type IN ('place', 'walk', 'event', 'feast')),
+    target_id TEXT NOT NULL,
+    title TEXT NOT NULL,
+    position INTEGER NOT NULL,
+    note TEXT NOT NULL DEFAULT '',
+    done_at INTEGER
+  );
+  CREATE INDEX planner_items_list_id ON planner_items(list_id);
+  `,
 ];
 
 export async function migrate(db: Db, migrations: readonly string[] = MIGRATIONS): Promise<void> {

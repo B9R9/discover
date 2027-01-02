@@ -9,6 +9,7 @@ import { formatDistance, formatWalkDuration } from '@/lib/format';
 import { isTranslationKey, t } from '@/lib/i18n/t';
 import { spacing } from '@/theme/tokens';
 
+import { AddToPlannerButton } from './AddToPlannerButton';
 import { Button } from './Button';
 import { HistoricalPlaceTabs } from './HistoricalPlaceTabs';
 import { MapBubble } from './MapBubble';
@@ -62,6 +63,7 @@ export function PlaceBubble({
       onClose={handleClose}
     >
       <Button label={routeLoading ? '…' : t('bubble.route')} onPress={onRoute} />
+      <AddToPlannerButton itemType="place" targetId={place.id} title={place.name} compact />
       <View style={styles.pair}>
         {guide && (
           <View style={styles.half}>
@@ -135,6 +137,12 @@ export function WalkBubble({ walk, routeLoading, onStart, onRoute, onClose }: Wa
         variant={onStart ? 'secondary' : 'primary'}
         label={routeLoading ? '…' : t('bubble.toStart')}
         onPress={onRoute}
+      />
+      <AddToPlannerButton
+        itemType="walk"
+        targetId={walk.id}
+        title={withoutCity(walk.name)}
+        compact
       />
     </MapBubble>
   );

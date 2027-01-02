@@ -5,6 +5,7 @@ import { t } from '@/lib/i18n/t';
 import { fonts, radius, spacing } from '@/theme/tokens';
 import { useTheme } from '@/theme/useTheme';
 
+import { AddToPlannerButton } from './AddToPlannerButton';
 import { EventList } from './PlaceEvents';
 
 // The programme of a venue or active feast stop touched on the map.
@@ -38,6 +39,12 @@ export function EventVenueCard({ venue, onClose }: { venue: EventVenue; onClose:
             </Text>
             <Text style={[styles.feastNote, { color: colors.ink }]}>{t(stop.step.note)}</Text>
             <Text style={[styles.feastSummary, { color: colors.muted }]}>{t(stop.feast.text)}</Text>
+            <AddToPlannerButton
+              itemType="feast"
+              targetId={stop.feast.id}
+              title={t(stop.feast.name)}
+              compact
+            />
           </View>
         ) : null}
         {venue.events.length > 0 && <EventList events={venue.events} now={now} />}
