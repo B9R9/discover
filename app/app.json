@@ -30,7 +30,10 @@
         "android.permission.READ_MEDIA_IMAGES",
         "android.permission.RECORD_AUDIO",
         "android.permission.MODIFY_AUDIO_SETTINGS"
-      ]
+      ],
+      "runtimeVersion": {
+        "policy": "appVersion"
+      }
     },
     "ios": {
       "bundleIdentifier": "com.b9r9.dtour"
@@ -104,6 +107,9 @@
         "projectId": "5eaea72f-4df6-452f-ad6a-db76660e08ba"
       }
     },
-    "owner": "haisuli"
+    "owner": "haisuli",
+    "updates": {
+      "url": "https://u.expo.dev/5eaea72f-4df6-452f-ad6a-db76660e08ba"
+    }
   }
 }
