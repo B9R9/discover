@@ -24,7 +24,7 @@ test('keeps what is near any part of the trail, not only its steps', () => {
 
 test('a walk in the centre keeps some places of the guide, not all', () => {
   const centre = getSharedWalks(CITIES.helsinki).find((w) => w.name.startsWith('Le centre'))!;
-  const near = placesAlongWalk(GUIDES.helsinki, centre);
+  const near = placesAlongWalk(GUIDES.helsinki ?? [], centre);
   expect(near.length).toBeGreaterThan(0);
-  expect(near.length).toBeLessThan(GUIDES.helsinki.length);
+  expect(near.length).toBeLessThan((GUIDES.helsinki ?? []).length);
 });

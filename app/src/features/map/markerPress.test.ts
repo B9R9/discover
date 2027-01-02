@@ -20,8 +20,17 @@ describe('readMarkerPress', () => {
     });
   });
 
-  it('ignores an empty or unknown tap', () => {
+  it('ignores an empty, unknown or geometry-less tap', () => {
     expect(readMarkerPress([])).toBeNull();
     expect(readMarkerPress([point({})])).toBeNull();
+    expect(
+      readMarkerPress([
+        {
+          type: 'Feature',
+          properties: { cluster_id: 7 },
+          geometry: null,
+        } as unknown as GeoJSON.Feature,
+      ]),
+    ).toBeNull();
   });
 });

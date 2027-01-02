@@ -1,3 +1,4 @@
+import type { ReactNode, Ref } from 'react';
 import { act, fireEvent, render, screen } from '@testing-library/react-native';
 
 import { setLanguage } from '@/lib/i18n/language';
@@ -5,6 +6,8 @@ import { setLanguage } from '@/lib/i18n/language';
 import { MapScreen } from './MapScreen';
 
 const mockQuery = jest.fn();
+const mockGetClusterExpansionZoom = jest.fn();
+const mockFlyTo = jest.fn();
 jest.mock('@maplibre/maplibre-react-native', () => {
   const { useImperativeHandle } = jest.requireActual('react');
   const { View } = jest.requireActual('react-native');
@@ -18,15 +21,32 @@ jest.mock('@maplibre/maplibre-react-native', () => {
       );
     },
     Camera: ({ ref }: Record<string, never>) => {
-      useImperativeHandle(ref, () => ({ fitBounds: jest.fn(), flyTo: jest.fn() }));
+      useImperativeHandle(ref, () => ({ fitBounds: jest.fn(), flyTo: mockFlyTo }));
       return null;
     },
     Images: () => null,
     Layer: () => null,
     Marker: View,
-    GeoJSONSource: ({ id, data }: { id: string; data: unknown }) => (
-      <View testID={`source-${id}`} accessibilityValue={{ text: JSON.stringify(data) }} />
-    ),
+    GeoJSONSource: ({
+      ref,
+      id,
+      data,
+      children,
+    }: {
+      ref?: Ref<unknown>;
+      id: string;
+      data: unknown;
+      children?: ReactNode;
+    }) => {
+      useImperativeHandle(ref, () => ({
+        getClusterExpansionZoom: mockGetClusterExpansionZoom,
+      }));
+      return (
+        <View testID={`source-${id}`} accessibilityValue={{ text: JSON.stringify(data) }}>
+          {children}
+        </View>
+      );
+    },
   };
 });
 jest.mock('expo-sqlite', () => {
@@ -49,7 +69,12 @@ jest.mock('@/features/audioWalk/clipsApi', () => ({
 jest.mock('@/components/MapLoading', () => ({ MapLoading: () => null }));
 jest.mock('@/components/WalkViewerModal', () => ({ WalkViewerModal: () => null }));
 
-beforeEach(() => setLanguage('fr'));
+beforeEach(() => {
+  setLanguage('fr');
+  mockQuery.mockReset();
+  mockGetClusterExpansionZoom.mockReset();
+  mockFlyTo.mockReset();
+});
 
 function features(id: string): GeoJSON.Feature[] {
   const source = screen.getByTestId(`source-${id}`);
@@ -87,4 +112,31 @@ test('a walk that is on hides the other walks and the places far from it, until 
   expect(lines()).toHaveLength(allWalks);
   expect(features('pois')).toHaveLength(allPlaces);
   expect(screen.queryAllByLabelText(/^Récit \d/)).toHaveLength(0);
+});
+
+test('tapping a POI group zooms to its expansion instead of selecting a place', async () => {
+  mockGetClusterExpansionZoom.mockResolvedValue(14);
+  mockQuery.mockImplementation(async (_where, { layers }: { layers: string[] }) =>
+    layers.includes('poi-cluster')
+      ? [
+          {
+            type: 'Feature',
+            properties: { cluster_id: 7, point_count: 25 },
+            geometry: { type: 'Point', coordinates: [24.94, 60.17] },
+          },
+        ]
+      : [],
+  );
+  await render(<MapScreen />);
+
+  await act(async () => {
+    await fireEvent(screen.getByTestId('map'), 'press', { nativeEvent: { point: [10, 10] } });
+  });
+
+  expect(mockGetClusterExpansionZoom).toHaveBeenCalledWith(7);
+  expect(mockFlyTo).toHaveBeenCalledWith({
+    center: [24.94, 60.17],
+    zoom: 14,
+    duration: 300,
+  });
 });

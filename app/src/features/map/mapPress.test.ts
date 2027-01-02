@@ -2,14 +2,18 @@ import type { MapRef } from '@maplibre/maplibre-react-native';
 
 import { readMapPress } from './mapPress';
 
-type Drawn = Record<string, Record<string, string>>;
+type Drawn = Record<string, Record<string, unknown>>;
 
 // Like the native map: without `layers`, a query answers for every layer.
 function fakeMap(drawn: Drawn) {
   const queryRenderedFeatures = async (_where: unknown, options?: { layers?: string[] }) =>
     Object.entries(drawn)
       .filter(([layer]) => !options?.layers || options.layers.includes(layer))
-      .map(([, properties]) => ({ type: 'Feature', properties, geometry: null }));
+      .map(([, properties]) => ({
+        type: 'Feature',
+        properties,
+        geometry: { type: 'Point', coordinates: [24.94, 60.17] },
+      }));
   return { queryRenderedFeatures } as unknown as Pick<MapRef, 'queryRenderedFeatures'>;
 }
 
@@ -37,6 +41,15 @@ test('a tap on the line opens the walk', async () => {
 test('a place drawn over a start wins', async () => {
   const map = fakeMap({ 'walk-start': start, 'poi-halo': { id: 'hel-0' } });
   expect(await readMapPress(map, [10, 10])).toEqual({ kind: 'place', placeId: 'hel-0' });
+});
+
+test('a tap on a POI group returns the cluster to expand', async () => {
+  const map = fakeMap({ 'poi-cluster': { cluster_id: 7, point_count: 25 } });
+  expect(await readMapPress(map, [10, 10])).toEqual({
+    kind: 'pile',
+    clusterId: 7,
+    center: [24.94, 60.17],
+  });
 });
 
 test('a tap on nothing we draw opens nothing', async () => {

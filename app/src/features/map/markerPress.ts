@@ -7,7 +7,7 @@ export type MarkerPress =
 // cluster_id, a single marker carries the place id we put in its properties.
 export function readMarkerPress(features: GeoJSON.Feature[]): MarkerPress | null {
   const feature = features[0];
-  if (!feature || feature.geometry.type !== 'Point') return null;
+  if (!feature || feature.geometry?.type !== 'Point') return null;
   const props: Record<string, unknown> = feature.properties ?? {};
   const [longitude, latitude] = feature.geometry.coordinates;
   if (typeof props.cluster_id === 'number' && longitude !== undefined && latitude !== undefined) {

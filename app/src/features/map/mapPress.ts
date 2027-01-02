@@ -1,13 +1,16 @@
-import type { MapRef, PixelPoint } from '@maplibre/maplibre-react-native';
+import type { LngLat, MapRef, PixelPoint } from '@maplibre/maplibre-react-native';
+
+import { readMarkerPress } from './markerPress';
 
 export type MapPress =
   | { kind: 'place'; placeId: string }
+  | { kind: 'pile'; clusterId: number; center: LngLat }
   | { kind: 'venue'; venueId: string }
   | { kind: 'walk'; walkId: string };
 
 type Queryable = Pick<MapRef, 'queryRenderedFeatures'>;
 
-export const PLACE_LAYERS = ['poi-icons', 'poi-halo'];
+export const PLACE_LAYERS = ['poi-icons', 'poi-halo', 'poi-cluster'];
 // Drawn by EventVenueLayers: the halo is the part that answers to a tap.
 export const EVENT_VENUE_LAYER = 'event-venue-halo';
 export const WALK_POINT_LAYERS = ['walk-start', 'walk-end'];
@@ -23,7 +26,9 @@ export async function readMapPress(
   { venues = false }: { venues?: boolean } = {},
 ): Promise<MapPress | null> {
   const places = await map.queryRenderedFeatures(point, { layers: PLACE_LAYERS });
-  const placeId = textProperty(places, 'id');
+  const marker = readMarkerPress(places);
+  if (marker?.kind === 'pile') return marker;
+  const placeId = textProperty(places, 'id') ?? (marker?.kind === 'place' ? marker.placeId : null);
   if (placeId) return { kind: 'place', placeId };
   if (venues) {
     const found = await map.queryRenderedFeatures(point, { layers: [EVENT_VENUE_LAYER] });

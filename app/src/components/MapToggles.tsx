@@ -1,4 +1,4 @@
-import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
+import { Pressable, StyleSheet, Text, View } from 'react-native';
 
 import { GUIDE_CATEGORIES } from '@/features/places/useGuidePlaces';
 import { isTranslationKey, t } from '@/lib/i18n/t';
@@ -32,11 +32,7 @@ export function MapToggles({
     ? GUIDE_CATEGORIES.filter((cat) => availableCategories.includes(cat.key))
     : GUIDE_CATEGORIES;
   return (
-    <ScrollView
-      style={styles.column}
-      contentContainerStyle={styles.content}
-      showsVerticalScrollIndicator={false}
-    >
+    <View testID="map-toggles" style={styles.column}>
       {categories.map((cat) => {
         const key = `bubble.category.${cat.key}`;
         const label = isTranslationKey(key) ? t(key) : cat.label;
@@ -56,7 +52,7 @@ export function MapToggles({
       {showEvents !== null && (
         <RoundToggle icon="🎭" on={showEvents} onPress={onEvents} label={t('events.onMap')} />
       )}
-    </ScrollView>
+    </View>
   );
 }
 
@@ -99,11 +95,9 @@ const styles = StyleSheet.create({
     position: 'absolute',
     left: spacing.md,
     top: '18%',
-    maxHeight: '62%',
-  },
-  content: {
+    flexDirection: 'column',
+    alignItems: 'flex-start',
     gap: spacing.sm,
-    paddingBottom: spacing.sm,
   },
   toggle: {
     width: 44,

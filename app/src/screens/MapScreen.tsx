@@ -1,10 +1,9 @@
 import {
   Camera,
   Map,
-  GeoJSONSource,
-  Layer,
   Images,
   type CameraRef,
+  type GeoJSONSourceRef,
   type MapRef,
   type PressEvent,
 } from '@maplibre/maplibre-react-native';
@@ -38,6 +37,7 @@ import { eventVenues, placesWithEvents } from '@/features/events/cityEvents';
 import { useCityEvents } from '@/features/events/useCityEvents';
 import { readMapPress } from '@/features/map/mapPress';
 import { DEFAULT_ZOOM } from '@/features/map/mapStyle';
+import { PoiLayers } from '@/features/map/PoiLayers';
 import { getSharedWalks, loadSharedWalks } from '@/features/demo/demoWalks';
 import { GUIDE_CATEGORIES, useGuidePlaces } from '@/features/places/useGuidePlaces';
 import { useGPSTracking } from '@/features/location/useGPSTracking';
@@ -64,6 +64,7 @@ function CityMap({ city }: { city: City }) {
   const db = useSQLiteContext();
   const guidePlaces = useGuidePlaces();
   const mapRef = useRef<MapRef>(null);
+  const placesSource = useRef<GeoJSONSourceRef>(null);
   const events = useCityEvents(city.id);
 
   // Toggles par catégorie
@@ -264,6 +265,15 @@ function CityMap({ city }: { city: City }) {
     const press = await readMapPress(mapRef.current, e.nativeEvent.point, {
       venues: showEvents && venues.length > 0,
     });
+    if (press?.kind === 'pile') {
+      const zoom = await placesSource.current
+        ?.getClusterExpansionZoom(press.clusterId)
+        .catch(() => undefined);
+      if (zoom !== undefined) {
+        camera.current?.flyTo({ center: press.center, zoom, duration: 300 });
+      }
+      return;
+    }
     setSelectedId(press?.kind === 'place' ? press.placeId : null);
     setSelectedWalkId(press?.kind === 'walk' ? press.walkId : null);
     setSelectedVenueId(press?.kind === 'venue' ? press.venueId : null);
@@ -295,43 +305,8 @@ function CityMap({ city }: { city: City }) {
         <WalkLayers walks={drawnWalks} selectedId={activeWalkId ?? selectedWalkId} />
         {showEvents && <EventVenueLayers venues={venues} selectedId={selectedVenueId} />}
         {/* POIs */}
-        <GeoJSONSource id="pois" data={placesGeoJSON} />
-        <Layer
-          id="poi-halo"
-          type="circle"
-          source="pois"
-          paint={{
-            'circle-radius': 16,
-            'circle-color': colors.paperLight,
-            'circle-stroke-width': 1.5,
-            'circle-stroke-color': colors.ink,
-            'circle-opacity': 0.9,
-          }}
-        />
-        <Layer
-          id="poi-icons"
-          type="symbol"
-          source="pois"
-          layout={{
-            'icon-image': ['get', 'icon'],
-            'icon-size': 0.3,
-            'icon-allow-overlap': true,
-            'icon-ignore-placement': true,
-          }}
-        />
+        <PoiLayers data={placesGeoJSON} colors={colors} sourceRef={placesSource} />
         <PlaceEventBadges />
-        <Layer
-          id="poi-selected"
-          type="circle"
-          source="pois"
-          filter={['==', ['get', 'selected'], true]}
-          paint={{
-            'circle-radius': 24,
-            'circle-color': 'rgba(0,0,0,0)',
-            'circle-stroke-width': 3,
-            'circle-stroke-color': colors.stamp,
-          }}
-        />
         <AudioStops clips={activeClips} onPress={() => setListening(true)} />
       </Map>
 
@@ -373,7 +348,12 @@ function CityMap({ city }: { city: City }) {
           onClose={() => setSelectedId(null)}
           details={
             <ScrollView style={styles.events}>
-              <PlaceEvents key={selected.id} placeId={selected.id} events={events} />
+              <PlaceEvents
+                key={selected.id}
+                placeId={selected.id}
+                events={events}
+                timeZone={city.timeZone}
+              />
             </ScrollView>
           }
         />
