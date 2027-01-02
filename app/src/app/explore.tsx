@@ -9,6 +9,7 @@ import { CitySwitch } from '@/components/CitySwitch';
 import { CountryCultureCard } from '@/components/CountryCultureCard';
 import { FilterChip } from '@/components/FilterChip';
 import { NativeSponsorCard } from '@/components/NativeSponsorCard';
+import { PersonalizedEventsSection } from '@/components/PersonalizedEventsSection';
 import { PlaceEvents } from '@/components/PlaceEvents';
 import { PlacePageModal } from '@/components/PlacePageModal';
 import { Screen } from '@/components/Screen';
@@ -167,6 +168,13 @@ function CityGuide({ city }: { city: City }) {
         <CountryCultureCard countryId={city.id === 'paris' ? 'france' : 'finland'} />
         {sponsor && <NativeSponsorCard sponsor={sponsor} visible={showAd} />}
         <CityEventsSection key={city.id} city={city.id} events={events} />
+        {events && events.length > 0 && (
+          <PersonalizedEventsSection
+            events={events}
+            timeZone={city.id === 'paris' ? 'Europe/Paris' : 'Europe/Helsinki'}
+            favoritePlaceIds={saved ?? []}
+          />
+        )}
         <Text style={{ color: c.ink, fontFamily: fonts.bodyBold, fontSize: 18 }}>
           {fr ? 'De quoi avez-vous envie ?' : 'What are you in the mood for?'}
         </Text>

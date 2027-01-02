@@ -22,7 +22,9 @@ export type Feature =
   // Privacy-safe local sponsored editorial cards shown only when monetization is active and user has no purchase.
   | 'nativeAds'
   // Local travel agenda / wishlists (feat/travel-planner).
-  | 'travelPlanner';
+  | 'travelPlanner'
+  // On-device personalized event recommendations (feat/personalized-events).
+  | 'personalizedEvents';
 
 // Typed as boolean, not as literals, so a check on a hidden feature still type-checks its code.
 export const FEATURES: Readonly<Record<Feature, boolean>> = {
@@ -37,6 +39,7 @@ export const FEATURES: Readonly<Record<Feature, boolean>> = {
   monetization: false,
   nativeAds: false,
   travelPlanner: true,
+  personalizedEvents: true,
 };
 
 // The tabs whose whole screen belongs to a hidden feature.

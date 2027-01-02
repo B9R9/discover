@@ -1,3 +1,10 @@
+jest.mock('expo-sqlite', () => ({
+  useSQLiteContext: () => ({
+    getAllAsync: () => Promise.resolve([]),
+    getFirstAsync: () => Promise.resolve(null),
+    runAsync: () => Promise.resolve(),
+  }),
+}));
 import { fireEvent, render, screen } from '@testing-library/react-native';
 import * as Speech from 'expo-speech';
 import { Share } from 'react-native';
